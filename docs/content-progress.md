@@ -2,14 +2,14 @@
 
 Syllabus basis: 50th BCS Preliminary Syllabus (BPSC, 9 December 2025), saved at `docs/sources/50th-bcs-prelim-syllabus.pdf`.
 Content current through: 2026-12-19.
-Delivery stage: `first-handoff` (inventory complete; 42 cards and 22 patterns ready; remaining cards in writing).
+Delivery stage: `first-handoff` (inventory complete; 63 cards and 24 patterns ready; remaining cards in writing).
 
 ## Current readiness
 
 | Subject | Planned | Ready | In writing |
 |---|---:|---:|---:|
-| Bangla Language and Literature | 38 | 7 | 31 |
-| English Language and Literature | 34 | 6 | 28 |
+| Bangla Language and Literature | 38 | 18 | 20 |
+| English Language and Literature | 34 | 16 | 18 |
 | Bangladesh Affairs | 32 | 5 | 27 |
 | International Affairs | 22 | 3 | 19 |
 | Geography, Environment and Disaster Management | 15 | 2 | 13 |
@@ -18,10 +18,10 @@ Delivery stage: `first-handoff` (inventory complete; 42 cards and 22 patterns re
 | Mathematical Reasoning | 24 | 6 | 18 |
 | Mental Ability | 13 | 4 | 9 |
 | Ethics, Values and Good Governance | 12 | 2 | 10 |
-| **Total** | **237** | **42** | **195** |
+| **Total** | **237** | **63** | **174** |
 
 - Bands (planned): P0 35 · P1 101 · P2 80 · P3 21 (P0 + P1 = 136).
-- Patterns: 36 planned, 22 ready, 14 in writing.
+- Patterns: 36 planned, 24 ready, 12 in writing.
 - Coverage lines: 103 official lines/phrases mapped; every planned card is referenced by at least one line; every subject has at least one line.
 
 ## Inventory audit (Task 4)
@@ -120,6 +120,16 @@ Minor reviewer notes were deferred to the ledger rather than bundled into this f
 - Refresh flag: `intl-organizations-un-01` carries the 2026-12-19 verification date for UN membership (193; latest South Sudan, 2011) and should be rechecked before the exam. No other batch 2 card makes a volatile current-affairs claim.
 - Cumulative after batch 2: 237 planned cards, 42 ready, 195 in writing; 22/36 patterns ready; 103 coverage lines; 16 ready strength-tag cards and 26 ready non-strength P0/P1 cards at the default profile.
 
+## Batch 3 — Task 11b (2026-12-19)
+
+- Ready cards added (21, in priority order): `bn-bakaran-pad-01`, `bn-bakaran-bakya-01`, `bn-bakaran-sandhi-02`, `bn-bakaran-samas-01`, `bn-med-charyapad-01`, `bn-med-vaishnav-01`, `bn-mod-bankim-01`, `bn-mod-rabindra-01`, `bn-mod-rabindra-02`, `bn-mod-nazrul-01`, `bn-mod-jibanananda-01`, `en-grammar-noun-02`, `en-grammar-pronoun-01`, `en-grammar-verb-01`, `en-grammar-verb-03`, `en-grammar-verb-04`, `en-grammar-prep-02`, `en-grammar-conj-01`, `en-grammar-clause-02`, `en-grammar-xform-01`, `en-grammar-idiom-01`.
+- Selection: 11 P1 Bangla cards + 10 P1 English cards, exactly the deterministic `next-batch.js --count 21` order after Batch 2.
+- Ready patterns added (2, now 24/36): `bn-pat-2`, `bn-pat-3`.
+- QA: all 21 answer keys independently re-solved from the stems and options; stored indices match. All examples are `bcs-style` with explanations and recall answers; no frequency statistics or past-paper claims. Every card is 15 minutes with five learn bullets, 91–148 words of teaching text, and a four-option example.
+- QA corrections: `bn-bakaran-sandhi-02` clarifies the ষ rule for ক/প/ফ and the দুঃখ exception; `bn-bakaran-bakya-01` uses a prayer/optative example for প্রার্থনাসূচক; `en-grammar-conj-01` replaces an unsupported “frequent” claim in `why` with neutral exam-value wording; `en-grammar-xform-01` completes the superlative example.
+- Refresh flag: none; batch 3 is Bangla literature/grammar and English grammar with stable facts. No current-affairs card added.
+- Cumulative after batch 3: 237 planned cards, 63 ready, 174 in writing; 24/36 patterns ready; 103 coverage lines; 26 ready strength-tag cards and 37 ready non-strength P0/P1 cards at the default profile.
+
 ## Next batches
 
-Run `node scripts/next-batch.js --count 21` and author the next 21 cards in priority order. After Batch 2, the next batch starts with `bn-bakaran-pad-01`. Target full-corpus completion: 2027-01-31.
+Run `node scripts/next-batch.js --count 21` and author the next 21 cards in priority order. After Batch 3, the next batch starts with `en-lit-elizabethan-01`. Target full-corpus completion: 2027-01-31.
