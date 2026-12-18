@@ -1,0 +1,320 @@
+(function (root) {
+  'use strict';
+
+  const V = root.BCSViews = root.BCSViews || {};
+  const Core = root.BCSCore;
+  const esc = Core.escapeHtml;
+  const BANGLA_SUBJECTS = new Set(['bangla', 'bangladesh', 'international', 'geography', 'math']);
+
+  function subjectFor(content, card) {
+    return (content.subjectsById && content.subjectsById[card.subjectId]) || {};
+  }
+
+  function topicFor(content, card) {
+    return (content.topics || []).find((topic) => topic.id === card.topicId) || {};
+  }
+
+  function formatDay(dayKey) {
+    try {
+      const [year, month, day] = dayKey.split('-').map(Number);
+      return new Intl.DateTimeFormat(undefined, {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long'
+      }).format(new Date(year, month - 1, day));
+    } catch (_error) {
+      return dayKey;
+    }
+  }
+
+  function sourceLabel(example) {
+    if (example.sourceType === 'actual-bcs') return `Actual BCS (${example.sourceYear})`;
+    if (example.sourceType === 'recalled-bcs') return `Recalled BCS (${example.sourceYear})`;
+    return 'BCS-style practice question';
+  }
+
+  function itemHref(item) {
+    if (item.kind === 'drill') return '#/drill';
+    return `#/card/${encodeURIComponent(item.cardId)}`;
+  }
+
+  function itemInfo(content, item) {
+    if (item.kind === 'drill') {
+      return {
+        kind: 'drill',
+        kicker: 'Mixed drill',
+        title: 'Mixed drill',
+        subject: 'Across subjects',
+        time: '15–20 min',
+        band: '',
+        why: 'Eight quick questions from cards you have already met. Mark each Got it or Missed, then see the explanation.',
+        href: '#/drill',
+        cta: 'Start mixed drill'
+      };
+    }
+
+    const card = (content.cardsById && content.cardsById[item.cardId]) || {};
+    const subject = subjectFor(content, card);
+    const topic = topicFor(content, card);
+    if (item.kind === 'review') {
+      return {
+        kind: 'review',
+        kicker: 'Review',
+        title: card.title || 'Review card',
+        subject: subject.title || 'Review',
+        topic: topic.title || '',
+        time: '10 min',
+        band: card.band || '',
+        why: card.why || 'A quick revisit of a card that needs another pass.',
+        href: itemHref(item),
+        cta: 'Start 10-minute review'
+      };
+    }
+
+    return {
+      kind: 'new',
+      kicker: 'New card',
+      title: card.title || 'Card',
+      subject: subject.title || '',
+      topic: topic.title || '',
+      time: `${card.minutes || 15} min`,
+      band: card.band || '',
+      why: card.why || '',
+      href: itemHref(item),
+      cta: `Start ${card.minutes || 15}-minute card`
+    };
+  }
+
+  function compactItem(content, item) {
+    const info = itemInfo(content, item);
+    return `
+      <a class="queue-item" href="${esc(info.href)}">
+        <span class="queue-item-main">
+          <span class="queue-item-kicker">${esc(info.kicker)}</span>
+          <span class="queue-item-title">${esc(info.title)}</span>
+        </span>
+        <span class="queue-item-time">${esc(info.time)}</span>
+      </a>`;
+  }
+
+  function emptyState(ctx) {
+    const { summary, state, todayKey } = ctx;
+    const counts = Core.getCompletionCounts(state, todayKey);
+    let title = 'Nothing is due right now.';
+    let body = 'You are caught up. Rest is allowed. The Full Map is there if you want to look ahead.';
+
+    if (summary.cardsReadyTotal === 0) {
+      title = 'No ready cards yet.';
+      body = 'The first cards are still being written. Check the Full Map to see the syllabus map.';
+    } else if (counts.doneToday >= summary.capacity) {
+      title = 'Today is done.';
+      body = 'You have finished today’s cards. Everything else can wait; optional extra study is in the Full Map.';
+    } else if (summary.phase === 'final-sprint') {
+      title = 'Final Sprint review is complete for now.';
+      body = 'Every completed card has already been touched today. Come back tomorrow for a fresh review set.';
+    }
+
+    return `
+      <section class="panel empty-panel">
+        <p class="kicker">Today</p>
+        <h1>${esc(title)}</h1>
+        <p class="lede">${esc(body)}</p>
+        <a class="btn btn-secondary" href="#/map">Open the Full Map</a>
+      </section>`;
+  }
+
+  V.today = function (ctx) {
+    const { content, state, summary, todayKey } = ctx;
+    const queue = Core.buildTodayQueue(content, state, todayKey);
+    const counts = Core.getCompletionCounts(state, todayKey);
+    const dueCount = Core.getDueReviewCardIds(content, state, todayKey).length;
+    const primary = queue.items[0];
+    const historyEmpty = !state.history || state.history.length === 0;
+    const donePercent = summary.cardsReadyTotal > 0
+      ? Math.round((summary.cardsDone / summary.cardsReadyTotal) * 100)
+      : 0;
+
+    const intro = historyEmpty ? `
+      <section class="intro-panel" aria-label="How this works">
+        <strong>How this works</strong>
+        <p>One card takes 15–20 minutes. Finish one and you are done for today unless you choose more. Everything else can wait.</p>
+      </section>` : '';
+
+    const hero = primary ? (() => {
+      const info = itemInfo(content, primary);
+      const meta = [];
+      if (info.band) meta.push(`<span class="pill band-${esc(info.band.toLowerCase())}">${esc(info.band)}</span>`);
+      meta.push(`<span class="pill">${esc(info.time)}</span>`);
+      return `
+        <section class="hero-card" aria-labelledby="today-card-title">
+          <div class="hero-topline">
+            <p class="kicker">${esc(info.kicker)}</p>
+            <span class="hero-count">${esc(info.subject)}</span>
+          </div>
+          <h1 id="today-card-title">${esc(info.title)}</h1>
+          <div class="meta-row">${meta.join('')}</div>
+          <p class="lede">${esc(info.why)}</p>
+          <div class="hero-action">
+            <a class="btn btn-primary" href="${esc(info.href)}">${esc(info.cta)}</a>
+          </div>
+        </section>`;
+    })() : '';
+
+    const moreItems = queue.items.slice(1, 3);
+    const more = primary && moreItems.length > 0 ? `
+      <div class="more-wrap">
+        <button type="button" class="btn btn-quiet" data-action="toggle-more" aria-expanded="false" aria-controls="more-cards">I have more in me</button>
+        <div id="more-cards" class="more-list" hidden>
+          ${moreItems.map((item) => compactItem(content, item)).join('')}
+        </div>
+      </div>` : '';
+
+    const progress = `
+      <section class="progress-panel" aria-label="Progress">
+        <div class="progress-head">
+          <span>${summary.cardsDone} of ${summary.cardsReadyTotal} ready cards done</span>
+          <span>${donePercent}%</span>
+        </div>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${donePercent}" aria-label="Ready card progress">
+          <span style="width:${donePercent}%"></span>
+        </div>
+      </section>`;
+
+    const stats = `
+      <section class="stats-grid" aria-label="Today at a glance">
+        <div class="stat-card"><span>Done today</span><strong>${counts.doneToday} / ${summary.capacity}</strong></div>
+        <div class="stat-card"><span>Last 7 days</span><strong>${counts.last7Days}</strong></div>
+        <div class="stat-card"><span>Due reviews</span><strong>${esc(String(dueCount))}</strong></div>
+      </section>`;
+
+    return `
+      <div class="today-view">
+        <div class="view-heading">
+          <p class="eyebrow">${esc(formatDay(todayKey))}</p>
+          <h1 class="page-title">One card is enough for today.</h1>
+        </div>
+        ${intro}
+        ${primary ? hero : emptyState(ctx)}
+        ${more}
+        ${progress}
+        ${stats}
+      </div>`;
+  };
+
+  V.card = function (ctx) {
+    const { content, state, params } = ctx;
+    const card = content.cardsById && content.cardsById[params.id];
+    if (!card) {
+      return `
+        <section class="panel empty-panel">
+          <p class="kicker">Card not found</p>
+          <h1>That card is not on the map.</h1>
+          <p class="lede">The link may be mistyped. Head back to Today and start from there.</p>
+          <a class="btn btn-secondary" href="#/today">Back to Today</a>
+        </section>`;
+    }
+
+    const subject = subjectFor(content, card);
+    const topic = topicFor(content, card);
+    const pattern = (content.patternsById && content.patternsById[card.patternId]) || {};
+    const started = Boolean(state.progress && state.progress[card.id]);
+    const isBangla = BANGLA_SUBJECTS.has(card.subjectId);
+    const langAttr = isBangla ? ' lang="bn"' : '';
+
+    if (card.ready !== true) {
+      return `
+        <div class="card-view">
+          <a class="back-link" href="#/today">← Today</a>
+          <article class="panel empty-panel"${langAttr}>
+            <p class="kicker">${esc(subject.title || 'Card')} · ${esc(topic.title || '')}</p>
+            <h1>${esc(card.title)}</h1>
+            <p class="pill">In writing</p>
+            <p class="lede">This card is still being written. It is on the map, but it is not ready to study yet and will not be scheduled.</p>
+            <a class="btn btn-secondary" href="#/today">Back to Today</a>
+          </article>
+        </div>`;
+    }
+
+    const options = (card.example.options || []).map((option, index) => `
+      <li>
+        <span class="opt-letter">${'ABCD'[index] || '?'}</span>
+        <span>${esc(option)}</span>
+      </li>`).join('');
+    const answerIndex = card.example.answer;
+    const answerLetter = 'ABCD'[answerIndex] || '?';
+    const answerText = card.example.options[answerIndex] || '';
+    const action = started ? 'finish-review' : 'finish-new';
+    const solidLabel = started ? 'Review done — solid' : 'Done — felt solid';
+    const shakyLabel = started ? 'Still shaky' : 'Done — need another pass';
+
+    return `
+      <div class="card-view">
+        <a class="back-link" href="#/today">← Today</a>
+        <article class="card-sheet${isBangla ? ' bn' : ''}"${langAttr}>
+          <header class="card-head">
+            <p class="kicker">${started ? 'Review' : 'Card'} · ${esc(subject.title || '')}</p>
+            <h1>${esc(card.title)}</h1>
+            <p class="card-topic">${esc(topic.title || '')}</p>
+            <div class="meta-row">
+              <span class="pill band-${esc((card.band || '').toLowerCase())}">${esc(card.band || '')}</span>
+              <span class="pill">${esc(card.minutes)} min</span>
+              ${started ? '<span class="pill pill-soft">Already started</span>' : ''}
+            </div>
+          </header>
+
+          <p class="lede">${esc(card.why || '')}</p>
+
+          <section class="lesson-section" aria-labelledby="learn-heading">
+            <h2 id="learn-heading">Learn</h2>
+            <ul class="learn-list">
+              ${(card.learn || []).map((item) => `<li>${esc(item)}</li>`).join('')}
+            </ul>
+          </section>
+
+          <section class="pattern-box" aria-labelledby="pattern-heading">
+            <h2 id="pattern-heading">How BCS asks it</h2>
+            <p>${esc(pattern.howAsked || '')}</p>
+            ${pattern.trap ? `<p class="trap"><strong>Trap:</strong> ${esc(pattern.trap)}</p>` : ''}
+          </section>
+
+          <section class="example-box" aria-labelledby="example-heading">
+            <h2 id="example-heading">Worked example</h2>
+            <p class="question">${esc(card.example.q)}</p>
+            <ol class="options">${options}</ol>
+            <details class="reveal">
+              <summary>Show answer and explanation</summary>
+              <div class="answer">
+                <p><strong>Answer: ${esc(answerLetter)}. ${esc(answerText)}</strong></p>
+                <p>${esc(card.example.explanation)}</p>
+                <p class="source">${esc(sourceLabel(card.example))}</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="recall-box" aria-labelledby="recall-heading">
+            <h2 id="recall-heading">60-second recall</h2>
+            <p>${esc(card.recall.prompt)}</p>
+            <details class="reveal">
+              <summary>Show recall answer</summary>
+              <div class="answer"><p>${esc(card.recall.answer)}</p></div>
+            </details>
+          </section>
+
+          <footer class="finish">
+            <button type="button" class="btn btn-primary" data-action="${action}" data-card-id="${esc(card.id)}" data-result="solid">${esc(solidLabel)}</button>
+            <button type="button" class="btn btn-quiet" data-action="${action}" data-card-id="${esc(card.id)}" data-result="shaky">${esc(shakyLabel)}</button>
+          </footer>
+        </article>
+      </div>`;
+  };
+
+  V.drill = function (_ctx) {
+    return `
+      <section class="panel empty-panel">
+        <p class="kicker">Mixed drill</p>
+        <h1>Mixed drill is coming next.</h1>
+        <p class="lede">The Final Sprint drill opens after the Plan and Settings build is in place.</p>
+        <a class="btn btn-secondary" href="#/today">Back to Today</a>
+      </section>`;
+  };
+})(window);

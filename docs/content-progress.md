@@ -48,6 +48,16 @@ Ready patterns (12): `bn-pat-1`, `en-pat-1`, `en-pat-2`, `bd-pat-1`, `bd-pat-2`,
 - Each card has 15 minutes, `why`, 4–6 learn bullets, a four-option example with explanation, and a recall prompt/answer.
 - Current-affairs cards (`intl-current-conflict-01`, `intl-environment-climate-01`) explicitly state a 2026-12-19 verification window and a pre-exam refresh instruction. Refresh due before the exam.
 
+## Task 6 manual browser check (2026-12-19)
+
+Ran headless Chrome against the real `file:///.../index.html` path (offline, no server) with CDP assertions and screenshots:
+- Today shows one primary card and no subject list; 15-minute CTA; secondary cards hidden behind “I have more in me” (at most two shown).
+- Card view reveals both answer blocks on demand; unstarted card shows two finish controls; after finish, Today shows 1 / 3 and localStorage contains `bcs52-cockpit-v1` with `done-solid`.
+- Reload keeps progress and advances to a different primary card; completing three cards shows the calm “Today is done.” state with no fourth card on Today.
+- Direct link to unwritten `#/card/en-grammar-corr-02` shows “In writing” with no finish controls; `#/does-not-exist` shows the friendly not-found state.
+- Mobile 390px check has no horizontal overflow; no external network requests and no uncaught exceptions.
+- Full Map link for the 4th unstarted card is deferred to Task 7 because Full Map is scheduled there (recorded as a ledger ruling).
+
 ## Next batches
 
 Run `node scripts/next-batch.js --count 21` and author the next 21 cards in priority order (to be implemented in Task 10). Target full-corpus completion: 2027-01-31.

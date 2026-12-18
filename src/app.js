@@ -1,0 +1,285 @@
+(function () {
+  'use strict';
+
+  const Core = window.BCSCore;
+  const Storage = window.BCSStorage;
+  const Views = window.BCSViews || {};
+  const raw = window.BCS_RAW;
+  const appEl = document.getElementById('app');
+
+  let content = null;
+  let store = null;
+  let state = null;
+  let todayKey = '';
+  let notice = '';
+  let noticeKind = 'info';
+  let firstRender = true;
+
+  const NAV = [
+    { id: 'today', label: 'Today', href: '#/today', active: ['today', 'card', 'drill'] },
+    { id: 'map', label: 'Full Map', href: '#/map', active: ['map', 'coverage'] },
+    { id: 'patterns', label: 'Pattern Lab', href: '#/patterns', active: ['patterns'] },
+    { id: 'plan', label: 'Plan', href: '#/plan', active: ['plan'] },
+    { id: 'settings', label: 'Settings', href: '#/settings', active: ['settings'] }
+  ];
+
+  function esc(value) {
+    return Core && Core.escapeHtml ? Core.escapeHtml(value) : String(value == null ? '' : value);
+  }
+
+  function setNotice(text, kind = 'info') {
+    notice = text || '';
+    noticeKind = kind;
+  }
+
+  function browserBackend() {
+    try {
+      const storage = window.localStorage;
+      if (!storage) return null;
+      const probe = '__bcs52_probe__';
+      storage.setItem(probe, '1');
+      const ok = storage.getItem(probe) === '1';
+      storage.removeItem(probe);
+      return ok ? storage : null;
+    } catch (_error) {
+      return null;
+    }
+  }
+
+  function parseRoute() {
+    const hash = (window.location.hash || '').replace(/^#\/?/, '');
+    const split = hash.split('?');
+    const pathPart = split[0] || '';
+    const queryPart = split.slice(1).join('?');
+    const segments = pathPart.split('/').filter(Boolean).map((segment) => {
+      try {
+        return decodeURIComponent(segment);
+      } catch (_error) {
+        return segment;
+      }
+    });
+    const query = {};
+    try {
+      const params = new URLSearchParams(queryPart);
+      for (const [key, value] of params.entries()) query[key] = value;
+    } catch (_error) {
+      // Ignore malformed query strings; the route still works without filters.
+    }
+
+    const first = segments[0] || 'today';
+    if (first === 'today') return { name: 'today', params: {}, query, key: 'today' };
+    if (first === 'card' && segments[1]) {
+      return { name: 'card', params: { id: segments[1] }, query, key: 'today' };
+    }
+    if (first === 'map') return { name: 'map', params: {}, query, key: 'map' };
+    if (first === 'coverage') return { name: 'coverage', params: {}, query, key: 'map' };
+    if (first === 'patterns') {
+      if (segments[1]) {
+        return {
+          name: 'patternDetail',
+          params: { id: segments[1], subject: query.subject || '' },
+          query,
+          key: 'patterns'
+        };
+      }
+      return { name: 'patternList', params: {}, query, key: 'patterns' };
+    }
+    if (first === 'plan') return { name: 'plan', params: {}, query, key: 'plan' };
+    if (first === 'settings') return { name: 'settings', params: {}, query, key: 'settings' };
+    if (first === 'drill') return { name: 'drill', params: {}, query, key: 'today' };
+    return { name: 'notFound', params: { segments }, query, key: 'notFound' };
+  }
+
+  function notFoundView() {
+    return `
+      <section class="panel empty-panel">
+        <p class="kicker">Page not found</p>
+        <h1>That page is not here.</h1>
+        <p class="lede">The link may be old or mistyped. Today is always one tap away.</p>
+        <a class="btn btn-secondary" href="#/today">Back to Today</a>
+      </section>`;
+  }
+
+  function navigation(routeKey) {
+    return NAV.map((item) => {
+      const active = item.active.includes(routeKey);
+      return `<a class="nav-link${active ? ' is-active' : ''}" href="${item.href}"${active ? ' aria-current="page"' : ''}>${esc(item.label)}</a>`;
+    }).join('');
+  }
+
+  function shell(route, viewHtml) {
+    const meta = (content && content.meta) || {};
+    const noticeHtml = notice ? `
+      <div class="notice notice-${esc(noticeKind)}" role="status">
+        <span>${esc(notice)}</span>
+        <button type="button" class="notice-close" data-action="dismiss-notice" aria-label="Dismiss notice">×</button>
+      </div>` : '';
+    const sourceLine = [
+      meta.syllabusBasis ? `Syllabus basis: ${meta.syllabusBasis}.` : '',
+      meta.circularStatus ? `${meta.circularStatus}.` : '',
+      meta.contentCurrentThrough ? `Content current through ${meta.contentCurrentThrough}.` : ''
+    ].filter(Boolean).join(' ');
+
+    return `
+      <div class="app-shell">
+        <header class="site-header">
+          <div class="header-inner">
+            <a class="brand" href="#/today" aria-label="BCS 52 Cockpit home">
+              <span class="brand-mark" aria-hidden="true">52</span>
+              <span class="brand-text"><strong>BCS 52 Cockpit</strong><small>one card at a time</small></span>
+            </a>
+            <nav class="site-nav" aria-label="Main navigation">${navigation(route.key)}</nav>
+          </div>
+        </header>
+        <main id="main" class="site-main" tabindex="-1">
+          ${noticeHtml}
+          ${viewHtml}
+        </main>
+        <footer class="site-footer">
+          ${sourceLine ? `<p>${esc(sourceLine)}</p>` : ''}
+          <p>Personal study cockpit. Not an official BPSC publication.</p>
+        </footer>
+      </div>`;
+  }
+
+  function persist() {
+    const saved = store.save(Core.exportState(state));
+    if (!saved) {
+      setNotice('Could not save progress to this browser. Use Export in Settings before closing if you want a backup.', 'warn');
+    }
+    return saved;
+  }
+
+  function render() {
+    todayKey = Core.dayKey(new Date());
+    const route = parseRoute();
+    const summary = Core.getPlanSummary(content, state, todayKey);
+    const ctx = {
+      content,
+      state,
+      summary,
+      todayKey,
+      query: route.query,
+      params: route.params,
+      notice,
+      ui: {}
+    };
+    let viewHtml;
+    const view = Views[route.name];
+    try {
+      viewHtml = typeof view === 'function' ? view(ctx) : notFoundView();
+    } catch (error) {
+      viewHtml = `
+        <section class="panel empty-panel">
+          <p class="kicker">Something went wrong</p>
+          <h1>This view could not be drawn.</h1>
+          <p class="lede">${esc(error && error.message ? error.message : String(error))}</p>
+          <a class="btn btn-secondary" href="#/today">Back to Today</a>
+        </section>`;
+    }
+    appEl.innerHTML = shell(route, viewHtml);
+    if (!firstRender) {
+      const main = document.getElementById('main');
+      if (main) main.focus({ preventScroll: true });
+    }
+    firstRender = false;
+  }
+
+  function go(hash) {
+    if (window.location.hash === hash) render();
+    else window.location.hash = hash;
+  }
+
+  function finishCard(target, isReview) {
+    const cardId = target.dataset.cardId;
+    const result = target.dataset.result;
+    if (!cardId || (result !== 'solid' && result !== 'shaky')) return;
+
+    try {
+      const nowIso = new Date().toISOString();
+      state = isReview
+        ? Core.recordReview(state, content, cardId, result, nowIso)
+        : Core.completeCard(state, content, cardId, result, nowIso);
+    } catch (error) {
+      setNotice(`Could not record that card: ${error && error.message ? error.message : String(error)}`, 'warn');
+      render();
+      return;
+    }
+
+    const saved = persist();
+    const success = isReview
+      ? (result === 'solid' ? 'Review done — solid.' : 'Still shaky. This card will return in 2 days.')
+      : (result === 'solid'
+        ? 'Card done. That is enough for today unless you choose more.'
+        : 'Card done. It will come back for a quick review in 2 days.');
+    setNotice(saved ? success : 'Card done in this session, but progress could not be saved. Use Export in Settings before closing.', saved ? 'info' : 'warn');
+    go('#/today');
+  }
+
+  function handleClick(event) {
+    const target = event.target && event.target.closest ? event.target.closest('[data-action]') : null;
+    if (!target) return;
+    const action = target.dataset.action;
+
+    if (action === 'toggle-more') {
+      const more = document.getElementById('more-cards');
+      if (!more) return;
+      const showing = more.hidden;
+      more.hidden = !showing;
+      target.setAttribute('aria-expanded', String(showing));
+      target.textContent = showing ? 'Show less' : 'I have more in me';
+      return;
+    }
+    if (action === 'dismiss-notice') {
+      notice = '';
+      render();
+      return;
+    }
+    if (action === 'finish-new') {
+      finishCard(target, false);
+      return;
+    }
+    if (action === 'finish-review') {
+      finishCard(target, true);
+    }
+  }
+
+  function init() {
+    if (!appEl) return;
+    if (!raw || !Core || !Storage) {
+      appEl.innerHTML = '<main class="site-main"><section class="panel empty-panel"><h1>The cockpit could not load.</h1><p class="lede">Check that the data and source files are beside index.html.</p></section></main>';
+      return;
+    }
+
+    content = Core.flattenContent(raw);
+    todayKey = Core.dayKey(new Date());
+    const backend = browserBackend();
+    store = Storage.createStore(backend, Storage.KEY);
+    const savedRaw = store.load();
+    let bootWarning = '';
+
+    if (savedRaw !== null) {
+      const imported = Core.importState(content.meta, savedRaw);
+      if (imported.ok) {
+        state = imported.state;
+      } else {
+        store.backupCorrupt(savedRaw);
+        state = Core.createInitialState(content.meta, todayKey);
+        bootWarning = 'Saved progress could not be read, so a fresh start was loaded. The unreadable copy was backed up.';
+      }
+    } else {
+      state = Core.createInitialState(content.meta, todayKey);
+    }
+    state = Core.sanitizeState(content.meta, state);
+
+    if (bootWarning) setNotice(bootWarning, 'warn');
+    else if (!store.persistent) setNotice('Progress here lasts only for this browser session. Use Export in Settings before closing if you want to keep it.', 'warn');
+
+    document.addEventListener('click', handleClick);
+    window.addEventListener('hashchange', render);
+    render();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
