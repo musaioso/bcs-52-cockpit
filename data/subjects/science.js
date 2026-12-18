@@ -340,22 +340,150 @@
   ]
 });
   D.patterns.push(
-    {"id": "sci-pat-1", "subjectId": "science", "title": "ভৌত বিজ্ঞান: ধারণা, রাশি ও প্রয়োগ", "ready": false},
-    {"id": "sci-pat-2", "subjectId": "science", "title": "জীববিজ্ঞান: কোষ, জিন, শারীরবিদ্যা ও রোগ", "ready": false},
-    {"id": "sci-pat-3", "subjectId": "science", "title": "আধুনিক বিজ্ঞান, মহাকাশ ও প্রযুক্তি", "ready": false},
+    {
+  "id": "sci-pat-1",
+  "subjectId": "science",
+  "title": "ভৌত বিজ্ঞান: ধারণা, রাশি ও প্রয়োগ",
+  "ready": false
+},
+    {
+  "id": "sci-pat-2",
+  "subjectId": "science",
+  "title": "জীববিজ্ঞান: কোষ, জিন, শারীরবিদ্যা ও রোগ",
+  "ready": false
+},
+    {
+  "id": "sci-pat-3",
+  "subjectId": "science",
+  "title": "আধুনিক বিজ্ঞান, মহাকাশ ও প্রযুক্তি",
+  "ready": false
+},
   );
   D.sourceLines.push(
-    {"id": "sci-src-01", "subjectId": "science", "text": "ভৌত বিজ্ঞান: পদার্থের অবস্থা, এটমের গঠন, কার্বনের বহুমুখী ব্যবহার, এসিড, ক্ষার, লবণ, পদার্থের ক্ষয়, সাবানের কাজ", "cardIds": ["sci-physical-matter-01", "sci-physical-atom-01", "sci-physical-carbon-01", "sci-physical-acid-01"]},
-    {"id": "sci-src-02", "subjectId": "science", "text": "ভৌত রাশি এবং এর পরিমাপ, ভৌত বিজ্ঞানের উন্নয়ন, চৌম্বকত্ব, তরঙ্গ এবং শব্দ", "cardIds": ["sci-physical-measure-01", "sci-physical-magnet-01", "sci-physical-wave-01"]},
-    {"id": "sci-src-03", "subjectId": "science", "text": "তাপ ও তাপগতি বিদ্যা, আলোর প্রকৃতি, স্থির এবং চল তড়িৎ, ইলেকট্রনিক্স, আধুনিক পদার্থবিজ্ঞান", "cardIds": ["sci-physical-heat-01", "sci-physical-wave-01", "sci-physical-electricity-01"]},
-    {"id": "sci-src-04", "subjectId": "science", "text": "শক্তির উৎস এবং এর প্রয়োগ, নবায়নযোগ্য শক্তির উৎস, পারমাণবিক শক্তি, খনিজ উৎস, শক্তির রূপান্তর, আলোক যন্ত্রপাতি", "cardIds": ["sci-physical-energy-01", "sci-physical-heat-01", "sci-physical-wave-01"]},
-    {"id": "sci-src-05", "subjectId": "science", "text": "মৌলিক কণা, ধাতব পদার্থ এবং তাদের যৌগসমূহ, অধাতব পদার্থ, জারণ-বিজারণ, তড়িৎ কোষ, অজৈব যৌগ, জৈব যৌগ, তড়িৎ চৌম্বক, ট্রান্সফরমার, এক্স-রে, তেজস্ক্রিয়তা", "cardIds": ["sci-physical-magnet-01", "sci-physical-electricity-01", "sci-physical-atom-01"]},
-    {"id": "sci-src-06", "subjectId": "science", "text": "জীব বিজ্ঞান: পদার্থের জীববিজ্ঞান-বিষয়ক ধর্ম, টিস্যু, জেনেটিকস, জীববৈচিত্র্য, এনিম্যাল ডাইভারসিটি, প্লান্ট ডাইভারসিটি, এনিম্যাল টিস্যু, অর্গান এবং অর্গান সিস্টেম", "cardIds": ["sci-biology-cell-01", "sci-biology-genetics-01", "sci-biology-taxonomy-01"]},
-    {"id": "sci-src-07", "subjectId": "science", "text": "সালোক সংশ্লেষণ, ভাইরাস, ব্যাকটেরিয়া, জুলোজিক্যাল নমেনক্লেচার, বোটানিক্যাল নমেনক্লেচার, প্রাণিজগৎ, উদ্ভিদ, ফুল, ফল", "cardIds": ["sci-biology-photosynthesis-01", "sci-biology-microbiology-01", "sci-biology-taxonomy-01"]},
-    {"id": "sci-src-08", "subjectId": "science", "text": "রক্ত ও রক্ত সঞ্চালন, রক্তচাপ, হৃদপিণ্ড এবং হৃদরোগ, স্নায়ু এবং স্নায়ুরোগ, খাদ্য ও পুষ্টি, ভিটামিন", "cardIds": ["sci-biology-human-01", "sci-biology-nutrition-01"]},
-    {"id": "sci-src-09", "subjectId": "science", "text": "মাইক্রোবায়োলজি, প্লান্ট নিউট্রেশন, পরাগায়ন, রোগজীবাণু, সংক্রামক রোগ", "cardIds": ["sci-biology-microbiology-01", "sci-biology-photosynthesis-01", "sci-biology-disease-01"]},
-    {"id": "sci-src-10", "subjectId": "science", "text": "আধুনিক বিজ্ঞান: পৃথিবী সৃষ্টির ইতিহাস, কসমিক রে, ব্ল্যাক হোল, হিগের কণা, বারিমণ্ডল, টাইড, বায়ুমণ্ডল, টেকটোনিক প্লেট, সাইক্লোন, সুনামি, বিবর্তন, সামুদ্রিক জীবন", "cardIds": ["sci-modern-universe-01", "sci-modern-space-01", "sci-modern-earth-01", "sci-modern-atmosphere-01", "sci-modern-disaster-01", "sci-modern-evolution-01"]},
-    {"id": "sci-src-11", "subjectId": "science", "text": "মানবদেহ, রোগের কারণ ও প্রতিকার, সংক্রামক রোগ, রোগ জীবাণুর জীবনধারণ, মা ও শিশু স্বাস্থ্য, ইম্যুনাইজেশন এবং ভ্যাকসিনেশন, এইচআইভি, এইডস, টিবি, পোলিও", "cardIds": ["sci-biology-human-01", "sci-modern-evolution-01", "sci-biology-nutrition-01", "sci-biology-reproduction-01", "sci-biology-disease-01"]},
-    {"id": "sci-src-12", "subjectId": "science", "text": "জোয়ার-ভাটা, এপিকালচার, সেরিকালচার, পিসিকালচার, হর্টিকালচার, ডায়োড, ট্রানজিস্টর, আইসি, আপেক্ষিক তত্ত্ব, ফোটন কণা", "cardIds": ["sci-modern-atmosphere-01", "sci-modern-agriculture-01", "sci-modern-electronics-01"]},
+    {
+  "id": "sci-src-01",
+  "subjectId": "science",
+  "text": "ভৌত বিজ্ঞান: পদার্থের অবস্থা, এটমের গঠন, কার্বনের বহুমুখী ব্যবহার, এসিড, ক্ষার, লবণ, পদার্থের ক্ষয়, সাবানের কাজ",
+  "cardIds": [
+    "sci-physical-matter-01",
+    "sci-physical-atom-01",
+    "sci-physical-carbon-01",
+    "sci-physical-acid-01"
+  ]
+},
+    {
+  "id": "sci-src-02",
+  "subjectId": "science",
+  "text": "ভৌত রাশি এবং এর পরিমাপ, ভৌত বিজ্ঞানের উন্নয়ন, চৌম্বকত্ব, তরঙ্গ এবং শব্দ",
+  "cardIds": [
+    "sci-physical-measure-01",
+    "sci-physical-magnet-01",
+    "sci-physical-wave-01"
+  ]
+},
+    {
+  "id": "sci-src-03",
+  "subjectId": "science",
+  "text": "তাপ ও তাপগতি বিদ্যা, আলোর প্রকৃতি, স্থির এবং চল তড়িৎ, ইলেকট্রনিক্স, আধুনিক পদার্থবিজ্ঞান",
+  "cardIds": [
+    "sci-physical-heat-01",
+    "sci-physical-wave-01",
+    "sci-physical-electricity-01"
+  ]
+},
+    {
+  "id": "sci-src-04",
+  "subjectId": "science",
+  "text": "শক্তির উৎস এবং এর প্রয়োগ, নবায়নযোগ্য শক্তির উৎস, পারমাণবিক শক্তি, খনিজ উৎস, শক্তির রূপান্তর, আলোক যন্ত্রপাতি",
+  "cardIds": [
+    "sci-physical-energy-01",
+    "sci-physical-heat-01",
+    "sci-physical-wave-01"
+  ]
+},
+    {
+  "id": "sci-src-05",
+  "subjectId": "science",
+  "text": "মৌলিক কণা, ধাতব পদার্থ এবং তাদের যৌগসমূহ, অধাতব পদার্থ, জারণ-বিজারণ, তড়িৎ কোষ, অজৈব যৌগ, জৈব যৌগ, তড়িৎ চৌম্বক, ট্রান্সফরমার, এক্স-রে, তেজস্ক্রিয়তা",
+  "cardIds": [
+    "sci-physical-magnet-01",
+    "sci-physical-electricity-01",
+    "sci-physical-atom-01"
+  ]
+},
+    {
+  "id": "sci-src-06",
+  "subjectId": "science",
+  "text": "জীব বিজ্ঞান: পদার্থের জীববিজ্ঞান-বিষয়ক ধর্ম, টিস্যু, জেনেটিকস, জীববৈচিত্র্য, এনিম্যাল ডাইভারসিটি, প্লান্ট ডাইভারসিটি, এনিম্যাল টিস্যু, অর্গান এবং অর্গান সিস্টেম",
+  "cardIds": [
+    "sci-biology-cell-01",
+    "sci-biology-genetics-01",
+    "sci-biology-taxonomy-01"
+  ]
+},
+    {
+  "id": "sci-src-07",
+  "subjectId": "science",
+  "text": "সালোক সংশ্লেষণ, ভাইরাস, ব্যাকটেরিয়া, জুলোজিক্যাল নমেনক্লেচার, বোটানিক্যাল নমেনক্লেচার, প্রাণিজগৎ, উদ্ভিদ, ফুল, ফল",
+  "cardIds": [
+    "sci-biology-photosynthesis-01",
+    "sci-biology-microbiology-01",
+    "sci-biology-taxonomy-01"
+  ]
+},
+    {
+  "id": "sci-src-08",
+  "subjectId": "science",
+  "text": "রক্ত ও রক্ত সঞ্চালন, রক্তচাপ, হৃদপিণ্ড এবং হৃদরোগ, স্নায়ু এবং স্নায়ুরোগ, খাদ্য ও পুষ্টি, ভিটামিন",
+  "cardIds": [
+    "sci-biology-human-01",
+    "sci-biology-nutrition-01"
+  ]
+},
+    {
+  "id": "sci-src-09",
+  "subjectId": "science",
+  "text": "মাইক্রোবায়োলজি, প্লান্ট নিউট্রেশন, পরাগায়ন, রোগজীবাণু, সংক্রামক রোগ",
+  "cardIds": [
+    "sci-biology-microbiology-01",
+    "sci-biology-photosynthesis-01",
+    "sci-biology-disease-01"
+  ]
+},
+    {
+  "id": "sci-src-10",
+  "subjectId": "science",
+  "text": "আধুনিক বিজ্ঞান: পৃথিবী সৃষ্টির ইতিহাস, কসমিক রে, ব্ল্যাক হোল, হিগের কণা, বারিমণ্ডল, টাইড, বায়ুমণ্ডল, টেকটোনিক প্লেট, সাইক্লোন, সুনামি, বিবর্তন, সামুদ্রিক জীবন",
+  "cardIds": [
+    "sci-modern-universe-01",
+    "sci-modern-space-01",
+    "sci-modern-earth-01",
+    "sci-modern-atmosphere-01",
+    "sci-modern-disaster-01",
+    "sci-modern-evolution-01"
+  ]
+},
+    {
+  "id": "sci-src-11",
+  "subjectId": "science",
+  "text": "মানবদেহ, রোগের কারণ ও প্রতিকার, সংক্রামক রোগ, রোগ জীবাণুর জীবনধারণ, মা ও শিশু স্বাস্থ্য, ইম্যুনাইজেশন এবং ভ্যাকসিনেশন, এইচআইভি, এইডস, টিবি, পোলিও",
+  "cardIds": [
+    "sci-biology-human-01",
+    "sci-modern-evolution-01",
+    "sci-biology-nutrition-01",
+    "sci-biology-reproduction-01",
+    "sci-biology-disease-01"
+  ]
+},
+    {
+  "id": "sci-src-12",
+  "subjectId": "science",
+  "text": "জোয়ার-ভাটা, এপিকালচার, সেরিকালচার, পিসিকালচার, হর্টিকালচার, ডায়োড, ট্রানজিস্টর, আইসি, আপেক্ষিক তত্ত্ব, ফোটন কণা",
+  "cardIds": [
+    "sci-modern-atmosphere-01",
+    "sci-modern-agriculture-01",
+    "sci-modern-electronics-01"
+  ]
+},
   );
 })(typeof window !== 'undefined' ? window : globalThis);

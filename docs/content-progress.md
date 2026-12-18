@@ -2,28 +2,52 @@
 
 Syllabus basis: 50th BCS Preliminary Syllabus (BPSC, 9 December 2025), saved at `docs/sources/50th-bcs-prelim-syllabus.pdf`.
 Content current through: 2026-12-19.
-Delivery stage: `inventory` (planned cards only; no ready cards yet).
+Delivery stage: `first-handoff` (inventory complete; first 21 re-entry cards and 12 patterns ready; remaining cards in writing).
 
-## Inventory (Task 4)
+## Current readiness
 
-| Subject | Planned cards | Ready | In writing |
+| Subject | Planned | Ready | In writing |
 |---|---:|---:|---:|
-| Bangla Language and Literature | 38 | 0 | 38 |
-| English Language and Literature | 34 | 0 | 34 |
-| Bangladesh Affairs | 32 | 0 | 32 |
-| International Affairs | 22 | 0 | 22 |
+| Bangla Language and Literature | 38 | 2 | 36 |
+| English Language and Literature | 34 | 5 | 29 |
+| Bangladesh Affairs | 32 | 3 | 29 |
+| International Affairs | 22 | 2 | 20 |
 | Geography, Environment and Disaster Management | 15 | 0 | 15 |
 | General Science | 27 | 0 | 27 |
 | Computer and Information Technology | 20 | 0 | 20 |
-| Mathematical Reasoning | 24 | 0 | 24 |
-| Mental Ability | 13 | 0 | 13 |
+| Mathematical Reasoning | 24 | 5 | 19 |
+| Mental Ability | 13 | 4 | 9 |
 | Ethics, Values and Good Governance | 12 | 0 | 12 |
-| **Total** | **237** | **0** | **237** |
+| **Total** | **237** | **21** | **216** |
 
-Band totals: P0 35 · P1 101 · P2 80 · P3 21 (P0 + P1 = 136).
-Coverage lines: 103 official lines/phrases mapped; every planned card is referenced by at least one line; every subject has at least one line.
+- Bands (planned): P0 35 · P1 101 · P2 80 · P3 21 (P0 + P1 = 136).
+- Patterns: 35 planned, 12 ready.
+- Coverage lines: 103 official lines/phrases mapped; every planned card is referenced by at least one line; every subject has at least one line.
 
-### Coverage audit
+## Inventory audit (Task 4)
 
-- 2026-12-19 — Source pages 2–12 transcribed into `sourceLines` across all 10 subject files. Official 12-page PDF compared section by section; planned cards mapped for every line. Auditor: OpenCode agent (inventory pass). Pending independent review at content-batch QA.
-- Note: the official line for ICT cellular networks lists 2G, 3G and 4G; 5G is not part of the source line and is not added. Current-affairs cards will carry explicit current-through windows when written.
+- 2026-12-19 — Source pages 2–12 transcribed into `sourceLines` across all 10 subject files. Official 12-page PDF compared section by section; planned cards mapped for every line. Auditor: OpenCode agent (inventory pass). Pending independent review at final QA.
+- Official wording retained for Mathematics item 2 (“সরল ও দ্বিপদী সমীকরণ, সরল ও দ্বিপদী অসমতা”); earlier draft mistakenly read দ্বিঘাত and was corrected against a zoomed crop of the official PDF.
+- ICT cellular-network line lists 2G, 3G and 4G only; 5G is not added because it is not in the source line.
+- Technical audit fixed duplicate topic IDs (topic IDs are now prefixed by subject prefix) and verified every pattern has at least one card.
+
+## First handoff (Task 5)
+
+Ready cards (in priority order):
+`bn-bakaran-banan-01`, `bn-bakaran-sandhi-01`, `en-grammar-noun-01`, `en-grammar-verb-02`, `en-grammar-prep-01`, `en-grammar-clause-01`, `en-grammar-corr-01`, `bd-history-language-01`, `bd-history-liberation-01`, `bd-industry-garments-01`, `intl-current-conflict-01`, `intl-environment-climate-01`, `math-arith-percent-ratio-01`, `math-algebra-formula-01`, `math-algebra-equation-01`, `math-logarithm-01`, `math-mensuration-plane-01`, `mental-verbal-01`, `mental-numerical-01`, `mental-verbal-02`, `mental-verbal-03`.
+
+Selection matches the deterministic rule: 5 English grammar + 5 math + 4 mental = 14 strength cards; 7 non-strength P0/P1 cards (2 Bangla, 3 Bangladesh, 2 International), all ready at first handoff.
+
+Ready patterns (12): `bn-pat-1`, `en-pat-1`, `en-pat-2`, `bd-pat-1`, `bd-pat-2`, `intl-pat-2`, `intl-pat-3`, `math-pat-1`, `math-pat-2`, `math-pat-3`, `math-pat-4`, `mental-pat-1`.
+
+### Content QA for the first 21
+
+- All 21 answer keys were re-solved from the stem and options; stored indices match.
+- All examples are labelled `bcs-style`; none claims to be an actual or recalled BCS question. Corpus basis and limitations are recorded in `docs/research/question-corpus.md`.
+- Spot corrections made during QA: `অপরাহ্ণ` (not অপরাহ্ন), `মহৈশ্বর্য`, `বিশিষ্ট বুদ্ধিজীবী`, and removal of stray non-Bengali script.
+- Each card has 15 minutes, `why`, 4–6 learn bullets, a four-option example with explanation, and a recall prompt/answer.
+- Current-affairs cards (`intl-current-conflict-01`, `intl-environment-climate-01`) explicitly state a 2026-12-19 verification window and a pre-exam refresh instruction. Refresh due before the exam.
+
+## Next batches
+
+Run `node scripts/next-batch.js --count 21` and author the next 21 cards in priority order (to be implemented in Task 10). Target full-corpus completion: 2027-01-31.

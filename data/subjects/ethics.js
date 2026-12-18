@@ -187,17 +187,87 @@
   ]
 });
   D.patterns.push(
-    {"id": "ethics-pat-1", "subjectId": "ethics", "title": "Values and good governance: concepts, relation, benefits and costs", "ready": false},
-    {"id": "ethics-pat-2", "subjectId": "ethics", "title": "Importance, development, accountability and institutional building", "ready": false},
-    {"id": "ethics-pat-3", "subjectId": "ethics", "title": "Society, education, civil society and Bangladesh applications", "ready": false},
+    {
+  "id": "ethics-pat-1",
+  "subjectId": "ethics",
+  "title": "Values and good governance: concepts, relation, benefits and costs",
+  "ready": false
+},
+    {
+  "id": "ethics-pat-2",
+  "subjectId": "ethics",
+  "title": "Importance, development, accountability and institutional building",
+  "ready": false
+},
+    {
+  "id": "ethics-pat-3",
+  "subjectId": "ethics",
+  "title": "Society, education, civil society and Bangladesh applications",
+  "ready": false
+},
   );
   D.sourceLines.push(
-    {"id": "ethics-src-01", "subjectId": "ethics", "text": "Definition of Values and Good Governance", "cardIds": ["ethics-values-01", "ethics-governance-01"]},
-    {"id": "ethics-src-02", "subjectId": "ethics", "text": "Relation between Values and Good Governance", "cardIds": ["ethics-relation-01"]},
-    {"id": "ethics-src-03", "subjectId": "ethics", "text": "General Perception of Values and Good Governance", "cardIds": ["ethics-relation-01"]},
-    {"id": "ethics-src-04", "subjectId": "ethics", "text": "Importance of Values and Good Governance in the life of an individual as a citizen as well as in the making of society and national ideals", "cardIds": ["ethics-importance-01"]},
-    {"id": "ethics-src-05", "subjectId": "ethics", "text": "Impact of Values and Good Governance in national development", "cardIds": ["ethics-development-01"]},
-    {"id": "ethics-src-06", "subjectId": "ethics", "text": "How the element of Good Governance and Values can be established in society in a given social context", "cardIds": ["ethics-institutions-01", "ethics-accountability-01", "ethics-civil-01", "ethics-education-01", "ethics-bangladesh-01"]},
-    {"id": "ethics-src-07", "subjectId": "ethics", "text": "The benefit of Values and Good Governance and the cost society pays adversely in their absence", "cardIds": ["ethics-benefit-01", "ethics-cost-01"]},
+    {
+  "id": "ethics-src-01",
+  "subjectId": "ethics",
+  "text": "Definition of Values and Good Governance",
+  "cardIds": [
+    "ethics-values-01",
+    "ethics-governance-01"
+  ]
+},
+    {
+  "id": "ethics-src-02",
+  "subjectId": "ethics",
+  "text": "Relation between Values and Good Governance",
+  "cardIds": [
+    "ethics-relation-01"
+  ]
+},
+    {
+  "id": "ethics-src-03",
+  "subjectId": "ethics",
+  "text": "General Perception of Values and Good Governance",
+  "cardIds": [
+    "ethics-relation-01"
+  ]
+},
+    {
+  "id": "ethics-src-04",
+  "subjectId": "ethics",
+  "text": "Importance of Values and Good Governance in the life of an individual as a citizen as well as in the making of society and national ideals",
+  "cardIds": [
+    "ethics-importance-01"
+  ]
+},
+    {
+  "id": "ethics-src-05",
+  "subjectId": "ethics",
+  "text": "Impact of Values and Good Governance in national development",
+  "cardIds": [
+    "ethics-development-01"
+  ]
+},
+    {
+  "id": "ethics-src-06",
+  "subjectId": "ethics",
+  "text": "How the element of Good Governance and Values can be established in society in a given social context",
+  "cardIds": [
+    "ethics-institutions-01",
+    "ethics-accountability-01",
+    "ethics-civil-01",
+    "ethics-education-01",
+    "ethics-bangladesh-01"
+  ]
+},
+    {
+  "id": "ethics-src-07",
+  "subjectId": "ethics",
+  "text": "The benefit of Values and Good Governance and the cost society pays adversely in their absence",
+  "cardIds": [
+    "ethics-benefit-01",
+    "ethics-cost-01"
+  ]
+},
   );
 })(typeof window !== 'undefined' ? window : globalThis);

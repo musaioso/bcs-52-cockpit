@@ -50,7 +50,32 @@
                 "bangla-grammar"
               ],
               "patternId": "bn-pat-1",
-              "ready": false
+              "ready": true,
+              "why": "বাংলা ভাষা অংশে বানান-নির্ভুলতা দ্রুত নম্বর তোলার সহজ জায়গা; ব্যাকরণ ও সাহিত্যের প্রশ্নেও শুদ্ধ বানান লাগে।",
+              "learn": [
+                "শব্দের গঠনে অতিরিক্ত বর্ণ যোগ বা বাদ দেওয়া যাবে না: ‘অপরাহ্ন’ নয়, শুদ্ধ ‘অপরাহ্ণ’; ‘আকাংক্ষা’ নয়, ‘আকাঙ্ক্ষা’।",
+                "তৎসম শব্দে সংস্কৃতের বানান রক্ষা হয়: ‘উচ্ছ্বাস’, ‘কৌতূহল’, ‘দারিদ্র্য’, ‘পিপাসা’, ‘বিষণ্ন’, ‘শ্রদ্ধাঞ্জলি’।",
+                "দ্বিত্বব্যঞ্জন যেখানে উচ্চারণে/অর্থে প্রয়োজন সেখানেই থাকে: ‘কর্ম’, ‘ধর্ম’, ‘উজ্জ্বল’, ‘সান্ত্বনা’—অকারণে দ্বিত্ব বসানো ভুল।",
+                "প্রচলিত ভুল জোড়া মনে রাখুন: ‘মুহুর্ত’ নয় ‘মুহূর্ত’; ‘সমীচীন’ নয় ‘সমিচীন’; ‘স্বাগতম’ নয় ‘স্বাগতম’—সন্দেহ হলে অভিধান দেখুন।",
+                "বিশেষণ ও বিশেষ্যের রূপ আলাদা: ‘দরিদ্র’ (দরিদ্র ব্যক্তি/বিশেষণ), ‘দারিদ্র্য’ (দারিদ্র্য অবস্থা/বিশেষ্য); ‘বার’ (বারবার) বনাম ‘বার’ (দরজা/সময়) অর্থভেদে।"
+              ],
+              "example": {
+                "q": "নিচের কোন বানানটি শুদ্ধ?",
+                "options": [
+                  "মুহুর্ত",
+                  "মুহূর্ত",
+                  "মুহুর্তো",
+                  "মুহুর্ত্"
+                ],
+                "answer": 1,
+                "explanation": "শুদ্ধ বানান ‘মুহূর্ত’—‘হূ’ দীর্ঘ ঊকার এবং শেষে হসন্ত-যুক্ত ‘ত’। ‘মুহুর্ত’ প্রচলিত ভুল; অন্য অপশনগুলো ভুলের সঙ্গে অতিরিক্ত বর্ণ যোগ করেছে।",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "শুদ্ধ রূপ লেখো: অপরাহ্ণ, আকাংক্ষা, উচ্ছাস।",
+                "answer": "অপরাহ্ণ, আকাঙ্ক্ষা, উচ্ছ্বাস।"
+              }
             },
             {
               "id": "bn-bakaran-banan-02",
@@ -184,7 +209,32 @@
                 "bangla-grammar"
               ],
               "patternId": "bn-pat-1",
-              "ready": false
+              "ready": true,
+              "why": "সন্ধি বাংলা ব্যাকরণের নিয়মভিত্তিক প্রশ্ন; উদাহরণ চিনলে অপশন বাদ দিয়ে দ্রুত উত্তর করা যায়।",
+              "learn": [
+                "স্বরসন্ধি হয় স্বর + স্বর মিলে: পূর্বপদের শেষে স্বর এবং পরপদের শুরুতে স্বর থাকলেই এই নিয়ম প্রযোজ্য।",
+                "অ/আ + অ/আ = আ: হিম + আলয় = হিমালয়; অ/আ + ই/ঈ = এ: নর + ইন্দ্র = নরেন্দ্র, মহা + ঈশ = মহেশ।",
+                "অ/আ + উ/ঊ = ও: সূর্য + উদয় = সূর্যোদয়, মহা + উৎসব = মহোৎসব; অ/আ + ঋ = অর্: দেব + ঋষি = দেবর্ষি।",
+                "অ/আ + এ/ঐ = ঐ: মহা + ঐশ্বর্য = মহৈশ্বর্য; অ/আ + ও/ঔ = ঔ: মহা + ঔষধ = মহৌষধ।",
+                "ই/ঈ + স্বর = য: প্রতি + এক = প্রত্যেক; উ/ঊ + স্বর = ব: সু + আগত = স্বাগত। নিয়ম মনে না থাকলে দুই পদের শেষ-প্রথম স্বর দেখে ফল মেলাও।"
+              ],
+              "example": {
+                "q": "‘মহা + ঈশ’-এর সন্ধিরূপ কোনটি?",
+                "options": [
+                  "মহেশ",
+                  "মহীশ",
+                  "মহাঈশ",
+                  "মহৈশ"
+                ],
+                "answer": 0,
+                "explanation": "অ/আ + ঈ = এ; মহা + ঈশ = মহেশ। ‘মহাঈশ’ সন্ধি না করে বসানো, আর মহীশ/মহৈশ ভুল স্বর-নিয়মে তৈরি।",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "‘সূর্য + উদয়’ ও ‘প্রতি + এক’-এর সন্ধিরূপ লেখো এবং কোন নিয়ম কাজ করেছে বলো।",
+                "answer": "সূর্যোদয় (অ + উ = ও); প্রত্যেক (ই + এ = য)।"
+              }
             },
             {
               "id": "bn-bakaran-sandhi-02",
@@ -482,23 +532,155 @@
   ]
 });
   D.patterns.push(
-    {"id": "bn-pat-1", "subjectId": "bangla", "title": "ভাষা ও ব্যাকরণের প্রয়োগভিত্তিক প্রশ্ন", "ready": false},
-    {"id": "bn-pat-2", "subjectId": "bangla", "title": "প্রাচীন ও মধ্যযুগ: গ্রন্থ, কবি ও ধারা", "ready": false},
-    {"id": "bn-pat-3", "subjectId": "bangla", "title": "আধুনিক সাহিত্য: লেখক, রচনা ও চরিত্র", "ready": false},
-    {"id": "bn-pat-4", "subjectId": "bangla", "title": "নাটক, প্রবন্ধ ও সাহিত্য ধারা", "ready": false},
+    {
+  "id": "bn-pat-1",
+  "subjectId": "bangla",
+  "title": "ভাষা ও ব্যাকরণের প্রয়োগভিত্তিক প্রশ্ন",
+  "ready": true,
+  "howAsked": "A short stem asks for the correct spelling or usage, a sandhi or samas split, the identity of a term, or a corrected sentence.",
+  "trap": "Options often differ by one matra or letter, or offer a familiar but non-rule form; apply the specific rule and read the whole word."
+},
+    {
+  "id": "bn-pat-2",
+  "subjectId": "bangla",
+  "title": "প্রাচীন ও মধ্যযুগ: গ্রন্থ, কবি ও ধারা",
+  "ready": false
+},
+    {
+  "id": "bn-pat-3",
+  "subjectId": "bangla",
+  "title": "আধুনিক সাহিত্য: লেখক, রচনা ও চরিত্র",
+  "ready": false
+},
+    {
+  "id": "bn-pat-4",
+  "subjectId": "bangla",
+  "title": "নাটক, প্রবন্ধ ও সাহিত্য ধারা",
+  "ready": false
+},
   );
   D.sourceLines.push(
-    {"id": "bn-src-01", "subjectId": "bangla", "text": "প্রয়োগ-অপপ্রয়োগ", "cardIds": ["bn-bakaran-prayog-01"]},
-    {"id": "bn-src-02", "subjectId": "bangla", "text": "বানান ও বাক্য শুদ্ধি", "cardIds": ["bn-bakaran-bakya-shuddhi-01", "bn-bakaran-banan-01", "bn-bakaran-banan-02"]},
-    {"id": "bn-src-03", "subjectId": "bangla", "text": "পরিভাষা", "cardIds": ["bn-bakaran-paribhasha-01"]},
-    {"id": "bn-src-04", "subjectId": "bangla", "text": "সমার্থক ও বিপরীতার্থক শব্দ", "cardIds": ["bn-bakaran-shabda-02", "bn-bakaran-shabda-03"]},
-    {"id": "bn-src-05", "subjectId": "bangla", "text": "ধ্বনি ও বর্ণ", "cardIds": ["bn-bakaran-dhwani-01"]},
-    {"id": "bn-src-06", "subjectId": "bangla", "text": "শব্দ ও পদ", "cardIds": ["bn-bakaran-shabda-01", "bn-bakaran-pad-01"]},
-    {"id": "bn-src-07", "subjectId": "bangla", "text": "বাক্য", "cardIds": ["bn-bakaran-bakya-01"]},
-    {"id": "bn-src-08", "subjectId": "bangla", "text": "প্রত্যয়", "cardIds": ["bn-bakaran-pratyay-01"]},
-    {"id": "bn-src-09", "subjectId": "bangla", "text": "সন্ধি", "cardIds": ["bn-bakaran-sandhi-01", "bn-bakaran-sandhi-02"]},
-    {"id": "bn-src-10", "subjectId": "bangla", "text": "সমাস", "cardIds": ["bn-bakaran-samas-01", "bn-bakaran-samas-02"]},
-    {"id": "bn-src-11", "subjectId": "bangla", "text": "সাহিত্য: প্রাচীন ও মধ্যযুগ (মান বণ্টন: ০৫)", "cardIds": ["bn-med-charyapad-01", "bn-med-charyapad-02", "bn-med-krishnakirtan-01", "bn-med-mangal-01", "bn-med-vaishnav-01", "bn-med-shakta-01", "bn-med-translation-01", "bn-med-muslim-01"]},
-    {"id": "bn-src-12", "subjectId": "bangla", "text": "সাহিত্য: আধুনিক যুগ (১৮০০–বর্তমান পর্যন্ত) (মান বণ্টন: ১০)", "cardIds": ["bn-mod-fortwilliam-01", "bn-mod-bankim-01", "bn-mod-rabindra-01", "bn-mod-rabindra-02", "bn-mod-nazrul-01", "bn-mod-nazrul-02", "bn-mod-jibanananda-01", "bn-mod-teen-01", "bn-mod-postwar-01", "bn-mod-upanyas-01", "bn-mod-bdpoetry-01", "bn-mod-natak-01", "bn-mod-postlib-01", "bn-mod-award-01"]},
+    {
+  "id": "bn-src-01",
+  "subjectId": "bangla",
+  "text": "প্রয়োগ-অপপ্রয়োগ",
+  "cardIds": [
+    "bn-bakaran-prayog-01"
+  ]
+},
+    {
+  "id": "bn-src-02",
+  "subjectId": "bangla",
+  "text": "বানান ও বাক্য শুদ্ধি",
+  "cardIds": [
+    "bn-bakaran-bakya-shuddhi-01",
+    "bn-bakaran-banan-01",
+    "bn-bakaran-banan-02"
+  ]
+},
+    {
+  "id": "bn-src-03",
+  "subjectId": "bangla",
+  "text": "পরিভাষা",
+  "cardIds": [
+    "bn-bakaran-paribhasha-01"
+  ]
+},
+    {
+  "id": "bn-src-04",
+  "subjectId": "bangla",
+  "text": "সমার্থক ও বিপরীতার্থক শব্দ",
+  "cardIds": [
+    "bn-bakaran-shabda-02",
+    "bn-bakaran-shabda-03"
+  ]
+},
+    {
+  "id": "bn-src-05",
+  "subjectId": "bangla",
+  "text": "ধ্বনি ও বর্ণ",
+  "cardIds": [
+    "bn-bakaran-dhwani-01"
+  ]
+},
+    {
+  "id": "bn-src-06",
+  "subjectId": "bangla",
+  "text": "শব্দ ও পদ",
+  "cardIds": [
+    "bn-bakaran-shabda-01",
+    "bn-bakaran-pad-01"
+  ]
+},
+    {
+  "id": "bn-src-07",
+  "subjectId": "bangla",
+  "text": "বাক্য",
+  "cardIds": [
+    "bn-bakaran-bakya-01"
+  ]
+},
+    {
+  "id": "bn-src-08",
+  "subjectId": "bangla",
+  "text": "প্রত্যয়",
+  "cardIds": [
+    "bn-bakaran-pratyay-01"
+  ]
+},
+    {
+  "id": "bn-src-09",
+  "subjectId": "bangla",
+  "text": "সন্ধি",
+  "cardIds": [
+    "bn-bakaran-sandhi-01",
+    "bn-bakaran-sandhi-02"
+  ]
+},
+    {
+  "id": "bn-src-10",
+  "subjectId": "bangla",
+  "text": "সমাস",
+  "cardIds": [
+    "bn-bakaran-samas-01",
+    "bn-bakaran-samas-02"
+  ]
+},
+    {
+  "id": "bn-src-11",
+  "subjectId": "bangla",
+  "text": "সাহিত্য: প্রাচীন ও মধ্যযুগ (মান বণ্টন: ০৫)",
+  "cardIds": [
+    "bn-med-charyapad-01",
+    "bn-med-charyapad-02",
+    "bn-med-krishnakirtan-01",
+    "bn-med-mangal-01",
+    "bn-med-vaishnav-01",
+    "bn-med-shakta-01",
+    "bn-med-translation-01",
+    "bn-med-muslim-01"
+  ]
+},
+    {
+  "id": "bn-src-12",
+  "subjectId": "bangla",
+  "text": "সাহিত্য: আধুনিক যুগ (১৮০০–বর্তমান পর্যন্ত) (মান বণ্টন: ১০)",
+  "cardIds": [
+    "bn-mod-fortwilliam-01",
+    "bn-mod-bankim-01",
+    "bn-mod-rabindra-01",
+    "bn-mod-rabindra-02",
+    "bn-mod-nazrul-01",
+    "bn-mod-nazrul-02",
+    "bn-mod-jibanananda-01",
+    "bn-mod-teen-01",
+    "bn-mod-postwar-01",
+    "bn-mod-upanyas-01",
+    "bn-mod-bdpoetry-01",
+    "bn-mod-natak-01",
+    "bn-mod-postlib-01",
+    "bn-mod-award-01"
+  ]
+},
   );
 })(typeof window !== 'undefined' ? window : globalThis);

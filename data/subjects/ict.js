@@ -290,20 +290,116 @@
   ]
 });
   D.patterns.push(
-    {"id": "ict-pat-1", "subjectId": "ict", "title": "কম্পিউটার আর্কিটেকচার, সংখ্যা পদ্ধতি, OS ও নিরাপত্তা", "ready": false},
-    {"id": "ict-pat-2", "subjectId": "ict", "title": "নেটওয়ার্ক, ইন্টারনেট ও দৈনন্দিন প্রযুক্তি", "ready": false},
-    {"id": "ict-pat-3", "subjectId": "ict", "title": "ই-কমার্স, ক্লাউড, সোশ্যাল মিডিয়া ও সাইবার নিরাপত্তা", "ready": false},
+    {
+  "id": "ict-pat-1",
+  "subjectId": "ict",
+  "title": "কম্পিউটার আর্কিটেকচার, সংখ্যা পদ্ধতি, OS ও নিরাপত্তা",
+  "ready": false
+},
+    {
+  "id": "ict-pat-2",
+  "subjectId": "ict",
+  "title": "নেটওয়ার্ক, ইন্টারনেট ও দৈনন্দিন প্রযুক্তি",
+  "ready": false
+},
+    {
+  "id": "ict-pat-3",
+  "subjectId": "ict",
+  "title": "ই-কমার্স, ক্লাউড, সোশ্যাল মিডিয়া ও সাইবার নিরাপত্তা",
+  "ready": false
+},
   );
   D.sourceLines.push(
-    {"id": "ict-src-01", "subjectId": "ict", "text": "Computer Peripherals: Keyboard, Mouse, OCR", "cardIds": ["ict-comp-peripheral-01"]},
-    {"id": "ict-src-02", "subjectId": "ict", "text": "Computer Architecture: CPU, Hard Disk, ALU", "cardIds": ["ict-comp-architecture-01"]},
-    {"id": "ict-src-03", "subjectId": "ict", "text": "Computer Performance; Computer in Practical Fields: agriculture, communication, education, health, sports", "cardIds": ["ict-comp-performance-01", "ict-comp-field-01"]},
-    {"id": "ict-src-04", "subjectId": "ict", "text": "Number Systems of Computer; Operating Systems; Embedded Computer", "cardIds": ["ict-comp-number-01", "ict-comp-os-01", "ict-comp-embedded-01"]},
-    {"id": "ict-src-05", "subjectId": "ict", "text": "History of Computer; Types of Computers; Computer Program: Virus, Firewall; Database System", "cardIds": ["ict-comp-history-01", "ict-comp-virus-01", "ict-comp-database-01"]},
-    {"id": "ict-src-06", "subjectId": "ict", "text": "E-Commerce", "cardIds": ["ict-it-ecommerce-01"]},
-    {"id": "ict-src-07", "subjectId": "ict", "text": "Cellular Data Network: 2G, 3G, 4G, WiMAX; Computer Network: LAN, MAN, Wi-Fi, WiMAX", "cardIds": ["ict-it-cellular-01", "ict-it-network-01"]},
-    {"id": "ict-src-08", "subjectId": "ict", "text": "Information Technologies in Practical Fields; SmartPhone; World Wide Web - WWW; Internet", "cardIds": ["ict-it-internet-01", "ict-it-mobile-01"]},
-    {"id": "ict-src-09", "subjectId": "ict", "text": "Daily-Use Computing Technology: e-mail, fax; Client-Server Management; Mobile Features", "cardIds": ["ict-it-daily-01", "ict-it-mobile-01"]},
-    {"id": "ict-src-10", "subjectId": "ict", "text": "Tech-Giants Services & News: Google, Microsoft, IBM; Cloud Computing; Social Networking: Facebook, Twitter, Instagram; Robotics; Cyber Crime", "cardIds": ["ict-it-cloud-01", "ict-it-social-01", "ict-it-techgiants-01", "ict-it-robotics-01"]},
+    {
+  "id": "ict-src-01",
+  "subjectId": "ict",
+  "text": "Computer Peripherals: Keyboard, Mouse, OCR",
+  "cardIds": [
+    "ict-comp-peripheral-01"
+  ]
+},
+    {
+  "id": "ict-src-02",
+  "subjectId": "ict",
+  "text": "Computer Architecture: CPU, Hard Disk, ALU",
+  "cardIds": [
+    "ict-comp-architecture-01"
+  ]
+},
+    {
+  "id": "ict-src-03",
+  "subjectId": "ict",
+  "text": "Computer Performance; Computer in Practical Fields: agriculture, communication, education, health, sports",
+  "cardIds": [
+    "ict-comp-performance-01",
+    "ict-comp-field-01"
+  ]
+},
+    {
+  "id": "ict-src-04",
+  "subjectId": "ict",
+  "text": "Number Systems of Computer; Operating Systems; Embedded Computer",
+  "cardIds": [
+    "ict-comp-number-01",
+    "ict-comp-os-01",
+    "ict-comp-embedded-01"
+  ]
+},
+    {
+  "id": "ict-src-05",
+  "subjectId": "ict",
+  "text": "History of Computer; Types of Computers; Computer Program: Virus, Firewall; Database System",
+  "cardIds": [
+    "ict-comp-history-01",
+    "ict-comp-virus-01",
+    "ict-comp-database-01"
+  ]
+},
+    {
+  "id": "ict-src-06",
+  "subjectId": "ict",
+  "text": "E-Commerce",
+  "cardIds": [
+    "ict-it-ecommerce-01"
+  ]
+},
+    {
+  "id": "ict-src-07",
+  "subjectId": "ict",
+  "text": "Cellular Data Network: 2G, 3G, 4G, WiMAX; Computer Network: LAN, MAN, Wi-Fi, WiMAX",
+  "cardIds": [
+    "ict-it-cellular-01",
+    "ict-it-network-01"
+  ]
+},
+    {
+  "id": "ict-src-08",
+  "subjectId": "ict",
+  "text": "Information Technologies in Practical Fields; SmartPhone; World Wide Web - WWW; Internet",
+  "cardIds": [
+    "ict-it-internet-01",
+    "ict-it-mobile-01"
+  ]
+},
+    {
+  "id": "ict-src-09",
+  "subjectId": "ict",
+  "text": "Daily-Use Computing Technology: e-mail, fax; Client-Server Management; Mobile Features",
+  "cardIds": [
+    "ict-it-daily-01",
+    "ict-it-mobile-01"
+  ]
+},
+    {
+  "id": "ict-src-10",
+  "subjectId": "ict",
+  "text": "Tech-Giants Services & News: Google, Microsoft, IBM; Cloud Computing; Social Networking: Facebook, Twitter, Instagram; Robotics; Cyber Crime",
+  "cardIds": [
+    "ict-it-cloud-01",
+    "ict-it-social-01",
+    "ict-it-techgiants-01",
+    "ict-it-robotics-01"
+  ]
+},
   );
 })(typeof window !== 'undefined' ? window : globalThis);

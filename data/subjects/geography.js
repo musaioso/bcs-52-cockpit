@@ -225,15 +225,75 @@
   ]
 });
   D.patterns.push(
-    {"id": "geo-pat-1", "subjectId": "geography", "title": "অবস্থান, ভূপ্রকৃতি, সম্পদ ও জলবায়ু", "ready": false},
-    {"id": "geo-pat-2", "subjectId": "geography", "title": "পরিবেশ, জলবায়ু পরিবর্তন ও অভিযোজন", "ready": false},
-    {"id": "geo-pat-3", "subjectId": "geography", "title": "দুর্যোগ ও দুর্যোগ ব্যবস্থাপনা", "ready": false},
+    {
+  "id": "geo-pat-1",
+  "subjectId": "geography",
+  "title": "অবস্থান, ভূপ্রকৃতি, সম্পদ ও জলবায়ু",
+  "ready": false
+},
+    {
+  "id": "geo-pat-2",
+  "subjectId": "geography",
+  "title": "পরিবেশ, জলবায়ু পরিবর্তন ও অভিযোজন",
+  "ready": false
+},
+    {
+  "id": "geo-pat-3",
+  "subjectId": "geography",
+  "title": "দুর্যোগ ও দুর্যোগ ব্যবস্থাপনা",
+  "ready": false
+},
   );
   D.sourceLines.push(
-    {"id": "geo-src-01", "subjectId": "geography", "text": "বাংলাদেশ ও অঞ্চলভিত্তিক ভৌগোলিক অবস্থান, সীমানা, পারিবেশিক, আর্থ-সামাজিক ও ভূ-রাজনৈতিক গুরুত্ব", "cardIds": ["geo-location-bd-01", "geo-location-importance-01", "geo-location-region-01"]},
-    {"id": "geo-src-02", "subjectId": "geography", "text": "অঞ্চলভিত্তিক ভৌত পরিবেশ (ভূ-প্রাকৃতিক), সম্পদের বণ্টন ও গুরুত্ব", "cardIds": ["geo-physical-bd-01", "geo-physical-resource-01", "geo-physical-climate-01"]},
-    {"id": "geo-src-03", "subjectId": "geography", "text": "বাংলাদেশের পরিবেশ: প্রকৃতি ও সম্পদ, প্রধান চ্যালেঞ্জসমূহ", "cardIds": ["geo-environment-main-01", "geo-environment-river-01", "geo-environment-biodiversity-01"]},
-    {"id": "geo-src-04", "subjectId": "geography", "text": "বাংলাদেশ ও বৈশ্বিক পরিবেশ পরিবর্তন: আবহাওয়া ও জলবায়ু নিয়ামকসমূহের সেক্টরভিত্তিক (যেমন অভিবাসন, কৃষি, শিল্প, মৎস্য ইত্যাদি) স্থানীয়, আঞ্চলিক ও বৈশ্বিক প্রভাব", "cardIds": ["geo-climate-change-01", "geo-climate-sectors-01", "geo-climate-adaptation-01"]},
-    {"id": "geo-src-05", "subjectId": "geography", "text": "প্রাকৃতিক দুর্যোগ ও ব্যবস্থাপনা: দুর্যোগের ধরন, প্রকৃতি ও ব্যবস্থাপনা", "cardIds": ["geo-disaster-types-01", "geo-disaster-cycle-01", "geo-disaster-early-01"]},
+    {
+  "id": "geo-src-01",
+  "subjectId": "geography",
+  "text": "বাংলাদেশ ও অঞ্চলভিত্তিক ভৌগোলিক অবস্থান, সীমানা, পারিবেশিক, আর্থ-সামাজিক ও ভূ-রাজনৈতিক গুরুত্ব",
+  "cardIds": [
+    "geo-location-bd-01",
+    "geo-location-importance-01",
+    "geo-location-region-01"
+  ]
+},
+    {
+  "id": "geo-src-02",
+  "subjectId": "geography",
+  "text": "অঞ্চলভিত্তিক ভৌত পরিবেশ (ভূ-প্রাকৃতিক), সম্পদের বণ্টন ও গুরুত্ব",
+  "cardIds": [
+    "geo-physical-bd-01",
+    "geo-physical-resource-01",
+    "geo-physical-climate-01"
+  ]
+},
+    {
+  "id": "geo-src-03",
+  "subjectId": "geography",
+  "text": "বাংলাদেশের পরিবেশ: প্রকৃতি ও সম্পদ, প্রধান চ্যালেঞ্জসমূহ",
+  "cardIds": [
+    "geo-environment-main-01",
+    "geo-environment-river-01",
+    "geo-environment-biodiversity-01"
+  ]
+},
+    {
+  "id": "geo-src-04",
+  "subjectId": "geography",
+  "text": "বাংলাদেশ ও বৈশ্বিক পরিবেশ পরিবর্তন: আবহাওয়া ও জলবায়ু নিয়ামকসমূহের সেক্টরভিত্তিক (যেমন অভিবাসন, কৃষি, শিল্প, মৎস্য ইত্যাদি) স্থানীয়, আঞ্চলিক ও বৈশ্বিক প্রভাব",
+  "cardIds": [
+    "geo-climate-change-01",
+    "geo-climate-sectors-01",
+    "geo-climate-adaptation-01"
+  ]
+},
+    {
+  "id": "geo-src-05",
+  "subjectId": "geography",
+  "text": "প্রাকৃতিক দুর্যোগ ও ব্যবস্থাপনা: দুর্যোগের ধরন, প্রকৃতি ও ব্যবস্থাপনা",
+  "cardIds": [
+    "geo-disaster-types-01",
+    "geo-disaster-cycle-01",
+    "geo-disaster-early-01"
+  ]
+},
   );
 })(typeof window !== 'undefined' ? window : globalThis);

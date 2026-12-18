@@ -61,7 +61,32 @@
               "minutes": 15,
               "strengthTags": [],
               "patternId": "bd-pat-1",
-              "ready": false
+              "ready": true,
+              "why": "ভাষা আন্দোলন বাংলাদেশ বিষয়াবলির সবচেয়ে নিয়মিত ও নিশ্চিত প্রশ্নক্ষেত্র; তারিখ, সংগঠন ও ব্যক্তিত্ব আলাদা করে মনে রাখলে নম্বর নিশ্চিত।",
+              "learn": [
+                "২৫ ফেব্রুয়ারি ১৯৪৮: পাকিস্তান গণপরিষদে ধীরেন্দ্রনাথ দত্ত বাংলাকে রাষ্ট্রভাষা করার প্রস্তাব রাখেন।",
+                "২৪ মার্চ ১৯৪৮: ঢাকার কার্জন হলে মোহাম্মদ আলী জিন্নাহ ঘোষণা করেন—উর্দুই একমাত্র রাষ্ট্রভাষা হবে; শিক্ষার্থীরা ‘না’ বলে প্রতিবাদ করে।",
+                "২১ ফেব্রুয়ারি ১৯৫২: ১৪৪ ধারা ভেঙে ছাত্র-জনতা মিছিল করে; পুলিশের গুলিতে সালাম, রফিক, বরকত, জব্বারসহ শহিদ হন।",
+                "২২ ফেব্রুয়ারি ১৯৫২: ঢাকা মেডিকেল কলেজ হোস্টেল প্রাঙ্গণে শিক্ষার্থীরা প্রথম শহীদ মিনার নির্মাণ করেন; ১৯৫৬ সালের সংবিধানে বাংলা রাষ্ট্রভাষার স্বীকৃতি পায়।",
+                "১৯৯৯ সালে ইউনেসকো ২১ ফেব্রুয়ারিকে আন্তর্জাতিক মাতৃভাষা দিবস ঘোষণা করে; শহীদ দিবস ও মাতৃভাষা দিবস এখন একই তারিখে পালিত হয়।"
+              ],
+              "example": {
+                "q": "‘উর্দুই একমাত্র রাষ্ট্রভাষা হবে’—এই ঘোষণা কোন তারিখে দেওয়া হয়?",
+                "options": [
+                  "২৫ ফেব্রুয়ারি ১৯৪৮",
+                  "২৪ মার্চ ১৯৪৮",
+                  "২১ ফেব্রুয়ারি ১৯৫২",
+                  "২৩ জুন ১৯৪৯"
+                ],
+                "answer": 1,
+                "explanation": "২৪ মার্চ ১৯৪৮ কার্জন হলে জিন্নাহ এই ঘোষণা দেন। ২৫ ফেব্রুয়ারি ১৯৪৮ ধীরেন্দ্রনাথ দত্তের প্রস্তাবের তারিখ—দুটি গুলিয়ে ফেলা প্রধান ফাঁদ।",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "ধীরেন্দ্রনাথ দত্তের প্রস্তাব ও জিন্নাহর ঘোষণার তারিখ, এবং ১৯৫৬ ও ১৯৯৯ সালের দুইটি স্বীকৃতির ঘটনা বলো।",
+                "answer": "প্রস্তাব ২৫ ফেব্রুয়ারি ১৯৪৮; ঘোষণা ২৪ মার্চ ১৯৪৮; ১৯৫৬ সংবিধানে বাংলা রাষ্ট্রভাষা; ১৯৯৯ ইউনেসকোর আন্তর্জাতিক মাতৃভাষা দিবস ঘোষণা।"
+              }
             },
             {
               "id": "bd-history-election-01",
@@ -91,7 +116,32 @@
               "minutes": 15,
               "strengthTags": [],
               "patternId": "bd-pat-1",
-              "ready": false
+              "ready": true,
+              "why": "মুক্তিযুদ্ধের মূল তারিখ ও ধারাক্রম বাংলাদেশ বিষয়াবলিতে প্রায় প্রতিবছরই ঘুরেফিরে আসে; ঘটনার chain মনে রাখলে ভুল কমে।",
+              "learn": [
+                "৭ মার্চ ১৯৭১: রেসকোর্স ময়দানে বঙ্গবন্ধুর ভাষণ—‘এবারের সংগ্রাম আমাদের মুক্তির সংগ্রাম, এবারের সংগ্রাম স্বাধীনতার সংগ্রাম’।",
+                "২৫ মার্চ ১৯৭১ রাতে অপারেশন সার্চলাইট শুরু হয়; ২৬ মার্চ প্রথম প্রহরে বঙ্গবন্ধু স্বাধীনতার ঘোষণা দেন এবং ২৬ মার্চ স্বাধীনতা দিবস হিসেবে গণ্য।",
+                "১০ এপ্রিল ১৯৭১: মুজিবনগর সরকার গঠিত হয়; ১৭ এপ্রিল ১৯৭১: মেহেরপুরের বৈদ্যনাথতলায় (মুজিবনগর) সরকারের শপথ ও স্বাধীনতার ঘোষণাপত্র পাঠ হয়।",
+                "১৪ ডিসেম্বর ১৯৭১: দেশের বিশিষ্ট বুদ্ধিজীবীদের হত্যা করা হয়; ১৬ ডিসেম্বর ১৯৭১: পাকিস্তান বাহিনী আত্মসমর্পণ করে, বিজয় দিবস।",
+                "ধারাক্রম: ৭ মার্চ ভাষণ → ২৫/২৬ মার্চ অপারেশন ও ঘোষণা → ১০/১৭ এপ্রিল সরকার → ১৬ ডিসেম্বর বিজয়। তারিখের জোড়া আলাদা করে মনে রাখো।"
+              ],
+              "example": {
+                "q": "মুজিবনগর সরকার শপথ গ্রহণ করে কোন তারিখে?",
+                "options": [
+                  "১০ এপ্রিল ১৯৭১",
+                  "১৭ এপ্রিল ১৯৭১",
+                  "২৬ মার্চ ১৯৭১",
+                  "১৬ ডিসেম্বর ১৯৭১"
+                ],
+                "answer": 1,
+                "explanation": "সরকার গঠিত হয় ১০ এপ্রিল ১৯৭১, কিন্তু শপথ ও ঘোষণাপত্র পাঠ হয় ১৭ এপ্রিল ১৯৭১ বৈদ্যনাথতলায়। সরকার গঠন ও শপথের তারিখ আলাদা রাখাই MCQ-র ফাঁদ।",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "৭ মার্চ, ২৫/২৬ মার্চ, ১৭ এপ্রিল ও ১৬ ডিসেম্বর—চারটি তারিখের ঘটনা এক লাইনে বলো।",
+                "answer": "৭ মার্চ ঐতিহাসিক ভাষণ; ২৫ মার্চ রাতে অপারেশন সার্চলাইট ও ২৬ মার্চ প্রথম প্রহরে স্বাধীনতার ঘোষণা; ১৭ এপ্রিল মুজিবনগর সরকারের শপথ; ১৬ ডিসেম্বর পাকিস্তান বাহিনীর আত্মসমর্পণ ও বিজয়।"
+              }
             },
             {
               "id": "bd-history-sectors-01",
@@ -253,7 +303,32 @@
               "minutes": 15,
               "strengthTags": [],
               "patternId": "bd-pat-2",
-              "ready": false
+              "ready": true,
+              "why": "গার্মেন্টস বাংলাদেশের রপ্তানি আয়ের প্রধান চালিকাশক্তি; শিল্প, বাণিজ্য ও অর্থনীতির প্রশ্নে একই সঙ্গে আসে।",
+              "learn": [
+                "তৈরি পোশাক (RMG) বাংলাদেশের শিল্প-রপ্তানির সবচেয়ে বড় খাত; ১৯৮০-এর দশক থেকে দ্রুত প্রসার ঘটে এবং নারী শ্রমিকের বড় অংশ এখানে কাজ করে।",
+                "দুটি প্রধান ধারা: woven (বোনা কাপড়ের পোশাক) ও knitwear (নিটওয়্যার); ধাপগুলো—কাঁচামাল/কাপড়, ডিজাইন, কাটিং, সেলাই, ফিনিশিং, প্যাকিং ও শিপমেন্ট।",
+                "প্রতিযোগিতার মূল বিষয়: শ্রমের উৎপাদনশীলতা, কারখানার নিরাপত্তা ও কমপ্লায়েন্স, ব্যাকওয়ার্ড লিংকেজ (স্পিনিং-উইভিং-ডাইং), ডিজাইন, ব্র্যান্ডিং ও সরবরাহ শৃঙ্খল।",
+                "নীতিগত সহায়তা: বন্ডেড ওয়্যারহাউস, ব্যাক-টু-ব্যাক LC, রপ্তানি প্রণোদনা/নগদ সহায়তা এবং বাজার সুবিধা; ঝুঁকি: বিশ্ববাজারে চাহিদা হ্রাস, শ্রম-মালিক সম্পর্ক ও নীতিগত অনিশ্চয়তা।",
+                "পারিপার্শ্বিক: পোশাকের সঙ্গে প্যাকেজিং, পরিবহন, ব্যাংক-বীমা ও পণ্য মান নিয়ন্ত্রণ জড়িত; একটি কার্ডে শুধু ‘গার্মেন্টস’ নয়, গোটা সরবরাহ শৃঙ্খল দেখো।"
+              ],
+              "example": {
+                "q": "গার্মেন্টস শিল্পে ‘ব্যাক-টু-ব্যাক LC’ সাধারণত কোন কাজে ব্যবহৃত হয়?",
+                "options": [
+                  "শ্রমিকের বেতন পরিশোধে",
+                  "কাঁচামাল বা উপকরণ আমদানির অর্থায়নে",
+                  "রপ্তানি আয়ের কর হিসাব রাখতে",
+                  "কারখানার ভবন নির্মাণ ঋণে"
+                ],
+                "answer": 1,
+                "explanation": "ব্যাক-টু-ব্যাক LC-তে মাস্টার LC-র বিপরীতে উপকরণ বা কাঁচামাল সরবরাহকারীর জন্য আলাদা LC খোলা হয়; এটি আমদানি-উপকরণের অর্থায়ন। শ্রমিকের বেতন বা ভবন ঋণের সঙ্গে মেলানো ভুল।",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "RMG-র দুটি প্রধান পণ্যধারা এবং ব্যাক-টু-ব্যাক LC-র এক লাইনের কাজ লেখো।",
+                "answer": "Woven ও knitwear; মাস্টার LC-এর বিপরীতে কাঁচামাল/উপকরণ আমদানির অর্থায়নে।"
+              }
             },
             {
               "id": "bd-industry-trade-01",
@@ -454,37 +529,252 @@
   ]
 });
   D.patterns.push(
-    {"id": "bd-pat-1", "subjectId": "bangladesh", "title": "ইতিহাস, ভাষা আন্দোলন ও মুক্তিযুদ্ধ", "ready": false},
-    {"id": "bd-pat-2", "subjectId": "bangladesh", "title": "কৃষি, জনসংখ্যা, অর্থনীতি, শিল্প ও বাণিজ্য", "ready": false},
-    {"id": "bd-pat-3", "subjectId": "bangladesh", "title": "সংবিধান, রাজনীতি ও সরকার ব্যবস্থা", "ready": false},
-    {"id": "bd-pat-4", "subjectId": "bangladesh", "title": "জাতীয় অর্জন, ব্যক্তিত্ব ও সংস্কৃতি", "ready": false},
+    {
+  "id": "bd-pat-1",
+  "subjectId": "bangladesh",
+  "title": "ইতিহাস, ভাষা আন্দোলন ও মুক্তিযুদ্ধ",
+  "ready": true,
+  "howAsked": "Identify a date, event, person, organisation or consequence from the language movement, 1954/1969/1970 politics or the 1971 liberation war.",
+  "trap": "Nearby dates and paired events (1948 proposal vs 1948 declaration; 25 March crackdown vs 26 March declaration; government formation vs oath) are mixed in options."
+},
+    {
+  "id": "bd-pat-2",
+  "subjectId": "bangladesh",
+  "title": "কৃষি, জনসংখ্যা, অর্থনীতি, শিল্প ও বাণিজ্য",
+  "ready": true,
+  "howAsked": "Ask for a scheme, index, crop or food fact, poverty/development programme, or a feature of garments, trade, remittance or banking.",
+  "trap": "Old and new data/years sit together; distractors swap terms (budget vs ADP, import vs export, census vs estimate)."
+},
+    {
+  "id": "bd-pat-3",
+  "subjectId": "bangladesh",
+  "title": "সংবিধান, রাজনীতি ও সরকার ব্যবস্থা",
+  "ready": false
+},
+    {
+  "id": "bd-pat-4",
+  "subjectId": "bangladesh",
+  "title": "জাতীয় অর্জন, ব্যক্তিত্ব ও সংস্কৃতি",
+  "ready": false
+},
   );
   D.sourceLines.push(
-    {"id": "bd-src-01", "subjectId": "bangladesh", "text": "প্রাচীনকাল হতে সমসাময়িক কালের ইতিহাস, কৃষ্টি ও সংস্কৃতি", "cardIds": ["bd-history-ancient-01", "bd-history-medieval-01", "bd-history-colonial-01", "bd-achievements-culture-01"]},
-    {"id": "bd-src-02", "subjectId": "bangladesh", "text": "ভাষা আন্দোলন", "cardIds": ["bd-history-language-01"]},
-    {"id": "bd-src-03", "subjectId": "bangladesh", "text": "১৯৫৪ সালের নির্বাচন", "cardIds": ["bd-history-election-01"]},
-    {"id": "bd-src-04", "subjectId": "bangladesh", "text": "গণঅভ্যুত্থান ১৯৬৯", "cardIds": ["bd-history-1969-01"]},
-    {"id": "bd-src-05", "subjectId": "bangladesh", "text": "বাংলাদেশের স্বাধীনতা সংগ্রাম ও মহান মুক্তিযুদ্ধের ইতিহাস", "cardIds": ["bd-history-liberation-01"]},
-    {"id": "bd-src-06", "subjectId": "bangladesh", "text": "মুক্তিযুদ্ধের রণকৌশল", "cardIds": ["bd-history-sectors-01"]},
-    {"id": "bd-src-07", "subjectId": "bangladesh", "text": "মুক্তিযুদ্ধে বৃহৎ শক্তিবর্গের ভূমিকা", "cardIds": ["bd-history-powers-01"]},
-    {"id": "bd-src-08", "subjectId": "bangladesh", "text": "পাকিস্তানী বাহিনীর আত্মসমর্পণ এবং বাংলাদেশের অভ্যূদয়", "cardIds": ["bd-history-surrender-01"]},
-    {"id": "bd-src-09", "subjectId": "bangladesh", "text": "কৃষিজ সম্পদ: শস্য উৎপাদন এবং এর বহুমুখীকরণ", "cardIds": ["bd-agri-crop-01"]},
-    {"id": "bd-src-10", "subjectId": "bangladesh", "text": "খাদ্য উৎপাদন ও ব্যবস্থাপনা", "cardIds": ["bd-agri-food-01"]},
-    {"id": "bd-src-11", "subjectId": "bangladesh", "text": "জনশুমারি, জাতি, গোষ্ঠী ও ক্ষুদ্র নৃগোষ্ঠী সংক্রান্ত বিষয়াদি", "cardIds": ["bd-population-census-01", "bd-population-ethnic-01"]},
-    {"id": "bd-src-12", "subjectId": "bangladesh", "text": "উন্নয়ন পরিকল্পনা প্রেক্ষিত", "cardIds": ["bd-economy-plan-01"]},
-    {"id": "bd-src-13", "subjectId": "bangladesh", "text": "জাতীয় আয়-ব্যয়, রাজস্ব নীতি ও বার্ষিক উন্নয়ন কর্মসূচি", "cardIds": ["bd-economy-income-01"]},
-    {"id": "bd-src-14", "subjectId": "bangladesh", "text": "দারিদ্র্য বিমোচন ইত্যাদি", "cardIds": ["bd-economy-poverty-01"]},
-    {"id": "bd-src-15", "subjectId": "bangladesh", "text": "শিল্প উৎপাদন, পণ্য আমদানি ও রপ্তানিকরণ, গার্মেন্টস শিল্প ও এর সার্বিক ব্যবস্থাপনা, অন্যান্য শিল্পসমূহ", "cardIds": ["bd-industry-garments-01"]},
-    {"id": "bd-src-16", "subjectId": "bangladesh", "text": "বৈদেশিক লেন-দেন, অর্থ প্রেরণ, ব্যাংক ও বীমা ব্যবস্থাপনা ইত্যাদি", "cardIds": ["bd-industry-trade-01", "bd-industry-bank-01"]},
-    {"id": "bd-src-17", "subjectId": "bangladesh", "text": "সংবিধানের প্রস্তাবনা ও বৈশিষ্ট্য", "cardIds": ["bd-constitution-preamble-01"]},
-    {"id": "bd-src-18", "subjectId": "bangladesh", "text": "মৌলিক অধিকারসহ রাষ্ট্র পরিচালনার মূলনীতিসমূহ", "cardIds": ["bd-constitution-rights-01", "bd-constitution-principles-01"]},
-    {"id": "bd-src-19", "subjectId": "bangladesh", "text": "সংবিধানের সংশোধনীসমূহ", "cardIds": ["bd-constitution-amendment-01"]},
-    {"id": "bd-src-20", "subjectId": "bangladesh", "text": "রাজনৈতিক দলসমূহের গঠন, ভূমিকা ও কার্যক্রম", "cardIds": ["bd-politics-party-01"]},
-    {"id": "bd-src-21", "subjectId": "bangladesh", "text": "ক্ষমতাসীন ও বিরোধী দলের পারস্পরিক সম্পর্কাদি", "cardIds": ["bd-politics-relation-01"]},
-    {"id": "bd-src-22", "subjectId": "bangladesh", "text": "সুশীল সমাজ ও চাপ সৃষ্টিকারী গোষ্ঠীসমূহ এবং এদের ভূমিকা", "cardIds": ["bd-politics-civil-01"]},
-    {"id": "bd-src-23", "subjectId": "bangladesh", "text": "আইন, শাসন ও বিচার বিভাগসমূহ, আইন প্রণয়ন, নীতি নির্ধারণ", "cardIds": ["bd-government-legislature-01", "bd-government-executive-01", "bd-government-judiciary-01"]},
-    {"id": "bd-src-24", "subjectId": "bangladesh", "text": "জাতীয় ও স্থানীয় পর্যায়ের প্রশাসনিক ব্যবস্থাপনা কাঠামো, প্রশাসনিক পুনর্বিন্যাস ও সংস্কার, স্থানীয় সরকার ব্যবস্থাপনা", "cardIds": ["bd-government-executive-01", "bd-government-judiciary-01"]},
-    {"id": "bd-src-25", "subjectId": "bangladesh", "text": "জাতীয় অর্জন: বিশিষ্ট ব্যক্তিত্ব, গুরুত্বপূর্ণ প্রতিষ্ঠানসমূহ, জাতীয় পুরস্কার", "cardIds": ["bd-achievements-people-01"]},
-    {"id": "bd-src-26", "subjectId": "bangladesh", "text": "বাংলাদেশের খেলাধুলাসহ চলচ্চিত্র, গণমাধ্যম-সংশ্লিষ্ট বিষয়াদি", "cardIds": ["bd-achievements-culture-01"]},
+    {
+  "id": "bd-src-01",
+  "subjectId": "bangladesh",
+  "text": "প্রাচীনকাল হতে সমসাময়িক কালের ইতিহাস, কৃষ্টি ও সংস্কৃতি",
+  "cardIds": [
+    "bd-history-ancient-01",
+    "bd-history-medieval-01",
+    "bd-history-colonial-01",
+    "bd-achievements-culture-01"
+  ]
+},
+    {
+  "id": "bd-src-02",
+  "subjectId": "bangladesh",
+  "text": "ভাষা আন্দোলন",
+  "cardIds": [
+    "bd-history-language-01"
+  ]
+},
+    {
+  "id": "bd-src-03",
+  "subjectId": "bangladesh",
+  "text": "১৯৫৪ সালের নির্বাচন",
+  "cardIds": [
+    "bd-history-election-01"
+  ]
+},
+    {
+  "id": "bd-src-04",
+  "subjectId": "bangladesh",
+  "text": "গণঅভ্যুত্থান ১৯৬৯",
+  "cardIds": [
+    "bd-history-1969-01"
+  ]
+},
+    {
+  "id": "bd-src-05",
+  "subjectId": "bangladesh",
+  "text": "বাংলাদেশের স্বাধীনতা সংগ্রাম ও মহান মুক্তিযুদ্ধের ইতিহাস",
+  "cardIds": [
+    "bd-history-liberation-01"
+  ]
+},
+    {
+  "id": "bd-src-06",
+  "subjectId": "bangladesh",
+  "text": "মুক্তিযুদ্ধের রণকৌশল",
+  "cardIds": [
+    "bd-history-sectors-01"
+  ]
+},
+    {
+  "id": "bd-src-07",
+  "subjectId": "bangladesh",
+  "text": "মুক্তিযুদ্ধে বৃহৎ শক্তিবর্গের ভূমিকা",
+  "cardIds": [
+    "bd-history-powers-01"
+  ]
+},
+    {
+  "id": "bd-src-08",
+  "subjectId": "bangladesh",
+  "text": "পাকিস্তানী বাহিনীর আত্মসমর্পণ এবং বাংলাদেশের অভ্যূদয়",
+  "cardIds": [
+    "bd-history-surrender-01"
+  ]
+},
+    {
+  "id": "bd-src-09",
+  "subjectId": "bangladesh",
+  "text": "কৃষিজ সম্পদ: শস্য উৎপাদন এবং এর বহুমুখীকরণ",
+  "cardIds": [
+    "bd-agri-crop-01"
+  ]
+},
+    {
+  "id": "bd-src-10",
+  "subjectId": "bangladesh",
+  "text": "খাদ্য উৎপাদন ও ব্যবস্থাপনা",
+  "cardIds": [
+    "bd-agri-food-01"
+  ]
+},
+    {
+  "id": "bd-src-11",
+  "subjectId": "bangladesh",
+  "text": "জনশুমারি, জাতি, গোষ্ঠী ও ক্ষুদ্র নৃগোষ্ঠী সংক্রান্ত বিষয়াদি",
+  "cardIds": [
+    "bd-population-census-01",
+    "bd-population-ethnic-01"
+  ]
+},
+    {
+  "id": "bd-src-12",
+  "subjectId": "bangladesh",
+  "text": "উন্নয়ন পরিকল্পনা প্রেক্ষিত",
+  "cardIds": [
+    "bd-economy-plan-01"
+  ]
+},
+    {
+  "id": "bd-src-13",
+  "subjectId": "bangladesh",
+  "text": "জাতীয় আয়-ব্যয়, রাজস্ব নীতি ও বার্ষিক উন্নয়ন কর্মসূচি",
+  "cardIds": [
+    "bd-economy-income-01"
+  ]
+},
+    {
+  "id": "bd-src-14",
+  "subjectId": "bangladesh",
+  "text": "দারিদ্র্য বিমোচন ইত্যাদি",
+  "cardIds": [
+    "bd-economy-poverty-01"
+  ]
+},
+    {
+  "id": "bd-src-15",
+  "subjectId": "bangladesh",
+  "text": "শিল্প উৎপাদন, পণ্য আমদানি ও রপ্তানিকরণ, গার্মেন্টস শিল্প ও এর সার্বিক ব্যবস্থাপনা, অন্যান্য শিল্পসমূহ",
+  "cardIds": [
+    "bd-industry-garments-01"
+  ]
+},
+    {
+  "id": "bd-src-16",
+  "subjectId": "bangladesh",
+  "text": "বৈদেশিক লেন-দেন, অর্থ প্রেরণ, ব্যাংক ও বীমা ব্যবস্থাপনা ইত্যাদি",
+  "cardIds": [
+    "bd-industry-trade-01",
+    "bd-industry-bank-01"
+  ]
+},
+    {
+  "id": "bd-src-17",
+  "subjectId": "bangladesh",
+  "text": "সংবিধানের প্রস্তাবনা ও বৈশিষ্ট্য",
+  "cardIds": [
+    "bd-constitution-preamble-01"
+  ]
+},
+    {
+  "id": "bd-src-18",
+  "subjectId": "bangladesh",
+  "text": "মৌলিক অধিকারসহ রাষ্ট্র পরিচালনার মূলনীতিসমূহ",
+  "cardIds": [
+    "bd-constitution-rights-01",
+    "bd-constitution-principles-01"
+  ]
+},
+    {
+  "id": "bd-src-19",
+  "subjectId": "bangladesh",
+  "text": "সংবিধানের সংশোধনীসমূহ",
+  "cardIds": [
+    "bd-constitution-amendment-01"
+  ]
+},
+    {
+  "id": "bd-src-20",
+  "subjectId": "bangladesh",
+  "text": "রাজনৈতিক দলসমূহের গঠন, ভূমিকা ও কার্যক্রম",
+  "cardIds": [
+    "bd-politics-party-01"
+  ]
+},
+    {
+  "id": "bd-src-21",
+  "subjectId": "bangladesh",
+  "text": "ক্ষমতাসীন ও বিরোধী দলের পারস্পরিক সম্পর্কাদি",
+  "cardIds": [
+    "bd-politics-relation-01"
+  ]
+},
+    {
+  "id": "bd-src-22",
+  "subjectId": "bangladesh",
+  "text": "সুশীল সমাজ ও চাপ সৃষ্টিকারী গোষ্ঠীসমূহ এবং এদের ভূমিকা",
+  "cardIds": [
+    "bd-politics-civil-01"
+  ]
+},
+    {
+  "id": "bd-src-23",
+  "subjectId": "bangladesh",
+  "text": "আইন, শাসন ও বিচার বিভাগসমূহ, আইন প্রণয়ন, নীতি নির্ধারণ",
+  "cardIds": [
+    "bd-government-legislature-01",
+    "bd-government-executive-01",
+    "bd-government-judiciary-01"
+  ]
+},
+    {
+  "id": "bd-src-24",
+  "subjectId": "bangladesh",
+  "text": "জাতীয় ও স্থানীয় পর্যায়ের প্রশাসনিক ব্যবস্থাপনা কাঠামো, প্রশাসনিক পুনর্বিন্যাস ও সংস্কার, স্থানীয় সরকার ব্যবস্থাপনা",
+  "cardIds": [
+    "bd-government-executive-01",
+    "bd-government-judiciary-01"
+  ]
+},
+    {
+  "id": "bd-src-25",
+  "subjectId": "bangladesh",
+  "text": "জাতীয় অর্জন: বিশিষ্ট ব্যক্তিত্ব, গুরুত্বপূর্ণ প্রতিষ্ঠানসমূহ, জাতীয় পুরস্কার",
+  "cardIds": [
+    "bd-achievements-people-01"
+  ]
+},
+    {
+  "id": "bd-src-26",
+  "subjectId": "bangladesh",
+  "text": "বাংলাদেশের খেলাধুলাসহ চলচ্চিত্র, গণমাধ্যম-সংশ্লিষ্ট বিষয়াদি",
+  "cardIds": [
+    "bd-achievements-culture-01"
+  ]
+},
   );
 })(typeof window !== 'undefined' ? window : globalThis);

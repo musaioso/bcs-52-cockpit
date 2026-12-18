@@ -50,7 +50,32 @@
                 "math"
               ],
               "patternId": "math-pat-1",
-              "ready": false
+              "ready": true,
+              "why": "শতকরা-অনুপাত-সমানুপাত পাটিগণিতের সবচেয়ে বেশি ব্যবহৃত হাতিয়ার; মিশ্রণ, লাভ-ক্ষতি, গড় ও ডেটা-অঙ্কেও এগুলোই লাগে।",
+              "learn": [
+                "শতকরা = (অংশ ÷ সম্পূর্ণ) × ১০০; ভগ্নাংশকে শতকরায় নিতে ১০০ দিয়ে গুণ করুন: ৩/৪ = ৭৫%।",
+                "x% বৃদ্ধির পর মান = মূল × (১ + x/১০০); x% হ্রাসের পর মান = মূল × (১ − x/১০০)। ধারাবাহিক পরিবর্তনে গুণ করুন: ২০% বৃদ্ধি ও ২০% হ্রাস = ১.২ × ০.৮ = ০.৯৬, অর্থাৎ ৪% কম।",
+                "a : b = ma : mb; a : b = c : d হলে ad = bc (আড়গুণ); a : b = b : c হলে b² = ac (মধ্য সমানুপাতিক)।",
+                "অনুপাত a : b-কে a + b ভাগে ভাগ করুন: অংশ = মোট × a/(a + b) বা মোট × b/(a + b)।",
+                "‘A is x% more than B’ হলে A = B × (১ + x/১০০); ‘A is what % more than B’ = (A − B)/B × ১০০; ‘B is what % less than A’ = (A − B)/A × ১০০—হর বদলায়।"
+              ],
+              "example": {
+                "q": "একটি সংখ্যা ২০% বৃদ্ধি পেয়ে ৭২ হলো। সংখ্যাটি কত?",
+                "options": [
+                  "৫৬",
+                  "৬০",
+                  "৬২",
+                  "৬৪"
+                ],
+                "answer": 1,
+                "explanation": "মূল × ১.২ = ৭২, তাই মূল = ৭২ ÷ ১.২ = ৬০। ৭২ থেকে ২০% বিয়োগ করলে ৫৭.৬ হয়—শতকরা ভিত্তি ভুল করে এমন অপশনই ফাঁদ।",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "কোনো সংখ্যা ২৫% বৃদ্ধির পর আবার ২০% হ্রাস পেলে মোট শতকরা পরিবর্তন কত?",
+                "answer": "১.২৫ × ০.৮ = ১.০০; কোনো পরিবর্তন নেই (০%)।"
+              }
             },
             {
               "id": "math-arith-interest-01",
@@ -99,7 +124,32 @@
                 "math"
               ],
               "patternId": "math-pat-2",
-              "ready": false
+              "ready": true,
+              "why": "বীজগাণিতিক সূত্র সরাসরি প্রশ্ন আসে এবং সমীকরণ, মান নির্ণয় ও জ্যামিতির অনেক অঙ্কের ভিত্তি।",
+              "learn": [
+                "(a + b)² = a² + 2ab + b²; (a − b)² = a² − 2ab + b²; a² − b² = (a + b)(a − b)।",
+                "(a + b + c)² = a² + b² + c² + 2(ab + bc + ca); a³ + b³ = (a + b)(a² − ab + b²); a³ − b³ = (a − b)(a² + ab + b²)।",
+                "(a + b)³ = a³ + b³ + 3ab(a + b); (a − b)³ = a³ − b³ − 3ab(a − b)।",
+                "a + b = p এবং ab = q হলে: a² + b² = p² − 2q; (a − b)² = p² − 4q; a³ + b³ = p³ − 3pq।",
+                "শর্টকাট: x + 1/x = k হলে x² + 1/x² = k² − 2 এবং x³ + 1/x³ = k³ − 3k; x − 1/x = k হলে x² + 1/x² = k² + 2।"
+              ],
+              "example": {
+                "q": "যদি a + b = 7 এবং ab = 10 হয়, তবে a² + b² = কত?",
+                "options": [
+                  "২৯",
+                  "৩৯",
+                  "৪৯",
+                  "২০"
+                ],
+                "answer": 0,
+                "explanation": "a² + b² = (a + b)² − 2ab = ৭² − ২ × ১০ = ৪৯ − ২০ = ২৯। ৪৯ অপশনটি 2ab বিয়োগ না করার ফাঁদ।",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "x + 1/x = 3 হলে x² + 1/x² এবং x³ + 1/x³ কত?",
+                "answer": "x² + 1/x² = 3² − 2 = 7; x³ + 1/x³ = 3³ − 3×3 = 18।"
+              }
             },
             {
               "id": "math-algebra-factor-01",
@@ -123,7 +173,32 @@
                 "math"
               ],
               "patternId": "math-pat-2",
-              "ready": false
+              "ready": true,
+              "why": "সরল ও দ্বিতীয় মাত্রার (দ্বিপদী/দ্বিঘাত ধরনের) সমীকরণ থেকে মূল, যোগফল-গুণফল ও প্রকৃতি—সবই ঘুরেফিরে আসে।",
+              "learn": [
+                "সরল সমীকরণ ax + b = 0 (a ≠ 0) হলে x = −b/a; দুই পাশে একই রাশি যোগ, বিয়োগ, গুণ বা ভাগ করে চলক আলাদা করুন।",
+                "দ্বিতীয় মাত্রার সমীকরণ ax² + bx + c = 0 (a ≠ 0)-এর সমাধান: x = [−b ± √(b² − 4ac)] / 2a; নির্ণায়ক D = b² − 4ac।",
+                "D > 0 হলে দুইটি ভিন্ন বাস্তব মূল; D = 0 হলে দুইটি সমান বাস্তব মূল; D < 0 হলে বাস্তব মূল নেই।",
+                "মূল α, β হলে α + β = −b/a এবং αβ = c/a; সমীকরণটি x² − (α + β)x + αβ = 0।",
+                "x² = k হলে x = ±√k—শুধু ধনাত্মক মূল নেওয়া ভুল; বর্গ করার পর পাওয়া মূল মূল সমীকরণে বসিয়ে যাচাই করতে হয়।"
+              ],
+              "example": {
+                "q": "x² − 5x + 6 = 0 সমীকরণের মূল দুটি কত?",
+                "options": [
+                  "১ ও ৬",
+                  "২ ও ৩",
+                  "−২ ও −৩",
+                  "১ ও ৫"
+                ],
+                "answer": 1,
+                "explanation": "x² − 5x + 6 = (x − 2)(x − 3), তাই মূল ২ ও ৩। যোগফল ৫ ও গুণফল ৬ মেলে; −২, −৩ নিলে যোগফল −৫ হয়ে যায়।",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "x² − 7x + 12 = 0-এর মূল এবং মূলের যোগফল ও গুণফল লেখো।",
+                "answer": "মূল ৩ ও ৪; যোগফল ৭; গুণফল ১২।"
+              }
             },
             {
               "id": "math-algebra-inequality-01",
@@ -184,7 +259,32 @@
                 "math"
               ],
               "patternId": "math-pat-3",
-              "ready": false
+              "ready": true,
+              "why": "লগারিদমের সংজ্ঞা ও সূত্র থেকে সরাসরি সহজ প্রশ্ন আসে; সূচক-লগ সম্পর্ক ভুল হলে নিশ্চিত নম্বর হারাবে।",
+              "learn": [
+                "সংজ্ঞা: log_a x = y ⇔ a^y = x, যেখানে a > 0, a ≠ 1 এবং x > 0। যেমন log_2 8 = 3, কারণ 2³ = 8।",
+                "গুণ → যোগ: log_a (xy) = log_a x + log_a y; ভাগ → বিয়োগ: log_a (x/y) = log_a x − log_a y; ঘাত → গুণ: log_a (x^n) = n log_a x।",
+                "ভিত্তি পরিবর্তন: log_a x = log_b x / log_b a; log_a b × log_b a = 1; log_a a = 1; log_a 1 = 0।",
+                "log_10 2 ≈ 0.3010 ও log_10 3 ≈ 0.4771 মনে রাখলে log 6 = log 2 + log 3 ≈ 0.7781; বড় সংখ্যার লগও ভেঙে বসানো যায়।",
+                "সতর্কতা: log(x + y) ≠ log x + log y; ভিত্তি 10 হলে সাধারণ লগ (log), ভিত্তি e হলে প্রাকৃতিক লগ (ln)।"
+              ],
+              "example": {
+                "q": "log_2 32 + log_2 4 = কত?",
+                "options": [
+                  "৫",
+                  "৬",
+                  "৭",
+                  "৮"
+                ],
+                "answer": 2,
+                "explanation": "log_2 32 = 5 (2⁵ = 32) এবং log_2 4 = 2 (2² = 4); যোগফল ৭। অথবা log_2 (32 × 4) = log_2 128 = 7—দুই পথেই এক।",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "log_10 2 = 0.3010 ও log_10 3 = 0.4771 হলে log_10 6 এবং log_3 81 নির্ণয় করো।",
+                "answer": "log_10 6 = 0.3010 + 0.4771 = 0.7781; log_3 81 = 4, কারণ 3⁴ = 81।"
+              }
             },
             {
               "id": "math-sequence-apgp-01",
@@ -269,7 +369,32 @@
                 "math"
               ],
               "patternId": "math-pat-4",
-              "ready": false
+              "ready": true,
+              "why": "ক্ষেত্রফল-পরিসীমার সূত্র মুখস্থ থাকলে পরিমিতির সরাসরি প্রশ্ন দ্রুত হয়; একক ও কর্ণ-সংক্রান্ত ফাঁদেই বেশি ভুল হয়।",
+              "learn": [
+                "ত্রিভুজ: ক্ষেত্রফল = ১/২ × ভূমি × উচ্চতা; পরিসীমা = তিন বাহুর যোগফল; সমবাহু ত্রিভুজের ক্ষেত্রফল = (√৩/৪)a²।",
+                "আয়তক্ষেত্র: ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ; পরিসীমা = ২(দৈর্ঘ্য + প্রস্থ); বর্গ: ক্ষেত্রফল = a², পরিসীমা = ৪a, কর্ণ = a√২।",
+                "সামান্তরিকের ক্ষেত্রফল = ভূমি × উচ্চতা; ট্রাপিজিয়ামের ক্ষেত্রফল = ১/২ × (সমান্তরাল বাহু দুটির যোগফল) × উচ্চতা।",
+                "বৃত্ত: ক্ষেত্রফল = πr²; পরিধি = ২πr; বৃত্তকলার ক্ষেত্রফল = (θ/৩৬০°) × πr²; চাপ = (θ/৩৬০°) × ২πr।",
+                "একক: ১ মিটার = ১০০ সে.মি.; ১ বর্গমিটার = ১০,০০০ বর্গ সে.মি.; ১ হেক্টর = ১০,০০০ বর্গমিটার; ১ একর ≈ ৪,০৪৭ বর্গমিটার (প্রায়)।"
+              ],
+              "example": {
+                "q": "একটি আয়তক্ষেত্রের দৈর্ঘ্য ১২ মিটার ও প্রস্থ ৮ মিটার হলে তার ক্ষেত্রফল ও কর্ণ কত?",
+                "options": [
+                  "৯৬ বর্গমিটার ও ৪√১৩ মিটার",
+                  "৪০ বর্গমিটার ও ৪√১৩ মিটার",
+                  "৯৬ বর্গমিটার ও ২০ মিটার",
+                  "৮০ বর্গমিটার ও ৪√১৩ মিটার"
+                ],
+                "answer": 0,
+                "explanation": "ক্ষেত্রফল = ১২ × ৮ = ৯৬ বর্গমিটার; কর্ণ = √(১২² + ৮²) = √২০৮ = √(১৬ × ১৩) = ৪√১৩ মিটার। ৪০ হলো পরিসীমা, কর্ণ নয়।",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "ব্যাসার্ধ ৭ সে.মি. হলে বৃত্তের ক্ষেত্রফল ও পরিধি কত? (π = ২২/৭)",
+                "answer": "ক্ষেত্রফল = ২২/৭ × ৭² = ১৫৪ বর্গ সে.মি.; পরিধি = ২ × ২২/৭ × ৭ = ৪৪ সে.মি.।"
+              }
             },
             {
               "id": "math-mensuration-solid-01",
@@ -363,16 +488,98 @@
   ]
 });
   D.patterns.push(
-    {"id": "math-pat-1", "subjectId": "math", "title": "পাটিগণিত ও বীজগণিত", "ready": false},
-    {"id": "math-pat-2", "subjectId": "math", "title": "সূচক, লগারিদম ও ধারা", "ready": false},
-    {"id": "math-pat-3", "subjectId": "math", "title": "জ্যামিতি ও পরিমিতি", "ready": false},
-    {"id": "math-pat-4", "subjectId": "math", "title": "সেট, বিন্যাস-সমাবেশ, পরিসংখ্যান ও সম্ভাব্যতা", "ready": false},
+    {
+  "id": "math-pat-1",
+  "subjectId": "math",
+  "title": "পাটিগণিত ও বীজগণিত",
+  "ready": true,
+  "howAsked": "Short word problems on percentage, ratio, interest or profit–loss, or direct substitution and simplification using algebraic identities.",
+  "trap": "Percentage-change base, the sign of a square root, and the denominator in ‘x% more/less than’ questions; distractors use the wrong base."
+},
+    {
+  "id": "math-pat-2",
+  "subjectId": "math",
+  "title": "সূচক, লগারিদম ও ধারা",
+  "ready": true,
+  "howAsked": "Use an identity to evaluate an expression, factorise a polynomial, solve a linear or second-degree equation, or test its roots.",
+  "trap": "Forgetting ± when taking a square root, a sign slip in (a − b)², or swapping sum and product of roots."
+},
+    {
+  "id": "math-pat-3",
+  "subjectId": "math",
+  "title": "জ্যামিতি ও পরিমিতি",
+  "ready": true,
+  "howAsked": "Evaluate a logarithm, simplify an exponent, identify a term or next term of an AP/GP, or find a short series sum.",
+  "trap": "Using log(x + y) = log x + log y, mixing common log with natural log, or applying AP/GP formulas with the wrong sign or number of terms."
+},
+    {
+  "id": "math-pat-4",
+  "subjectId": "math",
+  "title": "সেট, বিন্যাস-সমাবেশ, পরিসংখ্যান ও সম্ভাব্যতা",
+  "ready": true,
+  "howAsked": "Apply a geometric theorem to find an angle or side, or compute area, perimeter or volume from given dimensions; unit conversion is often built in.",
+  "trap": "Using diameter as radius, mixing units, or choosing perimeter when area is asked; diagrams are usually not to scale."
+},
   );
   D.sourceLines.push(
-    {"id": "math-src-01", "subjectId": "math", "text": "বাস্তব সংখ্যা, ল.সা.গু., গ.সা.গু., শতকরা, সরল ও যৌগিক মুনাফা, অনুপাত ও সমানুপাত, লাভ ও ক্ষতি", "cardIds": ["math-arith-real-01", "math-arith-lcm-gcd-01", "math-arith-percent-ratio-01", "math-arith-interest-01", "math-arith-profit-loss-01"]},
-    {"id": "math-src-02", "subjectId": "math", "text": "বীজগাণিতিক সূত্রাবলি, বহুপদী উৎপাদক, সরল ও দ্বিপদী সমীকরণ, সরল ও দ্বিপদী অসমতা, সরল সহসমীকরণ", "cardIds": ["math-algebra-formula-01", "math-algebra-factor-01", "math-algebra-equation-01", "math-algebra-inequality-01", "math-algebra-simultaneous-01"]},
-    {"id": "math-src-03", "subjectId": "math", "text": "সূচক ও লগারিদম, সমান্তর ও গুণোত্তর অনুক্রম এবং ধারা", "cardIds": ["math-exponent-01", "math-logarithm-01", "math-sequence-apgp-01", "math-series-sum-01"]},
-    {"id": "math-src-04", "subjectId": "math", "text": "রেখা, কোণ, ত্রিভুজ ও চতুর্ভুজ সংক্রান্ত উপপাদ্য, পিথাগোরাসের উপপাদ্য, বৃত্ত সংক্রান্ত উপপাদ্য, পরিমিতি-সরলক্ষেত্র ও ঘনবস্তু", "cardIds": ["math-geometry-line-angle-01", "math-geometry-tri-quad-01", "math-geometry-circle-01", "math-mensuration-plane-01", "math-mensuration-solid-01"]},
-    {"id": "math-src-05", "subjectId": "math", "text": "সেট, বিন্যাস ও সমাবেশ, পরিসংখ্যান ও সম্ভাব্যতা", "cardIds": ["math-set-01", "math-permutation-01", "math-combination-01", "math-statistics-01", "math-probability-01"]},
+    {
+  "id": "math-src-01",
+  "subjectId": "math",
+  "text": "বাস্তব সংখ্যা, ল.সা.গু., গ.সা.গু., শতকরা, সরল ও যৌগিক মুনাফা, অনুপাত ও সমানুপাত, লাভ ও ক্ষতি",
+  "cardIds": [
+    "math-arith-real-01",
+    "math-arith-lcm-gcd-01",
+    "math-arith-percent-ratio-01",
+    "math-arith-interest-01",
+    "math-arith-profit-loss-01"
+  ]
+},
+    {
+  "id": "math-src-02",
+  "subjectId": "math",
+  "text": "বীজগাণিতিক সূত্রাবলি, বহুপদী উৎপাদক, সরল ও দ্বিপদী সমীকরণ, সরল ও দ্বিপদী অসমতা, সরল সহসমীকরণ",
+  "cardIds": [
+    "math-algebra-formula-01",
+    "math-algebra-factor-01",
+    "math-algebra-equation-01",
+    "math-algebra-inequality-01",
+    "math-algebra-simultaneous-01"
+  ]
+},
+    {
+  "id": "math-src-03",
+  "subjectId": "math",
+  "text": "সূচক ও লগারিদম, সমান্তর ও গুণোত্তর অনুক্রম এবং ধারা",
+  "cardIds": [
+    "math-exponent-01",
+    "math-logarithm-01",
+    "math-sequence-apgp-01",
+    "math-series-sum-01"
+  ]
+},
+    {
+  "id": "math-src-04",
+  "subjectId": "math",
+  "text": "রেখা, কোণ, ত্রিভুজ ও চতুর্ভুজ সংক্রান্ত উপপাদ্য, পিথাগোরাসের উপপাদ্য, বৃত্ত সংক্রান্ত উপপাদ্য, পরিমিতি-সরলক্ষেত্র ও ঘনবস্তু",
+  "cardIds": [
+    "math-geometry-line-angle-01",
+    "math-geometry-tri-quad-01",
+    "math-geometry-circle-01",
+    "math-mensuration-plane-01",
+    "math-mensuration-solid-01"
+  ]
+},
+    {
+  "id": "math-src-05",
+  "subjectId": "math",
+  "text": "সেট, বিন্যাস ও সমাবেশ, পরিসংখ্যান ও সম্ভাব্যতা",
+  "cardIds": [
+    "math-set-01",
+    "math-permutation-01",
+    "math-combination-01",
+    "math-statistics-01",
+    "math-probability-01"
+  ]
+},
   );
 })(typeof window !== 'undefined' ? window : globalThis);

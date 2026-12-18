@@ -86,7 +86,7 @@
               "priorityRank": 84,
               "minutes": 15,
               "strengthTags": [],
-              "patternId": "intl-pat-2",
+              "patternId": "intl-pat-1",
               "ready": false
             },
             {
@@ -96,7 +96,7 @@
               "priorityRank": 172,
               "minutes": 15,
               "strengthTags": [],
-              "patternId": "intl-pat-2",
+              "patternId": "intl-pat-1",
               "ready": false
             },
             {
@@ -106,7 +106,7 @@
               "priorityRank": 173,
               "minutes": 15,
               "strengthTags": [],
-              "patternId": "intl-pat-2",
+              "patternId": "intl-pat-1",
               "ready": false
             },
             {
@@ -116,7 +116,7 @@
               "priorityRank": 85,
               "minutes": 15,
               "strengthTags": [],
-              "patternId": "intl-pat-2",
+              "patternId": "intl-pat-1",
               "ready": false
             }
           ]
@@ -139,8 +139,33 @@
               "priorityRank": 14,
               "minutes": 15,
               "strengthTags": [],
-              "patternId": "intl-pat-3",
-              "ready": false
+              "patternId": "intl-pat-2",
+              "ready": true,
+              "why": "চলমান যুদ্ধ-সংকট আন্তর্জাতিক বিষয়াবলির সবচেয়ে সম্ভাব্য সাম্প্রতিক প্রশ্নক্ষেত্র; তারিখ-অভিনেতা-প্রভাব আলাদা করলে অপশন সহজে বাদ যায়।",
+              "learn": [
+                "রাশিয়া–ইউক্রেন: ২৪ ফেব্রুয়ারি ২০২২-এ রাশিয়ার পূর্ণমাত্রার সামরিক আক্রমণ শুরু; মূল বিতর্কে আছে ন্যাটো-সম্প্রসারণ, দোনবাস, কৃষ্ণসাগর ও শস্য করিডোর, পশ্চিমা নিষেধাজ্ঞা।",
+                "ইসরায়েল–হামাস/গাজা: ৭ অক্টোবর ২০২৩-এর হামলার পর গাজায় যুদ্ধ শুরু; মানবিক সংকট, বন্দি বিনিময়, দুই-রাষ্ট্র বিতর্ক ও আঞ্চলিক ছড়িয়ে পড়া (লেবানন, ইয়েমেন, ইরান) আলোচনার কেন্দ্রে।",
+                "মিয়ানমার: ১ ফেব্রুয়ারি ২০২১-এর সামরিক অভ্যুত্থানের পর গৃহযুদ্ধ, রোহিঙ্গা সংকট ও সীমান্ত-অস্থিরতা আঞ্চলিক উদ্বেগ বাড়িয়েছে।",
+                "প্রশ্নের প্যাটার্ন: কোন দেশ/গোষ্ঠী/তারিখ/সংস্থা জড়িত, মানবিক বা অর্থনৈতিক প্রভাব কী, শান্তি-প্রচেষ্টা কোন ফোরামে—এই তিন দিক থেকে প্রশ্ন ঘুরতে পারে।",
+                "হালনাগাদ: এই কার্ডের তথ্য ১৯ ডিসেম্বর ২০২৬ পর্যন্ত যাচাই করা; ceasefire, নির্বাচন, নিষেধাজ্ঞা বা নতুন সংকট পরীক্ষার আগে সর্বশেষ খবরে মিলিয়ে নিও।"
+              ],
+              "example": {
+                "q": "রাশিয়ার পূর্ণমাত্রার সামরিক আক্রমণ ইউক্রেনে শুরু হয় কোন তারিখে?",
+                "options": [
+                  "২৪ জানুয়ারি ২০২২",
+                  "২৪ ফেব্রুয়ারি ২০২২",
+                  "৭ অক্টোবর ২০২৩",
+                  "১ ফেব্রুয়ারি ২০২১"
+                ],
+                "answer": 1,
+                "explanation": "২৪ ফেব্রুয়ারি ২০২২। ১ ফেব্রুয়ারি ২০২১ মিয়ানমারের অভ্যুত্থান, ৭ অক্টোবর ২০২৩ গাজা যুদ্ধের সূচনা—তারিখগুলো একসঙ্গে মেলানোই প্রধান ফাঁদ।",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "তিন সংকটের (ইউক্রেন, গাজা, মিয়ানমার) শুরুর মাইলফলক তারিখ ও একটি করে মূল অভিনেতা বলো।",
+                "answer": "ইউক্রেন: ২৪ ফেব্রুয়ারি ২০২২, রাশিয়া বনাম ইউক্রেন ও পশ্চিমা মিত্ররা; গাজা: ৭ অক্টোবর ২০২৩, ইসরায়েল বনাম হামাস; মিয়ানমার: ১ ফেব্রুয়ারি ২০২১, সামরিক জান্তা বনাম গণতন্ত্রপন্থি ও জাতিগত সশস্ত্র গোষ্ঠী।"
+              }
             },
             {
               "id": "intl-current-election-01",
@@ -149,7 +174,7 @@
               "priorityRank": 174,
               "minutes": 15,
               "strengthTags": [],
-              "patternId": "intl-pat-3",
+              "patternId": "intl-pat-2",
               "ready": false
             },
             {
@@ -159,7 +184,7 @@
               "priorityRank": 86,
               "minutes": 15,
               "strengthTags": [],
-              "patternId": "intl-pat-3",
+              "patternId": "intl-pat-2",
               "ready": false
             },
             {
@@ -169,7 +194,7 @@
               "priorityRank": 87,
               "minutes": 15,
               "strengthTags": [],
-              "patternId": "intl-pat-3",
+              "patternId": "intl-pat-2",
               "ready": false
             },
             {
@@ -179,7 +204,7 @@
               "priorityRank": 175,
               "minutes": 15,
               "strengthTags": [],
-              "patternId": "intl-pat-3",
+              "patternId": "intl-pat-2",
               "ready": false
             }
           ]
@@ -202,8 +227,34 @@
               "priorityRank": 15,
               "minutes": 15,
               "strengthTags": [],
-              "patternId": "intl-pat-4",
-              "ready": false
+              "patternId": "intl-pat-3",
+              "ready": true,
+              "why": "জলবায়ু পরিবর্তন আন্তর্জাতিক বিষয়াবলি ও ভূগোল-পরিবেশ—দুই অংশেই আসে; বাংলাদেশের প্রেক্ষাপটে প্রশ্ন প্রায় নিশ্চিত।",
+              "learn": [
+                "গ্রিনহাউস গ্যাস (GHG): CO₂, মিথেন (CH₄), নাইট্রাস অক্সাইড (N₂O) ও ফ্লোরিনেটেড গ্যাস; জীবাশ্ম জ্বালানি, বন উজাড় ও কৃষি-শিল্প এগুলোর প্রধান উৎস।",
+                "প্রভাব: বৈশ্বিক উষ্ণতা, সমুদ্রপৃষ্ঠের উচ্চতা বৃদ্ধি, হিমবাহ গলন ও চরম আবহাওয়া; বাংলাদেশে উপকূলীয় লবণাক্ততা, নদীভাঙন, বন্যা ও ঘূর্ণিঝড়ের ঝুঁকি বাড়ে।",
+                "কাঠামো: UNFCCC (১৯৯২), কিয়োটো প্রোটোকল (১৯৯৭), প্যারিস চুক্তি (২০১৫)—গড় তাপমাত্রা বৃদ্ধি ২°C-এর নিচে রাখা ও ১.৫°C-এর দিকে চেষ্টা; COP হলো বার্ষিক সিদ্ধান্ত-বৈঠক।",
+                "দায় ও অর্থায়ন: CBDR (সাধারণ কিন্তু ভিন্নতর দায়), GCF (সবুজ জলবায়ু তহবিল), ক্ষয়-ক্ষতি (loss and damage) তহবিল; NDC-তে প্রতিটি দেশের নিজস্ব প্রতিশ্রুতি থাকে।",
+                "অভিযোজন = ঝুঁকি সহনশীলতা বাড়ানো (বাঁধ, লবণসহনশীল ফসল, পূর্বসতর্কতা); প্রশমন = নিঃসরণ কমানো (নবায়নযোগ্য জ্বালানি, বন রক্ষা)।",
+                "হালনাগাদ: তথ্য ১৯ ডিসেম্বর ২০২৬ পর্যন্ত যাচাই করা; পরীক্ষার আগে সর্বশেষ COP সিদ্ধান্ত ও বাংলাদেশের NDC হালনাগাদ দেখে নিও।"
+              ],
+              "example": {
+                "q": "প্যারিস চুক্তি কোন বছর গৃহীত হয় এবং এর মূল তাপমাত্রা লক্ষ্য কী?",
+                "options": [
+                  "২০১৫; বৈশ্বিক গড় তাপমাত্রা বৃদ্ধি ২°C-এর অনেক নিচে রাখা ও ১.৫°C-এর দিকে চেষ্টা",
+                  "১৯৯৭; নিঃসরণ ৫% হ্রাস",
+                  "১৯৯২; বৃদ্ধি ১.৫°C-এর নিচে রাখা",
+                  "২০০৯; বৃদ্ধি ২°C-এর উপরে রাখা"
+                ],
+                "answer": 0,
+                "explanation": "প্যারিস চুক্তি ২০১৫ (COP21)-এ গৃহীত; লক্ষ্য তাপমাত্রা বৃদ্ধি ২°C-এর অনেক নিচে রাখা এবং ১.৫°C-এর দিকে চেষ্টা করা। ১৯৯৭ কিয়োটো প্রোটোকল, ১৯৯২ UNFCCC—বছর মেলানোই প্রধান ফাঁদ।",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "অভিযোজন ও প্রশমনের পার্থক্য এক লাইনে লেখো এবং প্রতিটির একটি বাংলাদেশি উদাহরণ দাও।",
+                "answer": "অভিযোজন = পরিবর্তনের সঙ্গে খাপ খাওয়া ও ঝুঁকি কমানো (বাঁধ, লবণসহনশীল ধান, ঘূর্ণিঝড় আশ্রয়কেন্দ্র); প্রশমন = গ্রিনহাউস গ্যাস নিঃসরণ কমানো (সৌরবিদ্যুৎ, বনসংরক্ষণ, জ্বালানি দক্ষতা)।"
+              }
             },
             {
               "id": "intl-environment-biodiversity-01",
@@ -212,7 +263,7 @@
               "priorityRank": 176,
               "minutes": 15,
               "strengthTags": [],
-              "patternId": "intl-pat-4",
+              "patternId": "intl-pat-3",
               "ready": false
             },
             {
@@ -222,7 +273,7 @@
               "priorityRank": 88,
               "minutes": 15,
               "strengthTags": [],
-              "patternId": "intl-pat-4",
+              "patternId": "intl-pat-3",
               "ready": false
             }
           ]
@@ -295,16 +346,92 @@
   ]
 });
   D.patterns.push(
-    {"id": "intl-pat-1", "subjectId": "international", "title": "ইতিহাস, ভূরাজনীতি ও নিরাপত্তা", "ready": false},
-    {"id": "intl-pat-2", "subjectId": "international", "title": "সাম্প্রতিক বৈশ্বিক ঘটনাপ্রবাহ", "ready": false},
-    {"id": "intl-pat-3", "subjectId": "international", "title": "পরিবেশ কূটনীতি ও জলবায়ু", "ready": false},
-    {"id": "intl-pat-4", "subjectId": "international", "title": "আন্তর্জাতিক সংস্থা ও অর্থনৈতিক প্রতিষ্ঠান", "ready": false},
+    {
+  "id": "intl-pat-1",
+  "subjectId": "international",
+  "title": "ইতিহাস, ভূরাজনীতি ও নিরাপত্তা",
+  "ready": false
+},
+    {
+  "id": "intl-pat-2",
+  "subjectId": "international",
+  "title": "সাম্প্রতিক বৈশ্বিক ঘটনাপ্রবাহ",
+  "ready": true,
+  "howAsked": "Ask the country, actor, date or consequence of a current conflict, election, economic shock, climate summit or development initiative—sometimes through a statement-based stem.",
+  "trap": "Stale facts; similar events from different years; options pair a correct actor with a wrong year or place. Check the date in the stem first."
+},
+    {
+  "id": "intl-pat-3",
+  "subjectId": "international",
+  "title": "পরিবেশ কূটনীতি ও জলবায়ু",
+  "ready": true,
+  "howAsked": "Identify a treaty, COP, greenhouse gas, climate-finance term, or a Bangladesh-specific climate impact or adaptation example.",
+  "trap": "Confusing UNFCCC (1992), Kyoto (1997) and Paris (2015); adaptation vs mitigation; CBDR vs GCF."
+},
+    {
+  "id": "intl-pat-4",
+  "subjectId": "international",
+  "title": "আন্তর্জাতিক সংস্থা ও অর্থনৈতিক প্রতিষ্ঠান",
+  "ready": false
+},
   );
   D.sourceLines.push(
-    {"id": "intl-src-01", "subjectId": "international", "text": "বৈশ্বিক ইতিহাস, আঞ্চলিক ও আন্তর্জাতিক ব্যবস্থা, ভূ-রাজনীতি", "cardIds": ["intl-history-worldwars-01", "intl-history-colonial-01", "intl-geopolitics-europe-01", "intl-geopolitics-asia-01", "intl-geopolitics-mideast-01"]},
-    {"id": "intl-src-02", "subjectId": "international", "text": "আন্তর্জাতিক নিরাপত্তা ও আন্তঃরাষ্ট্রীয় ক্ষমতা সম্পর্ক", "cardIds": ["intl-security-terror-01", "intl-security-nuclear-01", "intl-security-alliance-01", "intl-security-peace-01"]},
-    {"id": "intl-src-03", "subjectId": "international", "text": "বিশ্বের সাম্প্রতিক ও চলমান ঘটনাপ্রবাহ", "cardIds": ["intl-current-conflict-01", "intl-current-election-01", "intl-current-economy-01", "intl-current-climate-01", "intl-current-development-01"]},
-    {"id": "intl-src-04", "subjectId": "international", "text": "আন্তর্জাতিক পরিবেশগত ইস্যু ও কূটনীতি", "cardIds": ["intl-environment-climate-01", "intl-environment-biodiversity-01", "intl-environment-diplomacy-01"]},
-    {"id": "intl-src-05", "subjectId": "international", "text": "আন্তর্জাতিক সংগঠনসমূহ এবং বৈশ্বিক অর্থনৈতিক প্রতিষ্ঠানাদি", "cardIds": ["intl-organizations-un-01", "intl-organizations-finance-01", "intl-organizations-regional-01", "intl-organizations-brics-01", "intl-organizations-treaty-01"]},
+    {
+  "id": "intl-src-01",
+  "subjectId": "international",
+  "text": "বৈশ্বিক ইতিহাস, আঞ্চলিক ও আন্তর্জাতিক ব্যবস্থা, ভূ-রাজনীতি",
+  "cardIds": [
+    "intl-history-worldwars-01",
+    "intl-history-colonial-01",
+    "intl-geopolitics-europe-01",
+    "intl-geopolitics-asia-01",
+    "intl-geopolitics-mideast-01"
+  ]
+},
+    {
+  "id": "intl-src-02",
+  "subjectId": "international",
+  "text": "আন্তর্জাতিক নিরাপত্তা ও আন্তঃরাষ্ট্রীয় ক্ষমতা সম্পর্ক",
+  "cardIds": [
+    "intl-security-terror-01",
+    "intl-security-nuclear-01",
+    "intl-security-alliance-01",
+    "intl-security-peace-01"
+  ]
+},
+    {
+  "id": "intl-src-03",
+  "subjectId": "international",
+  "text": "বিশ্বের সাম্প্রতিক ও চলমান ঘটনাপ্রবাহ",
+  "cardIds": [
+    "intl-current-conflict-01",
+    "intl-current-election-01",
+    "intl-current-economy-01",
+    "intl-current-climate-01",
+    "intl-current-development-01"
+  ]
+},
+    {
+  "id": "intl-src-04",
+  "subjectId": "international",
+  "text": "আন্তর্জাতিক পরিবেশগত ইস্যু ও কূটনীতি",
+  "cardIds": [
+    "intl-environment-climate-01",
+    "intl-environment-biodiversity-01",
+    "intl-environment-diplomacy-01"
+  ]
+},
+    {
+  "id": "intl-src-05",
+  "subjectId": "international",
+  "text": "আন্তর্জাতিক সংগঠনসমূহ এবং বৈশ্বিক অর্থনৈতিক প্রতিষ্ঠানাদি",
+  "cardIds": [
+    "intl-organizations-un-01",
+    "intl-organizations-finance-01",
+    "intl-organizations-regional-01",
+    "intl-organizations-brics-01",
+    "intl-organizations-treaty-01"
+  ]
+},
   );
 })(typeof window !== 'undefined' ? window : globalThis);
