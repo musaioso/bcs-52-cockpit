@@ -1,0 +1,43 @@
+name: Auto-integrate and deploy
+
+on:
+  push:
+    branches: ["build/bcs-52-cockpit"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-integrate
+  cancel-in-progress: false
+
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out build branch
+        uses: actions/checkout@v4
+        with:
+          ref: build/bcs-52-cockpit
+          fetch-depth: 0
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Run tests
+        run: npm test
+
+      - name: Validate content
+        run: npm run validate
+
+      - name: Fast-forward main and trigger Pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git checkout -B main origin/main
+          git merge --ff-only origin/build/bcs-52-cockpit
+          git push origin main
