@@ -333,7 +333,32 @@
                 "english-grammar"
               ],
               "patternId": "en-pat-2",
-              "ready": false
+              "ready": true,
+              "why": "Agreement errors are a core correction type; finding the real subject and checking determiners and numbers fixes many sentences at once.",
+              "learn": [
+                "Find the real subject and ignore phrases between subject and verb: The box of pens is…; One of the boys is….",
+                "Each/every/either/neither + singular verb; both/few/many + plural verb; one of + plural noun + singular verb; a number of + plural noun + plural verb; the number of + plural noun + singular verb.",
+                "With either…or and neither…nor, the verb agrees with the nearer subject: Neither the teacher nor the students were present.",
+                "Quantifiers: much/little + uncountable; many/few + countable; less + uncountable; fewer + countable; every + singular; all + plural or uncountable.",
+                "Collective nouns take a singular verb when acting as one unit and a plural verb when members act individually; pronouns must match their antecedent in number and gender."
+              ],
+              "example": {
+                "q": "Choose the correct sentence.",
+                "options": [
+                  "One of my friends are a doctor.",
+                  "One of my friends is a doctor.",
+                  "One of my friend is a doctor.",
+                  "One of my friends were a doctor."
+                ],
+                "answer": 1,
+                "explanation": "The pattern is one of + plural noun + singular verb: One of my friends is a doctor. Options A and D use a wrong verb, while C uses singular friend after one of.",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "Correct these: The number of students are rising. / Neither the manager nor the clerks was present.",
+                "answer": "The number of students is rising. / Neither the manager nor the clerks were present (the nearer subject clerks is plural)."
+              }
             },
             {
               "id": "en-grammar-xform-01",

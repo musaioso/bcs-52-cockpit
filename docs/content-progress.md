@@ -2,26 +2,26 @@
 
 Syllabus basis: 50th BCS Preliminary Syllabus (BPSC, 9 December 2025), saved at `docs/sources/50th-bcs-prelim-syllabus.pdf`.
 Content current through: 2026-12-19.
-Delivery stage: `first-handoff` (inventory complete; first 21 re-entry cards and 12 patterns ready; remaining cards in writing).
+Delivery stage: `first-handoff` (inventory complete; 42 cards and 22 patterns ready; remaining cards in writing).
 
 ## Current readiness
 
 | Subject | Planned | Ready | In writing |
 |---|---:|---:|---:|
-| Bangla Language and Literature | 38 | 2 | 36 |
-| English Language and Literature | 34 | 5 | 29 |
-| Bangladesh Affairs | 32 | 3 | 29 |
-| International Affairs | 22 | 2 | 20 |
-| Geography, Environment and Disaster Management | 15 | 0 | 15 |
-| General Science | 27 | 0 | 27 |
-| Computer and Information Technology | 20 | 0 | 20 |
-| Mathematical Reasoning | 24 | 5 | 19 |
+| Bangla Language and Literature | 38 | 7 | 31 |
+| English Language and Literature | 34 | 6 | 28 |
+| Bangladesh Affairs | 32 | 5 | 27 |
+| International Affairs | 22 | 3 | 19 |
+| Geography, Environment and Disaster Management | 15 | 2 | 13 |
+| General Science | 27 | 3 | 24 |
+| Computer and Information Technology | 20 | 4 | 16 |
+| Mathematical Reasoning | 24 | 6 | 18 |
 | Mental Ability | 13 | 4 | 9 |
-| Ethics, Values and Good Governance | 12 | 0 | 12 |
-| **Total** | **237** | **21** | **216** |
+| Ethics, Values and Good Governance | 12 | 2 | 10 |
+| **Total** | **237** | **42** | **195** |
 
 - Bands (planned): P0 35 · P1 101 · P2 80 · P3 21 (P0 + P1 = 136).
-- Patterns: 36 planned, 12 ready, 24 in writing.
+- Patterns: 36 planned, 22 ready, 14 in writing.
 - Coverage lines: 103 official lines/phrases mapped; every planned card is referenced by at least one line; every subject has at least one line.
 
 ## Inventory audit (Task 4)
@@ -110,6 +110,16 @@ The first-handoff reviewer found three blocking issues and three important issue
 
 Minor reviewer notes were deferred to the ledger rather than bundled into this fix pass.
 
+## Batch 2 — Task 11a (2026-12-19)
+
+- Ready cards added (21, in priority order): `en-grammar-corr-02`, `bd-constitution-preamble-01`, `bd-constitution-rights-01`, `intl-organizations-un-01`, `geo-climate-change-01`, `geo-disaster-types-01`, `sci-physical-atom-01`, `sci-biology-nutrition-01`, `sci-biology-disease-01`, `ict-comp-architecture-01`, `ict-comp-number-01`, `ict-comp-virus-01`, `ict-it-internet-01`, `math-probability-01`, `ethics-values-01`, `ethics-governance-01`, `bn-bakaran-prayog-01`, `bn-bakaran-bakya-shuddhi-01`, `bn-bakaran-shabda-01`, `bn-bakaran-dhwani-01`, `bn-bakaran-shabda-02`.
+- Selection: 16 P0 cards + 5 P1 Bangla cards, exactly the deterministic `next-batch.js --count 21` order after the first handoff.
+- Ready patterns added (10, now 22/36): `bd-pat-3`, `intl-pat-4`, `geo-pat-2`, `geo-pat-3`, `sci-pat-1`, `sci-pat-2`, `ict-pat-1`, `ict-pat-2`, `math-pat-5`, `ethics-pat-1`.
+- QA: all 21 answer keys independently re-solved from the stems and options; stored indices match. All examples are `bcs-style` with explanations and recall answers; no frequency statistics or past-paper claims were added. Every card is 15 minutes with five learn bullets, 82–140 words of teaching text, and a four-option example.
+- QA corrections: `ict-comp-architecture-01` now states the speed order with explicit `দ্রুততম → ধীরতম` arrows; `bn-bakaran-dhwani-01` corrects the consonant classification to first/third অল্পপ্রাণ, second/fourth মহাপ্রাণ, first/second অঘোষ, third/fourth ঘোষ, fifth অনুনাসিক; `bn-bakaran-bakya-shuddhi-01` clarifies that `চেয়ে/অপেক্ষা` follows the comparison object; `geo-disaster-types-01` adds preparedness/shelter to reach the 80-word teaching target.
+- Refresh flag: `intl-organizations-un-01` carries the 2026-12-19 verification date for UN membership (193; latest South Sudan, 2011) and should be rechecked before the exam. No other batch 2 card makes a volatile current-affairs claim.
+- Cumulative after batch 2: 237 planned cards, 42 ready, 195 in writing; 22/36 patterns ready; 103 coverage lines; 16 ready strength-tag cards and 26 ready non-strength P0/P1 cards at the default profile.
+
 ## Next batches
 
-Run `node scripts/next-batch.js --count 21` and author the next 21 cards in priority order (to be implemented in Task 10). Target full-corpus completion: 2027-01-31.
+Run `node scripts/next-batch.js --count 21` and author the next 21 cards in priority order. After Batch 2, the next batch starts with `bn-bakaran-pad-01`. Target full-corpus completion: 2027-01-31.

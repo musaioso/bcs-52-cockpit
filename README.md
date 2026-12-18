@@ -21,7 +21,7 @@ Progress is saved in this browser under `localStorage` key `bcs52-cockpit-v1`. U
 
 ## The rules that make it feel small
 
-- Every new card is 15 or 20 minutes (currently the first batch is 15 minutes each).
+- Every new card is 15 or 20 minutes (all ready cards so far are 15 minutes).
 - **Normal capacity** (default 3) is the daily ceiling for Today, counting due reviews, rapid reviews and a mixed drill as one item each.
 - Re-entry lasts the first **seven active days**: at capacity 3, Today starts with two strength-tag cards and one non-strength P0/P1 card; then normal priority order takes over.
 - Priority bands: **P0** secure first, **P1** core, **P2** coverage, **P3** spare-time. The Plan trims from P3 upward only when needed; P0 is never dropped while a lower band remains.
@@ -32,8 +32,8 @@ Progress is saved in this browser under `localStorage` key `bcs52-cockpit-v1`. U
 
 - Delivery stage: **first-handoff** (start-now batch delivery).
 - Full official matrix: **10 subjects, 237 planned cards, 103 official lines mapped**.
-- Ready now: **21 cards** (14 strength, 7 non-strength) and **12 of 36 patterns**.
-- Still in writing: **216 cards**; the Full Map and Coverage show them clearly.
+- Ready now: **42 cards** (16 strength, 26 non-strength) and **22 of 36 patterns**.
+- Still in writing: **195 cards**; the Full Map and Coverage show them clearly.
 - Skeleton: placing a planned card at `ready:false` keeps it visible and unschedulable until its lesson, example, recall and pattern are written.
 
 Syllabus source: **50th BCS Preliminary Syllabus (BPSC, 9 December 2025)**, saved at `docs/sources/50th-bcs-prelim-syllabus.pdf`. The 52nd general circular was not yet published as of 2026-12-19; check it when it appears. The 51st BCS is a doctors-only special exam and is excluded.
@@ -48,7 +48,7 @@ Next batch to author:
 node scripts/next-batch.js --count 21
 ```
 
-It prints `cardId | band | minutes | subject | title | patternId` for the next unready cards in band/rank order. Batch 1 (the first handoff) is complete; the next batch starts with `en-grammar-corr-02`.
+It prints `cardId | band | minutes | subject | title | patternId` for the next unready cards in band/rank order. Batches 1 and 2 are complete; the next batch starts with `bn-bakaran-pad-01`.
 
 Conventions for later batches:
 
@@ -78,5 +78,5 @@ Requires Node 24 (no npm dependencies). Tests cover date/review arithmetic, prio
 - No full-length timed mock-test engine and no large scored question bank; Pattern Lab and mixed drills use the worked examples attached to cards.
 - Current affairs are bounded by the stated content-through/cutoff date. Refresh them before the exam.
 - The 52nd circular may change dates, marks or syllabus details; update the source and content map when it is published.
-- The first handoff has 21 ready cards; other map entries show **In writing** until their batches arrive.
+- The two completed batches have 42 ready cards; other map entries show **In writing** until their batches arrive.
 - The cockpit is not an official BPSC publication. It is a personal study tool built from the public syllabus.
