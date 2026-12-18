@@ -2,7 +2,7 @@
 
 Syllabus basis: 50th BCS Preliminary Syllabus (BPSC, 9 December 2025), saved at `docs/sources/50th-bcs-prelim-syllabus.pdf`.
 Content current through: 2026-12-19.
-Delivery stage: `first-handoff` (inventory complete; 105 cards and 28 patterns ready; remaining cards in writing).
+Delivery stage: `first-handoff` (inventory complete; 126 cards and 30 patterns ready; remaining cards in writing).
 
 ## Current readiness
 
@@ -13,15 +13,15 @@ Delivery stage: `first-handoff` (inventory complete; 105 cards and 28 patterns r
 | Bangladesh Affairs | 32 | 19 | 13 |
 | International Affairs | 22 | 13 | 9 |
 | Geography, Environment and Disaster Management | 15 | 8 | 7 |
-| General Science | 27 | 10 | 17 |
-| Computer and Information Technology | 20 | 4 | 16 |
-| Mathematical Reasoning | 24 | 6 | 18 |
+| General Science | 27 | 14 | 13 |
+| Computer and Information Technology | 20 | 10 | 10 |
+| Mathematical Reasoning | 24 | 17 | 7 |
 | Mental Ability | 13 | 4 | 9 |
 | Ethics, Values and Good Governance | 12 | 2 | 10 |
-| **Total** | **237** | **105** | **132** |
+| **Total** | **237** | **126** | **111** |
 
 - Bands (planned): P0 35 · P1 101 · P2 80 · P3 21 (P0 + P1 = 136).
-- Patterns: 36 planned, 28 ready, 8 in writing.
+- Patterns: 36 planned, 30 ready, 6 in writing.
 - Coverage lines: 103 official lines/phrases mapped; every planned card is referenced by at least one line; every subject has at least one line.
 
 ## Inventory audit (Task 4)
@@ -154,6 +154,15 @@ Minor reviewer notes were deferred to the ledger rather than bundled into this f
 - QA: all 21 answer keys independently re-solved from the stems and options after the final option ordering; stored indices match. Option order was varied across the batch (answer index distribution A/B/C/D = 4/6/6/5) and each explanation still matches the correct option and names the trap. All examples are `bcs-style` with explanations and recall answers; no frequency statistics or past-paper claims. Every card is 15 minutes with five learn bullets, 99–137 words of teaching text, and a four-option example. Cross-checked core facts: AUKUS members, UNSCR 1373/1267, R2P 2005, COP21 Paris, Rio Principle 7 CBDR, IMF/World Bank/WTO roles, regional-bloc headquarters, Bangladesh area/borders/divisions and maritime rulings, physiographic units, disaster-cycle stages, states of matter/sublimation, acid-base pH and rust, energy/nuclear distinctions, wave types and lens corrections, Ohm's law calculation, cell organelles and DNA base pairing.
 - Refresh flags (pre-exam check, current through 2026-12-19): all 21 cards carry an explicit 2026-12-19 verification note and are flagged for pre-exam refresh, especially `intl-geopolitics-asia-01` (alliance alignments), `intl-security-terror-01` (active groups/sanctions lists), `intl-current-economy-01` (inflation, rates, tariffs, supply chains), `intl-current-climate-01` (COP30 and later decisions), `intl-environment-diplomacy-01` (climate finance pledges), `intl-organizations-finance-01` and `intl-organizations-regional-01` (membership/reform), `geo-location-bd-01` (administrative units), `geo-climate-adaptation-01` (NDC/NAP status), `geo-environment-river-01` (pollution data), `geo-disaster-cycle-01` (recent disasters/policy) and `sci-physical-energy-01` (Rooppur commissioning status).
 - Cumulative after batch 5: 237 planned cards, 105 ready, 132 in writing; 28/36 patterns ready; 103 coverage lines; 26 ready strength-tag cards and 79 ready non-strength P0/P1 cards at the default profile.
+
+## Batch 6 — Task 11e (2026-12-19)
+
+- Ready cards added (21, in priority order): `sci-biology-photosynthesis-01`, `sci-biology-microbiology-01`, `sci-biology-human-01`, `sci-modern-universe-01`, `ict-comp-peripheral-01`, `ict-comp-os-01`, `ict-comp-database-01`, `ict-it-network-01`, `ict-it-cloud-01`, `ict-it-robotics-01`, `math-arith-real-01`, `math-arith-lcm-gcd-01`, `math-arith-interest-01`, `math-algebra-factor-01`, `math-algebra-simultaneous-01`, `math-exponent-01`, `math-sequence-apgp-01`, `math-geometry-line-angle-01`, `math-geometry-tri-quad-01`, `math-mensuration-solid-01`, `math-set-01`.
+- Selection: 4 General Science + 6 ICT + 11 Mathematical Reasoning P1 cards, exactly the deterministic `next-batch.js --count 21` order after Batch 5.
+- Ready patterns added (2, now 30/36): `sci-pat-3` and `ict-pat-3` (auto-enabled from `.superpowers/remaining_patterns.json` when their first cards were applied); all math patterns (1–5) and the other science/ICT patterns used were already ready.
+- QA: all 21 answer keys independently re-solved from stems and options; stored indices match. Option order varied (answer index distribution A/B/C/D = 6/5/5/5); each explanation matches the correct option and names the trap. All examples are `bcs-style`; no frequency statistics or past-paper claims. Every card is 15 minutes with five learn bullets, 82–149 words of teaching text, and a four-option example. Math formulas and numeric examples were recomputed; `math-arith-interest-01`'s explanation was corrected during QA (compound interest at 8% for 3 years is about 1,298.56, not 1,259.71), and `math-arith-lcm-gcd-01`'s `why` was reworded to remove certainty wording so the banned-claim test stays green.
+- Refresh flags (pre-exam check, current through 2026-12-19): all 21 cards carry an explicit 2026-12-19 verification or QA note and are flagged for pre-exam refresh; pay particular attention to `ict-it-cloud-01`, `ict-it-robotics-01`, `ict-comp-os-01`, `ict-it-network-01` and `ict-comp-database-01` (product names, versions, AI tools and cyber-crime methods change), and to `sci-biology-human-01`/`sci-modern-universe-01` where numeric/health values should be rechecked.
+- Cumulative after batch 6: 237 planned cards, 126 ready, 111 in writing; 30/36 patterns ready; 103 coverage lines; 37 ready strength-tag cards and 89 ready non-strength P0/P1 cards at the default profile.
 
 ## Next batches
 
