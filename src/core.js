@@ -438,7 +438,6 @@
   }
 
   const COUNTED_KINDS = new Set(['card', 'review', 'rapid-review', 'drill']);
-  const SOURCE_TYPES = new Set(['actual-bcs', 'recalled-bcs', 'bcs-style']);
   const DAY_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
   function clone(value) {
@@ -850,6 +849,361 @@
     return { ok: true, state: sanitizeState(meta, parsed) };
   }
 
+  function bandIndex(band) {
+    const index = BAND_ORDER.indexOf(band);
+    return index === -1 ? BAND_ORDER.length : index;
+  }
+
+  function compareBandRank(a, b) {
+    return (
+      bandIndex(a.band) - bandIndex(b.band) ||
+      (Number.isInteger(a.priorityRank) ? a.priorityRank : Number.MAX_SAFE_INTEGER) -
+        (Number.isInteger(b.priorityRank) ? b.priorityRank : Number.MAX_SAFE_INTEGER) ||
+      String(a.id).localeCompare(String(b.id))
+    );
+  }
+
+  function unstartedReadyCards(content, state) {
+    const progress = state && isObj(state.progress) ? state.progress : {};
+    const cards = content && Array.isArray(content.cards) ? content.cards : [];
+    return cards
+      .filter((card) => card.ready === true && !Object.prototype.hasOwnProperty.call(progress, card.id))
+      .sort(compareBandRank);
+  }
+
+  function getPlanSummary(content, state, todayKey) {
+    const meta = isObj(content.meta) ? content.meta : {};
+    const cards = Array.isArray(content.cards) ? content.cards : [];
+    const progress = state && isObj(state.progress) ? state.progress : {};
+    const readyCards = cards.filter((card) => card.ready === true);
+    const unstarted = readyCards
+      .filter((card) => !Object.prototype.hasOwnProperty.call(progress, card.id))
+      .sort(compareBandRank);
+    const activeDays = getActiveStudyDayCount(state);
+    const reentryDays = Number.isInteger(meta.reentryActiveDays) && meta.reentryActiveDays > 0
+      ? meta.reentryActiveDays
+      : 7;
+    const examDate = state.settings.examDate;
+    const capacity = state.settings.normalCapacity;
+    const bufferDays = state.settings.bufferDays;
+    const daysToExam = diffDays(todayKey, examDate);
+    const bufferStart = addDays(examDate, -bufferDays);
+    const studyDaysLeft = Math.max(0, diffDays(todayKey, bufferStart));
+    const phase = daysToExam <= bufferDays ? 'final-sprint' : (activeDays < reentryDays ? 'reentry' : 'normal');
+
+    const cardsDone = readyCards.filter((card) => Object.prototype.hasOwnProperty.call(progress, card.id)).length;
+    const deferredByBand = { P0: 0, P1: 0, P2: 0, P3: 0 };
+    let activeCardIds = [];
+    let requiredPerDay = 0;
+    let fits = true;
+
+    if (phase === 'final-sprint') {
+      for (const card of unstarted) {
+        if (Object.prototype.hasOwnProperty.call(deferredByBand, card.band)) {
+          deferredByBand[card.band]++;
+        }
+      }
+    } else {
+      const buckets = { P0: [], P1: [], P2: [], P3: [] };
+      for (const card of unstarted) {
+        if (buckets[card.band]) buckets[card.band].push(card);
+      }
+      const activeCount = () => BAND_ORDER.reduce((sum, band) => sum + buckets[band].length, 0);
+      const required = () => {
+        const count = activeCount();
+        return count === 0 ? 0 : Math.ceil(count / Math.max(1, studyDaysLeft));
+      };
+
+      for (const band of ['P3', 'P2', 'P1']) {
+        if (required() <= capacity) break;
+        if (buckets[band].length === 0) continue;
+        deferredByBand[band] += buckets[band].length;
+        buckets[band] = [];
+      }
+
+      for (const band of BAND_ORDER) {
+        buckets[band].sort(compareBandRank);
+        for (const card of buckets[band]) activeCardIds.push(card.id);
+      }
+      requiredPerDay = required();
+      fits = requiredPerDay <= capacity;
+    }
+
+    const deferredTotal = BAND_ORDER.reduce((sum, band) => sum + deferredByBand[band], 0);
+    return {
+      phase,
+      examDate,
+      today: todayKey,
+      daysToExam,
+      bufferDays,
+      bufferStart,
+      studyDaysLeft,
+      capacity,
+      activeDays,
+      reentryActiveDaysLeft: Math.max(0, reentryDays - activeDays),
+      cardsReadyTotal: readyCards.length,
+      cardsDone,
+      cardsRemaining: readyCards.length - cardsDone,
+      cardsInWriting: cards.filter((card) => card.ready !== true).length,
+      activeRemaining: activeCardIds.length,
+      activeCardIds,
+      deferredByBand,
+      deferredTotal,
+      requiredPerDay,
+      fits
+    };
+  }
+
+  function getTouchedCardIds(state, todayKey) {
+    const touched = new Set();
+    const history = state && Array.isArray(state.history) ? state.history : [];
+    for (const event of history) {
+      if (!isObj(event) || event.day !== todayKey) continue;
+      if ((event.kind === 'card' || event.kind === 'review' || event.kind === 'rapid-review') && isText(event.cardId)) {
+        touched.add(event.cardId);
+      } else if (event.kind === 'drill' && Array.isArray(event.cardIds)) {
+        for (const cardId of event.cardIds) {
+          if (isText(cardId)) touched.add(cardId);
+        }
+      }
+    }
+    return touched;
+  }
+
+  function hasNonStrengthTouchedToday(content, state, todayKey, profileTags) {
+    const touched = getTouchedCardIds(state, todayKey);
+    const cardsById = content && content.cardsById ? content.cardsById : {};
+    for (const cardId of touched) {
+      const card = cardsById[cardId];
+      if (!card || card.ready !== true) continue;
+      const tags = Array.isArray(card.strengthTags) ? card.strengthTags : [];
+      if (!tags.some((tag) => profileTags.includes(tag))) return true;
+    }
+    return false;
+  }
+
+  function pickNonStrengthCard(content, state, profileTags, activeCardIds, selectedIds) {
+    const selected = new Set(selectedIds);
+    const active = new Set(activeCardIds);
+    for (const card of unstartedReadyCards(content, state)) {
+      if (!active.has(card.id) || selected.has(card.id)) continue;
+      if (card.band !== 'P0' && card.band !== 'P1') continue;
+      const tags = Array.isArray(card.strengthTags) ? card.strengthTags : [];
+      if (!tags.some((tag) => profileTags.includes(tag))) return card;
+    }
+    return null;
+  }
+
+  function normalFill(content, activeCardIds, count, alreadySelected) {
+    const cardsById = content && content.cardsById ? content.cardsById : {};
+    const selected = [...alreadySelected];
+    const available = activeCardIds.filter((id) => !selected.includes(id));
+    const result = [];
+    while (result.length < count && available.length > 0) {
+      const recent = [...selected, ...result].slice(-2);
+      const recentCards = recent.map((id) => cardsById[id]).filter(Boolean);
+      let pickIndex = 0;
+      if (
+        recentCards.length === 2 &&
+        recentCards[0].subjectId === recentCards[1].subjectId
+      ) {
+        const blockedSubject = recentCards[0].subjectId;
+        const alternative = available.findIndex((id) => cardsById[id] && cardsById[id].subjectId !== blockedSubject);
+        if (alternative !== -1) pickIndex = alternative;
+      }
+      const chosen = available.splice(pickIndex, 1)[0];
+      result.push(chosen);
+    }
+    return result;
+  }
+
+  function selectDrillCardIds(content, state, todayKey, limit = 8) {
+    const touched = getTouchedCardIds(state, todayKey);
+    const progress = state && isObj(state.progress) ? state.progress : {};
+    const cap = Number.isInteger(limit) && limit > 0 ? limit : 8;
+    const cards = content && Array.isArray(content.cards) ? content.cards : [];
+    const candidates = cards
+      .filter((card) => (
+        card.ready === true &&
+        Object.prototype.hasOwnProperty.call(progress, card.id) &&
+        !touched.has(card.id)
+      ))
+      .sort((a, b) => {
+        const aEntry = progress[a.id];
+        const bEntry = progress[b.id];
+        const aNeedsPass = aEntry && aEntry.status === 'done-needs-pass' ? 0 : 1;
+        const bNeedsPass = bEntry && bEntry.status === 'done-needs-pass' ? 0 : 1;
+        if (aNeedsPass !== bNeedsPass) return aNeedsPass - bNeedsPass;
+        if (aNeedsPass === 0) {
+          const aNext = isValidDayKey(aEntry.nextReviewAt) ? aEntry.nextReviewAt : '9999-99-99';
+          const bNext = isValidDayKey(bEntry.nextReviewAt) ? bEntry.nextReviewAt : '9999-99-99';
+          if (aNext !== bNext) return aNext.localeCompare(bNext);
+        }
+        return compareBandRank(a, b);
+      });
+    return candidates.slice(0, cap).map((card) => card.id);
+  }
+
+  function buildTodayQueue(content, state, todayKey) {
+    const summary = getPlanSummary(content, state, todayKey);
+    const phase = summary.phase;
+    const capacity = state.settings.normalCapacity;
+    const items = [];
+    const remainingSlots = Math.max(0, capacity - getCompletionCounts(state, todayKey).doneToday);
+    if (remainingSlots === 0) return { phase, items };
+
+    const meta = isObj(content.meta) ? content.meta : {};
+    const dueCap = Number.isInteger(meta.dueReviewCap) && meta.dueReviewCap >= 0 ? meta.dueReviewCap : 2;
+    const dueCards = getDueReviewCardIds(content, state, todayKey)
+      .slice(0, Math.max(0, Math.min(dueCap, remainingSlots)));
+    for (const cardId of dueCards) items.push({ kind: 'review', cardId });
+
+    let slotsLeft = remainingSlots - items.length;
+    if (slotsLeft <= 0) return { phase, items };
+
+    if (phase === 'final-sprint') {
+      const touched = getTouchedCardIds(state, todayKey);
+      const progress = state.progress || {};
+      const candidates = (content.cards || [])
+        .filter((card) => (
+          card.ready === true &&
+          Object.prototype.hasOwnProperty.call(progress, card.id) &&
+          !touched.has(card.id)
+        ))
+        .sort(compareBandRank);
+      if (candidates.length === 0) return { phase, items };
+
+      const usedReviewIds = new Set();
+      const first = candidates[0];
+      items.push({ kind: 'review', cardId: first.id });
+      usedReviewIds.add(first.id);
+      slotsLeft--;
+
+      if (slotsLeft > 0 && candidates.length >= 2) {
+        items.push({ kind: 'drill', cardIds: selectDrillCardIds(content, state, todayKey, 8) });
+        slotsLeft--;
+      }
+      while (slotsLeft > 0) {
+        const next = candidates.find((card) => !usedReviewIds.has(card.id));
+        if (!next) break;
+        usedReviewIds.add(next.id);
+        items.push({ kind: 'review', cardId: next.id });
+        slotsLeft--;
+      }
+      return { phase, items };
+    }
+
+    const profileTags = Array.isArray(state.settings.profileTags) ? state.settings.profileTags : [];
+    const selectedNew = [];
+    const addSelected = (cardId) => {
+      if (!selectedNew.includes(cardId)) selectedNew.push(cardId);
+    };
+
+    if (isReentryActive(content.meta, state) && slotsLeft > 0) {
+      const strengthCards = unstartedReadyCards(content, state).filter((card) => {
+        const tags = Array.isArray(card.strengthTags) ? card.strengthTags : [];
+        return tags.some((tag) => profileTags.includes(tag));
+      });
+      const nonStrengthTouched = hasNonStrengthTouchedToday(content, state, todayKey, profileTags);
+
+      if (capacity >= 2 && !nonStrengthTouched && slotsLeft === 1) {
+        const nonStrength = pickNonStrengthCard(content, state, profileTags, summary.activeCardIds, selectedNew);
+        if (nonStrength) addSelected(nonStrength.id);
+      } else if (capacity >= 2 && !nonStrengthTouched && slotsLeft >= 2) {
+        const strengthCount = Math.min(slotsLeft >= 3 ? 2 : 1, strengthCards.length);
+        for (let i = 0; i < strengthCount; i++) addSelected(strengthCards[i].id);
+        const nonStrength = pickNonStrengthCard(content, state, profileTags, summary.activeCardIds, selectedNew);
+        if (nonStrength) addSelected(nonStrength.id);
+      } else {
+        const strengthCount = Math.min(slotsLeft, strengthCards.length);
+        for (let i = 0; i < strengthCount; i++) addSelected(strengthCards[i].id);
+      }
+    }
+
+    const leftover = slotsLeft - selectedNew.length;
+    if (leftover > 0) {
+      selectedNew.push(...normalFill(content, summary.activeCardIds, leftover, selectedNew));
+    }
+    for (const cardId of selectedNew.slice(0, slotsLeft)) {
+      items.push({ kind: 'new', cardId });
+    }
+    return { phase, items };
+  }
+
+  function getSubjectRows(content, state) {
+    const progress = state && isObj(state.progress) ? state.progress : {};
+    const cards = Array.isArray(content.cards) ? content.cards : [];
+    const rows = (content.subjects || []).map((subject, index) => {
+      const subjectCards = cards.filter((card) => card.subjectId === subject.id);
+      const readyCards = subjectCards.filter((card) => card.ready === true);
+      const ranks = subjectCards
+        .map((card) => card.priorityRank)
+        .filter((rank) => Number.isInteger(rank));
+      return {
+        subjectId: subject.id,
+        title: subject.title,
+        titleBn: subject.titleBn,
+        marks: subject.marks,
+        readyTotal: readyCards.length,
+        done: readyCards.filter((card) => Object.prototype.hasOwnProperty.call(progress, card.id)).length,
+        inWriting: subjectCards.filter((card) => card.ready !== true).length,
+        firstRank: ranks.length > 0 ? Math.min(...ranks) : Number.MAX_SAFE_INTEGER,
+        _index: index
+      };
+    });
+    rows.sort((a, b) => a.firstRank - b.firstRank || a._index - b._index);
+    return rows.map(({ _index, ...row }) => row);
+  }
+
+  function listNextUnready(content, limit = 21) {
+    const cap = Number.isInteger(limit) && limit > 0 ? limit : 0;
+    if (cap === 0) return [];
+    return (content && Array.isArray(content.cards) ? content.cards : [])
+      .filter((card) => card.ready !== true)
+      .sort(compareBandRank)
+      .slice(0, cap);
+  }
+
+  function safeLower(value) {
+    if (value === null || value === undefined) return '';
+    const text = String(value);
+    try {
+      return text.normalize('NFC').toLowerCase();
+    } catch (_error) {
+      return text.toLowerCase();
+    }
+  }
+
+  function searchCards(content, query) {
+    if (typeof query !== 'string') return [];
+    const needle = safeLower(query).trim();
+    if (!needle) return [];
+    const subjectsById = content && content.subjectsById ? content.subjectsById : {};
+    const topics = content && Array.isArray(content.topics) ? content.topics : [];
+    const topicById = new Map(topics.map((topic) => [topic.id, topic]));
+    return (content && Array.isArray(content.cards) ? content.cards : [])
+      .slice()
+      .sort(compareBandRank)
+      .filter((card) => {
+        const subject = subjectsById[card.subjectId] || {};
+        const topic = topicById.get(card.topicId) || {};
+        const haystacks = [card.title, subject.title, subject.titleBn, topic.title, topic.titleBn];
+        return haystacks.some((text) => safeLower(text).includes(needle));
+      });
+  }
+
+  function escapeHtml(value) {
+    if (value === null || value === undefined) return '';
+    const map = {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    };
+    return String(value).replace(/[&<>"']/g, (char) => map[char]);
+  }
+
   return {
     BAND_ORDER,
     FIRST_HANDOFF_MIN,
@@ -869,6 +1223,13 @@
     isReentryActive,
     isFinalSprint,
     getDueReviewCardIds,
-    getCompletionCounts
+    getCompletionCounts,
+    getPlanSummary,
+    buildTodayQueue,
+    selectDrillCardIds,
+    getSubjectRows,
+    listNextUnready,
+    searchCards,
+    escapeHtml
   };
 });
