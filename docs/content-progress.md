@@ -2,15 +2,15 @@
 
 Syllabus basis: 50th BCS Preliminary Syllabus (BPSC, 9 December 2025), saved at `docs/sources/50th-bcs-prelim-syllabus.pdf`.
 Content current through: 2026-12-19.
-Delivery stage: `first-handoff` (inventory complete; 147 cards and 33 patterns ready; remaining cards in writing).
+Delivery stage: `first-handoff` (inventory complete; 168 cards and 33 patterns ready; remaining cards in writing).
 
 ## Current readiness
 
 | Subject | Planned | Ready | In writing |
 |---|---:|---:|---:|
-| Bangla Language and Literature | 38 | 29 | 9 |
-| English Language and Literature | 34 | 21 | 13 |
-| Bangladesh Affairs | 32 | 19 | 13 |
+| Bangla Language and Literature | 38 | 32 | 6 |
+| English Language and Literature | 34 | 31 | 3 |
+| Bangladesh Affairs | 32 | 27 | 5 |
 | International Affairs | 22 | 13 | 9 |
 | Geography, Environment and Disaster Management | 15 | 8 | 7 |
 | General Science | 27 | 14 | 13 |
@@ -18,7 +18,7 @@ Delivery stage: `first-handoff` (inventory complete; 147 cards and 33 patterns r
 | Mathematical Reasoning | 24 | 19 | 5 |
 | Mental Ability | 13 | 7 | 6 |
 | Ethics, Values and Good Governance | 12 | 7 | 5 |
-| **Total** | **237** | **147** | **90** |
+| **Total** | **237** | **168** | **69** |
 
 - Bands (planned): P0 35 · P1 101 · P2 80 · P3 21 (P0 + P1 = 136).
 - Patterns: 36 planned, 33 ready, 3 in writing.
@@ -173,6 +173,15 @@ Minor reviewer notes were deferred to the ledger rather than bundled into this f
 - Refresh flags (pre-exam check, current through 2026-12-19): no volatile current-affairs claims; `math-permutation-01`, `math-statistics-01`, `bn-bakaran-banan-02`, `bn-med-charyapad-02`, `bn-med-krishnakirtan-01` and `bn-med-muslim-01` carry a 2026-12-19 verification note, and `ethics-development-01` mentions development data/projects that should be rechecked before the exam. Medieval dates retain their stated scholarly differences of opinion.
 - Cumulative after batch 7: 237 planned cards, 147 ready, 90 in writing; 33/36 patterns ready; 103 coverage lines; 42 ready strength-tag cards and 94 ready non-strength P0/P1 cards at the default profile.
 
+## Batch 8 — Task 11h (2026-12-19)
+
+- Ready cards added (21, in priority order): `bn-mod-upanyas-01`, `bn-mod-bdpoetry-01`, `bn-mod-award-01`, `en-grammar-adjadv-01`, `en-grammar-word-01`, `en-lit-jacobean-01`, `en-lit-metaphysical-01`, `en-lit-victorian-01`, `en-lit-modern-poetry-01`, `en-lit-modern-drama-01`, `en-lit-quote-02`, `en-lit-quote-03`, `en-lit-work-02`, `bd-history-medieval-01`, `bd-history-powers-01`, `bd-agri-food-01`, `bd-population-census-01`, `bd-economy-income-01`, `bd-industry-bank-01`, `bd-politics-party-01`, `bd-politics-relation-01`.
+- Selection: 3 Bangla + 10 English (2 grammar, 8 literature) + 8 Bangladesh P2 cards, exactly the deterministic `next-batch.js --count 21` order after Batch 7.
+- Ready patterns added: none (still 33/36); every pattern used was already ready.
+- QA: all 21 answer keys independently re-solved from stems and options after final option ordering; stored indices match. Option order varied (answer index distribution A/B/C/D = 5/5/6/5); each explanation matches the correct option and names the trap. All examples are `bcs-style`; no frequency statistics or past-paper claims. Every card is 15 minutes with five learn bullets, 132–150 words of teaching text, and a four-option example. Literature quotations were checked against the source lines (Wordsworth, Coleridge, Byron, Shelley, Keats, Tennyson, Browning, Arnold, Hopkins, Christina Rossetti, Eliot, Yeats, Auden, Wilde); novel settings, play characters, grammar rules and Bangladesh facts (Hussain Shahi/Ilyas Shahi, 1610 Dhaka capital, 1666 Chittagong, 1971–74 recognition and UN admission, census and national-income formulas, banking/insurance/BOP, party origins and election rules) were cross-checked.
+- Refresh flags (pre-exam check, current through 2026-12-19): `bd-politics-relation-01` (current political events and election schedule), `bd-politics-party-01` (party organisation/registration updates), `bd-economy-income-01` (budget size, deficit and ADP figures), `bd-industry-bank-01` (reserves, exchange rate, bank numbers), `bd-population-census-01` (final 2022 census counts and indicators), `bd-agri-food-01` (food programme details and policy), `bd-history-powers-01` (diplomatic recognition/current relations), and the Bangla literature/award cards (`bn-mod-*`) and `bn-med-*`-style dates where publication/award lists can change. All cards with dates/current data carry the 2026-12-19 verification note.
+- Cumulative after batch 8: 237 planned cards, 168 ready, 69 in writing; 33/36 patterns ready; 103 coverage lines; 44 ready strength-tag cards and 94 ready non-strength P0/P1 cards at the default profile.
+
 ## Next batches
 
-Run `node scripts/next-batch.js --count 21` and author the next 21 cards in priority order. After Batch 7, the next batch starts with `bn-mod-upanyas-01`. Target full-corpus completion: 2027-01-31.
+Run `node scripts/next-batch.js --count 21` and author the next 21 cards in priority order. After Batch 8, the next batch starts with `bd-achievements-people-01` (1 Bangladesh + 9 International + 5 Geography + 6 Science P2 cards). Target full-corpus completion: 2027-01-31.
