@@ -2,7 +2,7 @@
 
 Syllabus basis: 50th BCS Preliminary Syllabus (BPSC, 9 December 2025), saved at `docs/sources/50th-bcs-prelim-syllabus.pdf`.
 Content current through: 2026-12-19.
-Delivery stage: `first-handoff` (inventory complete; 84 cards and 27 patterns ready; remaining cards in writing).
+Delivery stage: `first-handoff` (inventory complete; 105 cards and 28 patterns ready; remaining cards in writing).
 
 ## Current readiness
 
@@ -11,17 +11,17 @@ Delivery stage: `first-handoff` (inventory complete; 84 cards and 27 patterns re
 | Bangla Language and Literature | 38 | 18 | 20 |
 | English Language and Literature | 34 | 21 | 13 |
 | Bangladesh Affairs | 32 | 19 | 13 |
-| International Affairs | 22 | 5 | 17 |
-| Geography, Environment and Disaster Management | 15 | 2 | 13 |
-| General Science | 27 | 3 | 24 |
+| International Affairs | 22 | 13 | 9 |
+| Geography, Environment and Disaster Management | 15 | 8 | 7 |
+| General Science | 27 | 10 | 17 |
 | Computer and Information Technology | 20 | 4 | 16 |
 | Mathematical Reasoning | 24 | 6 | 18 |
 | Mental Ability | 13 | 4 | 9 |
 | Ethics, Values and Good Governance | 12 | 2 | 10 |
-| **Total** | **237** | **84** | **153** |
+| **Total** | **237** | **105** | **132** |
 
 - Bands (planned): P0 35 · P1 101 · P2 80 · P3 21 (P0 + P1 = 136).
-- Patterns: 36 planned, 27 ready, 9 in writing.
+- Patterns: 36 planned, 28 ready, 8 in writing.
 - Coverage lines: 103 official lines/phrases mapped; every planned card is referenced by at least one line; every subject has at least one line.
 
 ## Inventory audit (Task 4)
@@ -145,6 +145,15 @@ Minor reviewer notes were deferred to the ledger rather than bundled into this f
 - Fix: card, Pattern Lab and drill worked examples now render each option as a real `<button>` with `aria-pressed`; clicking selects one option per question, shows which letter was picked, and the answer reveal marks the correct option and any wrong pick with explicit text flags. Selection can be changed; answer stays hidden until the existing reveal is opened. No progress schema change; selection is practice interaction only.
 - Regression check `.superpowers/browser_check_options.js` reproduced the failure before the fix (`Card example renders four selectable option buttons` FAIL) and passes after: 28 checks covering card selection/hint/reveal correctness, Pattern Lab, drill options plus existing radios, Recall reveal still working, 390px overflow, no external requests and no uncaught exceptions.
 - `npm test` 55/55 pass; `npm run validate:first` ok; text scan clean.
+
+## Batch 5 — Task 11d (2026-12-19)
+
+- Ready cards added (21, in priority order): `intl-geopolitics-asia-01`, `intl-security-terror-01`, `intl-security-peace-01`, `intl-current-economy-01`, `intl-current-climate-01`, `intl-environment-diplomacy-01`, `intl-organizations-finance-01`, `intl-organizations-regional-01`, `geo-location-bd-01`, `geo-location-importance-01`, `geo-physical-bd-01`, `geo-environment-river-01`, `geo-climate-adaptation-01`, `geo-disaster-cycle-01`, `sci-physical-matter-01`, `sci-physical-acid-01`, `sci-physical-energy-01`, `sci-physical-wave-01`, `sci-physical-electricity-01`, `sci-biology-cell-01`, `sci-biology-genetics-01`.
+- Selection: 8 International + 6 Geography + 7 General Science P1 cards, exactly the deterministic `next-batch.js --count 21` order after Batch 4.
+- Ready patterns added (1, now 28/36): `geo-pat-1` (auto-enabled from `.superpowers/remaining_patterns.json` when its first card was applied); the other eight patterns used by this batch were already ready.
+- QA: all 21 answer keys independently re-solved from the stems and options after the final option ordering; stored indices match. Option order was varied across the batch (answer index distribution A/B/C/D = 4/6/6/5) and each explanation still matches the correct option and names the trap. All examples are `bcs-style` with explanations and recall answers; no frequency statistics or past-paper claims. Every card is 15 minutes with five learn bullets, 99–137 words of teaching text, and a four-option example. Cross-checked core facts: AUKUS members, UNSCR 1373/1267, R2P 2005, COP21 Paris, Rio Principle 7 CBDR, IMF/World Bank/WTO roles, regional-bloc headquarters, Bangladesh area/borders/divisions and maritime rulings, physiographic units, disaster-cycle stages, states of matter/sublimation, acid-base pH and rust, energy/nuclear distinctions, wave types and lens corrections, Ohm's law calculation, cell organelles and DNA base pairing.
+- Refresh flags (pre-exam check, current through 2026-12-19): all 21 cards carry an explicit 2026-12-19 verification note and are flagged for pre-exam refresh, especially `intl-geopolitics-asia-01` (alliance alignments), `intl-security-terror-01` (active groups/sanctions lists), `intl-current-economy-01` (inflation, rates, tariffs, supply chains), `intl-current-climate-01` (COP30 and later decisions), `intl-environment-diplomacy-01` (climate finance pledges), `intl-organizations-finance-01` and `intl-organizations-regional-01` (membership/reform), `geo-location-bd-01` (administrative units), `geo-climate-adaptation-01` (NDC/NAP status), `geo-environment-river-01` (pollution data), `geo-disaster-cycle-01` (recent disasters/policy) and `sci-physical-energy-01` (Rooppur commissioning status).
+- Cumulative after batch 5: 237 planned cards, 105 ready, 132 in writing; 28/36 patterns ready; 103 coverage lines; 26 ready strength-tag cards and 79 ready non-strength P0/P1 cards at the default profile.
 
 ## Next batches
 
