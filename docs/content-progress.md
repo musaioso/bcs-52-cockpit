@@ -2,7 +2,7 @@
 
 Syllabus basis: 50th BCS Preliminary Syllabus (BPSC, 9 December 2025), saved at `docs/sources/50th-bcs-prelim-syllabus.pdf`.
 Content current through: 2026-12-19.
-Delivery stage: `first-handoff` (inventory complete; 231 cards and 36 patterns ready; remaining cards in writing).
+Delivery stage: `first-handoff` (inventory complete; all 237 cards and 36 patterns ready; complete-stage final audit pending).
 
 ## Current readiness
 
@@ -13,12 +13,12 @@ Delivery stage: `first-handoff` (inventory complete; 231 cards and 36 patterns r
 | Bangladesh Affairs | 32 | 32 | 0 |
 | International Affairs | 22 | 22 | 0 |
 | Geography, Environment and Disaster Management | 15 | 15 | 0 |
-| General Science | 27 | 25 | 2 |
-| Computer and Information Technology | 20 | 17 | 3 |
+| General Science | 27 | 27 | 0 |
+| Computer and Information Technology | 20 | 20 | 0 |
 | Mathematical Reasoning | 24 | 24 | 0 |
 | Mental Ability | 13 | 13 | 0 |
-| Ethics, Values and Good Governance | 12 | 11 | 1 |
-| **Total** | **237** | **231** | **6** |
+| Ethics, Values and Good Governance | 12 | 12 | 0 |
+| **Total** | **237** | **237** | **0** |
 
 - Bands (planned): P0 35 · P1 101 · P2 80 · P3 21 (P0 + P1 = 136).
 - Patterns: 36 planned, 36 ready, 0 in writing.
@@ -209,6 +209,15 @@ Minor reviewer notes were deferred to the ledger rather than bundled into this f
 - Refresh flags (pre-exam check, current through 2026-12-19): volatile and social-context cards carry explicit 2026-12-19 verification wording and are flagged for pre-exam refresh—`ethics-civil-01` (organisations and examples), `ethics-education-01` (education policy/programmes), `bd-population-ethnic-01` (census counts and ethnic-group numbers), `bd-economy-poverty-01` (poverty rates, allowance amounts and programme details), `bd-politics-civil-01` (organisation names/roles), `bd-achievements-culture-01` (awards, players and UNESCO/event lists), `geo-environment-biodiversity-01` (forest statistics and protected areas) and `geo-disaster-early-01` (new shelters, warning systems and recent disasters). Literature cards (`bn-med-shakta-01`, `bn-med-translation-01`, `bn-mod-teen-01`, `bn-mod-postwar-01`, `bn-mod-natak-01`, `bn-mod-postlib-01`) also carry verification notes for publication dates/author lists and scholarly differences; Mental and English grammar/literature cards are stable.
 - Cumulative after batch 11: 237 planned cards, 231 ready, 6 in writing; 36/36 patterns ready; 103 coverage lines; 56 ready strength-tag cards and 94 ready non-strength P0/P1 cards at the default profile.
 
-## Next batches
+## Batch 12 — Task 11k (2026-12-19)
 
-The final Batch 12 has 6 cards in priority order: `sci-modern-evolution-01`, `sci-modern-agriculture-01`, `ict-comp-field-01`, `ict-it-mobile-01`, `ict-it-techgiants-01`, `ethics-bangladesh-01` (verify with `node scripts/next-batch.js --count 6`). After Batch 12, Task 12 sets `deliveryStage: 'complete'`, runs the final audit and hands off. Target full-corpus completion: 2027-01-31.
+- Ready cards added (6, in priority order): `sci-modern-evolution-01`, `sci-modern-agriculture-01`, `ict-comp-field-01`, `ict-it-mobile-01`, `ict-it-techgiants-01`, `ethics-bangladesh-01`.
+- Selection: final 6 General Science + ICT + Ethics P3 cards, exactly the deterministic `next-batch.js --count 6` order after Batch 11.
+- Ready patterns added: none (already 36/36); every pattern used was already ready.
+- QA: all 6 answer keys independently re-solved from stems and options; stored indices match. Option order varied (answer index distribution A/B/C/D = 1/2/2/1); each explanation matches the correct option and names the trap. All examples are `bcs-style`; no frequency statistics or past-paper claims. Every card is 15 minutes with five learn bullets, 122–147 words of teaching text, and a four-option example. Cross-checked facts: Miller–Urey 1953 and Darwin’s Origin of Species 1859, photosynthesis/ozone, 71% ocean, phytoplankton and coral reefs, 2012/2014 maritime boundary rulings; apiculture/sericulture/pisciculture/horticulture definitions and Bangladesh examples; ICT use in agriculture, health, education, communication and sports plus digital-divide/privacy limits; smartphone components, 2G–5G distinctions, GPS vs Bluetooth/NFC/fingerprint, security and e-waste; Google/Alphabet 2015, Microsoft, IBM 1911/1924, cloud service models; Bangladesh RTI Act 2009, ACC 2004, good-governance challenges and citizen/institution roles.
+- Refresh flags (pre-exam check, current through 2026-12-19): all six carry explicit 2026-12-19 verification wording and are flagged for pre-exam refresh where facts can change—`ict-comp-field-01` (government e-services and platforms), `ict-it-mobile-01` (apps, networks and security features), `ict-it-techgiants-01` (executives, ownership, products and acquisitions), `ethics-bangladesh-01` (cases, laws and institutional facts), and the two science-application cards (`sci-modern-evolution-01` species/marine-policy data, `sci-modern-agriculture-01` production statistics and projects).
+- Cumulative after batch 12: 237 planned cards, **237 ready**, **0 in writing**; **36/36 patterns ready**; 103 coverage lines; 56 ready strength-tag cards and 94 ready non-strength P0/P1 cards at the default profile.
+
+## Next steps
+
+All planned cards are ready. Task 12 now sets `data/meta.js` `deliveryStage: 'complete'` and `contentCurrentThrough` to the completion date, runs `npm run validate:complete` and the final offline/browser audit, updates README and this ledger to complete stage, and hands off. Target/full-corpus completion: 2027-01-31 (content current through 2026-12-19).
