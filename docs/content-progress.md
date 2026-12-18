@@ -67,6 +67,15 @@ Ran headless Chrome against the `file://` app:
 - Coverage shows 10 subject groups, all 103 source lines, 257 mapped card chips (source-line references), at least one chip per line, non-empty text, and a ready chip opens the correct card.
 - 390px mobile Full Map has no horizontal overflow; no external network requests or uncaught exceptions.
 
+## Task 8 manual browser check (2026-12-19)
+
+- Pattern Lab lists 35 patterns across 10 subjects: 12 ready patterns are links, 23 planned patterns are non-links marked “In writing”; every ready pattern shows a non-empty `howAsked`.
+- Subject filter (`#/patterns?subject=english`) shows only English (4 patterns, 2 ready); restoring all returns 10 groups.
+- `en-pat-1` detail shows how it is asked, trap/strategy, one worked example per linked ready card, hidden-then-revealed answers, source label “BCS-style practice question”, and a working card link.
+- Automated check covered every ready pattern: example count equals `exampleCardIds`, every card link matches, every reveal count is 1, and every source label matches the data rule.
+- Planned pattern (`sci-pat-1`) shows “In writing” with no examples and a back button; unknown pattern shows friendly not-found with a Pattern Lab link.
+- A ready example’s card link opens the correct card; mobile Pattern Lab has no horizontal overflow; no external network requests or uncaught exceptions.
+
 ## Next batches
 
 Run `node scripts/next-batch.js --count 21` and author the next 21 cards in priority order (to be implemented in Task 10). Target full-corpus completion: 2027-01-31.

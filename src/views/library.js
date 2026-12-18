@@ -269,14 +269,176 @@
       </div>`;
   };
 
-  const placeholder = (title) => `
-    <section class="panel empty-panel">
-      <p class="kicker">Next build</p>
-      <h1>${title}</h1>
-      <p class="lede">Pattern Lab is wired in the next step. Today, Full Map and Coverage are ready now.</p>
-      <a class="btn btn-secondary" href="#/today">Back to Today</a>
-    </section>`;
+  function patternSourceLabel(example) {
+    if (example.sourceType === 'actual-bcs') return `Actual BCS (${example.sourceYear})`;
+    if (example.sourceType === 'recalled-bcs') return `Recalled BCS (${example.sourceYear})`;
+    return 'BCS-style practice question';
+  }
 
-  V.patternList = () => placeholder('Pattern Lab');
-  V.patternDetail = () => placeholder('Pattern');
+  V.patternList = function (ctx) {
+    const { content } = ctx;
+    const requested = (ctx.params && ctx.params.subject) || (ctx.query && ctx.query.subject) || '';
+    const activeSubject = content.subjectsById && content.subjectsById[requested] ? requested : '';
+    const allPatterns = content.patterns || [];
+    const readyCount = allPatterns.filter((p) => p.ready === true).length;
+
+    const filterLink = (subjectId, label, count) => {
+      const active = activeSubject === subjectId;
+      const href = subjectId ? `#/patterns?subject=${encodeURIComponent(subjectId)}` : '#/patterns';
+      return `<a class="filter-chip${active ? ' is-active' : ''}" href="${href}"${active ? ' aria-current="true"' : ''}>${esc(label)} <span>${count}</span></a>`;
+    };
+
+    const filters = [
+      filterLink('', 'All subjects', allPatterns.length),
+      ...OFFICIAL_ORDER.map((id) => {
+        const subject = content.subjectsById[id];
+        if (!subject) return '';
+        const count = allPatterns.filter((p) => p.subjectId === id).length;
+        return filterLink(id, subject.title, count);
+      })
+    ].join('');
+
+    const groups = OFFICIAL_ORDER.map((subjectId) => {
+      if (activeSubject && activeSubject !== subjectId) return '';
+      const subject = content.subjectsById[subjectId];
+      if (!subject) return '';
+      const patterns = allPatterns.filter((p) => p.subjectId === subjectId);
+      if (patterns.length === 0) return '';
+      const subjectReady = patterns.filter((p) => p.ready === true).length;
+      const cards = patterns.map((pattern) => {
+        if (pattern.ready === true) {
+          return `
+            <a class="pattern-card is-ready" href="#/patterns/${encodeURIComponent(pattern.id)}">
+              <span class="pattern-card-top"><span class="pill pill-soft">Pattern</span><span class="pattern-state">Ready</span></span>
+              <h3>${esc(pattern.title)}</h3>
+              <p>${esc(pattern.howAsked || '')}</p>
+              <span class="pattern-open">Open pattern →</span>
+            </a>`;
+        }
+        return `
+          <div class="pattern-card is-writing" aria-disabled="true">
+            <span class="pattern-card-top"><span class="pill pill-soft">Pattern</span><span class="pattern-state">In writing</span></span>
+            <h3>${esc(pattern.title)}</h3>
+            <p>This pattern is still being written. It will open once its cards are ready.</p>
+          </div>`;
+      }).join('');
+
+      return `
+        <section class="pattern-group">
+          <header class="pattern-group-head">
+            <div>
+              <h2>${esc(subject.title)}</h2>
+              <p class="subject-bn" lang="bn">${esc(subject.titleBn || '')}</p>
+            </div>
+            <span class="coverage-count">${subjectReady}/${patterns.length} ready</span>
+          </header>
+          <div class="pattern-grid">${cards}</div>
+        </section>`;
+    }).join('');
+
+    return `
+      <div class="patterns-view">
+        <div class="view-heading">
+          <p class="kicker">Pattern Lab</p>
+          <h1 class="page-title">Learn the shape of the question.</h1>
+          <p class="lede">Each pattern shows how BCS asks it, the trap to expect, and worked examples with explanations. Use it to recognise the question type, then return to the card for practice.</p>
+        </div>
+        <div class="coverage-summary">
+          <span><strong>${readyCount}</strong> ready patterns</span>
+          <span><strong>${allPatterns.length - readyCount}</strong> in writing</span>
+          <a class="inline-link" href="#/map">Browse the Full Map →</a>
+        </div>
+        <nav class="filter-row" aria-label="Filter patterns by subject">${filters}</nav>
+        ${groups || '<section class="panel empty-panel"><h1>No patterns here yet.</h1><p class="lede">Choose another subject or return to all patterns.</p><a class="btn btn-secondary" href="#/patterns">All patterns</a></section>'}
+      </div>`;
+  };
+
+  V.patternDetail = function (ctx) {
+    const { content } = ctx;
+    const pattern = content.patternsById && content.patternsById[ctx.params.id];
+    if (!pattern) {
+      return `
+        <section class="panel empty-panel">
+          <p class="kicker">Pattern not found</p>
+          <h1>That pattern is not on the map.</h1>
+          <p class="lede">The link may be mistyped. Pattern Lab lists every pattern in the syllabus map.</p>
+          <a class="btn btn-secondary" href="#/patterns">Back to Pattern Lab</a>
+        </section>`;
+    }
+
+    const subject = content.subjectsById[pattern.subjectId] || {};
+    const backHref = `#/patterns${subject.id ? `?subject=${encodeURIComponent(subject.id)}` : ''}`;
+    const exampleCards = (pattern.exampleCardIds || [])
+      .map((cardId) => content.cardsById[cardId])
+      .filter(Boolean);
+
+    if (pattern.ready !== true) {
+      return `
+        <div class="pattern-view">
+          <a class="back-link" href="${esc(backHref)}">← Pattern Lab</a>
+          <article class="panel empty-panel">
+            <p class="kicker">Pattern Lab · ${esc(subject.title || '')}</p>
+            <h1>${esc(pattern.title)}</h1>
+            <p><span class="pill">In writing</span></p>
+            <p class="lede">This pattern is still being written. It will open here once its cards and examples are ready.</p>
+            <a class="btn btn-secondary" href="${esc(backHref)}">Back to Pattern Lab</a>
+          </article>
+        </div>`;
+    }
+
+    const examples = exampleCards.map((card, index) => {
+      const options = (card.example.options || []).map((option, optionIndex) => `
+        <li><span class="opt-letter">${'ABCD'[optionIndex] || '?'}</span><span>${esc(option)}</span></li>`).join('');
+      const answerIndex = card.example.answer;
+      const answerLetter = 'ABCD'[answerIndex] || '?';
+      const answerText = card.example.options[answerIndex] || '';
+      return `
+        <article class="pattern-example">
+          <header class="pattern-example-head">
+            <p class="kicker">Worked example ${index + 1}</p>
+            <h3>${esc(card.title)}</h3>
+          </header>
+          <p class="question">${esc(card.example.q)}</p>
+          <ol class="options">${options}</ol>
+          <details class="reveal">
+            <summary>Show answer and explanation</summary>
+            <div class="answer">
+              <p><strong>Answer: ${esc(answerLetter)}. ${esc(answerText)}</strong></p>
+              <p>${esc(card.example.explanation)}</p>
+              <p class="source">${esc(patternSourceLabel(card.example))}</p>
+            </div>
+          </details>
+          <div class="pattern-example-foot">
+            <a class="btn btn-secondary btn-small" href="#/card/${encodeURIComponent(card.id)}">Open card →</a>
+          </div>
+        </article>`;
+    }).join('');
+
+    return `
+      <div class="pattern-view">
+        <a class="back-link" href="${esc(backHref)}">← Pattern Lab</a>
+        <header class="pattern-head">
+          <p class="kicker">Pattern Lab · ${esc(subject.title || '')}</p>
+          <h1>${esc(pattern.title)}</h1>
+          <div class="meta-row">
+            <span class="pill">${exampleCards.length} worked example${exampleCards.length === 1 ? '' : 's'}</span>
+            <a class="pill" href="${esc(backHref)}">${esc(subject.title || 'Subject')}</a>
+          </div>
+        </header>
+
+        <section class="pattern-detail-box">
+          <h2>How BCS asks it</h2>
+          <p>${esc(pattern.howAsked || '')}</p>
+        </section>
+        <section class="pattern-detail-box trap-box">
+          <h2>Trap / strategy</h2>
+          <p>${esc(pattern.trap || '')}</p>
+        </section>
+
+        <section class="pattern-examples" aria-label="Worked examples">
+          <h2 class="section-label">Worked examples</h2>
+          ${examples || '<p class="lede">No worked examples are attached to this pattern yet.</p>'}
+        </section>
+      </div>`;
+  };
 })(window);

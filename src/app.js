@@ -82,7 +82,7 @@
           key: 'patterns'
         };
       }
-      return { name: 'patternList', params: {}, query, key: 'patterns' };
+      return { name: 'patternList', params: { subject: query.subject || '' }, query, key: 'patterns' };
     }
     if (first === 'plan') return { name: 'plan', params: {}, query, key: 'plan' };
     if (first === 'settings') return { name: 'settings', params: {}, query, key: 'settings' };
