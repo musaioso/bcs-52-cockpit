@@ -1,0 +1,12 @@
+{
+  "name": "bcs-52-cockpit",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Offline BCS 52 Preliminary study cockpit",
+  "scripts": {
+    "test": "node --test",
+    "validate": "node scripts/validate-content.js",
+    "validate:first": "node scripts/validate-content.js --first-handoff",
+    "validate:complete": "node scripts/validate-content.js --complete"
+  }
+}

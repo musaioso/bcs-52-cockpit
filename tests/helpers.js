@@ -1,0 +1,227 @@
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.resolve(__dirname, '..');
+
+const SUBJECT_IDS = [
+  'bangla',
+  'english',
+  'bangladesh',
+  'international',
+  'geography',
+  'science',
+  'ict',
+  'math',
+  'mental',
+  'ethics'
+];
+
+const SUBJECT_MARKS = {
+  bangla: 30,
+  english: 30,
+  bangladesh: 25,
+  international: 25,
+  geography: 10,
+  science: 15,
+  ict: 15,
+  math: 20,
+  mental: 15,
+  ethics: 15
+};
+
+const SUBJECT_TITLES = {
+  bangla: 'Bangla Language and Literature',
+  english: 'English Language and Literature',
+  bangladesh: 'Bangladesh Affairs',
+  international: 'International Affairs',
+  geography: 'Geography, Environment and Disaster Management',
+  science: 'General Science',
+  ict: 'Computer and Information Technology',
+  math: 'Mathematical Reasoning',
+  mental: 'Mental Ability',
+  ethics: 'Ethics, Values and Good Governance'
+};
+
+const SUBJECT_TITLE_BN = {
+  bangla: 'বাংলা ভাষা ও সাহিত্য',
+  english: 'ইংরেজি ভাষা ও সাহিত্য',
+  bangladesh: 'বাংলাদেশ বিষয়াবলি',
+  international: 'আন্তর্জাতিক বিষয়াবলি',
+  geography: 'ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা',
+  science: 'সাধারণ বিজ্ঞান',
+  ict: 'কম্পিউটার ও তথ্য প্রযুক্তি',
+  math: 'গাণিতিক যুক্তি',
+  mental: 'মানসিক দক্ষতা',
+  ethics: 'নৈতিকতা, মূল্যবোধ ও সুশাসন'
+};
+
+const TAG_BY_SUBJECT = {
+  english: ['english-grammar'],
+  math: ['math'],
+  mental: ['mental'],
+  ict: ['ict'],
+  ethics: ['ethics']
+};
+
+const STRENGTH_TAG_OPTIONS = [
+  { id: 'english-grammar', label: 'English grammar' },
+  { id: 'math', label: 'Mathematical reasoning' },
+  { id: 'mental', label: 'Mental ability' },
+  { id: 'bangla-grammar', label: 'Bangla language and grammar' },
+  { id: 'ict', label: 'ICT' },
+  { id: 'ethics', label: 'Ethics and good governance' }
+];
+
+const DEFAULT_PROFILE_TAGS = ['english-grammar', 'math', 'mental'];
+
+function makeMeta() {
+  return {
+    examName: '52nd BCS Preliminary',
+    examDateDefault: '2027-03-01',
+    normalCapacityDefault: 3,
+    bufferDaysDefault: 12,
+    capacityMin: 1,
+    capacityMax: 5,
+    bufferDaysMin: 0,
+    bufferDaysMax: 30,
+    reentryActiveDays: 7,
+    reviewFirstGapDays: 2,
+    reviewLaterGapDays: 7,
+    dueReviewCap: 2,
+    marks: { ...SUBJECT_MARKS },
+    totalMarks: 200,
+    format: { questions: 200, minutes: 120, negativePerWrong: 0.5 },
+    strengthTagOptions: STRENGTH_TAG_OPTIONS.map((t) => ({ ...t })),
+    defaultProfileTags: [...DEFAULT_PROFILE_TAGS],
+    syllabusBasis: '50th BCS Preliminary Syllabus (BPSC, 9 December 2025)',
+    syllabusUrl: 'https://bpsc.gov.bd/',
+    circularStatus: '52nd BCS general circular not yet published as of 2026-12-19',
+    contentCurrentThrough: '2026-12-19',
+    deliveryStage: 'first-handoff'
+  };
+}
+
+function makeCard(subjectId, rank, overrides = {}) {
+  const card = {
+    id: `${subjectId}-card-1`,
+    title: `${SUBJECT_TITLES[subjectId]} card 1`,
+    band: 'P0',
+    priorityRank: rank,
+    minutes: 15,
+    strengthTags: [...(TAG_BY_SUBJECT[subjectId] || [])],
+    patternId: `${subjectId}-pat-1`,
+    ready: true,
+    why: 'This is a fixture card with exam value.',
+    learn: ['First teaching bullet.', 'Second teaching bullet.', 'Third teaching bullet.'],
+    example: {
+      q: 'Which option is correct in this fixture question?',
+      options: ['Option A', 'Option B', 'Option C', 'Option D'],
+      answer: 1,
+      explanation: 'Option B is correct because the fixture says so; option A is the trap.',
+      sourceType: 'bcs-style',
+      sourceYear: ''
+    },
+    recall: {
+      prompt: 'State the fixture idea in one line.',
+      answer: 'The fixture idea is stated here.'
+    }
+  };
+  return { ...card, ...overrides };
+}
+
+function makeRaw() {
+  const meta = makeMeta();
+  const subjects = [];
+  const patterns = [];
+  const sourceLines = [];
+
+  SUBJECT_IDS.forEach((subjectId, index) => {
+    const title = SUBJECT_TITLES[subjectId];
+    const chapterId = `${subjectId}-ch-1`;
+    const topicId = `${subjectId}-topic-1`;
+    const card = makeCard(subjectId, index + 1);
+
+    subjects.push({
+      id: subjectId,
+      title,
+      titleBn: SUBJECT_TITLE_BN[subjectId],
+      marks: SUBJECT_MARKS[subjectId],
+      intro: `A short fixture introduction to ${title}.`,
+      chapters: [
+        {
+          id: chapterId,
+          title: `${title} chapter 1`,
+          topics: [
+            {
+              id: topicId,
+              title: `${title} topic 1`,
+              overview: `Overview for ${title} topic 1.`,
+              cards: [card]
+            }
+          ]
+        }
+      ]
+    });
+
+    patterns.push({
+      id: `${subjectId}-pat-1`,
+      subjectId,
+      title: `${title} pattern 1`,
+      ready: true,
+      howAsked: `How ${title} is asked in the fixture.`,
+      trap: `The common trap for ${title} in the fixture.`
+    });
+
+    sourceLines.push({
+      id: `${subjectId}-src-1`,
+      subjectId,
+      text: `Official fixture line for ${title}.`,
+      cardIds: [card.id]
+    });
+  });
+
+  return { meta, subjects, patterns, sourceLines };
+}
+
+function dataFiles() {
+  return [
+    'meta.js',
+    ...SUBJECT_IDS.map((id) => `subjects/${id}.js`)
+  ];
+}
+
+function loadRealRaw() {
+  const dataDir = path.join(ROOT, 'data');
+  delete globalThis.BCS_RAW;
+  for (const rel of dataFiles()) {
+    const file = path.join(dataDir, rel);
+    if (!fs.existsSync(file)) {
+      throw new Error(`Missing data file: ${file}`);
+    }
+    const resolved = require.resolve(file);
+    delete require.cache[resolved];
+    require(resolved);
+  }
+  return globalThis.BCS_RAW;
+}
+
+function realDataExists() {
+  return fs.existsSync(path.join(ROOT, 'data', 'meta.js'));
+}
+
+module.exports = {
+  ROOT,
+  SUBJECT_IDS,
+  SUBJECT_MARKS,
+  SUBJECT_TITLES,
+  SUBJECT_TITLE_BN,
+  DEFAULT_PROFILE_TAGS,
+  STRENGTH_TAG_OPTIONS,
+  makeMeta,
+  makeCard,
+  makeRaw,
+  loadRealRaw,
+  realDataExists
+};
