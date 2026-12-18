@@ -88,6 +88,15 @@ Ran headless Chrome against the `file://` app:
 - Changing exam date via Settings to one day outside the buffer returns the Plan to Normal study.
 - No external network requests or uncaught exceptions.
 
+## First handoff — 2026-12-19
+
+- Delivery stage: `first-handoff`.
+- Content: 10 subjects, 237 planned cards, 103 mapped official lines; 21 ready cards, 216 in writing; 12/35 patterns ready.
+- Re-entry selection: 14 strength (5 English grammar, 5 math, 4 mental) + 7 non-strength P0/P1 (2 Bangla, 3 Bangladesh, 2 International).
+- App: Today, card/review view, Full Map, Coverage, search, Pattern Lab, Plan, Settings, export/import/reset, re-entry queue, due reviews and Final Sprint with drill are implemented and browser-checked (see the task sections below).
+- `README.md` and `scripts/next-batch.js` added; next batch starts with `en-grammar-corr-02`.
+- Fresh-eyes first-handoff review: recorded in the execution ledger; blocking findings fixed before commit.
+
 ## Next batches
 
 Run `node scripts/next-batch.js --count 21` and author the next 21 cards in priority order (to be implemented in Task 10). Target full-corpus completion: 2027-01-31.
