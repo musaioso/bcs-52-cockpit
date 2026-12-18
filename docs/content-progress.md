@@ -2,26 +2,26 @@
 
 Syllabus basis: 50th BCS Preliminary Syllabus (BPSC, 9 December 2025), saved at `docs/sources/50th-bcs-prelim-syllabus.pdf`.
 Content current through: 2026-12-19.
-Delivery stage: `first-handoff` (inventory complete; 126 cards and 30 patterns ready; remaining cards in writing).
+Delivery stage: `first-handoff` (inventory complete; 147 cards and 33 patterns ready; remaining cards in writing).
 
 ## Current readiness
 
 | Subject | Planned | Ready | In writing |
 |---|---:|---:|---:|
-| Bangla Language and Literature | 38 | 18 | 20 |
+| Bangla Language and Literature | 38 | 29 | 9 |
 | English Language and Literature | 34 | 21 | 13 |
 | Bangladesh Affairs | 32 | 19 | 13 |
 | International Affairs | 22 | 13 | 9 |
 | Geography, Environment and Disaster Management | 15 | 8 | 7 |
 | General Science | 27 | 14 | 13 |
 | Computer and Information Technology | 20 | 10 | 10 |
-| Mathematical Reasoning | 24 | 17 | 7 |
-| Mental Ability | 13 | 4 | 9 |
-| Ethics, Values and Good Governance | 12 | 2 | 10 |
-| **Total** | **237** | **126** | **111** |
+| Mathematical Reasoning | 24 | 19 | 5 |
+| Mental Ability | 13 | 7 | 6 |
+| Ethics, Values and Good Governance | 12 | 7 | 5 |
+| **Total** | **237** | **147** | **90** |
 
 - Bands (planned): P0 35 · P1 101 · P2 80 · P3 21 (P0 + P1 = 136).
-- Patterns: 36 planned, 30 ready, 6 in writing.
+- Patterns: 36 planned, 33 ready, 3 in writing.
 - Coverage lines: 103 official lines/phrases mapped; every planned card is referenced by at least one line; every subject has at least one line.
 
 ## Inventory audit (Task 4)
@@ -164,6 +164,15 @@ Minor reviewer notes were deferred to the ledger rather than bundled into this f
 - Refresh flags (pre-exam check, current through 2026-12-19): all 21 cards carry an explicit 2026-12-19 verification or QA note and are flagged for pre-exam refresh; pay particular attention to `ict-it-cloud-01`, `ict-it-robotics-01`, `ict-comp-os-01`, `ict-it-network-01` and `ict-comp-database-01` (product names, versions, AI tools and cyber-crime methods change), and to `sci-biology-human-01`/`sci-modern-universe-01` where numeric/health values should be rechecked.
 - Cumulative after batch 6: 237 planned cards, 126 ready, 111 in writing; 30/36 patterns ready; 103 coverage lines; 37 ready strength-tag cards and 89 ready non-strength P0/P1 cards at the default profile.
 
+## Batch 7 — Task 11f (2026-12-19)
+
+- Ready cards added (21, in priority order): `math-permutation-01`, `math-statistics-01`, `mental-problem-01`, `mental-space-01`, `mental-numerical-02`, `ethics-relation-01`, `ethics-importance-01`, `ethics-development-01`, `ethics-institutions-01`, `ethics-accountability-01`, `bn-bakaran-banan-02`, `bn-bakaran-paribhasha-01`, `bn-bakaran-shabda-03`, `bn-bakaran-pratyay-01`, `bn-bakaran-samas-02`, `bn-med-charyapad-02`, `bn-med-krishnakirtan-01`, `bn-med-mangal-01`, `bn-med-muslim-01`, `bn-mod-fortwilliam-01`, `bn-mod-nazrul-02`.
+- Selection: 2 Mathematical Reasoning + 3 Mental Ability + 5 Ethics + 11 Bangla P1/P2 cards, exactly the deterministic `next-batch.js --count 21` order after Batch 6.
+- Ready patterns added (3, now 33/36): `mental-pat-2`, `mental-pat-3` and `ethics-pat-2` (auto-enabled from `.superpowers/remaining_patterns.json` when their first cards were applied); all other patterns used were already ready.
+- QA: all 21 answer keys independently re-solved from stems and options after final option ordering; stored indices match. Option order varied (answer index distribution A/B/C/D = 5/5/6/5); each explanation matches the correct option and names the trap. All examples are `bcs-style`; no frequency statistics or past-paper claims. Every card is 15 minutes with five learn bullets, 100–150 words of teaching text, and a four-option example. Math worked examples recomputed (BOOK permutations 4!/2! = 12; median of 3, 8, 6, 5, 20 is 6; 19.8% of 504 ≈ 100). Bangla spelling/grammar checked: ণত্ব examples (ঋণ, তৃণ, বর্ণ, ভীষণ; কারণ/রামায়ণ/ভীষণ), তদ্ধিত (মেধাবী = মেধা + বিন্), সমাস ব্যাসবাক্য, চর্যাপদ শব্দ (ডোম্বী, শবরী, কাপালী), শ্রীকৃষ্ণকীর্তন (বসন্তরঞ্জন রায় বিদ্বদ্বল্লভ, ১৯০৯), মঙ্গলকাব্য (মুকুন্দরাম—চণ্ডীমঙ্গল, ঘনরাম—ধর্মমঙ্গল), আলাওল (পদ্মাবতী, তোহফা), ফোর্ট উইলিয়াম কলেজ (১৮০০), নজরুলের নাটক/উপন্যাস/গল্পের ধরন. One post-apply wording trim brought `mental-space-01` teaching text to exactly 150 words.
+- Refresh flags (pre-exam check, current through 2026-12-19): no volatile current-affairs claims; `math-permutation-01`, `math-statistics-01`, `bn-bakaran-banan-02`, `bn-med-charyapad-02`, `bn-med-krishnakirtan-01` and `bn-med-muslim-01` carry a 2026-12-19 verification note, and `ethics-development-01` mentions development data/projects that should be rechecked before the exam. Medieval dates retain their stated scholarly differences of opinion.
+- Cumulative after batch 7: 237 planned cards, 147 ready, 90 in writing; 33/36 patterns ready; 103 coverage lines; 42 ready strength-tag cards and 94 ready non-strength P0/P1 cards at the default profile.
+
 ## Next batches
 
-Run `node scripts/next-batch.js --count 21` and author the next 21 cards in priority order. After Batch 4, the next batch starts with `intl-geopolitics-asia-01`. Target full-corpus completion: 2027-01-31.
+Run `node scripts/next-batch.js --count 21` and author the next 21 cards in priority order. After Batch 7, the next batch starts with `bn-mod-upanyas-01`. Target full-corpus completion: 2027-01-31.

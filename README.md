@@ -33,8 +33,8 @@ Progress is saved in this browser under `localStorage` key `bcs52-cockpit-v1`. U
 
 - Delivery stage: **first-handoff** (start-now batch delivery).
 - Full official matrix: **10 subjects, 237 planned cards, 103 official lines mapped**.
-- Ready now: **126 cards** (37 strength, 89 non-strength) and **30 of 36 patterns**.
-- Still in writing: **111 cards**; the Full Map and Coverage show them clearly.
+- Ready now: **147 cards** (42 strength, 94 non-strength) and **33 of 36 patterns**.
+- Still in writing: **90 cards**; the Full Map and Coverage show them clearly.
 - Skeleton: placing a planned card at `ready:false` keeps it visible and unschedulable until its lesson, example, recall and pattern are written.
 
 Syllabus source: **50th BCS Preliminary Syllabus (BPSC, 9 December 2025)**, saved at `docs/sources/50th-bcs-prelim-syllabus.pdf`. The 52nd general circular was not yet published as of 2026-12-19; check it when it appears. The 51st BCS is a doctors-only special exam and is excluded.
@@ -49,7 +49,7 @@ Next batch to author:
 node scripts/next-batch.js --count 21
 ```
 
-It prints `cardId | band | minutes | subject | title | patternId` for the next unready cards in band/rank order. Batches 1–6 are complete; the next batch starts with `math-permutation-01`.
+It prints `cardId | band | minutes | subject | title | patternId` for the next unready cards in band/rank order. Batches 1–7 are complete; the next batch starts with `bn-mod-upanyas-01`.
 
 Conventions for later batches:
 
@@ -79,5 +79,5 @@ Requires Node 24 (no npm dependencies). Tests cover date/review arithmetic, prio
 - No full-length timed mock-test engine and no large scored question bank; Pattern Lab and mixed drills use the worked examples attached to cards.
 - Current affairs are bounded by the stated content-through/cutoff date. Refresh them before the exam.
 - The 52nd circular may change dates, marks or syllabus details; update the source and content map when it is published.
-- The six completed batches have 126 ready cards; other map entries show **In writing** until their batches arrive.
+- The seven completed batches have 147 ready cards; other map entries show **In writing** until their batches arrive.
 - The cockpit is not an official BPSC publication. It is a personal study tool built from the public syllabus.

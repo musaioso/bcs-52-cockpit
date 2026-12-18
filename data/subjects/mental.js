@@ -144,7 +144,32 @@
                 "mental"
               ],
               "patternId": "mental-pat-2",
-              "ready": false
+              "ready": true,
+              "why": "Arrangement puzzles, constraint puzzles and syllogisms are quick marks when you draw or apply a rule instead of holding everything in your head.",
+              "learn": [
+                "For seating or ranking puzzles, draw slots first and write fixed positions before reading the rest; facing north, left is west, and facing south, left is east.",
+                "Use the most definite clue first ('A is at the left end'), then place names with only one free slot; treat 'between' and 'immediately between' differently.",
+                "Syllogism: draw sets. 'All A are B' puts A inside B and validates the converse 'Some B are A'; 'No A is B' separates them; 'Some A are B' means overlap.",
+                "A valid conclusion must hold in every possible diagram. 'Some' does not convert to 'All', and two 'Some' premises give no sure link between the remaining terms.",
+                "Check both arrangements when a puzzle allows two, and accept only what is forced in all cases. Skip a puzzle after about one minute and return if time allows."
+              ],
+              "example": {
+                "q": "Statements: All poets are writers. Some writers are teachers. Conclusions: I. Some poets are teachers. II. Some writers are poets. Which conclusion follows?",
+                "options": [
+                  "Only I follows",
+                  "Only II follows",
+                  "Both I and II follow",
+                  "Neither I nor II follows"
+                ],
+                "answer": 1,
+                "explanation": "From 'All poets are writers', some (indeed all) writers are poets, so II is valid. The teachers may overlap only writers who are not poets, so I is not forced. Choosing I or both happens when the second statement's overlap is wrongly linked to poets.",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "State the valid converse of 'All A are B' and explain why two 'Some' premises do not give a sure conclusion.",
+                "answer": "'Some B are A' is valid; two 'Some' statements may refer to different parts of their sets, so no definite link between the remaining terms follows."
+              }
             },
             {
               "id": "mental-problem-02",
@@ -218,7 +243,32 @@
                 "mental"
               ],
               "patternId": "mental-pat-3",
-              "ready": false
+              "ready": true,
+              "why": "Mirror and water images, paper folding and rotation questions follow a small set of visual rules; drawing the flip or fold avoids guessing.",
+              "learn": [
+                "A vertical mirror reverses left and right but keeps top and bottom; a horizontal water image reverses top and bottom but keeps left and right. Read the named direction first.",
+                "Clock mirror shortcut on a 12-hour dial: mirror time = 11:60 minus the shown time; 3:00 becomes 9:00 and 4:30 becomes 7:30. A water image turns the dial upside down.",
+                "Rotation on a square grid: a quarter turn clockwise moves top-left to top-right; a half turn sends every point to the opposite side. Rotate every vertex around a fixed centre.",
+                "Each paper fold doubles the layers. One punch through one fold gives two mirrored holes; through two perpendicular folds it gives four holes at the corners of a rectangle, none on a fold line.",
+                "For transparent paper, holes mirror across every crease; for solid cubes, opposite faces never share an edge, so rule out options that place opposite faces together."
+              ],
+              "example": {
+                "q": "A clock shows 3:00. What time does its vertical mirror image show?",
+                "options": [
+                  "9:00",
+                  "6:00",
+                  "12:15",
+                  "3:30"
+                ],
+                "answer": 0,
+                "explanation": "A vertical mirror swaps left and right, so the hour hand moves from 3 to 9 and the minute hand stays at 12; the mirror time is 11:60 − 3:00 = 9:00. 6:00 would suit a top–bottom flip, not a vertical mirror.",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "How does a vertical mirror differ from a water image? What is the mirror time of 4:30, and how many holes appear after punching through two perpendicular folds?",
+                "answer": "A vertical mirror flips left–right; a water image flips top–bottom; mirror of 4:30 is 7:30; two perpendicular folds give four mirrored holes."
+              }
             },
             {
               "id": "mental-space-02",
@@ -279,7 +329,32 @@
                 "mental"
               ],
               "patternId": "mental-pat-1",
-              "ready": false
+              "ready": true,
+              "why": "Word problems and approximation reward translating words into one clean equation and rounding smartly; they protect time for longer questions.",
+              "learn": [
+                "Translate slowly: 'of' usually means multiply, 'per' or 'each' means rate, 'more than' adds and 'less than' subtracts. Write the unknown with a unit before computing.",
+                "For percentage chains, multiply factors: a 15% cut is ×0.85 and a 10% rise is ×1.10; they do not cancel because the rise applies to the reduced price.",
+                "Work and rate problems: work done = rate × time; combine rates by adding fractions of the job per hour, and invert the total rate to get the time together.",
+                "Average problems: total = average × count. If a new value changes the average, compare the required new total with the old total to find the missing value quickly.",
+                "Approximation: round awkward numbers to friendly values (19.8% → 20%, 504 → 500), estimate, then pick the nearest option; check that the direction of rounding makes sense."
+              ],
+              "example": {
+                "q": "What is the approximate value of 19.8% of 504?",
+                "options": [
+                  "60",
+                  "80",
+                  "100",
+                  "120"
+                ],
+                "answer": 2,
+                "explanation": "Round 19.8% to 20% and 504 to 500: 20% of 500 = 100. The exact value is about 99.8, so 100 is nearest. 80 and 120 are too far off, and 60 would suit a 12% estimate.",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "A price of 800 is cut by 15%, then raised by 10% on the reduced price. Find the final price and the single multiplier; also estimate 18.1% of 300.",
+                "answer": "800 × 0.85 = 680; 680 × 1.10 = 748; net multiplier 0.935; 18.1% of 300 ≈ 20% of 300 = 60 (exact about 54)."
+              }
             },
             {
               "id": "mental-numerical-03",
@@ -312,13 +387,17 @@
   "id": "mental-pat-2",
   "subjectId": "mental",
   "title": "সমস্যা সমাধান ও যান্ত্রিক দক্ষতা",
-  "ready": false
+  "ready": true,
+  "howAsked": "Ask a short arrangement, puzzle or syllogism, or a simple-machine, gear, motion or visual-mechanics relationship.",
+  "trap": "Missing a constraint, reversing a gear's direction after an idler, or choosing a familiar mechanical term without drawing the system."
 },
     {
   "id": "mental-pat-3",
   "subjectId": "mental",
   "title": "বানান, ভাষা ও স্থানিক সম্পর্ক",
-  "ready": false
+  "ready": true,
+  "howAsked": "Ask correct spelling or language usage, a mirror/folded/rotated figure, or a count in a Venn or figure arrangement.",
+  "trap": "A mirror flips left–right (not top–bottom), a water image flips top–bottom; in Venn counting, count overlaps once."
 },
   );
   D.sourceLines.push(
