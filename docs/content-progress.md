@@ -2,7 +2,7 @@
 
 Syllabus basis: 50th BCS Preliminary Syllabus (BPSC, 9 December 2025), saved at `docs/sources/50th-bcs-prelim-syllabus.pdf`.
 Content current through: 2026-12-19.
-Delivery stage: `first-handoff` (inventory complete; 189 cards and 34 patterns ready; remaining cards in writing).
+Delivery stage: `first-handoff` (inventory complete; 210 cards and 34 patterns ready; remaining cards in writing).
 
 ## Current readiness
 
@@ -13,12 +13,12 @@ Delivery stage: `first-handoff` (inventory complete; 189 cards and 34 patterns r
 | Bangladesh Affairs | 32 | 28 | 4 |
 | International Affairs | 22 | 22 | 0 |
 | Geography, Environment and Disaster Management | 15 | 13 | 2 |
-| General Science | 27 | 20 | 7 |
-| Computer and Information Technology | 20 | 10 | 10 |
-| Mathematical Reasoning | 24 | 19 | 5 |
-| Mental Ability | 13 | 7 | 6 |
+| General Science | 27 | 25 | 2 |
+| Computer and Information Technology | 20 | 17 | 3 |
+| Mathematical Reasoning | 24 | 24 | 0 |
+| Mental Ability | 13 | 11 | 2 |
 | Ethics, Values and Good Governance | 12 | 7 | 5 |
-| **Total** | **237** | **189** | **48** |
+| **Total** | **237** | **210** | **27** |
 
 - Bands (planned): P0 35 · P1 101 · P2 80 · P3 21 (P0 + P1 = 136).
 - Patterns: 36 planned, 34 ready, 2 in writing.
@@ -191,6 +191,15 @@ Minor reviewer notes were deferred to the ledger rather than bundled into this f
 - Refresh flags (pre-exam check, current through 2026-12-19): `intl-current-election-01`, `intl-current-development-01`, `intl-environment-biodiversity-01`, `intl-organizations-brics-01`, `intl-geopolitics-mideast-01`, `geo-climate-sectors-01`, `geo-physical-resource-01` (Ganges treaty renewal/expiry), `sci-biology-reproduction-01` (vaccine schedule/TCV and health data) and `bd-achievements-people-01` (award lists) carry explicit 2026-12-19 verification wording and are flagged for pre-exam refresh; `geo-location-region-01`, `sci-physical-heat-01` (Rooppur schedule) and the remaining batch cards with dated verification notes should also be rechecked for changed facts before the exam.
 - Cumulative after batch 9: 237 planned cards, 189 ready, 48 in writing; 34/36 patterns ready; 103 coverage lines; 44 ready strength-tag cards and 94 ready non-strength P0/P1 cards at the default profile.
 
+## Batch 10 — Task 11i (2026-12-19)
+
+- Ready cards added (21, in priority order): `sci-modern-space-01`, `sci-modern-earth-01`, `sci-modern-atmosphere-01`, `sci-modern-disaster-01`, `sci-modern-electronics-01`, `ict-comp-performance-01`, `ict-comp-embedded-01`, `ict-comp-history-01`, `ict-it-ecommerce-01`, `ict-it-cellular-01`, `ict-it-daily-01`, `ict-it-social-01`, `math-arith-profit-loss-01`, `math-algebra-inequality-01`, `math-series-sum-01`, `math-geometry-circle-01`, `math-combination-01`, `mental-problem-02`, `mental-spelling-01`, `mental-mechanical-01`, `mental-mechanical-02`.
+- Selection: 5 General Science + 7 ICT + 5 Mathematical Reasoning + 4 Mental Ability P2 cards, exactly the deterministic `next-batch.js --count 21` order after Batch 9.
+- Ready patterns added: none (still 34/36); every pattern used was already ready. Still in writing: `bn-pat-4`, `ethics-pat-3`.
+- QA: all 21 answer keys independently re-solved from stems and options; stored indices match. Option order varied (answer index distribution A/B/C/D = 5/5/6/5); each explanation matches the correct option and names the trap. All examples are `bcs-style`; no frequency statistics or past-paper claims. Every card is 15 minutes with five learn bullets, 113–150 words of teaching text, and a four-option example. Examples recomputed: escape velocity 11.2 km/s; 1 TB = 1024 GB; 450→540 profit 20%; x²−5x+6<0 → 2<x<3; 1+1/2+… = 2; chord 16 cm from radius 10 and distance 6; 7C3 = 35; data sufficiency statement (2) alone; wheelbarrow class 2; idler gear keeps direction same and halves speed.
+- Refresh flags (pre-exam check, current through 2026-12-19): volatile ICT cards carry explicit 2026-12-19 cutoff wording and are flagged for pre-exam refresh—`ict-it-social-01` (platform ownership/features/policies), `ict-it-ecommerce-01` (platforms, payment fees and guidelines), `ict-it-cellular-01` (operators, spectrum and generation status), `ict-it-daily-01` (apps/services/security), `ict-comp-embedded-01` (IoT products/protocols/security), `ict-comp-performance-01` (device capacities/standards) and `ict-comp-history-01` (latest generations/milestones). Science modern cards also carry the cutoff where space missions, earthquake/tsunami events, cyclone names/forecasting systems and electronics experiments change (`sci-modern-space-01`, `sci-modern-earth-01`, `sci-modern-atmosphere-01`, `sci-modern-disaster-01`, `sci-modern-electronics-01`). Math and mental cards are stable, with math verification notes on methods.
+- Cumulative after batch 10: 237 planned cards, 210 ready, 27 in writing; 34/36 patterns ready; 103 coverage lines; 53 ready strength-tag cards and 94 ready non-strength P0/P1 cards at the default profile.
+
 ## Next batches
 
-Run `node scripts/next-batch.js --count 21` and author the next 21 cards in priority order. After Batch 9, 48 cards remain; the next batch starts with `sci-modern-space-01` (5 General Science + 7 ICT + 5 Math + 4 Mental P2 cards). Remaining after Batch 10: 27 cards (Batch 11 full + final 6-card Batch 12). Target full-corpus completion: 2027-01-31.
+Run `node scripts/next-batch.js --count 21` and author the next 21 cards in priority order. After Batch 10, 27 cards remain; the next batch starts with `mental-space-02` (2 Mental + 4 Ethics + 6 Bangla + 3 English + 4 Bangladesh + 2 Geography P2/P3 cards; will enable `bn-pat-4` and `ethics-pat-3`). After Batch 11, the final Batch 12 has 6 cards (`sci-modern-evolution-01`, `sci-modern-agriculture-01`, `ict-comp-field-01`, `ict-it-mobile-01`, `ict-it-techgiants-01`, `ethics-bangladesh-01`), then Task 12. Target full-corpus completion: 2027-01-31.

@@ -181,7 +181,32 @@
                 "mental"
               ],
               "patternId": "mental-pat-2",
-              "ready": false
+              "ready": true,
+              "why": "Data sufficiency and logical deduction test whether a conclusion is forced, not whether a guess sounds plausible; eliminating extra assumptions saves time.",
+              "learn": [
+                "Data sufficiency asks whether the statements give enough information to answer the question; you do not need the exact value. Five choices: (1) alone, (2) alone, both together, each alone, or neither.",
+                "Test each statement separately before combining. A statement is sufficient only if it leaves one answer, not several; check zero, negatives, fractions and boundary cases before deciding.",
+                "For deduction, rewrite ‘If P then Q’ as its contrapositive ‘If not Q then not P’; both share truth. The converse ‘If Q then P’ and the inverse are not automatically valid.",
+                "‘Only if’ gives a necessary condition; ‘if’ gives a sufficient condition—do not reverse them. A conclusion must follow in every valid case, so one counterexample rejects it.",
+                "In puzzles, turn clues into constraints, draw a table and eliminate impossible cases; mark ‘cannot be determined’ when two valid arrangements remain. Skip a data-sufficiency item after a minute and return fresh."
+              ],
+              "example": {
+                "q": "Is x greater than 3? (1) x² = 25 (2) x + 2 = 7",
+                "options": [
+                  "Statement (1) alone is sufficient, but (2) is not.",
+                  "Statement (2) alone is sufficient, but (1) is not.",
+                  "Both statements together are sufficient, but neither alone is.",
+                  "Each statement alone is sufficient."
+                ],
+                "answer": 1,
+                "explanation": "Statement (1) gives x = 5 or x = −5; only one is greater than 3, so (1) alone is insufficient. Statement (2) gives x = 5, which is greater than 3, so (2) alone is sufficient. The answer is B, not C: you never need statement (1) once (2) fixes x.",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "List the five data-sufficiency answer choices, explain why a statement with two possible values is insufficient, and state the contrapositive of ‘If P then Q’ together with the difference between ‘if’ and ‘only if’.",
+                "answer": "Alone (1), alone (2), both together, each alone, neither; two values means not unique so insufficient; contrapositive is ‘If not Q then not P’; ‘if’ gives a sufficient condition while ‘only if’ gives a necessary condition."
+              }
             }
           ]
         },
@@ -200,7 +225,32 @@
                 "mental"
               ],
               "patternId": "mental-pat-3",
-              "ready": false
+              "ready": true,
+              "why": "Spelling and usage items are quick marks when you check word form and common traps instead of relying on how a word sounds.",
+              "learn": [
+                "For English spelling, watch double letters and silent vowels in high-value words: accommodate, necessary, occurrence, separate, receive, privilege, recommendation. Split into syllables and compare related forms.",
+                "‘I before e except after c’ is only a clue—weird, seize, leisure and either are exceptions. Endings matter: -able usually joins a complete word (comfortable), while -ible is common in older words (visible, possible).",
+                "For usage, test a short sentence: affect is usually a verb and effect a noun; principal means main or head, principle means rule; their/there/they’re and its/it’s differ by meaning.",
+                "Bangla traps: ‘মুহূর্ত’ not ‘মুহুর্ত’, ‘সমীচীন’ not ‘সমিচীন’, ‘উজ্জ্বল’ not ‘উজ্জল’, ‘পিপীলিকা’ not ‘পিপিলিকা’. Say the word slowly and match the root or suffix.",
+                "Eliminate impossible letter patterns or wrong part of speech first; two options often repeat the same error. If two spellings look plausible, recall a related word or dictionary entry and choose the one that fits the sentence."
+              ],
+              "example": {
+                "q": "Which spelling is correct?",
+                "options": [
+                  "accomodate",
+                  "acommodate",
+                  "accommadate",
+                  "accommodate"
+                ],
+                "answer": 3,
+                "explanation": "‘accommodate’ has double c and double m: a-c-c-o-m-m-o-d-a-t-e. The other options drop one c or m, or change the vowel before -date; the double letters follow the Latin prefix and root pattern.",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "State the ‘i before e’ rule with two exceptions, the difference between affect/effect and principal/principle, the correct Bangla spellings of ‘মুহূর্ত’ and ‘পিপীলিকা’, and the spelling of ‘accommodate’.",
+                "answer": "i before e except after c, with exceptions such as weird and seize; affect is usually a verb and effect a noun, principal means main/head and principle means rule; মুহূর্ত and পিপীলিকা; accommodate has double c and double m."
+              }
             },
             {
               "id": "mental-mechanical-01",
@@ -212,7 +262,32 @@
                 "mental"
               ],
               "patternId": "mental-pat-2",
-              "ready": false
+              "ready": true,
+              "why": "Simple machines and motion questions reward knowing the lever classes, mechanical advantage and graph rules; one formula covers many diagram-free items.",
+              "learn": [
+                "Mechanical advantage MA = load÷effort = output force÷input force; velocity ratio VR = effort distance÷load distance; efficiency = (MA÷VR)×100%, below 100% in real machines because of friction.",
+                "Lever classes: class 1 has the fulcrum between load and effort (seesaw, crowbar); class 2 has the load between fulcrum and effort (wheelbarrow, nutcracker), MA>1; class 3 has the effort between fulcrum and load (tweezers, forearm).",
+                "Fixed pulley changes direction but MA=1; movable pulley MA=2; block-and-tackle MA equals supporting rope sections. Inclined plane MA = length÷height; wedge and screw are modified inclined planes.",
+                "Speed = distance÷time; velocity adds direction; acceleration = change in velocity÷time (m/s²); Newton’s first law is inertia, second F=ma, third action-reaction equal and opposite on different bodies.",
+                "A distance–time graph’s gradient gives speed; a velocity–time graph’s gradient gives acceleration and area gives displacement. In uniform circular motion speed is constant but centripetal force changes direction, so velocity is not constant."
+              ],
+              "example": {
+                "q": "A wheelbarrow is an example of which class of lever?",
+                "options": [
+                  "Class 2, with the load between the fulcrum and the effort",
+                  "Class 1, with the fulcrum between the load and the effort",
+                  "Class 3, with the effort between the fulcrum and the load",
+                  "It is not a lever but a pulley"
+                ],
+                "answer": 0,
+                "explanation": "In a wheelbarrow the wheel is the fulcrum, the load sits in the tray between the wheel and the handles, and the effort is applied at the handles; that is a class 2 lever with MA greater than 1. Class 1 is a seesaw or crowbar, and class 3 is tweezers or a forearm.",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "Define MA, VR and efficiency, give two examples of each lever class, state the MA of fixed/movable pulleys and an inclined plane, and state Newton’s three laws plus what the gradient of a distance–time graph gives.",
+                "answer": "MA=load/effort, VR=effort distance/load distance, efficiency=MA/VR×100%; class 1 seesaw/crowbar, class 2 wheelbarrow/nutcracker, class 3 tweezers/forearm; fixed pulley MA=1, movable MA=2, inclined plane MA=length/height; inertia, F=ma, equal-opposite action-reaction on different bodies; distance–time gradient gives speed."
+              }
             },
             {
               "id": "mental-mechanical-02",
@@ -224,7 +299,32 @@
                 "mental"
               ],
               "patternId": "mental-pat-2",
-              "ready": false
+              "ready": true,
+              "why": "Mechanical diagrams test direction, speed and balance rules for gears, belts and levers; trace each link once instead of guessing from the picture.",
+              "learn": [
+                "Gears in direct mesh turn opposite ways; an idler gear between two gears makes them turn alike because each mesh reverses direction. The idler changes direction only, not ratio.",
+                "Gear ratio by teeth: a 20-tooth gear driving a 40-tooth gear makes it turn half as fast with twice the torque (ignoring friction); ratio = driven teeth÷driver teeth.",
+                "An open belt makes two pulleys turn the same direction; a crossed belt reverses the second. The smaller pulley turns faster; speed ratio = driver diameter÷driven diameter.",
+                "For a balanced beam, clockwise moment = anticlockwise moment: F₁×d₁ = F₂×d₂, with distances perpendicular from the pivot. A movable pulley or block-and-tackle multiplies force by the number of supporting rope sections.",
+                "In diagrams, mark motion arrows, locate the pivot and count meshes or rope sections; check both direction and speed. Inclined planes, wedges and screws trade distance for force; friction opposes motion and lowers efficiency."
+              ],
+              "example": {
+                "q": "Gear A (20 teeth) meshes with an idler gear (15 teeth), which meshes with Gear B (40 teeth). If Gear A turns clockwise, how does Gear B turn?",
+                "options": [
+                  "Clockwise, twice as fast as A",
+                  "Anticlockwise, half as fast as A",
+                  "Clockwise, half as fast as A",
+                  "Anticlockwise, twice as fast as A"
+                ],
+                "answer": 2,
+                "explanation": "Each direct gear mesh reverses direction: A clockwise makes the idler anticlockwise, and the idler makes B clockwise, so B turns in the same direction as A. The 15-tooth idler does not change the ratio; B has 40 teeth against A’s 20, so B turns half as fast (20 ÷ 40).",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "State how an idler gear affects direction and ratio, give the tooth-ratio formula, compare open and crossed belts, state the moment-balance equation, and say what to check first in a mechanical diagram.",
+                "answer": "Direct mesh reverses direction, idler reverses once more so driver and driven turn the same way and ratio is unchanged; ratio=driven teeth/driver teeth; open belt same direction, crossed belt opposite; F₁d₁=F₂d₂ about pivot; check arrows, pivot, meshes or rope sections, then both direction and speed."
+              }
             }
           ]
         },
