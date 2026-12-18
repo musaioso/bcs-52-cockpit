@@ -437,10 +437,438 @@
     return { ok: errors.length === 0, errors, stats };
   }
 
+  const COUNTED_KINDS = new Set(['card', 'review', 'rapid-review', 'drill']);
+  const SOURCE_TYPES = new Set(['actual-bcs', 'recalled-bcs', 'bcs-style']);
+  const DAY_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+  function clone(value) {
+    return JSON.parse(JSON.stringify(value));
+  }
+
+  function parseDayKey(key) {
+    if (typeof key !== 'string') return null;
+    const match = DAY_RE.exec(key);
+    if (!match) return null;
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    if (
+      date.getUTCFullYear() !== year ||
+      date.getUTCMonth() !== month - 1 ||
+      date.getUTCDate() !== day
+    ) {
+      return null;
+    }
+    return date;
+  }
+
+  function isValidDayKey(key) {
+    return parseDayKey(key) !== null;
+  }
+
+  function formatUTCDay(date) {
+    const year = String(date.getUTCFullYear()).padStart(4, '0');
+    const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+    const day = String(date.getUTCDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  function dayKey(date = new Date()) {
+    const value = date instanceof Date ? date : new Date(date);
+    if (Number.isNaN(value.getTime())) {
+      throw new Error('Invalid date for dayKey.');
+    }
+    const year = String(value.getFullYear()).padStart(4, '0');
+    const month = String(value.getMonth() + 1).padStart(2, '0');
+    const day = String(value.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  function addDays(key, n) {
+    const date = parseDayKey(key);
+    if (!date) throw new Error(`Invalid day key: ${key}`);
+    if (!Number.isInteger(n)) throw new Error('addDays expects an integer day offset.');
+    date.setUTCDate(date.getUTCDate() + n);
+    return formatUTCDay(date);
+  }
+
+  function diffDays(fromKey, toKey) {
+    const from = parseDayKey(fromKey);
+    const to = parseDayKey(toKey);
+    if (!from || !to) throw new Error('diffDays expects valid day keys.');
+    return Math.round((to.getTime() - from.getTime()) / 86400000);
+  }
+
+  function clampNumber(value, fallback, min, max) {
+    const number = typeof value === 'number' && Number.isFinite(value) ? value : fallback;
+    return Math.min(max, Math.max(min, Math.round(number)));
+  }
+
+  function createInitialState(meta, _todayKey) {
+    const source = isObj(meta) ? meta : {};
+    const examDate = isValidDayKey(source.examDateDefault) ? source.examDateDefault : '2027-03-01';
+    return {
+      version: 1,
+      settings: {
+        examDate,
+        normalCapacity: clampNumber(source.normalCapacityDefault, 3, 1, 5),
+        bufferDays: clampNumber(source.bufferDaysDefault, 12, 0, 30),
+        profileTags: Array.isArray(source.defaultProfileTags)
+          ? source.defaultProfileTags.filter(isText).slice()
+          : []
+      },
+      progress: {},
+      history: []
+    };
+  }
+
+  function getReadyCard(content, cardId) {
+    const card = content && content.cardsById ? content.cardsById[cardId] : null;
+    if (!card) throw new Error(`Unknown card "${cardId}".`);
+    if (card.ready !== true) throw new Error(`Card "${cardId}" is not ready.`);
+    return card;
+  }
+
+  function assertResult(result) {
+    if (result !== 'solid' && result !== 'shaky') {
+      throw new Error('Result must be "solid" or "shaky".');
+    }
+  }
+
+  function nowContext(nowIso) {
+    const date = new Date(nowIso);
+    if (Number.isNaN(date.getTime())) throw new Error('Invalid timestamp.');
+    return { at: nowIso, day: dayKey(date) };
+  }
+
+  function completeCard(state, content, cardId, result, nowIso) {
+    assertResult(result);
+    getReadyCard(content, cardId);
+    if (state.progress && Object.prototype.hasOwnProperty.call(state.progress, cardId)) {
+      return state;
+    }
+
+    const { at, day } = nowContext(nowIso);
+    const next = clone(state);
+    if (!isObj(next.progress)) next.progress = {};
+    if (!Array.isArray(next.history)) next.history = [];
+
+    next.progress[cardId] = result === 'shaky'
+      ? {
+          status: 'done-needs-pass',
+          completedAt: at,
+          lastReviewedAt: null,
+          nextReviewAt: addDays(day, 2),
+          reviewStep: 1
+        }
+      : {
+          status: 'done-solid',
+          completedAt: at,
+          lastReviewedAt: null,
+          nextReviewAt: null,
+          reviewStep: 0
+        };
+    next.history.push({ at, day, kind: 'card', cardId, result });
+    return next;
+  }
+
+  function recordReview(state, content, cardId, result, nowIso) {
+    assertResult(result);
+    getReadyCard(content, cardId);
+    if (!state.progress || !isObj(state.progress[cardId])) {
+      throw new Error(`Card "${cardId}" has not been completed.`);
+    }
+
+    const { at, day } = nowContext(nowIso);
+    const next = clone(state);
+    const progress = next.progress[cardId];
+    progress.lastReviewedAt = at;
+
+    if (result === 'solid') {
+      progress.status = 'done-solid';
+      progress.nextReviewAt = null;
+      progress.reviewStep = 0;
+    } else {
+      const step = Number.isInteger(progress.reviewStep) && progress.reviewStep >= 0
+        ? progress.reviewStep
+        : 0;
+      progress.status = 'done-needs-pass';
+      if (step >= 1) {
+        progress.nextReviewAt = addDays(day, 7);
+        progress.reviewStep = step + 1;
+      } else {
+        progress.nextReviewAt = addDays(day, 2);
+        progress.reviewStep = 1;
+      }
+    }
+
+    if (!Array.isArray(next.history)) next.history = [];
+    next.history.push({ at, day, kind: 'review', cardId, result });
+    return next;
+  }
+
+  function recordDrill(state, content, results, nowIso) {
+    if (!Array.isArray(results) || results.length === 0) {
+      throw new Error('Drill results must not be empty.');
+    }
+
+    const seen = new Set();
+    const items = [];
+    for (const item of results) {
+      if (!isObj(item) || !isText(item.cardId) || typeof item.correct !== 'boolean') {
+        throw new Error('Invalid drill result.');
+      }
+      if (seen.has(item.cardId)) continue;
+      seen.add(item.cardId);
+      getReadyCard(content, item.cardId);
+      if (!state.progress || !isObj(state.progress[item.cardId])) {
+        throw new Error(`Card "${item.cardId}" has not been completed.`);
+      }
+      items.push({ cardId: item.cardId, correct: item.correct });
+    }
+
+    const { at, day } = nowContext(nowIso);
+    const next = clone(state);
+    const cardIds = [];
+    const missedCardIds = [];
+    for (const item of items) {
+      const progress = next.progress[item.cardId];
+      progress.lastReviewedAt = at;
+      cardIds.push(item.cardId);
+      if (!item.correct) {
+        progress.status = 'done-needs-pass';
+        progress.nextReviewAt = addDays(day, 2);
+        progress.reviewStep = 1;
+        missedCardIds.push(item.cardId);
+      }
+    }
+    if (!Array.isArray(next.history)) next.history = [];
+    next.history.push({
+      at,
+      day,
+      kind: 'drill',
+      cardIds,
+      missedCardIds,
+      correctCount: items.length - missedCardIds.length,
+      total: items.length
+    });
+    return next;
+  }
+
+  function getActiveStudyDayCount(state) {
+    const days = new Set();
+    const history = state && Array.isArray(state.history) ? state.history : [];
+    for (const event of history) {
+      if (isObj(event) && event.kind === 'card' && isValidDayKey(event.day)) {
+        days.add(event.day);
+      }
+    }
+    return days.size;
+  }
+
+  function isReentryActive(meta, state) {
+    const threshold = isObj(meta) && Number.isInteger(meta.reentryActiveDays) && meta.reentryActiveDays > 0
+      ? meta.reentryActiveDays
+      : 7;
+    return getActiveStudyDayCount(state) < threshold;
+  }
+
+  function isFinalSprint(meta, state, todayKey) {
+    try {
+      if (!state || !isObj(state.settings) || !isValidDayKey(state.settings.examDate) || !isValidDayKey(todayKey)) {
+        return false;
+      }
+      const fallback = isObj(meta) && Number.isInteger(meta.bufferDaysDefault) ? meta.bufferDaysDefault : 12;
+      const bufferDays = Number.isInteger(state.settings.bufferDays) ? state.settings.bufferDays : fallback;
+      return diffDays(todayKey, state.settings.examDate) <= bufferDays;
+    } catch (_error) {
+      return false;
+    }
+  }
+
+  function getDueReviewCardIds(content, state, todayKey) {
+    if (!isValidDayKey(todayKey)) return [];
+    const progress = state && isObj(state.progress) ? state.progress : {};
+    const cardsById = content && content.cardsById ? content.cardsById : {};
+    const rows = [];
+
+    for (const [cardId, entry] of Object.entries(progress)) {
+      if (!isObj(entry)) continue;
+      if (entry.status !== 'done-needs-pass') continue;
+      if (!isValidDayKey(entry.nextReviewAt) || entry.nextReviewAt > todayKey) continue;
+      const card = cardsById[cardId];
+      if (!card || card.ready !== true) continue;
+      const band = BAND_ORDER.indexOf(card.band);
+      rows.push({
+        cardId,
+        nextReviewAt: entry.nextReviewAt,
+        band: band === -1 ? BAND_ORDER.length : band,
+        rank: Number.isInteger(card.priorityRank) ? card.priorityRank : Number.MAX_SAFE_INTEGER
+      });
+    }
+
+    rows.sort((a, b) => (
+      a.nextReviewAt.localeCompare(b.nextReviewAt) ||
+      a.band - b.band ||
+      a.rank - b.rank ||
+      a.cardId.localeCompare(b.cardId)
+    ));
+    return rows.map((row) => row.cardId);
+  }
+
+  function getCompletionCounts(state, todayKey) {
+    if (!isValidDayKey(todayKey)) return { doneToday: 0, last7Days: 0 };
+    const start = addDays(todayKey, -6);
+    const history = state && Array.isArray(state.history) ? state.history : [];
+    let doneToday = 0;
+    let last7Days = 0;
+    for (const event of history) {
+      if (!isObj(event) || !COUNTED_KINDS.has(event.kind) || !isValidDayKey(event.day)) continue;
+      if (event.day === todayKey) doneToday++;
+      if (event.day >= start && event.day <= todayKey) last7Days++;
+    }
+    return { doneToday, last7Days };
+  }
+
+  function isValidHistoryEvent(event) {
+    if (!isObj(event) || !isText(event.at) || !isValidDayKey(event.day)) return false;
+    if (event.kind === 'card' || event.kind === 'review' || event.kind === 'rapid-review') {
+      return isText(event.cardId) && (event.result === 'solid' || event.result === 'shaky');
+    }
+    if (event.kind === 'drill') {
+      return (
+        Array.isArray(event.cardIds) &&
+        event.cardIds.length > 0 &&
+        event.cardIds.every(isText) &&
+        Array.isArray(event.missedCardIds) &&
+        event.missedCardIds.every(isText) &&
+        Number.isInteger(event.correctCount) &&
+        Number.isInteger(event.total) &&
+        event.total === event.cardIds.length
+      );
+    }
+    return false;
+  }
+
+  function sanitizeState(meta, candidate) {
+    const fresh = createInitialState(meta);
+    try {
+      if (!isObj(candidate) || candidate.version !== 1) return fresh;
+
+      const next = {
+        version: 1,
+        settings: {
+          examDate: fresh.settings.examDate,
+          normalCapacity: fresh.settings.normalCapacity,
+          bufferDays: fresh.settings.bufferDays,
+          profileTags: fresh.settings.profileTags.slice()
+        },
+        progress: {},
+        history: []
+      };
+
+      const settings = isObj(candidate.settings) ? candidate.settings : {};
+      if (isValidDayKey(settings.examDate)) next.settings.examDate = settings.examDate;
+      next.settings.normalCapacity = clampNumber(
+        settings.normalCapacity,
+        fresh.settings.normalCapacity,
+        1,
+        5
+      );
+      next.settings.bufferDays = clampNumber(settings.bufferDays, fresh.settings.bufferDays, 0, 30);
+
+      const metaObj = isObj(meta) ? meta : {};
+      const knownTags = new Set(
+        (Array.isArray(metaObj.strengthTagOptions) ? metaObj.strengthTagOptions : [])
+          .filter(isObj)
+          .map((option) => option.id)
+          .filter(isText)
+      );
+      if (Array.isArray(settings.profileTags)) {
+        const tags = [];
+        for (const tag of settings.profileTags) {
+          if (isText(tag) && knownTags.has(tag) && !tags.includes(tag)) tags.push(tag);
+        }
+        if (tags.length > 0) next.settings.profileTags = tags;
+      }
+
+      if (isObj(candidate.progress)) {
+        for (const [cardId, entry] of Object.entries(candidate.progress)) {
+          if (!isText(cardId) || !isObj(entry)) continue;
+          if (entry.status !== 'done-solid' && entry.status !== 'done-needs-pass') continue;
+          if (!isText(entry.completedAt)) continue;
+          if (entry.lastReviewedAt !== null && entry.lastReviewedAt !== undefined && !isText(entry.lastReviewedAt)) {
+            continue;
+          }
+          let nextReviewAt = null;
+          if (entry.nextReviewAt !== null && entry.nextReviewAt !== undefined) {
+            if (!isValidDayKey(entry.nextReviewAt)) continue;
+            nextReviewAt = entry.nextReviewAt;
+          }
+          const reviewStep = Number.isInteger(entry.reviewStep) && entry.reviewStep >= 0
+            ? entry.reviewStep
+            : 0;
+          next.progress[cardId] = {
+            status: entry.status,
+            completedAt: entry.completedAt,
+            lastReviewedAt: isText(entry.lastReviewedAt) ? entry.lastReviewedAt : null,
+            nextReviewAt,
+            reviewStep
+          };
+        }
+      }
+
+      if (Array.isArray(candidate.history)) {
+        for (const event of candidate.history) {
+          if (isValidHistoryEvent(event)) next.history.push(clone(event));
+        }
+      }
+      return next;
+    } catch (_error) {
+      return fresh;
+    }
+  }
+
+  function exportState(state) {
+    return JSON.stringify(state, null, 2);
+  }
+
+  function importState(meta, text) {
+    if (typeof text !== 'string') {
+      return { ok: false, error: 'Progress file must be JSON text.' };
+    }
+    let parsed;
+    try {
+      parsed = JSON.parse(text);
+    } catch (_error) {
+      return { ok: false, error: 'Progress file is not valid JSON.' };
+    }
+    if (!isObj(parsed) || parsed.version !== 1) {
+      return { ok: false, error: 'Progress file is not a supported BCS 52 backup.' };
+    }
+    return { ok: true, state: sanitizeState(meta, parsed) };
+  }
+
   return {
     BAND_ORDER,
     FIRST_HANDOFF_MIN,
     flattenContent,
-    validateContent
+    validateContent,
+    dayKey,
+    addDays,
+    diffDays,
+    createInitialState,
+    completeCard,
+    recordReview,
+    recordDrill,
+    sanitizeState,
+    importState,
+    exportState,
+    getActiveStudyDayCount,
+    isReentryActive,
+    isFinalSprint,
+    getDueReviewCardIds,
+    getCompletionCounts
   };
 });
