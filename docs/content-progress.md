@@ -173,7 +173,7 @@ Minor reviewer notes were deferred to the ledger rather than bundled into this f
 - Refresh flags (pre-exam check, current through 2026-12-19): no volatile current-affairs claims; `math-permutation-01`, `math-statistics-01`, `bn-bakaran-banan-02`, `bn-med-charyapad-02`, `bn-med-krishnakirtan-01` and `bn-med-muslim-01` carry a 2026-12-19 verification note, and `ethics-development-01` mentions development data/projects that should be rechecked before the exam. Medieval dates retain their stated scholarly differences of opinion.
 - Cumulative after batch 7: 237 planned cards, 147 ready, 90 in writing; 33/36 patterns ready; 103 coverage lines; 42 ready strength-tag cards and 94 ready non-strength P0/P1 cards at the default profile.
 
-## Batch 8 — Task 11h (2026-12-19)
+## Batch 8 — Task 11g (2026-12-19)
 
 - Ready cards added (21, in priority order): `bn-mod-upanyas-01`, `bn-mod-bdpoetry-01`, `bn-mod-award-01`, `en-grammar-adjadv-01`, `en-grammar-word-01`, `en-lit-jacobean-01`, `en-lit-metaphysical-01`, `en-lit-victorian-01`, `en-lit-modern-poetry-01`, `en-lit-modern-drama-01`, `en-lit-quote-02`, `en-lit-quote-03`, `en-lit-work-02`, `bd-history-medieval-01`, `bd-history-powers-01`, `bd-agri-food-01`, `bd-population-census-01`, `bd-economy-income-01`, `bd-industry-bank-01`, `bd-politics-party-01`, `bd-politics-relation-01`.
 - Selection: 3 Bangla + 10 English (2 grammar, 8 literature) + 8 Bangladesh P2 cards, exactly the deterministic `next-batch.js --count 21` order after Batch 7.
