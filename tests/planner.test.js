@@ -398,6 +398,20 @@ test('getSubjectRows reports counts and stays in priority order', () => {
   assert.equal(geo.firstRank, 5);
 });
 
+test('getSubjectRows orders by weighted card priority, not by first rank', () => {
+  const raw = makeRaw();
+  const math = raw.subjects.find((s) => s.id === 'math');
+  math.chapters[0].topics[0].cards.push(makeCard('math', 50, {
+    id: 'math-card-2', band: 'P1', priorityRank: 50
+  }));
+  const rows = Core.getSubjectRows(Core.flattenContent(raw), Core.createInitialState(raw.meta));
+  assert.equal(rows[0].subjectId, 'math');
+  assert.equal(rows[0].readyTotal, 2);
+  assert.equal(rows[1].subjectId, 'bangla');
+  assert.equal(rows[1].firstRank, 1);
+  assert.equal(rows[0].firstRank, 8);
+});
+
 test('searchCards finds English case-insensitively, Bangla by substring, and handles blanks', () => {
   const content = Core.flattenContent(makeRaw());
   assert.deepEqual(Core.searchCards(content, 'ENGLISH LANGUAGE').map((c) => c.id), ['english-card-1']);

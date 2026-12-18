@@ -58,6 +58,15 @@ Ran headless Chrome against the real `file:///.../index.html` path (offline, no 
 - Mobile 390px check has no horizontal overflow; no external network requests and no uncaught exceptions.
 - Full Map link for the 4th unstarted card is deferred to Task 7 because Full Map is scheduled there (recorded as a ledger ruling).
 
+## Task 7 manual browser check (2026-12-19)
+
+Ran headless Chrome against the `file://` app:
+- Full Map shows 10 subject sections, all 237 planned cards (DOM), 216 In writing and exactly 21 ready card links. Unwritten cards are non-clickable. The fourth unstarted ready card (`bn-bakaran-sandhi-01`) is reachable from the Full Map (closes the Task 6 deferred check).
+- Default priority subject order is English, Bangladesh, Bangla, Math, Science, International, ICT, Geography, Mental, Ethics. `sort=official` restores Bangla, English, Bangladesh, International, Geography, Science, ICT, Math, Mental, Ethics; toggling back restores priority order.
+- Search `DETERMINERS` returns one result linking to the ready card and sort toggles preserve the query. Clear returns all subjects. `সন্ধি` returns ready and in-writing matches. An HTML-special query (`<img src=x onerror=...>`) is displayed literally in heading/input with no injected element and no script execution.
+- Coverage shows 10 subject groups, all 103 source lines, 257 mapped card chips (source-line references), at least one chip per line, non-empty text, and a ready chip opens the correct card.
+- 390px mobile Full Map has no horizontal overflow; no external network requests or uncaught exceptions.
+
 ## Next batches
 
 Run `node scripts/next-batch.js --count 21` and author the next 21 cards in priority order (to be implemented in Task 10). Target full-corpus completion: 2027-01-31.

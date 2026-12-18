@@ -5,6 +5,7 @@
   'use strict';
 
   const BAND_ORDER = ['P0', 'P1', 'P2', 'P3'];
+  const BAND_WEIGHT = { P0: 4, P1: 3, P2: 1, P3: 0 };
   const FIRST_HANDOFF_MIN = { strength: 14, nonStrength: 7 };
   const FIXED_MARKS = {
     bangla: 30,
@@ -1148,11 +1149,12 @@
         done: readyCards.filter((card) => Object.prototype.hasOwnProperty.call(progress, card.id)).length,
         inWriting: subjectCards.filter((card) => card.ready !== true).length,
         firstRank: ranks.length > 0 ? Math.min(...ranks) : Number.MAX_SAFE_INTEGER,
+        _score: subjectCards.reduce((sum, card) => sum + (BAND_WEIGHT[card.band] || 0), 0),
         _index: index
       };
     });
-    rows.sort((a, b) => a.firstRank - b.firstRank || a._index - b._index);
-    return rows.map(({ _index, ...row }) => row);
+    rows.sort((a, b) => b._score - a._score || a._index - b._index);
+    return rows.map(({ _score, _index, ...row }) => row);
   }
 
   function listNextUnready(content, limit = 21) {

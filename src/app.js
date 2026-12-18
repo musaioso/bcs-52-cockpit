@@ -216,6 +216,20 @@
     go('#/today');
   }
 
+  function handleSubmit(event) {
+    const form = event.target;
+    if (!form || form.getAttribute('data-role') !== 'map-search') return;
+    event.preventDefault();
+    const data = new FormData(form);
+    const query = String(data.get('q') || '').trim();
+    const sort = String(data.get('sort') || 'priority') === 'official' ? 'official' : 'priority';
+    const params = new URLSearchParams();
+    if (query) params.set('q', query);
+    if (sort === 'official') params.set('sort', 'official');
+    const qs = params.toString();
+    go(qs ? `#/map?${qs}` : '#/map');
+  }
+
   function handleClick(event) {
     const target = event.target && event.target.closest ? event.target.closest('[data-action]') : null;
     if (!target) return;
@@ -276,6 +290,7 @@
     else if (!store.persistent) setNotice('Progress here lasts only for this browser session. Use Export in Settings before closing if you want to keep it.', 'warn');
 
     document.addEventListener('click', handleClick);
+    document.addEventListener('submit', handleSubmit);
     window.addEventListener('hashchange', render);
     render();
   }
