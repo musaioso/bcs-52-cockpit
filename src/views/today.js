@@ -308,13 +308,68 @@
       </div>`;
   };
 
-  V.drill = function (_ctx) {
+  V.drill = function (ctx) {
+    const { content, state, todayKey } = ctx;
+    const ids = Core.selectDrillCardIds(content, state, todayKey, 8);
+    if (ids.length < 2) {
+      return `
+        <div class="drill-view">
+          <a class="back-link" href="#/today">← Today</a>
+          <section class="panel empty-panel">
+            <p class="kicker">Mixed drill</p>
+            <h1>A mixed drill needs at least two completed cards.</h1>
+            <p class="lede">Finish a couple of cards first, then come back in the Final Sprint window. One card is still enough for today.</p>
+            <a class="btn btn-secondary" href="#/today">Back to Today</a>
+          </section>
+        </div>`;
+    }
+
+    const cards = ids.map((id) => content.cardsById[id]).filter(Boolean);
+    const questions = cards.map((card, index) => {
+      const subject = subjectFor(content, card);
+      const options = (card.example.options || []).map((option, optionIndex) => `
+        <li><span class="opt-letter">${'ABCD'[optionIndex] || '?'}</span><span>${esc(option)}</span></li>`).join('');
+      const answerIndex = card.example.answer;
+      const answerLetter = 'ABCD'[answerIndex] || '?';
+      const answerText = card.example.options[answerIndex] || '';
+      return `
+        <article class="pattern-example drill-question" data-card-id="${esc(card.id)}">
+          <header class="pattern-example-head">
+            <p class="kicker">Question ${index + 1} of ${cards.length} · ${esc(subject.title || '')}</p>
+          </header>
+          <p class="question">${esc(card.example.q)}</p>
+          <ol class="options">${options}</ol>
+          <details class="reveal">
+            <summary>Show answer and explanation</summary>
+            <div class="answer">
+              <p><strong>Answer: ${esc(answerLetter)}. ${esc(answerText)}</strong></p>
+              <p>${esc(card.example.explanation)}</p>
+              <p class="source">${esc(sourceLabel(card.example))}</p>
+            </div>
+          </details>
+          <fieldset class="drill-mark">
+            <legend>Did you get it?</legend>
+            <label class="drill-choice"><input type="radio" name="result-${esc(card.id)}" value="correct"> Got it</label>
+            <label class="drill-choice"><input type="radio" name="result-${esc(card.id)}" value="missed"> Missed</label>
+          </fieldset>
+        </article>`;
+    }).join('');
+
     return `
-      <section class="panel empty-panel">
-        <p class="kicker">Mixed drill</p>
-        <h1>Mixed drill is coming next.</h1>
-        <p class="lede">The Final Sprint drill opens after the Plan and Settings build is in place.</p>
-        <a class="btn btn-secondary" href="#/today">Back to Today</a>
-      </section>`;
+      <div class="drill-view">
+        <a class="back-link" href="#/today">← Today</a>
+        <div class="view-heading">
+          <p class="kicker">Final Sprint · Mixed drill</p>
+          <h1 class="page-title">${cards.length} quick questions, one sitting.</h1>
+          <p class="lede">Answer first, then open each explanation. Mark each question Got it or Missed; Finish drill counts as today’s one card.</p>
+        </div>
+        <form id="drill-form" class="drill-form" data-role="drill-form">
+          ${questions}
+          <div class="drill-submit">
+            <button type="submit" class="btn btn-primary">Finish drill</button>
+            <a class="btn btn-quiet" href="#/today">Cancel</a>
+          </div>
+        </form>
+      </div>`;
   };
 })(window);

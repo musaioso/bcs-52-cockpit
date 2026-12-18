@@ -76,6 +76,18 @@ Ran headless Chrome against the `file://` app:
 - Planned pattern (`sci-pat-1`) shows “In writing” with no examples and a back button; unknown pattern shows friendly not-found with a Pattern Lab link.
 - A ready example’s card link opens the correct card; mobile Pattern Lab has no horizontal overflow; no external network requests or uncaught exceptions.
 
+## Task 9 manual browser check (2026-12-19)
+
+Ran headless Chrome against the `file://` app:
+- Settings: default fields show 1 March 2027, capacity 3, buffer 12, six profile tags with three checked. Capacity changed to 1, saved, survives reload, Today shows 0 / 1 with no secondary queue item; restored to 3.
+- Export: downloads `bcs52-progress-YYYY-MM-DD.json`, version 1, containing the completed card; notice is calm.
+- Import: after completing a second card, importing the one-card export restores one completed card in storage and on Today. An invalid JSON file shows “Import failed” and leaves prior progress untouched.
+- Reset: cancelling keeps progress; confirming clears `localStorage` and resets settings to defaults.
+- Final Sprint boundary tested relative to the real run date (2026-12-19): exam date +13 days = Normal study (not Final Sprint); +12 days = Final Sprint. Final Sprint Plan explains paused new cards, shows “Paused” for active new cards, and does not use backlog language.
+- Final Sprint Today: primary item is a 10-minute review; More shows mixed drill and another review. Completing review A increments Done today to 1/3 and removes A from the day. Mixed drill presents 8 untouched cards with hidden answers and unselected radios. Submitting with blanks stays on the page and records nothing. Marking one missed + seven correct records one drill event, Done today 2/3, marks the missed card needs-pass due in 2 days, and offers the remaining untouched card. Completing that review reaches 3/3 and shows “Today is done.” with no fourth item.
+- Changing exam date via Settings to one day outside the buffer returns the Plan to Normal study.
+- No external network requests or uncaught exceptions.
+
 ## Next batches
 
 Run `node scripts/next-batch.js --count 21` and author the next 21 cards in priority order (to be implemented in Task 10). Target full-corpus completion: 2027-01-31.

@@ -162,7 +162,7 @@
       query: route.query,
       params: route.params,
       notice,
-      ui: {}
+      ui: { persistent: Boolean(store && store.persistent) }
     };
     let viewHtml;
     const view = Views[route.name];
@@ -216,18 +216,127 @@
     go('#/today');
   }
 
+  function handleSettingsSubmit(form) {
+    const data = new FormData(form);
+    const candidate = JSON.parse(JSON.stringify(state));
+    candidate.settings.examDate = String(data.get('examDate') || '');
+    const capacity = Number(data.get('normalCapacity'));
+    if (Number.isFinite(capacity)) candidate.settings.normalCapacity = capacity;
+    const bufferDays = Number(data.get('bufferDays'));
+    if (Number.isFinite(bufferDays)) candidate.settings.bufferDays = bufferDays;
+    candidate.settings.profileTags = data.getAll('profileTags').map(String);
+    state = Core.sanitizeState(content.meta, candidate);
+    if (persist()) setNotice('Settings saved.', 'info');
+    render();
+  }
+
+  function handleDrillSubmit(form) {
+    const blocks = Array.from(form.querySelectorAll('.drill-question'));
+    const results = [];
+    let missing = false;
+    for (const block of blocks) {
+      const cardId = block.dataset.cardId;
+      const checked = block.querySelector('input[type="radio"]:checked');
+      if (!cardId || !checked) {
+        missing = true;
+        break;
+      }
+      results.push({ cardId, correct: checked.value === 'correct' });
+    }
+    if (missing || results.length < 2) {
+      setNotice('Mark each question Got it or Missed before finishing.', 'warn');
+      go('#/drill');
+      return;
+    }
+    try {
+      state = Core.recordDrill(state, content, results, new Date().toISOString());
+    } catch (error) {
+      setNotice(`Could not record the drill: ${error && error.message ? error.message : String(error)}`, 'warn');
+      render();
+      return;
+    }
+    if (persist()) setNotice('Mixed drill done. That counts for today.', 'info');
+    go('#/today');
+  }
+
+  function exportProgress() {
+    todayKey = Core.dayKey(new Date());
+    const text = Core.exportState(state);
+    const blob = new Blob([text], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = `bcs52-progress-${todayKey}.json`;
+    anchor.style.display = 'none';
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+    setNotice('Export started. Keep the JSON file somewhere safe.', 'info');
+    render();
+  }
+
+  function resetProgress() {
+    if (!window.confirm('Reset all progress and settings? This cannot be undone.')) return;
+    const cleared = store.clear();
+    state = Core.createInitialState(content.meta, todayKey);
+    if (cleared) {
+      setNotice('Progress reset. A fresh start is loaded.', 'info');
+    } else {
+      setNotice('Progress reset for this session, but the browser copy could not be cleared.', 'warn');
+    }
+    render();
+  }
+
+  function handleFileChange(event) {
+    const input = event.target;
+    if (!input || input.id !== 'import-file') return;
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const imported = Core.importState(content.meta, String(reader.result || ''));
+      if (!imported.ok) {
+        setNotice(`Import failed: ${imported.error}`, 'warn');
+        render();
+        return;
+      }
+      state = imported.state;
+      if (persist()) setNotice('Progress imported.', 'info');
+      render();
+    };
+    reader.onerror = () => {
+      setNotice('Import failed: the file could not be read.', 'warn');
+      render();
+    };
+    reader.readAsText(file);
+  }
+
   function handleSubmit(event) {
     const form = event.target;
-    if (!form || form.getAttribute('data-role') !== 'map-search') return;
-    event.preventDefault();
-    const data = new FormData(form);
-    const query = String(data.get('q') || '').trim();
-    const sort = String(data.get('sort') || 'priority') === 'official' ? 'official' : 'priority';
-    const params = new URLSearchParams();
-    if (query) params.set('q', query);
-    if (sort === 'official') params.set('sort', 'official');
-    const qs = params.toString();
-    go(qs ? `#/map?${qs}` : '#/map');
+    if (!form) return;
+    const role = form.getAttribute('data-role');
+    if (role === 'map-search') {
+      event.preventDefault();
+      const data = new FormData(form);
+      const query = String(data.get('q') || '').trim();
+      const sort = String(data.get('sort') || 'priority') === 'official' ? 'official' : 'priority';
+      const params = new URLSearchParams();
+      if (query) params.set('q', query);
+      if (sort === 'official') params.set('sort', 'official');
+      const qs = params.toString();
+      go(qs ? `#/map?${qs}` : '#/map');
+      return;
+    }
+    if (role === 'settings-form') {
+      event.preventDefault();
+      handleSettingsSubmit(form);
+      return;
+    }
+    if (role === 'drill-form') {
+      event.preventDefault();
+      handleDrillSubmit(form);
+    }
   }
 
   function handleClick(event) {
@@ -255,6 +364,14 @@
     }
     if (action === 'finish-review') {
       finishCard(target, true);
+      return;
+    }
+    if (action === 'export') {
+      exportProgress();
+      return;
+    }
+    if (action === 'reset') {
+      resetProgress();
     }
   }
 
@@ -291,6 +408,7 @@
 
     document.addEventListener('click', handleClick);
     document.addEventListener('submit', handleSubmit);
+    document.addEventListener('change', handleFileChange);
     window.addEventListener('hashchange', render);
     render();
   }
