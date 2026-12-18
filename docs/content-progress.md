@@ -2,26 +2,26 @@
 
 Syllabus basis: 50th BCS Preliminary Syllabus (BPSC, 9 December 2025), saved at `docs/sources/50th-bcs-prelim-syllabus.pdf`.
 Content current through: 2026-12-19.
-Delivery stage: `first-handoff` (inventory complete; 210 cards and 34 patterns ready; remaining cards in writing).
+Delivery stage: `first-handoff` (inventory complete; 231 cards and 36 patterns ready; remaining cards in writing).
 
 ## Current readiness
 
 | Subject | Planned | Ready | In writing |
 |---|---:|---:|---:|
-| Bangla Language and Literature | 38 | 32 | 6 |
-| English Language and Literature | 34 | 31 | 3 |
-| Bangladesh Affairs | 32 | 28 | 4 |
+| Bangla Language and Literature | 38 | 38 | 0 |
+| English Language and Literature | 34 | 34 | 0 |
+| Bangladesh Affairs | 32 | 32 | 0 |
 | International Affairs | 22 | 22 | 0 |
-| Geography, Environment and Disaster Management | 15 | 13 | 2 |
+| Geography, Environment and Disaster Management | 15 | 15 | 0 |
 | General Science | 27 | 25 | 2 |
 | Computer and Information Technology | 20 | 17 | 3 |
 | Mathematical Reasoning | 24 | 24 | 0 |
-| Mental Ability | 13 | 11 | 2 |
-| Ethics, Values and Good Governance | 12 | 7 | 5 |
-| **Total** | **237** | **210** | **27** |
+| Mental Ability | 13 | 13 | 0 |
+| Ethics, Values and Good Governance | 12 | 11 | 1 |
+| **Total** | **237** | **231** | **6** |
 
 - Bands (planned): P0 35 · P1 101 · P2 80 · P3 21 (P0 + P1 = 136).
-- Patterns: 36 planned, 34 ready, 2 in writing.
+- Patterns: 36 planned, 36 ready, 0 in writing.
 - Coverage lines: 103 official lines/phrases mapped; every planned card is referenced by at least one line; every subject has at least one line.
 
 ## Inventory audit (Task 4)
@@ -200,6 +200,15 @@ Minor reviewer notes were deferred to the ledger rather than bundled into this f
 - Refresh flags (pre-exam check, current through 2026-12-19): volatile ICT cards carry explicit 2026-12-19 cutoff wording and are flagged for pre-exam refresh—`ict-it-social-01` (platform ownership/features/policies), `ict-it-ecommerce-01` (platforms, payment fees and guidelines), `ict-it-cellular-01` (operators, spectrum and generation status), `ict-it-daily-01` (apps/services/security), `ict-comp-embedded-01` (IoT products/protocols/security), `ict-comp-performance-01` (device capacities/standards) and `ict-comp-history-01` (latest generations/milestones). Science modern cards also carry the cutoff where space missions, earthquake/tsunami events, cyclone names/forecasting systems and electronics experiments change (`sci-modern-space-01`, `sci-modern-earth-01`, `sci-modern-atmosphere-01`, `sci-modern-disaster-01`, `sci-modern-electronics-01`). Math and mental cards are stable, with math verification notes on methods.
 - Cumulative after batch 10: 237 planned cards, 210 ready, 27 in writing; 34/36 patterns ready; 103 coverage lines; 53 ready strength-tag cards and 94 ready non-strength P0/P1 cards at the default profile.
 
+## Batch 11 — Task 11j (2026-12-19)
+
+- Ready cards added (21, in priority order): `mental-space-02`, `mental-numerical-03`, `ethics-benefit-01`, `ethics-cost-01`, `ethics-civil-01`, `ethics-education-01`, `bn-med-shakta-01`, `bn-med-translation-01`, `bn-mod-teen-01`, `bn-mod-postwar-01`, `bn-mod-natak-01`, `bn-mod-postlib-01`, `en-grammar-comp-01`, `en-lit-21st-01`, `en-lit-movements-01`, `bd-population-ethnic-01`, `bd-economy-poverty-01`, `bd-politics-civil-01`, `bd-achievements-culture-01`, `geo-environment-biodiversity-01`, `geo-disaster-early-01`.
+- Selection: 2 Mental + 4 Ethics + 6 Bangla + 3 English + 4 Bangladesh + 2 Geography P2/P3 cards, exactly the deterministic `next-batch.js --count 21` order after Batch 10.
+- Ready patterns added (2, now 36/36): `bn-pat-4` (via `bn-mod-natak-01`) and `ethics-pat-3` (via `ethics-civil-01`/`ethics-education-01`), auto-enabled from `.superpowers/remaining_patterns.json`. No patterns remain in writing.
+- QA: all 21 answer keys independently re-solved from stems and options after final option ordering; stored indices match. Option order varied (answer index distribution A/B/C/D = 5/5/6/5); each explanation matches the correct option and names the trap. All examples are `bcs-style`; no frequency statistics or past-paper claims. Every card is 15 minutes with five learn bullets, 116–150 words of teaching text, and a four-option example. Examples recomputed/checked: 35 + 25 − 10 = 50 in a class of 60; (500 − 400)/400 = 25%. Cross-checked core facts: Venn counting and percentage-point distinction; ethics benefits/costs, civil society vs pressure group and primary/secondary socialisation agents; Shakta padavali (Ramprasad Sen, Kamalakanta, ‘মন রে কৃষি কাজ করে’); medieval Ramayana/Mahabharata translations and romances (Krittibas Ojha, Kabiindra Parameshwar, Srikara Nandi, Yusuf-Zuleikha); Kallol (1923, Dinesh Kumar Roy, Nazrul’s ‘বিদ্রোহী’ 1922, Jibanananda); Jasimuddin, Farrukh Ahmad and post-war poets; Bengali drama/essay traditions (Dinabandhu Mitra’s Nil Darpan 1860, Rabindranath, Nazrul, Bijon Bhattacharya’s Nabanna 1944, Selim Al Deen, Pramatha Chaudhuri); post-liberation and diaspora literature; paragraph/application composition; postcolonial/contemporary writers (Achebe, Ngugi, Rhys, Rushdie, Roy, Naipaul 2001, Walcott 1992, Coetzee 2003, Ishiguro 2017, Lahiri, Ali, Anam); literary movements and terms; ethnicity, ethnic groups and 2022 census (16.98 crore, 1.22% growth, Article 23A/15th Amendment, first census 1974); poverty vicious cycle, microcredit and social safety-net programmes (Grameen Bank 1983, Yunus Nobel 2006, NSSS 2015); civil society/pressure groups; sports/cinema/media/culture (first full-length film ‘মুখ ও মুখোশ’ 1956, BTV 1964, BSS 1972, UNESCO elements, Bangla Academy 1955); Sundarbans (10,000 km² total / ~6,000 km² Bangladesh, Ramsar 1992, World Heritage 1997, forest law 1927, wildlife law 2012); disaster cycle, CPP 1972 after the 1970 Bhola cyclone, shelters and CBDM.
+- Refresh flags (pre-exam check, current through 2026-12-19): volatile and social-context cards carry explicit 2026-12-19 verification wording and are flagged for pre-exam refresh—`ethics-civil-01` (organisations and examples), `ethics-education-01` (education policy/programmes), `bd-population-ethnic-01` (census counts and ethnic-group numbers), `bd-economy-poverty-01` (poverty rates, allowance amounts and programme details), `bd-politics-civil-01` (organisation names/roles), `bd-achievements-culture-01` (awards, players and UNESCO/event lists), `geo-environment-biodiversity-01` (forest statistics and protected areas) and `geo-disaster-early-01` (new shelters, warning systems and recent disasters). Literature cards (`bn-med-shakta-01`, `bn-med-translation-01`, `bn-mod-teen-01`, `bn-mod-postwar-01`, `bn-mod-natak-01`, `bn-mod-postlib-01`) also carry verification notes for publication dates/author lists and scholarly differences; Mental and English grammar/literature cards are stable.
+- Cumulative after batch 11: 237 planned cards, 231 ready, 6 in writing; 36/36 patterns ready; 103 coverage lines; 56 ready strength-tag cards and 94 ready non-strength P0/P1 cards at the default profile.
+
 ## Next batches
 
-Run `node scripts/next-batch.js --count 21` and author the next 21 cards in priority order. After Batch 10, 27 cards remain; the next batch starts with `mental-space-02` (2 Mental + 4 Ethics + 6 Bangla + 3 English + 4 Bangladesh + 2 Geography P2/P3 cards; will enable `bn-pat-4` and `ethics-pat-3`). After Batch 11, the final Batch 12 has 6 cards (`sci-modern-evolution-01`, `sci-modern-agriculture-01`, `ict-comp-field-01`, `ict-it-mobile-01`, `ict-it-techgiants-01`, `ethics-bangladesh-01`), then Task 12. Target full-corpus completion: 2027-01-31.
+The final Batch 12 has 6 cards in priority order: `sci-modern-evolution-01`, `sci-modern-agriculture-01`, `ict-comp-field-01`, `ict-it-mobile-01`, `ict-it-techgiants-01`, `ethics-bangladesh-01` (verify with `node scripts/next-batch.js --count 6`). After Batch 12, Task 12 sets `deliveryStage: 'complete'`, runs the final audit and hands off. Target full-corpus completion: 2027-01-31.

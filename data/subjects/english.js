@@ -705,7 +705,32 @@
                 "english-grammar"
               ],
               "patternId": "en-pat-2",
-              "ready": false
+              "ready": true,
+              "why": "Paragraph unity, formal letter and application format are fixed-mark composition items; a clear structure avoids the common errors that options test.",
+              "learn": [
+                "A good paragraph has one controlling idea: a topic sentence states it, supporting sentences give reasons or details, and a concluding sentence rounds it off.",
+                "Unity and coherence: remove an irrelevant sentence, arrange sentences logically, and link them with transitions such as however, moreover, therefore and for example instead of repeating the same idea.",
+                "A formal letter or job application uses: sender's address, date, receiver's designation and address, salutation (Dear Sir/Madam), subject line, short body paragraphs, closing (Yours faithfully/sincerely) and signature with name.",
+                "Use formal, impersonal language in official letters: state the purpose first, give relevant facts in the middle, and end with a polite request. Avoid slang, contractions and unnecessary complaints.",
+                "Composition traps: a sentence that merely repeats the topic, an abrupt jump between ideas, two unrelated topics in one paragraph, and informal expressions in a formal application. Check the required tone and format first."
+              ],
+              "example": {
+                "q": "Which sentence is the best topic sentence for a paragraph about the benefits of morning exercise?",
+                "options": [
+                  "Some people prefer to exercise in the evening.",
+                  "Morning exercise has several benefits for students.",
+                  "Yesterday I bought a new pair of shoes.",
+                  "Exercise can be done in a park or indoors."
+                ],
+                "answer": 1,
+                "explanation": "A topic sentence states the paragraph's controlling idea; 'Morning exercise has several benefits for students' does so clearly and can be supported by reasons. The other sentences are a preference, a personal detail and a general fact that do not set up 'several benefits'.",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "Name the three parts of a paragraph, list the parts of a formal application in order, and describe two common composition errors.",
+                "answer": "Topic sentence, supporting sentences, concluding sentence; sender's address, date, receiver's designation and address, salutation, subject, body, closing, signature with name; errors—irrelevant sentence breaking unity and informal tone or two unrelated topics in one paragraph."
+              }
             }
           ]
         }
@@ -1008,7 +1033,32 @@
               "minutes": 15,
               "strengthTags": [],
               "patternId": "en-pat-3",
-              "ready": false
+              "ready": true,
+              "why": "Postcolonial writers, their signature works and major awards are direct author–work matching items; colonisation and identity help separate them from earlier writers.",
+              "learn": [
+                "Postcolonial literature responds to colonial rule and its aftermath, exploring identity, migration and hybrid culture. Key novelists: Chinua Achebe (Things Fall Apart), Ngugi wa Thiong'o and Jean Rhys (Wide Sargasso Sea).",
+                "Salman Rushdie's Midnight's Children (1981) uses magical realism and won the Booker Prize; Arundhati Roy's The God of Small Things (1997) won the Booker; V.S. Naipaul won the Nobel Prize in Literature in 2001.",
+                "Other Nobel laureates: Derek Walcott (1992, poetry), J.M. Coetzee (2003, South Africa; Disgrace) and Kazuo Ishiguro (2017; The Remains of the Day, Never Let Me Go).",
+                "Contemporary writers include Ian McEwan (Atonement), Zadie Smith (White Teeth), Monica Ali (Brick Lane), Jhumpa Lahiri (The Namesake) and Tahmima Anam (A Golden Age).",
+                "Terms: magical realism (everyday life mixed with the fantastic), diaspora (a scattered community), orientalism (Edward Said's critique of Western views of the East) and hybridity (Homi Bhabha)."
+              ],
+              "example": {
+                "q": "Who wrote the postcolonial novel Things Fall Apart (1958)?",
+                "options": [
+                  "Chinua Achebe",
+                  "Ngugi wa Thiong'o",
+                  "Salman Rushdie",
+                  "J.M. Coetzee"
+                ],
+                "answer": 0,
+                "explanation": "Things Fall Apart is Chinua Achebe's first novel, set in Igbo society before and during British colonial arrival. Ngugi wrote Weep Not, Child and Petals of Blood, Rushdie wrote Midnight's Children, and Coetzee wrote Disgrace.",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "Match four postcolonial novels to their authors, name three Nobel laureates in literature with years, and define magical realism and diaspora.",
+                "answer": "Achebe—Things Fall Apart, Ngugi—Weep Not, Child, Rushdie—Midnight's Children, Roy—The God of Small Things; Naipaul 2001, Walcott 1992, Coetzee 2003 (or Ishiguro 2017); magical realism mixes everyday life with the fantastic; diaspora is a scattered community living outside its homeland."
+              }
             },
             {
               "id": "en-lit-movements-01",
@@ -1018,7 +1068,32 @@
               "minutes": 15,
               "strengthTags": [],
               "patternId": "en-pat-3",
-              "ready": false
+              "ready": true,
+              "why": "Literary movements and terms link a period to its writers and define how a text is built; these definitions and author-movement pairs are standard objective items.",
+              "learn": [
+                "Neoclassicism (late 17th–18th century) valued reason, order, wit and imitation of classical models (Pope, Dryden); Romanticism (late 18th–early 19th) turned to imagination, emotion, nature and the sublime.",
+                "Realism (19th century) presented ordinary life with social detail (George Eliot, Hardy); Naturalism added heredity, environment and determinism (Zola); Modernism broke with tradition in form and used fragmentation and stream of consciousness.",
+                "Modernist landmarks: T.S. Eliot's The Waste Land (1922), James Joyce's Ulysses (1922) and Ezra Pound's phrase 'Make it new'. Postmodernism adds metafiction, intertextuality, pastiche and irony.",
+                "Terms: allegory (symbolic narrative), verbal/situational/dramatic irony, metaphor, simile, personification, oxymoron, paradox, hubris, catharsis; soliloquy is a speech alone on stage.",
+                "Poetic terms: blank verse is unrhymed iambic pentameter; free verse has no fixed metre or rhyme; a sonnet has 14 lines; an ode is a formal lyric; an elegy mourns the dead; absurd theatre (Waiting for Godot) presents a meaningless world."
+              ],
+              "example": {
+                "q": "A clash of expectations in which the audience knows an important fact that the characters do not is called:",
+                "options": [
+                  "verbal irony",
+                  "simile",
+                  "allegory",
+                  "dramatic irony"
+                ],
+                "answer": 3,
+                "explanation": "Dramatic irony occurs when the audience knows more than the characters, creating tension. Verbal irony is a contrast between what a speaker says and means; a simile compares with like or as; an allegory is a symbolic narrative.",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "Define Romanticism, Modernism and Postmodernism, name one writer of each, and distinguish blank verse, free verse, dramatic irony and allegory.",
+                "answer": "Romanticism—emotion, nature, imagination (Wordsworth); Modernism—formal experiment and fragmentation (Eliot); Postmodernism—metafiction, pastiche, irony (later 20th century); blank verse—unrhymed iambic pentameter, free verse—no fixed metre or rhyme; dramatic irony—audience knows more than characters; allegory—symbolic narrative."
+              }
             }
           ]
         },

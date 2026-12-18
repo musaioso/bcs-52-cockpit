@@ -380,7 +380,32 @@
                 "mental"
               ],
               "patternId": "mental-pat-3",
-              "ready": false
+              "ready": true,
+              "why": "Venn counting and figure-counting questions reward a clear overlap formula and systematic counting; marking every region once prevents double counting.",
+              "learn": [
+                "For two sets, |A ∪ B| = |A| + |B| − |A ∩ B|. Draw two circles, label the overlap first, and subtract it once.",
+                "Only A = |A| − |A ∩ B|; only B = |B| − |A ∩ B|; neither = total − |A ∪ B|. 'At least one' asks for the union, not |A| + |B|.",
+                "With three sets, start with the centre overlap (all three), then fill the two-set overlaps, then the single-only regions, and work outward to the total; check that every region is non-negative.",
+                "Figure counting is systematic: count triangles or squares by size or by fixed base, and list them with labels. Scanning the picture alone misses composite figures.",
+                "Replace 'both' by the overlap, 'only' by one circle minus the overlap, and 'neither' by the outside region; with percentages, take the total as 100 and keep units consistent."
+              ],
+              "example": {
+                "q": "In a class of 60 students, 35 read newspapers, 25 read magazines and 10 read both. How many students read at least one of the two?",
+                "options": [
+                  "40",
+                  "55",
+                  "50",
+                  "60"
+                ],
+                "answer": 2,
+                "explanation": "At least one means the union: 35 + 25 − 10 = 50. Adding 35 + 25 = 60 double-counts the 10 in both, and 60 is the whole class, not the union; the number who read neither is 60 − 50 = 10. 40 and 55 do not match any correct inclusion–exclusion step.",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "State the two-set union formula, explain how to find 'only A' and 'neither', and solve: 40 like tea, 20 like coffee and 10 like both among 50 people—how many like at least one and how many like neither?",
+                "answer": "|A ∪ B| = |A| + |B| − |A ∩ B|; only A = |A| − overlap; neither = total − union; union = 40 + 20 − 10 = 50, so neither = 50 − 50 = 0."
+              }
             },
             {
               "id": "mental-numerical-01",
@@ -466,7 +491,32 @@
                 "mental"
               ],
               "patternId": "mental-pat-1",
-              "ready": false
+              "ready": true,
+              "why": "Data interpretation tests quick reading of tables, charts and percentages under time pressure; identifying the base and the asked quantity avoids careless errors.",
+              "learn": [
+                "Read the title, units and row/column headings. Note whether a figure is total or per cent, per thousand or per capita, and whether the table gives the base year.",
+                "Percentage change = (new − old) ÷ old × 100. Percentage points compare two percentages directly: 20% to 25% is a rise of 5 percentage points, a 25% relative increase.",
+                "In pie charts, each sector's angle = value/total × 360°, and its percentage = value/total × 100. Rounded percentages may not add to 100 exactly; accept the small gap.",
+                "Average = total ÷ count: multiply the given average by the number of items to recover the total, and use that total when an item is added, removed or replaced.",
+                "For ratio and comparison questions, reduce both quantities to the same base or write them as fractions of the total; estimate first and check which option has a plausible magnitude."
+              ],
+              "example": {
+                "q": "A shop sold 400 items in 2023 and 500 items in 2024. What was the percentage increase in sales from 2023 to 2024?",
+                "options": [
+                  "20%",
+                  "25%",
+                  "80%",
+                  "125%"
+                ],
+                "answer": 1,
+                "explanation": "Percentage increase = (500 − 400) ÷ 400 × 100 = 25%. The base is the earlier year (400), so dividing by 500 gives 20%, which is the percentage decrease from 2024 back to 2023; 80% and 125% confuse the increase with the ratio of the numbers.",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "Give the percentage-change formula, explain percentage points versus relative percentage change, and state how to recover a total from an average and count.",
+                "answer": "Percentage change = (new − old) ÷ old × 100; percentage points are the simple difference between two percentages while relative change divides that difference by the old percentage; total = average × count."
+              }
             }
           ]
         }
