@@ -27,7 +27,7 @@
               ],
               "patternId": "en-pat-1",
               "ready": true,
-              "why": "Determiners are guaranteed English MCQs and also appear inside error-correction items; a few rules remove most option confusion quickly.",
+              "why": "Determiners are a high-value English grammar area and also appear inside error-correction items; a few rules remove most option confusion quickly.",
               "learn": [
                 "A/an means one among many; the means specific or already known. Use a before consonant sounds and an before vowel sounds: an hour, a university.",
                 "A countable singular noun needs a determiner; uncountable nouns take no a/an: information, advice, furniture, equipment.",
@@ -100,7 +100,7 @@
               ],
               "patternId": "en-pat-1",
               "ready": true,
-              "why": "Gerund vs infinitive and participle errors are recurring English grammar items; one rule set covers both direct MCQs and correction questions.",
+              "why": "Gerund vs infinitive and participle errors are core English grammar patterns; one rule set covers both direct MCQs and correction questions.",
               "learn": [
                 "A finite verb shows tense and agrees with its subject; a non-finite verb does not: to go, going, gone, written.",
                 "Gerund = verb + ing used as a noun: Reading is fun; I enjoy reading. Infinitive = to + verb: I want to read.",
@@ -180,7 +180,7 @@
               ],
               "patternId": "en-pat-1",
               "ready": true,
-              "why": "Prepositions are among the most frequent English MCQs; time/place rules plus fixed collocations answer most items on sight.",
+              "why": "Prepositions are a high-value English grammar area; time/place rules plus fixed collocations answer many items on sight.",
               "learn": [
                 "Time: at a clock time, noon, night or the weekend (BrE); on a day, date or weekday; in a month, year, season or part of the day. Use for + duration, since + starting point, by + deadline, within + period.",
                 "Place: at a point or small place (at the door, at school); in an enclosed area, city or country; on a surface, floor or street name.",

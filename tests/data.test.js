@@ -31,6 +31,56 @@ test('delivery stage gates match content readiness', () => {
   }
 });
 
+test('ready Bangla spelling card carries verified corrections', () => {
+  if (!realDataExists()) return;
+  const card = Core.flattenContent(loadRealRaw()).cardsById['bn-bakaran-banan-01'];
+  assert.equal(card.ready, true);
+  const text = [card.why, ...card.learn, card.example.explanation, card.recall.prompt, card.recall.answer].join('\n');
+  assert.ok(text.includes('‘মুহুর্ত’ নয় ‘মুহূর্ত’'));
+  assert.ok(text.includes('‘সমিচীন’ নয় ‘সমীচীন’'));
+  assert.ok(text.includes('‘উজ্জল’ নয় ‘উজ্জ্বল’'));
+  assert.ok(text.includes('‘দ্বার’ অর্থ দরজা'));
+  assert.equal(text.includes('‘সমীচীন’ নয় ‘সমিচীন’'), false);
+  assert.equal(text.includes('‘স্বাগতম’ নয় ‘স্বাগতম’'), false);
+  assert.equal(text.includes('‘বার’ (দরজা/সময়)'), false);
+  assert.ok(card.example.explanation.includes('দীর্ঘ ঊকার'));
+});
+
+test('math patterns match their linked cards and titles', () => {
+  if (!realDataExists()) return;
+  const content = Core.flattenContent(loadRealRaw());
+  const expected = {
+    'math-pat-1': { title: 'পাটিগণিত', prefixes: ['math-arith-'] },
+    'math-pat-2': { title: 'বীজগণিত: সূত্র, উৎপাদক ও সমীকরণ', prefixes: ['math-algebra-'] },
+    'math-pat-3': { title: 'সূচক, লগারিদম ও ধারা', prefixes: ['math-exponent-', 'math-logarithm-', 'math-sequence-', 'math-series-'] },
+    'math-pat-4': { title: 'জ্যামিতি ও পরিমিতি', prefixes: ['math-geometry-', 'math-mensuration-'] },
+    'math-pat-5': { title: 'সেট, বিন্যাস-সমাবেশ, পরিসংখ্যান ও সম্ভাব্যতা', prefixes: ['math-set-', 'math-permutation-', 'math-combination-', 'math-statistics-', 'math-probability-'] }
+  };
+  for (const [patternId, spec] of Object.entries(expected)) {
+    const pattern = content.patternsById[patternId];
+    assert.ok(pattern, `${patternId} exists`);
+    assert.equal(pattern.title, spec.title, `${patternId} title`);
+    const cards = content.cards.filter((card) => card.patternId === patternId);
+    assert.ok(cards.length > 0, `${patternId} has cards`);
+    assert.ok(cards.every((card) => spec.prefixes.some((prefix) => card.id.startsWith(prefix))), `${patternId} cards match its topic`);
+  }
+  assert.equal(content.cards.filter((card) => card.subjectId === 'math' && !expected[card.patternId]).length, 0, 'no math card uses an unexpected pattern');
+  assert.match(content.patternsById['math-pat-4'].howAsked, /geometric|area|perimeter|volume/i);
+  assert.match(content.patternsById['math-pat-5'].howAsked, /permutation|probability/i);
+  assert.match(content.patternsById['math-pat-5'].trap, /order/i);
+});
+
+test('ready card why lines avoid unsupported frequency and certainty claims', () => {
+  if (!realDataExists()) return;
+  const cards = Core.flattenContent(loadRealRaw()).cards.filter((card) => card.ready === true);
+  const banned = [/guaranteed/i, /most frequent/i, /recurring/i, /frequent/i, /সবচেয়ে নিয়মিত/, /নিশ্চিত/, /সবচেয়ে সম্ভাব্য/];
+  for (const card of cards) {
+    for (const pattern of banned) {
+      assert.doesNotMatch(card.why, pattern, `${card.id} why contains an unsupported claim: ${card.why}`);
+    }
+  }
+});
+
 test('inventory respects planned counts, band limits and per-subject ranges', () => {
   if (!realDataExists()) return;
   const raw = loadRealRaw();

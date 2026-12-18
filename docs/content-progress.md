@@ -21,7 +21,7 @@ Delivery stage: `first-handoff` (inventory complete; first 21 re-entry cards and
 | **Total** | **237** | **21** | **216** |
 
 - Bands (planned): P0 35 · P1 101 · P2 80 · P3 21 (P0 + P1 = 136).
-- Patterns: 35 planned, 12 ready.
+- Patterns: 36 planned, 12 ready, 24 in writing.
 - Coverage lines: 103 official lines/phrases mapped; every planned card is referenced by at least one line; every subject has at least one line.
 
 ## Inventory audit (Task 4)
@@ -69,7 +69,7 @@ Ran headless Chrome against the `file://` app:
 
 ## Task 8 manual browser check (2026-12-19)
 
-- Pattern Lab lists 35 patterns across 10 subjects: 12 ready patterns are links, 23 planned patterns are non-links marked “In writing”; every ready pattern shows a non-empty `howAsked`.
+- Pattern Lab lists 36 patterns across 10 subjects: 12 ready patterns are links, 24 planned patterns are non-links marked “In writing”; every ready pattern shows a non-empty `howAsked`. (The count was 35/23 before the first-handoff review split discrete mathematics into `math-pat-5`; final browser recheck used 36/24.)
 - Subject filter (`#/patterns?subject=english`) shows only English (4 patterns, 2 ready); restoring all returns 10 groups.
 - `en-pat-1` detail shows how it is asked, trap/strategy, one worked example per linked ready card, hidden-then-revealed answers, source label “BCS-style practice question”, and a working card link.
 - Automated check covered every ready pattern: example count equals `exampleCardIds`, every card link matches, every reveal count is 1, and every source label matches the data rule.
@@ -91,11 +91,24 @@ Ran headless Chrome against the `file://` app:
 ## First handoff — 2026-12-19
 
 - Delivery stage: `first-handoff`.
-- Content: 10 subjects, 237 planned cards, 103 mapped official lines; 21 ready cards, 216 in writing; 12/35 patterns ready.
+- Content: 10 subjects, 237 planned cards, 103 mapped official lines; 21 ready cards, 216 in writing; 12/36 patterns ready (after the review fix that split discrete math into `math-pat-5`).
 - Re-entry selection: 14 strength (5 English grammar, 5 math, 4 mental) + 7 non-strength P0/P1 (2 Bangla, 3 Bangladesh, 2 International).
 - App: Today, card/review view, Full Map, Coverage, search, Pattern Lab, Plan, Settings, export/import/reset, re-entry queue, due reviews and Final Sprint with drill are implemented and browser-checked (see the task sections below).
 - `README.md` and `scripts/next-batch.js` added; next batch starts with `en-grammar-corr-02`.
 - Fresh-eyes first-handoff review: recorded in the execution ledger; blocking findings fixed before commit.
+
+## First-handoff fresh-eyes review fixes (2026-12-19)
+
+The first-handoff reviewer found three blocking issues and three important issues; all six were fixed with RED→GREEN coverage where testable:
+
+- **Critical 1 — spelling card:** `bn-bakaran-banan-01` now teaches `‘সমিচীন’ নয় ‘সমীচীন’`, `‘উজ্জল’ নয় ‘উজ্জ্বল’`, and the `দ্বার`/`বার` distinction correctly; the explanation now says the difference is long ঊকার after হ (both forms have র্ + ত). Regression test added in `tests/data.test.js`.
+- **Critical 2 — math patterns:** titles and mappings now agree: `math-pat-1` পাটিগণিত, `math-pat-2` বীজগণিত, `math-pat-3` সূচক-লগারিদম-ধারা, `math-pat-4` জ্যামিতি ও পরিমিতি; the five discrete cards moved to new planned `math-pat-5` (সেট, বিন্যাস-সমাবেশ, পরিসংখ্যান ও সম্ভাব্যতা). Pattern totals are now 36 planned / 12 ready / 24 in writing. Regression test added.
+- **Critical 3 — malformed imports/stored state:** `importState` now rejects version-1 files whose settings/progress/history structure or entries would be silently dropped or coerced; the app boot path therefore backs up and flags structurally corrupt stored state instead of quietly resetting progress. Regression test covers 13 malformed shapes; valid export round-trip still passes.
+- **Important 4 — Final Sprint due duplicate:** due reviews already queued are excluded from Final Sprint review candidates and from that queue's drill card list. Regression test added; the due card appears once.
+- **Important 5 — unsupported frequency/certainty claims:** ready-card `why` lines were reworded to exam-value language (no “guaranteed”, “most frequent”, “recurring”, “নিশ্চিত” claims without corpus counts). Regression test added.
+- **Important 6 — Coverage summary:** now states planned cards (237), ready cards (21) and in-writing cards (216) alongside official lines (103).
+
+Minor reviewer notes were deferred to the ledger rather than bundled into this fix pass.
 
 ## Next batches
 

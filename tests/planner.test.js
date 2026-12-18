@@ -324,6 +324,29 @@ test('final sprint yields review then drill, excludes cards touched today, and e
   assert.equal(nextDay.items[0].kind, 'review');
 });
 
+test('Final Sprint does not repeat a due card in the same queue or its drill', () => {
+  const raw = makeRaw();
+  const content = Core.flattenContent(raw);
+  let state = Core.createInitialState(raw.meta, '2027-02-17');
+  state.settings.normalCapacity = 3;
+  state = Core.completeCard(state, content, 'bangla-card-1', 'shaky', '2027-02-10T10:00:00');
+  state = Core.completeCard(state, content, 'english-card-1', 'solid', '2027-02-10T10:05:00');
+
+  const queue = Core.buildTodayQueue(content, state, '2027-02-17');
+  assert.deepEqual(queue.items, [
+    { kind: 'review', cardId: 'bangla-card-1' },
+    { kind: 'review', cardId: 'english-card-1' }
+  ]);
+
+  state = Core.completeCard(state, content, 'math-card-1', 'solid', '2027-02-10T10:10:00');
+  const withDrill = Core.buildTodayQueue(content, state, '2027-02-17');
+  assert.deepEqual(withDrill.items[0], { kind: 'review', cardId: 'bangla-card-1' });
+  const drill = withDrill.items.find((item) => item.kind === 'drill');
+  assert.ok(drill, 'two non-due candidates should still produce a drill');
+  assert.equal(drill.cardIds.includes('bangla-card-1'), false, 'due card must not reappear inside the drill');
+  assert.equal(withDrill.items.filter((item) => item.cardId === 'bangla-card-1').length, 1, 'due card appears once as a review');
+});
+
 test('selectDrillCardIds orders due cards first, then others, respects limit and excludes today', () => {
   const raw = makeRaw();
   const content = Core.flattenContent(raw);

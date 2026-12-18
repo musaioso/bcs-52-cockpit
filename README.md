@@ -32,7 +32,7 @@ Progress is saved in this browser under `localStorage` key `bcs52-cockpit-v1`. U
 
 - Delivery stage: **first-handoff** (start-now batch delivery).
 - Full official matrix: **10 subjects, 237 planned cards, 103 official lines mapped**.
-- Ready now: **21 cards** (14 strength, 7 non-strength) and **12 of 35 patterns**.
+- Ready now: **21 cards** (14 strength, 7 non-strength) and **12 of 36 patterns**.
 - Still in writing: **216 cards**; the Full Map and Coverage show them clearly.
 - Skeleton: placing a planned card at `ready:false` keeps it visible and unschedulable until its lesson, example, recall and pattern are written.
 

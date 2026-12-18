@@ -308,6 +308,40 @@ test('sanitizeState clamps settings, drops junk, falls back on invalid date and 
   assert.deepEqual(Core.sanitizeState(raw.meta, { ...fresh, version: 2, progress: good.progress }), fresh);
 });
 
+test('importState rejects structurally malformed version-1 backups', () => {
+  const { raw, content } = fixture();
+  let s = Core.createInitialState(raw.meta, '2026-12-19');
+  s = Core.completeCard(s, content, 'bangla-card-1', 'shaky', '2026-12-19T10:00:00');
+  const valid = JSON.parse(Core.exportState(s));
+  assert.equal(Core.importState(raw.meta, JSON.stringify(valid)).ok, true, 'valid export must still import');
+
+  const malformed = [
+    ['missing settings', { ...valid, settings: undefined }],
+    ['null settings', { ...valid, settings: null }],
+    ['bad exam date', { ...valid, settings: { ...valid.settings, examDate: 'garbage' } }],
+    ['capacity out of range', { ...valid, settings: { ...valid.settings, normalCapacity: 99 } }],
+    ['capacity non-integer', { ...valid, settings: { ...valid.settings, normalCapacity: 2.5 } }],
+    ['buffer out of range', { ...valid, settings: { ...valid.settings, bufferDays: -1 } }],
+    ['unknown profile tag', { ...valid, settings: { ...valid.settings, profileTags: ['english-grammar', 'nope'] } }],
+    ['empty profile tags', { ...valid, settings: { ...valid.settings, profileTags: [] } }],
+    ['progress not object', { ...valid, progress: null }],
+    ['history not array', { ...valid, history: {} }],
+    ['malformed progress entry', { ...valid, progress: { ...valid.progress, bogus: { status: 'nope' } } }],
+    ['malformed progress date', {
+      ...valid,
+      progress: Object.fromEntries(Object.entries(valid.progress).map(([key, value]) => [key, { ...value, nextReviewAt: 'garbage' }]))
+    }],
+    ['malformed history entry', { ...valid, history: [...valid.history, { at: 'x', day: 'bad', kind: 'card' }] }]
+  ];
+
+  for (const [label, bad] of malformed) {
+    const text = JSON.stringify(bad);
+    const result = Core.importState(raw.meta, text);
+    assert.equal(result.ok, false, `${label} should be rejected`);
+    assert.equal(typeof result.error, 'string', `${label} should explain the rejection`);
+  }
+});
+
 test('exportState and importState round-trip and reject invalid input', () => {
   const { raw, content } = fixture();
   let s = Core.createInitialState(raw.meta, '2026-12-19');

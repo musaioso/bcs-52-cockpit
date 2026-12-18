@@ -51,7 +51,7 @@
               ],
               "patternId": "math-pat-1",
               "ready": true,
-              "why": "শতকরা-অনুপাত-সমানুপাত পাটিগণিতের সবচেয়ে বেশি ব্যবহৃত হাতিয়ার; মিশ্রণ, লাভ-ক্ষতি, গড় ও ডেটা-অঙ্কেও এগুলোই লাগে।",
+              "why": "শতকরা-অনুপাত-সমানুপাত পাটিগণিতের কেন্দ্রীয় হাতিয়ার; মিশ্রণ, লাভ-ক্ষতি, গড় ও ডেটা-অঙ্কেও এগুলোই লাগে।",
               "learn": [
                 "শতকরা = (অংশ ÷ সম্পূর্ণ) × ১০০; ভগ্নাংশকে শতকরায় নিতে ১০০ দিয়ে গুণ করুন: ৩/৪ = ৭৫%।",
                 "x% বৃদ্ধির পর মান = মূল × (১ + x/১০০); x% হ্রাসের পর মান = মূল × (১ − x/১০০)। ধারাবাহিক পরিবর্তনে গুণ করুন: ২০% বৃদ্ধি ও ২০% হ্রাস = ১.২ × ০.৮ = ০.৯৬, অর্থাৎ ৪% কম।",
@@ -260,7 +260,7 @@
               ],
               "patternId": "math-pat-3",
               "ready": true,
-              "why": "লগারিদমের সংজ্ঞা ও সূত্র থেকে সরাসরি সহজ প্রশ্ন আসে; সূচক-লগ সম্পর্ক ভুল হলে নিশ্চিত নম্বর হারাবে।",
+              "why": "লগারিদমের সংজ্ঞা ও সূত্র সরাসরি কাজে লাগে; সূচক-লগ সম্পর্ক ভুল হলে সহজ নম্বর হারাবে।",
               "learn": [
                 "সংজ্ঞা: log_a x = y ⇔ a^y = x, যেখানে a > 0, a ≠ 1 এবং x > 0। যেমন log_2 8 = 3, কারণ 2³ = 8।",
                 "গুণ → যোগ: log_a (xy) = log_a x + log_a y; ভাগ → বিয়োগ: log_a (x/y) = log_a x − log_a y; ঘাত → গুণ: log_a (x^n) = n log_a x।",
@@ -430,7 +430,7 @@
               "strengthTags": [
                 "math"
               ],
-              "patternId": "math-pat-4",
+              "patternId": "math-pat-5",
               "ready": false
             },
             {
@@ -442,7 +442,7 @@
               "strengthTags": [
                 "math"
               ],
-              "patternId": "math-pat-4",
+              "patternId": "math-pat-5",
               "ready": false
             },
             {
@@ -454,7 +454,7 @@
               "strengthTags": [
                 "math"
               ],
-              "patternId": "math-pat-4",
+              "patternId": "math-pat-5",
               "ready": false
             },
             {
@@ -466,7 +466,7 @@
               "strengthTags": [
                 "math"
               ],
-              "patternId": "math-pat-4",
+              "patternId": "math-pat-5",
               "ready": false
             },
             {
@@ -478,7 +478,7 @@
               "strengthTags": [
                 "math"
               ],
-              "patternId": "math-pat-4",
+              "patternId": "math-pat-5",
               "ready": false
             }
           ]
@@ -491,7 +491,7 @@
     {
   "id": "math-pat-1",
   "subjectId": "math",
-  "title": "পাটিগণিত ও বীজগণিত",
+  "title": "পাটিগণিত",
   "ready": true,
   "howAsked": "Short word problems on percentage, ratio, interest or profit–loss, or direct substitution and simplification using algebraic identities.",
   "trap": "Percentage-change base, the sign of a square root, and the denominator in ‘x% more/less than’ questions; distractors use the wrong base."
@@ -499,7 +499,7 @@
     {
   "id": "math-pat-2",
   "subjectId": "math",
-  "title": "সূচক, লগারিদম ও ধারা",
+  "title": "বীজগণিত: সূত্র, উৎপাদক ও সমীকরণ",
   "ready": true,
   "howAsked": "Use an identity to evaluate an expression, factorise a polynomial, solve a linear or second-degree equation, or test its roots.",
   "trap": "Forgetting ± when taking a square root, a sign slip in (a − b)², or swapping sum and product of roots."
@@ -507,7 +507,7 @@
     {
   "id": "math-pat-3",
   "subjectId": "math",
-  "title": "জ্যামিতি ও পরিমিতি",
+  "title": "সূচক, লগারিদম ও ধারা",
   "ready": true,
   "howAsked": "Evaluate a logarithm, simplify an exponent, identify a term or next term of an AP/GP, or find a short series sum.",
   "trap": "Using log(x + y) = log x + log y, mixing common log with natural log, or applying AP/GP formulas with the wrong sign or number of terms."
@@ -515,10 +515,18 @@
     {
   "id": "math-pat-4",
   "subjectId": "math",
-  "title": "সেট, বিন্যাস-সমাবেশ, পরিসংখ্যান ও সম্ভাব্যতা",
+  "title": "জ্যামিতি ও পরিমিতি",
   "ready": true,
   "howAsked": "Apply a geometric theorem to find an angle or side, or compute area, perimeter or volume from given dimensions; unit conversion is often built in.",
   "trap": "Using diameter as radius, mixing units, or choosing perimeter when area is asked; diagrams are usually not to scale."
+},
+    {
+  "id": "math-pat-5",
+  "subjectId": "math",
+  "title": "সেট, বিন্যাস-সমাবেশ, পরিসংখ্যান ও সম্ভাব্যতা",
+  "ready": false,
+  "howAsked": "Solve set, permutation/combination, average/dispersion or probability items by applying the right counting rule or formula.",
+  "trap": "Using nPr when order does not matter (nCr is for selection), forgetting the total in probability, or mixing mean, median and mode; check whether order matters first."
 },
   );
   D.sourceLines.push(

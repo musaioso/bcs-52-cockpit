@@ -64,7 +64,7 @@
               ],
               "patternId": "mental-pat-1",
               "ready": true,
-              "why": "Letter/number series and coding–decoding are recurring mental-ability patterns; a fixed checklist keeps them from becoming time sinks.",
+              "why": "Letter/number series and coding–decoding are core mental-ability patterns; a fixed checklist keeps them from becoming time sinks.",
               "learn": [
                 "Letter series: write A = 1 … Z = 26 when needed; check gaps in the alphabet (+1, +2, −1, alternating) and reverse series (Z to A).",
                 "Mixed series: inspect odd and even positions separately and look for squares, cubes and reverse-alphabet pairs (A ↔ Z, B ↔ Y).",
@@ -243,7 +243,7 @@
               ],
               "patternId": "mental-pat-1",
               "ready": true,
-              "why": "Number series and quick operations are frequent mental-ability items; recognising the pattern quickly protects time for reading-heavy questions.",
+              "why": "Number series and quick operations are core mental-ability patterns; recognising the pattern protects time for reading-heavy questions.",
               "learn": [
                 "First test simple differences: same difference = arithmetic (+d or −d); increasing or alternating differences = changing-gap pattern.",
                 "Then test ratios: same multiplier = geometric (×r); alternating operations such as ×2 + 1 or −3, ×2.",

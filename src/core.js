@@ -834,6 +834,61 @@
     return JSON.stringify(state, null, 2);
   }
 
+  function stateShapeError(meta, candidate) {
+    if (!isObj(candidate) || candidate.version !== 1) {
+      return 'Progress file is not a supported BCS 52 backup.';
+    }
+    if (!isObj(candidate.settings)) {
+      return 'Progress file has an invalid settings block.';
+    }
+    const settings = candidate.settings;
+    if (!isValidDayKey(settings.examDate)) return 'Progress file has an invalid exam date.';
+    if (!Number.isInteger(settings.normalCapacity) || settings.normalCapacity < 1 || settings.normalCapacity > 5) {
+      return 'Progress file has an invalid normal capacity.';
+    }
+    if (!Number.isInteger(settings.bufferDays) || settings.bufferDays < 0 || settings.bufferDays > 30) {
+      return 'Progress file has an invalid buffer length.';
+    }
+    const metaObj = isObj(meta) ? meta : {};
+    const knownTags = new Set(
+      (Array.isArray(metaObj.strengthTagOptions) ? metaObj.strengthTagOptions : [])
+        .filter(isObj)
+        .map((option) => option.id)
+        .filter(isText)
+    );
+    if (!Array.isArray(settings.profileTags) || settings.profileTags.length === 0) {
+      return 'Progress file has an invalid strength profile.';
+    }
+    for (const tag of settings.profileTags) {
+      if (!isText(tag) || !knownTags.has(tag)) return 'Progress file has an unknown strength profile tag.';
+    }
+    if (new Set(settings.profileTags).size !== settings.profileTags.length) {
+      return 'Progress file has duplicate strength profile tags.';
+    }
+    if (!isObj(candidate.progress)) return 'Progress file has an invalid progress block.';
+    for (const [cardId, entry] of Object.entries(candidate.progress)) {
+      if (!isText(cardId) || !isObj(entry)) return 'Progress file has an invalid progress entry.';
+      if (entry.status !== 'done-solid' && entry.status !== 'done-needs-pass') {
+        return 'Progress file has an invalid progress entry.';
+      }
+      if (!isText(entry.completedAt)) return 'Progress file has an invalid progress entry.';
+      if (!(entry.lastReviewedAt === null || isText(entry.lastReviewedAt))) {
+        return 'Progress file has an invalid progress entry.';
+      }
+      if (!(entry.nextReviewAt === null || isValidDayKey(entry.nextReviewAt))) {
+        return 'Progress file has an invalid progress entry.';
+      }
+      if (!Number.isInteger(entry.reviewStep) || entry.reviewStep < 0) {
+        return 'Progress file has an invalid progress entry.';
+      }
+    }
+    if (!Array.isArray(candidate.history)) return 'Progress file has an invalid history block.';
+    for (const event of candidate.history) {
+      if (!isValidHistoryEvent(event)) return 'Progress file has an invalid history entry.';
+    }
+    return '';
+  }
+
   function importState(meta, text) {
     if (typeof text !== 'string') {
       return { ok: false, error: 'Progress file must be JSON text.' };
@@ -844,8 +899,9 @@
     } catch (_error) {
       return { ok: false, error: 'Progress file is not valid JSON.' };
     }
-    if (!isObj(parsed) || parsed.version !== 1) {
-      return { ok: false, error: 'Progress file is not a supported BCS 52 backup.' };
+    const shapeError = stateShapeError(meta, parsed);
+    if (shapeError) {
+      return { ok: false, error: shapeError };
     }
     return { ok: true, state: sanitizeState(meta, parsed) };
   }
@@ -1065,11 +1121,15 @@
     if (phase === 'final-sprint') {
       const touched = getTouchedCardIds(state, todayKey);
       const progress = state.progress || {};
+      const queuedReviewIds = new Set(
+        items.filter((item) => item.kind === 'review' && isText(item.cardId)).map((item) => item.cardId)
+      );
       const candidates = (content.cards || [])
         .filter((card) => (
           card.ready === true &&
           Object.prototype.hasOwnProperty.call(progress, card.id) &&
-          !touched.has(card.id)
+          !touched.has(card.id) &&
+          !queuedReviewIds.has(card.id)
         ))
         .sort(compareBandRank);
       if (candidates.length === 0) return { phase, items };
@@ -1081,8 +1141,12 @@
       slotsLeft--;
 
       if (slotsLeft > 0 && candidates.length >= 2) {
-        items.push({ kind: 'drill', cardIds: selectDrillCardIds(content, state, todayKey, 8) });
-        slotsLeft--;
+        const drillIds = selectDrillCardIds(content, state, todayKey, 8)
+          .filter((cardId) => !queuedReviewIds.has(cardId));
+        if (drillIds.length >= 2) {
+          items.push({ kind: 'drill', cardIds: drillIds });
+          slotsLeft--;
+        }
       }
       while (slotsLeft > 0) {
         const next = candidates.find((card) => !usedReviewIds.has(card.id));

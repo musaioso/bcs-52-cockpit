@@ -262,6 +262,7 @@
         </div>
         <div class="coverage-summary">
           <span><strong>${lines.length}</strong> official lines</span>
+          <span><strong>${summary.cardsReadyTotal + summary.cardsInWriting}</strong> planned cards</span>
           <span><strong>${summary.cardsReadyTotal}</strong> ready cards</span>
           <span><strong>${summary.cardsInWriting}</strong> in writing</span>
         </div>
