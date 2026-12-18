@@ -760,14 +760,81 @@ button {
 }
 
 .options li {
+  display: block;
+}
+
+.option-choice {
   display: flex;
   align-items: flex-start;
   gap: 10px;
+  width: 100%;
   padding: 10px 12px;
   border: 1px solid #cbdcd8;
   border-radius: var(--radius-sm);
   background: rgba(255, 253, 248, 0.76);
+  color: var(--ink);
+  font: inherit;
   line-height: 1.55;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.option-choice:hover {
+  border-color: #9ccbc5;
+  background: #fffefa;
+}
+
+.option-choice.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.option-choice.is-correct {
+  border-color: #4e9a78;
+  background: #f3faf6;
+}
+
+.option-choice.is-selected.is-correct {
+  border-color: #3c8563;
+  box-shadow: inset 0 0 0 1px #3c8563;
+}
+
+.option-choice.is-wrong {
+  border-color: #c58a3b;
+  background: #fff8ed;
+}
+
+.opt-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.option-flag {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-align: right;
+}
+
+.option-choice.is-correct .option-flag {
+  color: #236444;
+}
+
+.option-choice.is-wrong .option-flag {
+  color: var(--warm);
+}
+
+.choice-hint {
+  margin: -4px 0 12px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
 }
 
 .opt-letter {

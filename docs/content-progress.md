@@ -139,6 +139,13 @@ Minor reviewer notes were deferred to the ledger rather than bundled into this f
 - Refresh flags (pre-exam check, current through 2026-12-19): `bd-economy-plan-01` (next five-year plan status), `bd-industry-trade-01` (export/remittance shares and ranking), `bd-constitution-principles-01` and `bd-constitution-amendment-01` (amendment/legal status; reports note a 2024 High Court ruling on parts of the 15th Amendment), `bd-government-legislature-01`, `bd-government-executive-01` and `bd-government-judiciary-01` (seat, division and local-government structure), and `intl-geopolitics-europe-01` (EU/NATO membership and the Russia–Ukraine war).
 - Cumulative after batch 4: 237 planned cards, 84 ready, 153 in writing; 27/36 patterns ready; 103 coverage lines; 26 ready strength-tag cards and 58 ready non-strength P0/P1 cards at the default profile.
 
+## Interactive option selection fix (2026-12-19)
+
+- User report: choosing an option in a card did not work. Root cause: worked-example options in the card view were static `<li>` text with no buttons or click handling; Pattern Lab examples and drill questions had the same markup (only the drill's Got it/Missed radios were interactive).
+- Fix: card, Pattern Lab and drill worked examples now render each option as a real `<button>` with `aria-pressed`; clicking selects one option per question, shows which letter was picked, and the answer reveal marks the correct option and any wrong pick with explicit text flags. Selection can be changed; answer stays hidden until the existing reveal is opened. No progress schema change; selection is practice interaction only.
+- Regression check `.superpowers/browser_check_options.js` reproduced the failure before the fix (`Card example renders four selectable option buttons` FAIL) and passes after: 28 checks covering card selection/hint/reveal correctness, Pattern Lab, drill options plus existing radios, Recall reveal still working, 390px overflow, no external requests and no uncaught exceptions.
+- `npm test` 55/55 pass; `npm run validate:first` ok; text scan clean.
+
 ## Next batches
 
 Run `node scripts/next-batch.js --count 21` and author the next 21 cards in priority order. After Batch 4, the next batch starts with `intl-geopolitics-asia-01`. Target full-corpus completion: 2027-01-31.

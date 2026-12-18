@@ -13,6 +13,7 @@ Progress is saved in this browser under `localStorage` key `bcs52-cockpit-v1`. U
 ## What is in the cockpit
 
 - **Today** — one primary card, its time commitment, Done today / Last 7 days / Due reviews, and a hidden “more” list capped by your normal-day capacity. Completing capacity items finishes Today with a calm “Today is done” state; extra browsing is optional through the Full Map.
+- **Card view** — Learn, How BCS asks it, a worked example whose four options you can actually pick, then reveal to see the correct answer, your choice and the explanation, plus a 60-second recall reveal and the two finish buttons.
 - **Full Map** — all 10 subjects and all 237 planned cards. Priority order is the default; official order is one tap away. Search works in English and Bangla. Cards still being written are marked **In writing** and are not clickable.
 - **Coverage** — every official preliminary syllabus line, with the cards mapped to it. This is how “nothing left out” stays auditable.
 - **Pattern Lab** — question archetypes: how BCS asks it, the trap, worked examples, source labels and links back to the card. In-writing patterns are visible but do not open.

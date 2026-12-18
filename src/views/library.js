@@ -22,6 +22,17 @@
     return /[\u0980-\u09FF]/.test(String(value || ''));
   }
 
+  function optionList(options) {
+    return (options || []).map((option, index) => `
+      <li>
+        <button type="button" class="option-choice" data-action="choose-option" data-option-index="${index}" aria-pressed="false">
+          <span class="opt-letter">${'ABCD'[index] || '?'}</span>
+          <span class="opt-text">${esc(option)}</span>
+          <span class="option-flag" aria-hidden="true"></span>
+        </button>
+      </li>`).join('');
+  }
+
   function bandRank(a, b) {
     const order = { P0: 0, P1: 1, P2: 2, P3: 3 };
     const ba = a.band in order ? order[a.band] : 9;
@@ -388,19 +399,19 @@
     }
 
     const examples = exampleCards.map((card, index) => {
-      const options = (card.example.options || []).map((option, optionIndex) => `
-        <li><span class="opt-letter">${'ABCD'[optionIndex] || '?'}</span><span>${esc(option)}</span></li>`).join('');
+      const options = optionList(card.example.options);
       const answerIndex = card.example.answer;
       const answerLetter = 'ABCD'[answerIndex] || '?';
       const answerText = card.example.options[answerIndex] || '';
       return `
-        <article class="pattern-example">
+        <article class="pattern-example" data-question-key="pattern:${esc(pattern.id)}:${esc(card.id)}" data-answer-index="${answerIndex}">
           <header class="pattern-example-head">
             <p class="kicker">Worked example ${index + 1}</p>
             <h3>${esc(card.title)}</h3>
           </header>
           <p class="question">${esc(card.example.q)}</p>
           <ol class="options">${options}</ol>
+          <p class="choice-hint" data-role="choice-hint" aria-live="polite">Pick an option you think is right, then reveal the answer.</p>
           <details class="reveal">
             <summary>Show answer and explanation</summary>
             <div class="answer">

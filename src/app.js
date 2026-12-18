@@ -339,11 +339,70 @@
     }
   }
 
+  function updateOptionState(container) {
+    if (!container) return;
+    const buttons = Array.from(container.querySelectorAll('.option-choice'));
+    if (!buttons.length) return;
+    const answerIndex = Number(container.dataset.answerIndex);
+    const reveal = container.querySelector('details.reveal');
+    const revealed = Boolean(reveal && reveal.open);
+    let selected = -1;
+    for (const btn of buttons) {
+      if (btn.getAttribute('aria-pressed') === 'true') {
+        selected = Number(btn.dataset.optionIndex);
+        break;
+      }
+    }
+    for (const btn of buttons) {
+      const idx = Number(btn.dataset.optionIndex);
+      const selectedNow = idx === selected;
+      const isCorrect = revealed && idx === answerIndex;
+      const isWrong = revealed && selectedNow && idx !== answerIndex;
+      btn.classList.toggle('is-selected', selectedNow);
+      btn.classList.toggle('is-correct', isCorrect);
+      btn.classList.toggle('is-wrong', isWrong);
+      const flag = btn.querySelector('.option-flag');
+      if (flag) {
+        if (isCorrect) flag.textContent = selectedNow ? 'Your choice · correct' : 'Correct answer';
+        else if (isWrong) flag.textContent = 'Your choice';
+        else flag.textContent = '';
+      }
+    }
+    const hint = container.querySelector('[data-role="choice-hint"]');
+    if (hint) {
+      const selectedLetter = selected >= 0 ? ('ABCD'[selected] || '?') : '';
+      const answerLetter = Number.isInteger(answerIndex) && answerIndex >= 0 && answerIndex <= 3 ? 'ABCD'[answerIndex] : '?';
+      if (!revealed) {
+        hint.textContent = selected >= 0
+          ? `You picked ${selectedLetter}. Open "Show answer and explanation" to check.`
+          : 'Pick an option you think is right, then reveal the answer.';
+      } else if (selected < 0) {
+        hint.textContent = `The answer is ${answerLetter}. You can pick an option to test yourself next time.`;
+      } else if (selected === answerIndex) {
+        hint.textContent = `You picked ${selectedLetter} — correct.`;
+      } else {
+        hint.textContent = `You picked ${selectedLetter} — not quite. The answer is ${answerLetter}.`;
+      }
+    }
+  }
+
   function handleClick(event) {
     const target = event.target && event.target.closest ? event.target.closest('[data-action]') : null;
     if (!target) return;
     const action = target.dataset.action;
 
+    if (action === 'choose-option') {
+      const container = target.closest('[data-answer-index]');
+      if (!container) return;
+      const buttons = Array.from(container.querySelectorAll('.option-choice'));
+      if (!buttons.includes(target)) return;
+      for (const btn of buttons) {
+        const active = btn === target;
+        btn.setAttribute('aria-pressed', String(active));
+      }
+      updateOptionState(container);
+      return;
+    }
     if (action === 'toggle-more') {
       const more = document.getElementById('more-cards');
       if (!more) return;
@@ -409,6 +468,12 @@
     document.addEventListener('click', handleClick);
     document.addEventListener('submit', handleSubmit);
     document.addEventListener('change', handleFileChange);
+    document.addEventListener('toggle', (event) => {
+      const details = event.target;
+      if (!details || typeof details.matches !== 'function' || !details.matches('details.reveal')) return;
+      const container = details.closest ? details.closest('[data-answer-index]') : null;
+      if (container) updateOptionState(container);
+    }, true);
     window.addEventListener('hashchange', render);
     render();
   }
