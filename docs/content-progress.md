@@ -2,7 +2,7 @@
 
 Syllabus basis: 50th BCS Preliminary Syllabus (BPSC, 9 December 2025), saved at `docs/sources/50th-bcs-prelim-syllabus.pdf`.
 Content current through: 2026-12-19.
-Delivery stage: `first-handoff` (inventory complete; 168 cards and 33 patterns ready; remaining cards in writing).
+Delivery stage: `first-handoff` (inventory complete; 189 cards and 34 patterns ready; remaining cards in writing).
 
 ## Current readiness
 
@@ -10,18 +10,18 @@ Delivery stage: `first-handoff` (inventory complete; 168 cards and 33 patterns r
 |---|---:|---:|---:|
 | Bangla Language and Literature | 38 | 32 | 6 |
 | English Language and Literature | 34 | 31 | 3 |
-| Bangladesh Affairs | 32 | 27 | 5 |
-| International Affairs | 22 | 13 | 9 |
-| Geography, Environment and Disaster Management | 15 | 8 | 7 |
-| General Science | 27 | 14 | 13 |
+| Bangladesh Affairs | 32 | 28 | 4 |
+| International Affairs | 22 | 22 | 0 |
+| Geography, Environment and Disaster Management | 15 | 13 | 2 |
+| General Science | 27 | 20 | 7 |
 | Computer and Information Technology | 20 | 10 | 10 |
 | Mathematical Reasoning | 24 | 19 | 5 |
 | Mental Ability | 13 | 7 | 6 |
 | Ethics, Values and Good Governance | 12 | 7 | 5 |
-| **Total** | **237** | **168** | **69** |
+| **Total** | **237** | **189** | **48** |
 
 - Bands (planned): P0 35 · P1 101 · P2 80 · P3 21 (P0 + P1 = 136).
-- Patterns: 36 planned, 33 ready, 3 in writing.
+- Patterns: 36 planned, 34 ready, 2 in writing.
 - Coverage lines: 103 official lines/phrases mapped; every planned card is referenced by at least one line; every subject has at least one line.
 
 ## Inventory audit (Task 4)
@@ -182,6 +182,15 @@ Minor reviewer notes were deferred to the ledger rather than bundled into this f
 - Refresh flags (pre-exam check, current through 2026-12-19): `bd-politics-relation-01` (current political events and election schedule), `bd-politics-party-01` (party organisation/registration updates), `bd-economy-income-01` (budget size, deficit and ADP figures), `bd-industry-bank-01` (reserves, exchange rate, bank numbers), `bd-population-census-01` (final 2022 census counts and indicators), `bd-agri-food-01` (food programme details and policy), `bd-history-powers-01` (diplomatic recognition/current relations), and the Bangla literature/award cards (`bn-mod-*`) and `bn-med-*`-style dates where publication/award lists can change. All cards with dates/current data carry the 2026-12-19 verification note.
 - Cumulative after batch 8: 237 planned cards, 168 ready, 69 in writing; 33/36 patterns ready; 103 coverage lines; 44 ready strength-tag cards and 94 ready non-strength P0/P1 cards at the default profile.
 
+## Batch 9 — Task 11h (2026-12-19)
+
+- Ready cards added (21, in priority order): `bd-achievements-people-01`, `intl-history-colonial-01`, `intl-geopolitics-mideast-01`, `intl-security-nuclear-01`, `intl-security-alliance-01`, `intl-current-election-01`, `intl-current-development-01`, `intl-environment-biodiversity-01`, `intl-organizations-brics-01`, `intl-organizations-treaty-01`, `geo-location-region-01`, `geo-physical-resource-01`, `geo-physical-climate-01`, `geo-environment-main-01`, `geo-climate-sectors-01`, `sci-physical-carbon-01`, `sci-physical-measure-01`, `sci-physical-magnet-01`, `sci-physical-heat-01`, `sci-biology-taxonomy-01`, `sci-biology-reproduction-01`.
+- Selection: 1 Bangladesh + 9 International + 5 Geography + 6 General Science P2 cards, exactly the deterministic `next-batch.js --count 21` order after Batch 8.
+- Ready patterns added (1, now 34/36): `bd-pat-4` (auto-enabled from `.superpowers/remaining_patterns.json` when its first card was applied); all other patterns used were already ready. Still in writing: `bn-pat-4`, `ethics-pat-3`.
+- QA: all 21 answer keys independently re-solved from stems and options after final option ordering; stored indices match. Option order varied (answer index distribution A/B/C/D = 5/5/6/5); each explanation matches the correct option and names the trap. All examples are `bcs-style`; no frequency statistics or past-paper claims. Every card is 15 minutes with five learn bullets, 137–150 words of teaching text, and a four-option example. Cross-checked core facts: national awards/institutions (Bangla Academy 1955, Shilpakala 1974, Shishu Academy 1976, National Museum 1913/1983), Bandung 1955 and NIEO 1974, OPEC/Sykes-Picot/Balfour and Arab-Israeli milestones, NPT 1968/1970 and CTBT 1996, NATO Article 5 and alliances, 2024–2026 elections, SDGs/FfD4 Sevilla 2025, CBD/GBF 30×30 and BBNJ in force 17 January 2026, BRICS expansion/G7/G20 hosts, ICJ/ICC/VCLT, South Asia/Bay of Bengal and 2012/2014 maritime rulings, water/soil/mineral/forest distribution, monsoon/Köppen, ecology and Bangladesh environment challenges, climate-sector adaptation/mitigation, carbon allotropes, SI units/dimensions, magnetism/transformer induction, thermodynamics/Carnot efficiency, taxonomy/nomenclature, and maternal-child health/EPI.
+- Refresh flags (pre-exam check, current through 2026-12-19): `intl-current-election-01`, `intl-current-development-01`, `intl-environment-biodiversity-01`, `intl-organizations-brics-01`, `intl-geopolitics-mideast-01`, `geo-climate-sectors-01`, `geo-physical-resource-01` (Ganges treaty renewal/expiry), `sci-biology-reproduction-01` (vaccine schedule/TCV and health data) and `bd-achievements-people-01` (award lists) carry explicit 2026-12-19 verification wording and are flagged for pre-exam refresh; `geo-location-region-01`, `sci-physical-heat-01` (Rooppur schedule) and the remaining batch cards with dated verification notes should also be rechecked for changed facts before the exam.
+- Cumulative after batch 9: 237 planned cards, 189 ready, 48 in writing; 34/36 patterns ready; 103 coverage lines; 44 ready strength-tag cards and 94 ready non-strength P0/P1 cards at the default profile.
+
 ## Next batches
 
-Run `node scripts/next-batch.js --count 21` and author the next 21 cards in priority order. After Batch 8, the next batch starts with `bd-achievements-people-01` (1 Bangladesh + 9 International + 5 Geography + 6 Science P2 cards). Target full-corpus completion: 2027-01-31.
+Run `node scripts/next-batch.js --count 21` and author the next 21 cards in priority order. After Batch 9, 48 cards remain; the next batch starts with `sci-modern-space-01` (5 General Science + 7 ICT + 5 Math + 4 Mental P2 cards). Remaining after Batch 10: 27 cards (Batch 11 full + final 6-card Batch 12). Target full-corpus completion: 2027-01-31.
