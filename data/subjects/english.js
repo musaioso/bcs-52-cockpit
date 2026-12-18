@@ -678,7 +678,32 @@
               "minutes": 15,
               "strengthTags": [],
               "patternId": "en-pat-3",
-              "ready": false
+              "ready": true,
+              "why": "Elizabethan drama links period, playwright, play and convention; Shakespeare questions ask genre, character, theatre or sonnet form.",
+              "learn": [
+                "Elizabethan drama flourished under Elizabeth I (1558–1603): Shakespeare (1564–1616), Marlowe (1564–1593), Ben Jonson (1572–1637), Kyd and Webster.",
+                "Shakespeare's plays fall into histories (Henry V), comedies (Twelfth Night), tragedies (Hamlet, Othello, King Lear, Macbeth) and late romances (The Tempest, The Winter's Tale).",
+                "He wrote about 37 plays, 154 sonnets and two narrative poems, Venus and Adonis and The Rape of Lucrece. The Globe Theatre opened in 1599; the Lord Chamberlain's Men became the King's Men in 1603.",
+                "Marlowe wrote Tamburlaine and Doctor Faustus; Jonson wrote Volpone and The Alchemist. Elizabethan stages were open-air and thrust; boys played female roles; blank verse was the main medium.",
+                "The Shakespearean sonnet has 14 lines, three quatrains and a couplet: ABAB CDCD EFEF GG. The Italian/Petrarchan sonnet has an octave and sestet: ABBAABBA CDECDE."
+              ],
+              "example": {
+                "q": "Which is the rhyme scheme of a Shakespearean sonnet?",
+                "options": [
+                  "ABAB CDCD EFEF GG",
+                  "ABBA ABBA CDE CDE",
+                  "AABB CCDD EEFF GG",
+                  "ABAB BCBC CDCD EE"
+                ],
+                "answer": 0,
+                "explanation": "The Shakespearean sonnet has three quatrains and a final couplet, giving ABAB CDCD EFEF GG. ABBA ABBA CDE CDE is the Petrarchan pattern; the other options are not standard sonnet schemes.",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "Name Shakespeare's four play groups with examples, two Elizabethan theatre facts, and the rhyme schemes of the English and Italian sonnet.",
+                "answer": "Histories—Henry V; comedies—Twelfth Night; tragedies—Hamlet; romances—The Tempest. Globe opened 1599; boys played female roles; blank verse. English sonnet ABAB CDCD EFEF GG; Italian ABBAABBA CDECDE."
+              }
             },
             {
               "id": "en-lit-jacobean-01",
@@ -708,7 +733,32 @@
               "minutes": 15,
               "strengthTags": [],
               "patternId": "en-pat-3",
-              "ready": false
+              "ready": true,
+              "why": "Romantic poets and their manifestos are core author-work matching; Lyrical Ballads and the second-generation poets anchor identification questions.",
+              "learn": [
+                "Romanticism valued imagination, emotion, nature, the individual and the sublime over neoclassical reason. Lyrical Ballads (1798) by Wordsworth and Coleridge is a landmark volume shaped by the French Revolution.",
+                "First generation: Wordsworth (1770–1850; The Prelude, Tintern Abbey, Lucy Poems; Poet Laureate 1843) and Coleridge (1772–1834; The Rime of the Ancient Mariner, Kubla Khan, Biographia Literaria).",
+                "Second generation: Byron (1788–1824; Don Juan, Childe Harold's Pilgrimage), Shelley (1792–1822; Ode to the West Wind, To a Skylark, Ozymandias) and Keats (1795–1821; Ode to a Nightingale, Ode on a Grecian Urn, To Autumn, La Belle Dame sans Merci).",
+                "William Blake (Songs of Innocence, Songs of Experience) is often linked with the Romantic impulse; Mary Shelley's Frankenstein (1818) belongs to the Gothic-Romantic moment.",
+                "Key terms: Wordsworth's plain language and poetry of common life; Coleridge's willing suspension of disbelief; Keats's negative capability; the Byronic hero and the sublime."
+              ],
+              "example": {
+                "q": "Whose collaboration produced Lyrical Ballads in 1798?",
+                "options": [
+                  "Wordsworth and Coleridge",
+                  "Wordsworth and Keats",
+                  "Byron and Shelley",
+                  "Blake and Burns"
+                ],
+                "answer": 0,
+                "explanation": "Wordsworth and Coleridge published Lyrical Ballads in 1798, including The Rime of the Ancient Mariner and Tintern Abbey. Keats, Byron and Shelley belong to the later Romantic generation.",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "State four Romantic features; name a major work of Wordsworth, Coleridge, Byron, Shelley and Keats; define negative capability and willing suspension of disbelief.",
+                "answer": "Imagination, emotion, nature, individual, sublime; Wordsworth—The Prelude; Coleridge—Ancient Mariner; Byron—Don Juan; Shelley—Ode to the West Wind; Keats—Ode to a Nightingale; negative capability = accepting uncertainties; suspension of disbelief = accepting the fictional premise."
+              }
             },
             {
               "id": "en-lit-victorian-01",
@@ -728,7 +778,32 @@
               "minutes": 15,
               "strengthTags": [],
               "patternId": "en-pat-3",
-              "ready": false
+              "ready": true,
+              "why": "Modernist novelists pair landmark techniques with landmark novels; stream of consciousness, interior monologue and dystopian fiction separate the main names.",
+              "learn": [
+                "The modernist novel uses interior monologue, stream of consciousness, non-linear time and multiple perspectives to explore alienation and unstable identity.",
+                "Joseph Conrad (1857–1924), Polish-born British writer: Heart of Darkness (1899; Kurtz's 'The horror! The horror!'), Lord Jim (1900), Nostromo (1904), The Secret Agent (1907).",
+                "James Joyce (1882–1941), Irish: Dubliners (1914 stories), A Portrait of the Artist as a Young Man (1916), Ulysses (1922; one Dublin day, 16 June 1904, Leopold Bloom), Finnegans Wake (1939).",
+                "Virginia Woolf (1882–1941): Mrs Dalloway (1925; Clarissa and Septimus), To the Lighthouse (1927), Orlando (1928), The Waves (1931), A Room of One's Own (1929).",
+                "George Orwell (1903–1950; Eric Arthur Blair): Animal Farm (1945), Nineteen Eighty-Four (1949; Winston Smith, Big Brother, Newspeak). Ernest Hemingway (1899–1961): The Old Man and the Sea (1952; Santiago; Nobel 1954), A Farewell to Arms."
+              ],
+              "example": {
+                "q": "Who wrote the modernist novel Ulysses (1922)?",
+                "options": [
+                  "James Joyce",
+                  "Virginia Woolf",
+                  "Joseph Conrad",
+                  "George Orwell"
+                ],
+                "answer": 0,
+                "explanation": "James Joyce wrote Ulysses, set on a single Dublin day and using stream of consciousness. Woolf wrote Mrs Dalloway and To the Lighthouse; Conrad wrote Heart of Darkness; Orwell wrote Nineteen Eighty-Four.",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "Match each author with two works: Conrad, Joyce, Woolf, Orwell, Hemingway; name two modernist techniques.",
+                "answer": "Conrad—Heart of Darkness, Lord Jim; Joyce—Ulysses, Portrait of the Artist; Woolf—Mrs Dalloway, To the Lighthouse; Orwell—Animal Farm, Nineteen Eighty-Four; Hemingway—The Old Man and the Sea, A Farewell to Arms; stream of consciousness, interior monologue."
+              }
             },
             {
               "id": "en-lit-modern-poetry-01",
@@ -785,7 +860,32 @@
               "minutes": 15,
               "strengthTags": [],
               "patternId": "en-pat-4",
-              "ready": false
+              "ready": true,
+              "why": "Quotation items ask both the play and the speaker; matching the character who says the line prevents the playwright-title confusion trap.",
+              "learn": [
+                "'To be, or not to be: that is the question' — Prince Hamlet in Hamlet; 'Frailty, thy name is woman!' and 'The lady doth protest too much' are also from Hamlet.",
+                "'All the world's a stage, and all the men and women merely players' — Jaques in As You Like It; not Shakespeare or Touchstone.",
+                "'Friends, Romans, countrymen, lend me your ears' — Mark Antony in Julius Caesar; 'Cowards die many times before their deaths' is from Julius Caesar.",
+                "'Out, damned spot! out, I say!' — Lady Macbeth in Macbeth; 'Tomorrow, and tomorrow, and tomorrow' is Macbeth's; 'The quality of mercy is not strained' — Portia in The Merchant of Venice.",
+                "'Romeo, Romeo! wherefore art thou Romeo?' — Juliet in Romeo and Juliet; 'If music be the food of love, play on' — Duke Orsino in Twelfth Night; 'Now is the winter of our discontent' — Richard in Richard III."
+              ],
+              "example": {
+                "q": "Who speaks the line 'All the world's a stage' in As You Like It?",
+                "options": [
+                  "Jaques",
+                  "Hamlet",
+                  "Macbeth",
+                  "Portia"
+                ],
+                "answer": 0,
+                "explanation": "Jaques speaks the 'All the world's a stage' speech in As You Like It (Act II, Scene VII). The other options are characters from Hamlet, Macbeth and The Merchant of Venice.",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "Give the speaker and play for: 'To be, or not to be'; 'All the world's a stage'; 'Friends, Romans, countrymen'; 'Out, damned spot'; 'The quality of mercy is not strained'.",
+                "answer": "Hamlet—Hamlet; Jaques—As You Like It; Mark Antony—Julius Caesar; Lady Macbeth—Macbeth; Portia—The Merchant of Venice."
+              }
             },
             {
               "id": "en-lit-quote-02",
@@ -815,7 +915,32 @@
               "minutes": 15,
               "strengthTags": [],
               "patternId": "en-pat-3",
-              "ready": false
+              "ready": true,
+              "why": "Work-character-author matching rewards exact pairings; one clear character map separates Shakespearean plays and modern drama in correction-style options.",
+              "learn": [
+                "Shakespeare map: Hamlet—Hamlet, Claudius, Ophelia; Macbeth—Macbeth, Lady Macbeth, Banquo; Othello—Othello, Desdemona, Iago; King Lear—Lear, Cordelia, Goneril; Romeo and Juliet—Romeo, Juliet, Mercutio.",
+                "More Shakespeare: The Merchant of Venice—Shylock, Portia, Antonio; The Tempest—Prospero, Miranda, Caliban, Ariel; Twelfth Night—Viola, Orsino, Olivia, Malvolio; A Midsummer Night's Dream—Oberon, Titania, Puck; As You Like It—Rosalind, Orlando, Jaques.",
+                "Christopher Marlowe: Doctor Faustus—Faustus, Mephistopheles; Tamburlaine—Tamburlaine; The Jew of Malta—Barabas. Ben Jonson: Volpone—Volpone, Mosca; The Alchemist—Subtle, Face, Dol Common.",
+                "Modern drama: Henrik Ibsen's A Doll's House—Nora Helmer, Torvald Helmer; Hedda Gabler—Hedda; George Bernard Shaw's Pygmalion—Eliza Doolittle, Henry Higgins; Saint Joan—Joan; Arms and the Man—Raina, Bluntschli.",
+                "Oscar Wilde's The Importance of Being Earnest—Jack/Ernest, Algernon, Gwendolen, Cecily, Lady Bracknell; Samuel Beckett's Waiting for Godot—Vladimir, Estragon; Arthur Miller's Death of a Salesman—Willy Loman; Tennessee Williams's A Streetcar Named Desire—Blanche DuBois."
+              ],
+              "example": {
+                "q": "Which character belongs to Shakespeare's The Tempest?",
+                "options": [
+                  "Prospero",
+                  "Iago",
+                  "Shylock",
+                  "Malvolio"
+                ],
+                "answer": 0,
+                "explanation": "Prospero, Miranda, Caliban and Ariel belong to The Tempest. Iago is in Othello, Shylock in The Merchant of Venice and Malvolio in Twelfth Night.",
+                "sourceType": "bcs-style",
+                "sourceYear": ""
+              },
+              "recall": {
+                "prompt": "Match each character with the work and author: Dr Faustus, Volpone, Nora Helmer, Eliza Doolittle, Willy Loman.",
+                "answer": "Dr Faustus—Christopher Marlowe; Volpone—Ben Jonson; Nora Helmer—Henrik Ibsen's A Doll's House; Eliza Doolittle—George Bernard Shaw's Pygmalion; Willy Loman—Arthur Miller's Death of a Salesman."
+              }
             },
             {
               "id": "en-lit-work-02",
@@ -854,13 +979,17 @@
   "id": "en-pat-3",
   "subjectId": "english",
   "title": "Authors, works, ages and movements",
-  "ready": false
+  "ready": true,
+  "howAsked": "Identify an author by period, a work by author, or a literary movement/term linked to a writer.",
+  "trap": "Authors straddle periods and similar titles/pen names appear; check the period named in the stem before choosing the writer."
 },
     {
   "id": "en-pat-4",
   "subjectId": "english",
   "title": "Quotations and speakers",
-  "ready": false
+  "ready": true,
+  "howAsked": "Complete a famous line or name the speaker or work from a short quotation.",
+  "trap": "A line from a play is spoken by a character, not by the playwright; do not confuse the work's title with the speaker's name."
 },
   );
   D.sourceLines.push(

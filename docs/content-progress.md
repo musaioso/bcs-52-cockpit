@@ -2,26 +2,26 @@
 
 Syllabus basis: 50th BCS Preliminary Syllabus (BPSC, 9 December 2025), saved at `docs/sources/50th-bcs-prelim-syllabus.pdf`.
 Content current through: 2026-12-19.
-Delivery stage: `first-handoff` (inventory complete; 63 cards and 24 patterns ready; remaining cards in writing).
+Delivery stage: `first-handoff` (inventory complete; 84 cards and 27 patterns ready; remaining cards in writing).
 
 ## Current readiness
 
 | Subject | Planned | Ready | In writing |
 |---|---:|---:|---:|
 | Bangla Language and Literature | 38 | 18 | 20 |
-| English Language and Literature | 34 | 16 | 18 |
-| Bangladesh Affairs | 32 | 5 | 27 |
-| International Affairs | 22 | 3 | 19 |
+| English Language and Literature | 34 | 21 | 13 |
+| Bangladesh Affairs | 32 | 19 | 13 |
+| International Affairs | 22 | 5 | 17 |
 | Geography, Environment and Disaster Management | 15 | 2 | 13 |
 | General Science | 27 | 3 | 24 |
 | Computer and Information Technology | 20 | 4 | 16 |
 | Mathematical Reasoning | 24 | 6 | 18 |
 | Mental Ability | 13 | 4 | 9 |
 | Ethics, Values and Good Governance | 12 | 2 | 10 |
-| **Total** | **237** | **63** | **174** |
+| **Total** | **237** | **84** | **153** |
 
 - Bands (planned): P0 35 · P1 101 · P2 80 · P3 21 (P0 + P1 = 136).
-- Patterns: 36 planned, 24 ready, 12 in writing.
+- Patterns: 36 planned, 27 ready, 9 in writing.
 - Coverage lines: 103 official lines/phrases mapped; every planned card is referenced by at least one line; every subject has at least one line.
 
 ## Inventory audit (Task 4)
@@ -130,6 +130,15 @@ Minor reviewer notes were deferred to the ledger rather than bundled into this f
 - Refresh flag: none; batch 3 is Bangla literature/grammar and English grammar with stable facts. No current-affairs card added.
 - Cumulative after batch 3: 237 planned cards, 63 ready, 174 in writing; 24/36 patterns ready; 103 coverage lines; 26 ready strength-tag cards and 37 ready non-strength P0/P1 cards at the default profile.
 
+## Batch 4 — Task 11c (2026-12-19)
+
+- Ready cards added (21, in priority order): `en-lit-elizabethan-01`, `en-lit-romantic-01`, `en-lit-modern-novel-01`, `en-lit-quote-01`, `en-lit-work-01`, `bd-history-ancient-01`, `bd-history-colonial-01`, `bd-history-election-01`, `bd-history-1969-01`, `bd-history-sectors-01`, `bd-history-surrender-01`, `bd-agri-crop-01`, `bd-economy-plan-01`, `bd-industry-trade-01`, `bd-constitution-principles-01`, `bd-constitution-amendment-01`, `bd-government-legislature-01`, `bd-government-executive-01`, `bd-government-judiciary-01`, `intl-history-worldwars-01`, `intl-geopolitics-europe-01`.
+- Selection: 5 English literature + 14 Bangladesh + 2 International P1 cards, exactly the deterministic `next-batch.js --count 21` order after Batch 3.
+- Ready patterns added (3, now 27/36): `en-pat-3`, `en-pat-4`, `intl-pat-1`.
+- QA: all 21 answer keys independently re-solved from the stems and options; stored indices match. All examples are `bcs-style` with explanations and recall answers; no frequency statistics or past-paper claims. Every card is 15 minutes with five learn bullets, 116–150 words of teaching text, and a four-option example. Historical facts were cross-checked against independent references (1954 election 223/309 seats, 1970 election 167/169 and 288/300, 1969 dates, 11 sectors and 3 brigades, constitutional amendments, EU/NATO facts); mixed-script draft artifacts were removed before apply.
+- Refresh flags (pre-exam check, current through 2026-12-19): `bd-economy-plan-01` (next five-year plan status), `bd-industry-trade-01` (export/remittance shares and ranking), `bd-constitution-principles-01` and `bd-constitution-amendment-01` (amendment/legal status; reports note a 2024 High Court ruling on parts of the 15th Amendment), `bd-government-legislature-01`, `bd-government-executive-01` and `bd-government-judiciary-01` (seat, division and local-government structure), and `intl-geopolitics-europe-01` (EU/NATO membership and the Russia–Ukraine war).
+- Cumulative after batch 4: 237 planned cards, 84 ready, 153 in writing; 27/36 patterns ready; 103 coverage lines; 26 ready strength-tag cards and 58 ready non-strength P0/P1 cards at the default profile.
+
 ## Next batches
 
-Run `node scripts/next-batch.js --count 21` and author the next 21 cards in priority order. After Batch 3, the next batch starts with `en-lit-elizabethan-01`. Target full-corpus completion: 2027-01-31.
+Run `node scripts/next-batch.js --count 21` and author the next 21 cards in priority order. After Batch 4, the next batch starts with `intl-geopolitics-asia-01`. Target full-corpus completion: 2027-01-31.
