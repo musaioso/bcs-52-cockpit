@@ -139,6 +139,37 @@
         <input type="checkbox" name="profileTags" value="${esc(tag.id)}"${profile.has(tag.id) ? ' checked' : ''}>
         <span>${esc(tag.label)}</span>
       </label>`).join('');
+    const sync = ctx.sync && typeof ctx.sync === 'object'
+      ? ctx.sync
+      : { configured: false, status: 'off', statusText: 'Off — progress is saved in this browser only.', link: '' };
+    const syncLink = sync.configured ? (sync.link || '') : '';
+    const syncPanel = `
+      <section class="panel sync-panel" aria-labelledby="sync-heading">
+        <h2 id="sync-heading">Automatic sync across devices</h2>
+        <p class="plan-copy">Keep this browser and your other devices on the same progress automatically. Local progress stays first; changes merge when online.</p>
+        <p class="sync-status" id="sync-status-line" data-role="sync-status">${esc(sync.statusText || '')}</p>
+        ${sync.configured ? `
+          <div class="field">
+            <label for="sync-link">Sync link for your other devices</label>
+            <input id="sync-link" class="sync-link-input" type="text" readonly value="${esc(syncLink)}" spellcheck="false" autocomplete="off">
+            <small>Open this link on your other device once. It contains your private key, so keep it to yourself.</small>
+          </div>
+          <div class="backup-actions">
+            <button type="button" class="btn btn-secondary" data-action="sync-copy">Copy sync link</button>
+            <button type="button" class="btn btn-secondary" data-action="sync-now">Sync now</button>
+            <button type="button" class="btn btn-quiet" data-action="sync-off">Turn off on this device</button>
+          </div>` : `
+          <div class="field">
+            <label for="sync-connect-input">Already have a sync link from another device?</label>
+            <input id="sync-connect-input" class="sync-link-input" type="text" placeholder="Paste the sync link or token here" spellcheck="false" autocomplete="off">
+          </div>
+          <div class="backup-actions">
+            <button type="button" class="btn btn-secondary" data-action="sync-enable">Turn on automatic sync</button>
+            <button type="button" class="btn btn-secondary" data-action="sync-connect">Connect with sync link</button>
+          </div>
+          <p class="field-note">Turn sync on here once, then open the sync link on your other device once, or paste that link here and press Connect. After that, progress syncs automatically.</p>`}
+        <p class="field-note">Your progress is encrypted on this device before it is stored by the sync service. Without the sync link or a paired device it cannot be read.</p>
+      </section>`;
 
     return `
       <div class="settings-view">
@@ -190,6 +221,8 @@
               <p class="field-note">Import replaces your current progress after a valid backup is read. Invalid files leave everything untouched.</p>
               <button type="button" class="btn btn-quiet btn-danger" data-action="reset">Reset progress</button>
             </section>
+
+            ${syncPanel}
 
             <section class="panel source-card">
               <h2>Source and status</h2>

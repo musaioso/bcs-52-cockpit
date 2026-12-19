@@ -10,6 +10,16 @@
 
 Progress is saved in this browser under `localStorage` key `bcs52-cockpit-v1`. Use **Settings → Export progress** for a backup, especially before clearing browser data or moving to another browser. **Import progress** restores a backup; an invalid file never changes your current progress. **Reset progress** asks for confirmation first.
 
+### Automatic sync across devices (optional)
+
+In **Settings**, choose **Turn on automatic sync**, copy the sync link, and open that link once on each other device (or paste the link into Settings on the other device and press **Connect with sync link**). After that, progress merges automatically whenever you are online: card completions, reviews, drills, settings changes and resets sync without export/import. Offline study still works and syncs when the connection returns.
+
+- Progress is encrypted on the device with AES-GCM before upload and stored in a private claimed sync namespace; no plaintext progress or card names are sent.
+- The sync link contains your private key. Keep it to yourself; anyone with it can read or change the synced progress. You can copy it again from any paired device.
+- If the same card was studied on two devices while offline, the newer review state is kept and history is merged without duplicates. Resetting progress applies to synced devices.
+- **Turn off on this device** clears only that device's sync key; local progress stays and other devices keep syncing.
+- Export/Import remains available as a manual backup. If the sync service is temporarily unavailable, local progress stays safe and the app retries automatically.
+
 ## What is in the cockpit
 
 - **Today** — one primary card, its time commitment, Done today / Last 7 days / Due reviews, and a hidden “more” list capped by your normal-day capacity. Completing capacity items finishes Today with a calm “Today is done” state; extra browsing is optional through the Full Map.
@@ -18,7 +28,7 @@ Progress is saved in this browser under `localStorage` key `bcs52-cockpit-v1`. U
 - **Coverage** — every official preliminary syllabus line, with the cards mapped to it. This is how “nothing left out” stays auditable.
 - **Pattern Lab** — question archetypes: how BCS asks it, the trap, worked examples, source labels and links back to the card. In-writing patterns are visible but do not open (none at completion).
 - **Plan** — exam countdown, phase, capacity, active cards, pace, deferrals, and the Final Sprint explanation. It never raises today’s load to catch up.
-- **Settings** — exam date, normal-day capacity, buffer days, strength profile, export/import/reset, source and storage status.
+- **Settings** — exam date, normal-day capacity, buffer days, strength profile, automatic encrypted progress sync across devices, export/import/reset, source and storage status.
 
 ## The rules that make it feel small
 
@@ -72,11 +82,12 @@ npm run validate:complete   # passes only when every planned card and pattern is
 node scripts/next-batch.js --count 21
 ```
 
-Requires Node 24 (no npm dependencies). Tests cover date/review arithmetic, priority and queue selection, plan deferral, hard content validation, storage fallbacks and first/complete gates.
+Requires Node 24 (no npm dependencies). Tests cover date/review arithmetic, priority and queue selection, plan deferral, hard content validation, storage fallbacks, encrypted sync merge/transport and first/complete gates.
 
 ## Known limits
 
 - No full-length timed mock-test engine and no large scored question bank; Pattern Lab and mixed drills use the worked examples attached to cards.
 - Current affairs and other dated facts are bounded by the stated content-through/cutoff date (2026-12-19). Volatile cards are flagged for a pre-exam refresh in `docs/content-progress.md`; recheck them before the exam.
 - The 52nd circular may change dates, marks or syllabus details; update the source and content map when it is published.
+- Automatic sync is optional and uses a free third-party JSON store (MantleDB) only when turned on; offline use and default startup make no network requests. Keep the sync link private, and keep an exported backup before clearing browser data. If the sync service is unavailable, local progress remains safe and retries later.
 - The cockpit is not an official BPSC publication. It is a personal study tool built from the public syllabus.

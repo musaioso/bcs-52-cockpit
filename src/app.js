@@ -3,17 +3,22 @@
 
   const Core = window.BCSCore;
   const Storage = window.BCSStorage;
+  const Sync = window.BCSSync;
   const Views = window.BCSViews || {};
   const raw = window.BCS_RAW;
   const appEl = document.getElementById('app');
 
   let content = null;
   let store = null;
+  let syncStore = null;
+  let sync = null;
   let state = null;
   let todayKey = '';
   let notice = '';
   let noticeKind = 'info';
   let firstRender = true;
+  let renderedRouteName = 'today';
+  let syncPollTimer = null;
 
   const NAV = [
     { id: 'today', label: 'Today', href: '#/today', active: ['today', 'card', 'drill'] },
@@ -147,12 +152,90 @@
     if (!saved) {
       setNotice('Could not save progress to this browser. Use Export in Settings before closing if you want a backup.', 'warn');
     }
+    if (sync && sync.isConfigured()) sync.requestSync(600);
     return saved;
+  }
+
+  function getSyncUi() {
+    if (!sync) {
+      return {
+        configured: false,
+        status: 'off',
+        statusText: 'Off — progress is saved in this browser only.',
+        link: ''
+      };
+    }
+    const ui = sync.getUi();
+    const token = ui.token || '';
+    return {
+      configured: ui.configured,
+      status: ui.status,
+      statusText: ui.statusText,
+      link: token ? Sync.buildSyncLink(window.location.href, token) : ''
+    };
+  }
+
+  function applyMergedState(nextState) {
+    state = nextState;
+    try {
+      const saved = store.save(Core.exportState(state));
+      if (!saved) {
+        setNotice('Synced progress could not be saved to this browser. Use Export before closing if you want a backup.', 'warn');
+      }
+    } catch (_error) {
+      setNotice('Synced progress could not be saved to this browser. Use Export before closing if you want a backup.', 'warn');
+    }
+    if (renderedRouteName !== 'settings' && renderedRouteName !== 'card' && renderedRouteName !== 'drill') {
+      render();
+    }
+  }
+
+  function updateSyncStatusDom(ui) {
+    const el = document.getElementById('sync-status-line');
+    if (el && ui && typeof ui.statusText === 'string') el.textContent = ui.statusText;
+  }
+
+  function consumeSyncTokenFromUrl() {
+    const rawHash = window.location.hash || '';
+    let token = null;
+    let cleanedHash = null;
+    const direct = rawHash.match(/^#sync=(.*)$/);
+    if (direct) {
+      try { token = decodeURIComponent(direct[1]); } catch (_error) { token = direct[1]; }
+      cleanedHash = '#/settings';
+    } else {
+      const queryIndex = rawHash.indexOf('?');
+      if (queryIndex >= 0) {
+        const pathPart = rawHash.slice(0, queryIndex);
+        if (pathPart === '#/settings' || pathPart === '#settings' || pathPart === '#/settings/') {
+          try {
+            const params = new URLSearchParams(rawHash.slice(queryIndex + 1));
+            if (params.has('sync')) {
+              token = params.get('sync') || '';
+              params.delete('sync');
+              const rest = params.toString();
+              cleanedHash = `#/settings${rest ? `?${rest}` : ''}`;
+            }
+          } catch (_error) {
+            token = null;
+          }
+        }
+      }
+    }
+    if (token === null) return { token: null };
+    const targetHash = cleanedHash || '#/settings';
+    try {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${targetHash}`);
+    } catch (_error) {
+      try { window.location.hash = targetHash; } catch (_inner) {}
+    }
+    return { token };
   }
 
   function render() {
     todayKey = Core.dayKey(new Date());
     const route = parseRoute();
+    renderedRouteName = route.name;
     const summary = Core.getPlanSummary(content, state, todayKey);
     const ctx = {
       content,
@@ -162,6 +245,7 @@
       query: route.query,
       params: route.params,
       notice,
+      sync: getSyncUi(),
       ui: { persistent: Boolean(store && store.persistent) }
     };
     let viewHtml;
@@ -226,6 +310,7 @@
     if (Number.isFinite(bufferDays)) candidate.settings.bufferDays = bufferDays;
     candidate.settings.profileTags = data.getAll('profileTags').map(String);
     state = Core.sanitizeState(content.meta, candidate);
+    if (sync) sync.noteSettingsChanged();
     if (persist()) setNotice('Settings saved.', 'info');
     render();
   }
@@ -280,6 +365,10 @@
     if (!window.confirm('Reset all progress and settings? This cannot be undone.')) return;
     const cleared = store.clear();
     state = Core.createInitialState(content.meta, todayKey);
+    if (sync && sync.isConfigured()) {
+      sync.noteReset();
+      sync.requestSync(0);
+    }
     if (cleared) {
       setNotice('Progress reset. A fresh start is loaded.', 'info');
     } else {
@@ -302,6 +391,7 @@
         return;
       }
       state = imported.state;
+      if (sync) sync.noteSettingsChanged();
       if (persist()) setNotice('Progress imported.', 'info');
       render();
     };
@@ -386,6 +476,108 @@
     }
   }
 
+  async function handleSyncEnable() {
+    if (!sync) return;
+    setNotice('Creating automatic sync…', 'info');
+    render();
+    try {
+      await sync.enable();
+      const result = await sync.syncNow();
+      if (result && result.ok) {
+        setNotice('Automatic sync is on for this device. Use the sync link in Settings to connect your other devices.', 'info');
+      } else {
+        setNotice('Automatic sync is on for this device. It will sync when the connection is available.', 'warn');
+      }
+    } catch (error) {
+      setNotice(`Could not turn on automatic sync: ${error && error.message ? error.message : 'check your connection and try again.'}`, 'warn');
+    }
+    render();
+  }
+
+  async function handleSyncNow() {
+    if (!sync) return;
+    setNotice('Syncing…', 'info');
+    render();
+    const result = await sync.syncNow();
+    if (result && result.ok) setNotice('Sync complete. Progress is up to date.', 'info');
+    else if (result && result.reason === 'off') setNotice('Automatic sync is off on this device.', 'warn');
+    else setNotice('Sync could not finish right now. Local progress is safe and will retry automatically.', 'warn');
+    render();
+  }
+
+  function extractSyncToken(rawValue) {
+    const text = String(rawValue || '').trim();
+    if (!text) return '';
+    const match = text.match(/[?&]sync=([^&#\s]+)/);
+    if (match) {
+      try { return decodeURIComponent(match[1]); } catch (_error) { return match[1]; }
+    }
+    const direct = text.match(/^#sync=(.+)$/);
+    if (direct) {
+      try { return decodeURIComponent(direct[1]); } catch (_error) { return direct[1]; }
+    }
+    return text;
+  }
+
+  async function handleSyncConnect() {
+    if (!sync) return;
+    const input = document.getElementById('sync-connect-input');
+    const token = extractSyncToken(input ? input.value : '');
+    if (!token || !Sync.parseToken(token)) {
+      setNotice('That sync link is not valid. Paste the full link or token from your other device.', 'warn');
+      render();
+      return;
+    }
+    try {
+      sync.adoptToken(token);
+      setNotice('Automatic sync is on for this device. Progress will merge automatically when online.', 'info');
+      render();
+      const result = await sync.syncNow();
+      if (result && result.ok) setNotice('Sync complete. Progress is up to date.', 'info');
+      else setNotice('Automatic sync is on for this device. It will sync when the connection is available.', 'warn');
+    } catch (error) {
+      setNotice(`Could not connect sync: ${error && error.message ? error.message : 'check the link and try again.'}`, 'warn');
+    }
+    render();
+  }
+
+  async function handleSyncCopy() {
+    if (!sync || !sync.isConfigured()) return;
+    const link = sync.getSyncLink(window.location.href);
+    if (!link) return;
+    let copied = false;
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(link);
+        copied = true;
+      }
+    } catch (_error) {
+      copied = false;
+    }
+    if (!copied) {
+      const input = document.getElementById('sync-link');
+      if (input) {
+        try {
+          input.focus();
+          input.select();
+          copied = document.execCommand('copy');
+        } catch (_error) {
+          copied = false;
+        }
+      }
+    }
+    setNotice(copied ? 'Sync link copied. Open it on your other device once.' : 'Select the sync link and copy it to your other device once.', copied ? 'info' : 'warn');
+    render();
+  }
+
+  function handleSyncOff() {
+    if (!sync) return;
+    if (!window.confirm('Turn off automatic sync on this device? Progress stays here; other devices keep syncing.')) return;
+    sync.disconnect();
+    setNotice('Automatic sync is off on this device. Local progress is unchanged.', 'info');
+    render();
+  }
+
   function handleClick(event) {
     const target = event.target && event.target.closest ? event.target.closest('[data-action]') : null;
     if (!target) return;
@@ -431,12 +623,32 @@
     }
     if (action === 'reset') {
       resetProgress();
+      return;
+    }
+    if (action === 'sync-enable') {
+      handleSyncEnable();
+      return;
+    }
+    if (action === 'sync-now') {
+      handleSyncNow();
+      return;
+    }
+    if (action === 'sync-copy') {
+      handleSyncCopy();
+      return;
+    }
+    if (action === 'sync-connect') {
+      handleSyncConnect();
+      return;
+    }
+    if (action === 'sync-off') {
+      handleSyncOff();
     }
   }
 
   function init() {
     if (!appEl) return;
-    if (!raw || !Core || !Storage) {
+    if (!raw || !Core || !Storage || !Sync) {
       appEl.innerHTML = '<main class="site-main"><section class="panel empty-panel"><h1>The cockpit could not load.</h1><p class="lede">Check that the data and source files are beside index.html.</p></section></main>';
       return;
     }
@@ -462,8 +674,39 @@
     }
     state = Core.sanitizeState(content.meta, state);
 
-    if (bootWarning) setNotice(bootWarning, 'warn');
-    else if (!store.persistent) setNotice('Progress here lasts only for this browser session. Use Export in Settings before closing if you want to keep it.', 'warn');
+    syncStore = Storage.createStore(backend, Sync.CONFIG_KEY);
+    const apiBaseOverride = typeof window.BCS_SYNC_API_BASE === 'string' && window.BCS_SYNC_API_BASE
+      ? window.BCS_SYNC_API_BASE
+      : undefined;
+    sync = Sync.createManager({
+      store: syncStore,
+      meta: content.meta,
+      getState: () => state,
+      applyState: applyMergedState,
+      apiBase: apiBaseOverride,
+      onStatus: (ui) => updateSyncStatusDom(ui)
+    });
+
+    let tokenNotice = '';
+    let tokenNoticeKind = 'info';
+    const tokenInfo = consumeSyncTokenFromUrl();
+    if (tokenInfo.token !== null) {
+      try {
+        sync.adoptToken(tokenInfo.token);
+        tokenNotice = 'Automatic sync is on for this device. Progress will merge automatically when online.';
+      } catch (_error) {
+        tokenNotice = 'That sync link is not valid. Automatic sync is off.';
+        tokenNoticeKind = 'warn';
+      }
+    }
+
+    if (bootWarning) {
+      setNotice(bootWarning + (tokenNoticeKind === 'warn' && tokenNotice ? ` ${tokenNotice}` : ''), 'warn');
+    } else if (!store.persistent) {
+      setNotice('Progress here lasts only for this browser session. Use Export in Settings before closing if you want to keep it.', 'warn');
+    } else if (tokenNotice) {
+      setNotice(tokenNotice, tokenNoticeKind);
+    }
 
     document.addEventListener('click', handleClick);
     document.addEventListener('submit', handleSubmit);
@@ -475,7 +718,20 @@
       if (container) updateOptionState(container);
     }, true);
     window.addEventListener('hashchange', render);
+
+    const maybeSync = () => {
+      if (!sync || !sync.isConfigured()) return;
+      if (document.visibilityState === 'hidden') return;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+      sync.requestSync(0);
+    };
+    window.addEventListener('online', maybeSync);
+    window.addEventListener('focus', maybeSync);
+    document.addEventListener('visibilitychange', maybeSync);
+    syncPollTimer = window.setInterval(maybeSync, 120000);
+
     render();
+    if (sync.isConfigured()) sync.requestSync(120);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

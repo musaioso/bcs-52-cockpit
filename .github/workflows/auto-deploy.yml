@@ -30,8 +30,8 @@ jobs:
       - name: Run tests
         run: npm test
 
-      - name: Validate content
-        run: npm run validate
+      - name: Validate complete corpus
+        run: npm run validate:complete
 
       - name: Fast-forward main and trigger Pages
         run: |

@@ -1812,8 +1812,29 @@ a.pattern-card:hover {
 }
 
 .backup-panel,
-.source-card {
+.source-card,
+.sync-panel {
   padding: 22px 24px;
+}
+
+.plan-pace-panel h2,
+.backup-panel h2,
+.source-card h2,
+.sync-panel h2 {
+  margin-bottom: 8px;
+}
+
+.sync-status {
+  margin: 2px 0 12px;
+  color: var(--accent-dark);
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.sync-link-input {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 0.78rem;
 }
 
 .backup-actions {
@@ -2044,6 +2065,7 @@ a.pattern-card:hover {
   .settings-form,
   .backup-panel,
   .source-card,
+  .sync-panel,
   .plan-pace-panel,
   .plan-phase-panel {
     padding: 18px;
