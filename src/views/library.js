@@ -78,7 +78,7 @@
       context = `<span class="map-card-context">${esc(subject.title || '')}${topic.title ? ` · ${esc(topic.title)}` : ''}</span>`;
     }
     const inner = `
-      <span class="map-card-title">${esc(card.title)}</span>
+      <span class="map-card-title"${looksBangla(card.title) ? ' lang="bn"' : ''}>${esc(card.title)}</span>
       <span class="map-card-meta">${meta}</span>
       ${context}`;
 
@@ -90,7 +90,7 @@
 
   function cardChip(content, state, card) {
     const status = statusOf(card, state);
-    const title = `<span class="chip-title">${esc(card.title)}</span>`;
+    const title = `<span class="chip-title"${looksBangla(card.title) ? ' lang="bn"' : ''}>${esc(card.title)}</span>`;
     const label = `<span class="chip-status">${esc(status.label)}</span>`;
     if (card.ready === true) {
       return `<a class="map-chip status-${esc(status.key)}" href="#/card/${encodeURIComponent(card.id)}">${title}${label}</a>`;
@@ -399,25 +399,26 @@
     }
 
     const examples = exampleCards.map((card, index) => {
-      const options = optionList(card.example.options);
-      const answerIndex = card.example.answer;
+      const example = Core.getCardExample(card) || { q: '', options: [], answer: -1, explanation: '', sourceType: 'bcs-style' };
+      const options = optionList(example.options);
+      const answerIndex = example.answer;
       const answerLetter = 'ABCD'[answerIndex] || '?';
-      const answerText = card.example.options[answerIndex] || '';
+      const answerText = example.options[answerIndex] || '';
       return `
         <article class="pattern-example" data-question-key="pattern:${esc(pattern.id)}:${esc(card.id)}" data-answer-index="${answerIndex}">
           <header class="pattern-example-head">
             <p class="kicker">Worked example ${index + 1}</p>
-            <h3>${esc(card.title)}</h3>
+            <h3${looksBangla(card.title) ? ' lang="bn"' : ''}>${esc(card.title)}</h3>
           </header>
-          <p class="question">${esc(card.example.q)}</p>
+          <p class="question">${esc(example.q)}</p>
           <ol class="options">${options}</ol>
           <p class="choice-hint" data-role="choice-hint" aria-live="polite">Pick an option you think is right, then reveal the answer.</p>
           <details class="reveal">
             <summary>Show answer and explanation</summary>
             <div class="answer">
               <p><strong>Answer: ${esc(answerLetter)}. ${esc(answerText)}</strong></p>
-              <p>${esc(card.example.explanation)}</p>
-              <p class="source">${esc(patternSourceLabel(card.example))}</p>
+              <p>${esc(example.explanation)}</p>
+              <p class="source">${esc(patternSourceLabel(example))}</p>
             </div>
           </details>
           <div class="pattern-example-foot">

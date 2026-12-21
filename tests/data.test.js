@@ -70,6 +70,61 @@ test('math patterns match their linked cards and titles', () => {
   assert.match(content.patternsById['math-pat-5'].trap, /order/i);
 });
 
+test('clustered Bangla and English literature cards carry full 15-minute lessons', () => {
+  if (!realDataExists()) return;
+  const content = Core.flattenContent(loadRealRaw());
+  const ids = [
+    'bn-mod-rabindra-01',
+    'bn-mod-rabindra-02',
+    'en-lit-elizabethan-01',
+    'en-lit-jacobean-01',
+    'en-lit-metaphysical-01',
+    'en-lit-romantic-01',
+    'en-lit-victorian-01',
+    'en-lit-modern-novel-01',
+    'en-lit-modern-poetry-01',
+    'en-lit-modern-drama-01',
+    'en-lit-21st-01',
+    'en-lit-movements-01',
+    'en-lit-quote-01',
+    'en-lit-quote-02',
+    'en-lit-quote-03',
+    'en-lit-work-01',
+    'en-lit-work-02'
+  ];
+  for (const id of ids) {
+    const card = content.cardsById[id];
+    assert.ok(card, `${id} exists`);
+    assert.equal(card.ready, true, `${id} ready`);
+    assert.ok(Array.isArray(card.clusters) && card.clusters.length >= 3 && card.clusters.length <= 5, `${id} clusters`);
+    assert.ok(Array.isArray(card.drill) && card.drill.length >= 5 && card.drill.length <= 8, `${id} drill`);
+    assert.ok(Array.isArray(card.recalls) && card.recalls.length >= 2 && card.recalls.length <= 4, `${id} recalls`);
+    assert.equal(Core.getCardExample(card), card.drill[0], `${id} example helper uses drill[0]`);
+
+    const clusterMinutes = card.clusters.reduce((sum, cluster) => sum + cluster.minutes, 0);
+    assert.ok(clusterMinutes >= card.minutes - 4 && clusterMinutes <= card.minutes - 2, `${id} minutes ${clusterMinutes}`);
+
+    const teachingText = [
+      ...card.clusters.flatMap((cluster) => [
+        cluster.title,
+        ...cluster.points,
+        cluster.check.prompt,
+        cluster.check.answer
+      ]),
+      ...card.drill.flatMap((question) => [
+        question.q,
+        ...question.options,
+        question.explanation
+      ]),
+      ...card.recalls.flatMap((recall) => [recall.prompt, recall.answer])
+    ].join(' ');
+    assert.ok(teachingText.length >= 3500, `${id} has ${teachingText.length} chars of teaching text; expected >= 3500`);
+    for (const question of card.drill) {
+      assert.equal(question.sourceType, 'bcs-style', `${id} question is labelled bcs-style`);
+    }
+  }
+});
+
 test('ready card why lines avoid unsupported frequency and certainty claims', () => {
   if (!realDataExists()) return;
   const cards = Core.flattenContent(loadRealRaw()).cards.filter((card) => card.ready === true);

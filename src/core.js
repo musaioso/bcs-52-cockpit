@@ -32,6 +32,50 @@
     return Array.isArray(value) && value.every(isText);
   }
 
+  const SOURCE_TYPES = ['actual-bcs', 'recalled-bcs', 'bcs-style'];
+
+  function validateQuestion(question, prefix, errors) {
+    if (!isObj(question)) {
+      errors.push(`${prefix} must be an object.`);
+      return;
+    }
+    if (!isText(question.q)) errors.push(`${prefix}.q must be non-empty.`);
+    if (
+      !Array.isArray(question.options) ||
+      question.options.length !== 4 ||
+      !isTextArray(question.options)
+    ) {
+      errors.push(`${prefix}.options must contain exactly 4 non-empty strings.`);
+    }
+    if (!Number.isInteger(question.answer) || question.answer < 0 || question.answer > 3) {
+      errors.push(`${prefix}.answer must be an integer from 0 to 3.`);
+    }
+    if (!isText(question.explanation)) errors.push(`${prefix}.explanation must be non-empty.`);
+    if (!SOURCE_TYPES.includes(question.sourceType)) {
+      errors.push(`${prefix}.sourceType is invalid.`);
+    } else if (question.sourceType !== 'bcs-style' && !isText(question.sourceYear)) {
+      errors.push(`${prefix}.sourceYear must be non-empty for ${question.sourceType}.`);
+    }
+  }
+
+  function validatePromptAnswer(value, prefix, errors) {
+    if (!isObj(value)) {
+      errors.push(`${prefix} must be an object.`);
+      return;
+    }
+    if (!isText(value.prompt)) errors.push(`${prefix}.prompt must be non-empty.`);
+    if (!isText(value.answer)) errors.push(`${prefix}.answer must be non-empty.`);
+  }
+
+  function getCardExample(card) {
+    if (!isObj(card)) return null;
+    if (isObj(card.example)) return card.example;
+    if (Array.isArray(card.drill) && card.drill.length > 0 && isObj(card.drill[0])) {
+      return card.drill[0];
+    }
+    return null;
+  }
+
   function flattenContent(raw) {
     const source = isObj(raw) ? raw : {};
     const rawSubjects = Array.isArray(source.subjects) ? source.subjects : [];
@@ -330,34 +374,75 @@
 
               if (card.ready === true) {
                 if (!isText(card.why)) errors.push(`${label} why must be non-empty.`);
-                if (!Array.isArray(card.learn) || card.learn.length < 1 || card.learn.length > 6 || !isTextArray(card.learn)) {
-                  errors.push(`${label} learn must contain 1 to 6 non-empty strings.`);
-                }
-                const example = isObj(card.example) ? card.example : null;
-                if (!example) {
-                  errors.push(`${label} example must be an object.`);
+                if (Object.prototype.hasOwnProperty.call(card, 'clusters')) {
+                  if (
+                    !Array.isArray(card.clusters) ||
+                    card.clusters.length < 3 ||
+                    card.clusters.length > 5
+                  ) {
+                    errors.push(`${label} clusters must contain 3 to 5 entries.`);
+                  } else {
+                    let clusterMinutes = 0;
+                    card.clusters.forEach((cluster, clusterIndex) => {
+                      const prefix = `${label} cluster ${clusterIndex + 1}`;
+                      if (!isObj(cluster)) {
+                        errors.push(`${prefix} must be an object.`);
+                        return;
+                      }
+                      if (!isText(cluster.title)) errors.push(`${prefix}.title must be non-empty.`);
+                      if (
+                        !Number.isInteger(cluster.minutes) ||
+                        cluster.minutes < 1 ||
+                        cluster.minutes > 10
+                      ) {
+                        errors.push(`${prefix}.minutes must be an integer from 1 to 10.`);
+                      } else {
+                        clusterMinutes += cluster.minutes;
+                      }
+                      if (
+                        !Array.isArray(cluster.points) ||
+                        cluster.points.length < 4 ||
+                        cluster.points.length > 8 ||
+                        !isTextArray(cluster.points)
+                      ) {
+                        errors.push(`${prefix}.points must contain 4 to 8 non-empty strings.`);
+                      }
+                      validatePromptAnswer(cluster.check, `${prefix}.check`, errors);
+                    });
+                    const minMinutes = card.minutes - 4;
+                    const maxMinutes = card.minutes - 2;
+                    if (clusterMinutes < minMinutes || clusterMinutes > maxMinutes) {
+                      errors.push(`${label} cluster minutes must total ${minMinutes} to ${maxMinutes}.`);
+                    }
+                  }
+                  if (
+                    !Array.isArray(card.drill) ||
+                    card.drill.length < 5 ||
+                    card.drill.length > 8
+                  ) {
+                    errors.push(`${label} drill must contain 5 to 8 questions.`);
+                  } else {
+                    card.drill.forEach((question, questionIndex) => {
+                      validateQuestion(question, `${label} drill[${questionIndex}]`, errors);
+                    });
+                  }
+                  if (
+                    !Array.isArray(card.recalls) ||
+                    card.recalls.length < 2 ||
+                    card.recalls.length > 4
+                  ) {
+                    errors.push(`${label} recalls must contain 2 to 4 entries.`);
+                  } else {
+                    card.recalls.forEach((recall, recallIndex) => {
+                      validatePromptAnswer(recall, `${label} recalls[${recallIndex}]`, errors);
+                    });
+                  }
                 } else {
-                  if (!isText(example.q)) errors.push(`${label} example.q must be non-empty.`);
-                  if (!Array.isArray(example.options) || example.options.length !== 4 || !isTextArray(example.options)) {
-                    errors.push(`${label} example.options must contain exactly 4 non-empty strings.`);
+                  if (!Array.isArray(card.learn) || card.learn.length < 1 || card.learn.length > 6 || !isTextArray(card.learn)) {
+                    errors.push(`${label} learn must contain 1 to 6 non-empty strings.`);
                   }
-                  if (!Number.isInteger(example.answer) || example.answer < 0 || example.answer > 3) {
-                    errors.push(`${label} example.answer must be an integer from 0 to 3.`);
-                  }
-                  if (!isText(example.explanation)) errors.push(`${label} example.explanation must be non-empty.`);
-                  const sourceTypes = ['actual-bcs', 'recalled-bcs', 'bcs-style'];
-                  if (!sourceTypes.includes(example.sourceType)) {
-                    errors.push(`${label} example.sourceType is invalid.`);
-                  } else if (example.sourceType !== 'bcs-style' && !isText(example.sourceYear)) {
-                    errors.push(`${label} example.sourceYear must be non-empty for ${example.sourceType}.`);
-                  }
-                }
-                const recall = isObj(card.recall) ? card.recall : null;
-                if (!recall) {
-                  errors.push(`${label} recall must be an object.`);
-                } else {
-                  if (!isText(recall.prompt)) errors.push(`${label} recall.prompt must be non-empty.`);
-                  if (!isText(recall.answer)) errors.push(`${label} recall.answer must be non-empty.`);
+                  validateQuestion(card.example, `${label} example`, errors);
+                  validatePromptAnswer(card.recall, `${label} recall`, errors);
                 }
 
                 if (pattern && pattern.ready !== true) {
@@ -1275,6 +1360,7 @@
     FIRST_HANDOFF_MIN,
     flattenContent,
     validateContent,
+    getCardExample,
     dayKey,
     addDays,
     diffDays,

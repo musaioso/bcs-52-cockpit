@@ -18,6 +18,27 @@ function formalCard(card) {
   };
 }
 
+function clusteredCard(card) {
+  const { learn, example, recall, ...base } = card;
+  return {
+    ...base,
+    clusters: [0, 1, 2].map((index) => ({
+      title: `Cluster ${index + 1}`,
+      minutes: index < 2 ? 4 : 3,
+      points: ['Point one.', 'Point two.', 'Point three.', 'Point four.'],
+      check: { prompt: `Cluster check ${index + 1}`, answer: `Check answer ${index + 1}` }
+    })),
+    drill: [0, 1, 2, 3, 4].map((index) => ({
+      ...example,
+      q: `Drill question ${index + 1}`
+    })),
+    recalls: [0, 1].map((index) => ({
+      prompt: `Recall prompt ${index + 1}`,
+      answer: `Recall answer ${index + 1}`
+    }))
+  };
+}
+
 test('valid fixture flattens and validates with zero errors', () => {
   const raw = makeRaw();
   const result = Core.validateContent(raw);
@@ -150,6 +171,48 @@ test('ready false cards are accepted with planning fields only', () => {
   assert.equal(result.stats.cardsReady, 9);
   assert.equal(result.stats.cardsInWriting, 1);
   assert.equal(result.stats.patternsReady, 9);
+});
+
+test('clustered ready card is accepted and exposes its first drill question as primary example', () => {
+  const raw = makeRaw();
+  const bangla = raw.subjects[0].chapters[0].topics[0];
+  bangla.cards[0] = clusteredCard(bangla.cards[0]);
+
+  const result = Core.validateContent(raw);
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.errors, []);
+
+  const content = Core.flattenContent(raw);
+  const card = content.cardsById['bangla-card-1'];
+  assert.equal(Core.getCardExample(card).q, 'Drill question 1');
+  assert.equal(Core.getCardExample(null), null);
+});
+
+test('clustered ready card rejects missing or thin clusters, drill and recalls', () => {
+  const cases = [
+    ['cluster minutes', (card) => { card.clusters[0].minutes = 1; }],
+    ['clusters must contain', (card) => { card.clusters = card.clusters.slice(0, 2); }],
+    ['cluster 1.points', (card) => { card.clusters[0].points = ['Only one.', 'Two.', 'Three.']; }],
+    ['cluster 1.check.answer', (card) => { delete card.clusters[0].check.answer; }],
+    ['drill must contain', (card) => { card.drill = card.drill.slice(0, 4); }],
+    ['drill[0].answer', (card) => { card.drill[0].answer = 4; }],
+    ['drill[0].sourceType', (card) => { card.drill[0].sourceType = 'made-up'; }],
+    ['recalls must contain', (card) => { card.recalls = card.recalls.slice(0, 1); }],
+    ['recalls[0].prompt', (card) => { card.recalls[0].prompt = ''; }]
+  ];
+  for (const [needle, mutate] of cases) {
+    const raw = makeRaw();
+    const bangla = raw.subjects[0].chapters[0].topics[0];
+    const card = clusteredCard(bangla.cards[0]);
+    mutate(card);
+    bangla.cards[0] = card;
+    const result = Core.validateContent(raw);
+    assert.equal(result.ok, false, `expected failure for ${needle}`);
+    assert.ok(
+      result.errors.some((error) => error.includes(needle)),
+      `expected error containing "${needle}", got: ${result.errors.join(' | ')}`
+    );
+  }
 });
 
 test('rejects malformed raw input without throwing', () => {

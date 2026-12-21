@@ -6,6 +6,14 @@
   const esc = Core.escapeHtml;
   const BANGLA_SUBJECTS = new Set(['bangla', 'bangladesh', 'international', 'geography', 'math']);
 
+  function looksBangla(value) {
+    return /[\u0980-\u09FF]/.test(String(value || ''));
+  }
+
+  function langFor(value) {
+    return looksBangla(value) ? ' lang="bn"' : '';
+  }
+
   function subjectFor(content, card) {
     return (content.subjectsById && content.subjectsById[card.subjectId]) || {};
   }
@@ -31,6 +39,92 @@
     if (example.sourceType === 'actual-bcs') return `Actual BCS (${example.sourceYear})`;
     if (example.sourceType === 'recalled-bcs') return `Recalled BCS (${example.sourceYear})`;
     return 'BCS-style practice question';
+  }
+
+  function questionBlock(question, { kicker, keyPrefix, index }) {
+    const options = optionList(question.options);
+    const answerIndex = question.answer;
+    const answerLetter = 'ABCD'[answerIndex] || '?';
+    const answerText = question.options[answerIndex] || '';
+    const headingId = `${keyPrefix}-heading-${index}`;
+    return `
+      <section class="example-box question-block" aria-labelledby="${esc(headingId)}" data-question-key="${esc(keyPrefix)}:${index}" data-answer-index="${answerIndex}">
+        <p class="kicker">${esc(kicker)}</p>
+        <h3 class="question-title" id="${esc(headingId)}">Question ${index + 1}</h3>
+        <p class="question">${esc(question.q)}</p>
+        <ol class="options">${options}</ol>
+        <p class="choice-hint" data-role="choice-hint" aria-live="polite">Pick an option you think is right, then reveal the answer.</p>
+        <details class="reveal">
+          <summary>Show answer and explanation</summary>
+          <div class="answer">
+            <p><strong>Answer: ${esc(answerLetter)}. ${esc(answerText)}</strong></p>
+            <p>${esc(question.explanation)}</p>
+            <p class="source">${esc(sourceLabel(question))}</p>
+          </div>
+        </details>
+      </section>`;
+  }
+
+  function clusteredLesson(card, langAttr, patternHtml) {
+    const clusters = card.clusters;
+    const clusterHtml = clusters.map((cluster, index) => `
+      <section class="cluster-card" aria-labelledby="cluster-${esc(card.id)}-${index}"${langAttr}>
+        <p class="cluster-kicker">Cluster ${index + 1} of ${clusters.length} <span aria-hidden="true">·</span> ~${esc(cluster.minutes)} min</p>
+        <h3 id="cluster-${esc(card.id)}-${index}">${esc(cluster.title)}</h3>
+        <ul class="cluster-points">
+          ${cluster.points.map((point) => `<li>${esc(point)}</li>`).join('')}
+        </ul>
+        <div class="cluster-check">
+          <p class="cluster-check-label">Quick check</p>
+          <p class="question">${esc(cluster.check.prompt)}</p>
+          <details class="reveal">
+            <summary>Show quick answer</summary>
+            <div class="answer"><p>${esc(cluster.check.answer)}</p></div>
+          </details>
+        </div>
+      </section>`).join('');
+
+    const drillHtml = card.drill.map((question, index) => questionBlock(question, {
+      kicker: `Exam drill · ${index + 1} of ${card.drill.length}`,
+      keyPrefix: `card:${card.id}`,
+      index
+    })).join('');
+
+    const recallHtml = card.recalls.map((recall, index) => `
+      <div class="recall-item">
+        <p class="recall-prompt"><span class="recall-number">${index + 1}.</span> ${esc(recall.prompt)}</p>
+        <details class="reveal">
+          <summary>Show recall answer</summary>
+          <div class="answer"><p>${esc(recall.answer)}</p></div>
+        </details>
+      </div>`).join('');
+
+    return `
+      <section class="lesson-section clustered-lesson" aria-labelledby="clusters-heading">
+        <div class="lesson-head">
+          <h2 id="clusters-heading">Learning clusters</h2>
+          <span class="lesson-time">${clusters.length} clusters · about ${esc(card.minutes)} min total</span>
+        </div>
+        <div class="cluster-list">${clusterHtml}</div>
+      </section>
+
+      ${patternHtml}
+
+      <section class="drill-section" aria-labelledby="drill-heading">
+        <div class="lesson-head">
+          <h2 id="drill-heading">Exam drill</h2>
+          <span class="lesson-time">${card.drill.length} questions</span>
+        </div>
+        <div class="question-list">${drillHtml}</div>
+      </section>
+
+      <section class="recall-box final-recall" aria-labelledby="final-recall-heading">
+        <div class="lesson-head">
+          <h2 id="final-recall-heading">Final recall</h2>
+          <span class="lesson-time">${card.recalls.length} prompts</span>
+        </div>
+        ${recallHtml}
+      </section>`;
   }
 
   function itemHref(item) {
@@ -162,7 +256,7 @@
             <p class="kicker">${esc(info.kicker)}</p>
             <span class="hero-count">${esc(info.subject)}</span>
           </div>
-          <h1 id="today-card-title">${esc(info.title)}</h1>
+          <h1 id="today-card-title"${langFor(info.title)}>${esc(info.title)}</h1>
           <div class="meta-row">${meta.join('')}</div>
           <p class="lede">${esc(info.why)}</p>
           <div class="hero-action">
@@ -246,13 +340,56 @@
         </div>`;
     }
 
-    const options = optionList(card.example.options);
-    const answerIndex = card.example.answer;
+    const clustered = Array.isArray(card.clusters) && card.clusters.length > 0;
+    const example = Core.getCardExample(card);
+    const options = !clustered && example ? optionList(example.options) : '';
+    const answerIndex = example ? example.answer : -1;
     const answerLetter = 'ABCD'[answerIndex] || '?';
-    const answerText = card.example.options[answerIndex] || '';
+    const answerText = example ? (example.options[answerIndex] || '') : '';
     const action = started ? 'finish-review' : 'finish-new';
     const solidLabel = started ? 'Review done — solid' : 'Done — felt solid';
     const shakyLabel = started ? 'Still shaky' : 'Done — need another pass';
+
+    const patternHtml = `
+      <section class="pattern-box" aria-labelledby="pattern-heading">
+        <h2 id="pattern-heading">How BCS asks it</h2>
+        <p>${esc(pattern.howAsked || '')}</p>
+        ${pattern.trap ? `<p class="trap"><strong>Trap:</strong> ${esc(pattern.trap)}</p>` : ''}
+      </section>`;
+
+    const legacyLesson = `
+      <section class="lesson-section" aria-labelledby="learn-heading">
+        <h2 id="learn-heading">Learn</h2>
+        <ul class="learn-list">
+          ${(card.learn || []).map((item) => `<li>${esc(item)}</li>`).join('')}
+        </ul>
+      </section>
+
+      ${patternHtml}
+
+      <section class="example-box" aria-labelledby="example-heading" data-question-key="card:${esc(card.id)}" data-answer-index="${answerIndex}">
+        <h2 id="example-heading">Worked example</h2>
+        <p class="question">${esc(example ? example.q : '')}</p>
+        <ol class="options">${options}</ol>
+        <p class="choice-hint" data-role="choice-hint" aria-live="polite">Pick an option you think is right, then reveal the answer.</p>
+        <details class="reveal">
+          <summary>Show answer and explanation</summary>
+          <div class="answer">
+            <p><strong>Answer: ${esc(answerLetter)}. ${esc(answerText)}</strong></p>
+            <p>${esc(example ? example.explanation : '')}</p>
+            <p class="source">${esc(example ? sourceLabel(example) : '')}</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="recall-box" aria-labelledby="recall-heading">
+        <h2 id="recall-heading">60-second recall</h2>
+        <p>${esc(card.recall ? card.recall.prompt : '')}</p>
+        <details class="reveal">
+          <summary>Show recall answer</summary>
+          <div class="answer"><p>${esc(card.recall ? card.recall.answer : '')}</p></div>
+        </details>
+      </section>`;
 
     return `
       <div class="card-view">
@@ -265,48 +402,14 @@
             <div class="meta-row">
               <span class="pill band-${esc((card.band || '').toLowerCase())}">${esc(card.band || '')}</span>
               <span class="pill">${esc(card.minutes)} min</span>
+              ${clustered ? `<span class="pill pill-soft">${card.clusters.length} clusters</span>` : ''}
               ${started ? '<span class="pill pill-soft">Already started</span>' : ''}
             </div>
           </header>
 
           <p class="lede">${esc(card.why || '')}</p>
 
-          <section class="lesson-section" aria-labelledby="learn-heading">
-            <h2 id="learn-heading">Learn</h2>
-            <ul class="learn-list">
-              ${(card.learn || []).map((item) => `<li>${esc(item)}</li>`).join('')}
-            </ul>
-          </section>
-
-          <section class="pattern-box" aria-labelledby="pattern-heading">
-            <h2 id="pattern-heading">How BCS asks it</h2>
-            <p>${esc(pattern.howAsked || '')}</p>
-            ${pattern.trap ? `<p class="trap"><strong>Trap:</strong> ${esc(pattern.trap)}</p>` : ''}
-          </section>
-
-          <section class="example-box" aria-labelledby="example-heading" data-question-key="card:${esc(card.id)}" data-answer-index="${answerIndex}">
-            <h2 id="example-heading">Worked example</h2>
-            <p class="question">${esc(card.example.q)}</p>
-            <ol class="options">${options}</ol>
-            <p class="choice-hint" data-role="choice-hint" aria-live="polite">Pick an option you think is right, then reveal the answer.</p>
-            <details class="reveal">
-              <summary>Show answer and explanation</summary>
-              <div class="answer">
-                <p><strong>Answer: ${esc(answerLetter)}. ${esc(answerText)}</strong></p>
-                <p>${esc(card.example.explanation)}</p>
-                <p class="source">${esc(sourceLabel(card.example))}</p>
-              </div>
-            </details>
-          </section>
-
-          <section class="recall-box" aria-labelledby="recall-heading">
-            <h2 id="recall-heading">60-second recall</h2>
-            <p>${esc(card.recall.prompt)}</p>
-            <details class="reveal">
-              <summary>Show recall answer</summary>
-              <div class="answer"><p>${esc(card.recall.answer)}</p></div>
-            </details>
-          </section>
+          ${clustered ? clusteredLesson(card, langAttr, patternHtml) : legacyLesson}
 
           <footer class="finish">
             <button type="button" class="btn btn-primary" data-action="${action}" data-card-id="${esc(card.id)}" data-result="solid">${esc(solidLabel)}</button>
@@ -335,24 +438,25 @@
     const cards = ids.map((id) => content.cardsById[id]).filter(Boolean);
     const questions = cards.map((card, index) => {
       const subject = subjectFor(content, card);
-      const options = optionList(card.example.options);
-      const answerIndex = card.example.answer;
+      const example = Core.getCardExample(card) || { q: '', options: [], answer: -1, explanation: '', sourceType: 'bcs-style' };
+      const options = optionList(example.options);
+      const answerIndex = example.answer;
       const answerLetter = 'ABCD'[answerIndex] || '?';
-      const answerText = card.example.options[answerIndex] || '';
+      const answerText = example.options[answerIndex] || '';
       return `
         <article class="pattern-example drill-question" data-card-id="${esc(card.id)}" data-question-key="drill:${esc(card.id)}" data-answer-index="${answerIndex}">
           <header class="pattern-example-head">
             <p class="kicker">Question ${index + 1} of ${cards.length} · ${esc(subject.title || '')}</p>
           </header>
-          <p class="question">${esc(card.example.q)}</p>
+          <p class="question">${esc(example.q)}</p>
           <ol class="options">${options}</ol>
           <p class="choice-hint" data-role="choice-hint" aria-live="polite">Pick an option you think is right, then reveal the answer.</p>
           <details class="reveal">
             <summary>Show answer and explanation</summary>
             <div class="answer">
               <p><strong>Answer: ${esc(answerLetter)}. ${esc(answerText)}</strong></p>
-              <p>${esc(card.example.explanation)}</p>
-              <p class="source">${esc(sourceLabel(card.example))}</p>
+              <p>${esc(example.explanation)}</p>
+              <p class="source">${esc(sourceLabel(example))}</p>
             </div>
           </details>
           <fieldset class="drill-mark">
