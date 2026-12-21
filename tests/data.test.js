@@ -79,7 +79,8 @@ test('all clustered cards carry full 15-minute lessons', () => {
   if (!realDataExists()) return;
   const content = Core.flattenContent(loadRealRaw());
   const clustered = content.cards.filter((card) => Array.isArray(card.clusters));
-  assert.ok(clustered.length >= 17, `expected at least 17 clustered cards, got ${clustered.length}`);
+  assert.equal(clustered.length, content.cards.length, 'every card uses the clustered format');
+  assert.equal(clustered.length, 237, `expected 237 clustered cards, got ${clustered.length}`);
   for (const card of clustered) {
     const id = card.id;
     assert.equal(card.ready, true, `${id} ready`);
