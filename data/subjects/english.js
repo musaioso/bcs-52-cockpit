@@ -27,31 +27,163 @@
               ],
               "patternId": "en-pat-1",
               "ready": true,
-              "why": "Determiners are a high-value English grammar area and also appear inside error-correction items; a few rules remove most option confusion quickly.",
-              "learn": [
-                "A/an means one among many; the means specific or already known. Use a before consonant sounds and an before vowel sounds: an hour, a university.",
-                "A countable singular noun needs a determiner; uncountable nouns take no a/an: information, advice, furniture, equipment.",
-                "Quantifiers: many/few for countable nouns; much/little for uncountable nouns; some in affirmatives, any in negatives and questions; each/every + singular; both + plural.",
-                "Possessives: my/your/his/her/our/their + noun. Its shows possession; it's = it is/has. Whose shows possession; who's = who is/has.",
-                "Fixed patterns: a number of + plural noun + plural verb; the number of + plural noun + singular verb; each of + plural noun + singular verb."
+              "why": "Determiners decide whether a noun phrase is general or specific, countable or uncountable, and they control verb agreement in fixed patterns. Sound-based article choice, quantifier agreement and possessive forms resolve both fill-in and error-correction options quickly.",
+              "clusters": [
+                {
+                  "title": "Articles: a, an and the by sound, countability and reference",
+                  "minutes": 3,
+                  "points": [
+                    "Articles mark a noun as non-specific (a/an = one among many) or specific/known (the). Use a/an with a singular countable noun and the for a known, superlative, ordinal or unique item (the sun, the best answer); specific plurals and uncountables also take the (the advice you gave me), but general ones take no article (Books are expensive).",
+                    "Choose a or an by the first sound, not the letter: an hour, an honest man, an heir; a university, a European, a one-way street; an MP, an MBA, an X-ray. Trap: a hotel and a house have a pronounced /h/; 'an useful advice' fails on both sound and countability.",
+                    "A singular countable noun needs a determiner: My father is a doctor, not My father is doctor. Uncountables such as advice, information, furniture, luggage, news and work take no a/an and no plural -s: some advice, not an advice or advices.",
+                    "Use the with unique objects (the sun, the moon), rivers, seas, mountain ranges, deserts and plural country names: the Padma, the Alps, the Sahara, the United States, the Philippines. Use no article with most single countries, cities, continents, lakes and mountains (Bangladesh, Dhaka, Asia, Mount Everest); note the University of Dhaka but Dhaka University.",
+                    "Zero article marks general plurals and uncountables (Cats hate water; Honesty pays), languages, meals, sports, games and subjects (She speaks French; I study physics), and purpose phrases such as go to bed, go to school, on foot, by bus. Trap: use the for the building or object itself: He went to the school to meet the headmaster; Sit on the bed, not in bed."
+                  ],
+                  "check": {
+                    "prompt": "Fill in with a, an, the or no article: (a) She waited for ___ hour for ___ taxi. (b) He is ___ university student. (c) ___ honesty is the best policy.",
+                    "answer": "(a) an, a; (b) a (university begins with the consonant sound /j/); (c) no article before the abstract noun honesty."
+                  }
+                },
+                {
+                  "title": "Quantifiers: countability and verb agreement",
+                  "minutes": 3,
+                  "points": [
+                    "Use many, few and a few with plural countables (many books, a few ideas) and much, little and a little with uncountables (much time, a little sugar). Plenty of, a lot of and lots of take both; a great deal of takes uncountables and a great many takes plural countables.",
+                    "A number of + plural noun takes a plural verb (A number of students are absent), but the number of + plural noun takes a singular verb (The number of students is increasing); a great many + plural noun also takes a plural verb.",
+                    "Few and little are negative ('hardly any'): Few students passed means almost none passed. A few and a little are positive ('some'): A few students passed means some passed. Trap: only a few stays negative, while quite a few means 'many'.",
+                    "Some is normal in affirmatives, offers and requests (Would you like some tea?); any is normal in negatives, questions and conditions (Do you have any money?; If you need any help, call me). In affirmatives any means 'it does not matter which' (Any student can join), and no makes the sentence negative by itself (No student was late).",
+                    "Patterns are fixed: enough + noun (enough money), adjective/adverb + enough (old enough), too + adjective/adverb (too tired), too many + plural countable (too many mistakes), too much + uncountable (too much noise). Formal grammar uses fewer with countables (fewer books), less with uncountables (less money), number of with countables and amount of with uncountables."
+                  ],
+                  "check": {
+                    "prompt": "Choose the correct word: (a) A number of students ___ (is/are) absent today. (b) The number of students ___ (is/are) rising. (c) There is ___ (much/many) information in this book.",
+                    "answer": "(a) are (a number of = several, plural); (b) is (the number = the figure, singular); (c) much (information is uncountable)."
+                  }
+                },
+                {
+                  "title": "Possessives, demonstratives and the another/other and each/both sets",
+                  "minutes": 3,
+                  "points": [
+                    "Possessive determiners (my, our, your, his, her, its, their) stand before a noun; possessive pronouns (mine, ours, yours, his, hers, its, theirs) stand alone: This is my pen; That pen is mine. None of hers, ours, yours, theirs or its takes an apostrophe. Trap: its = possession, it's = it is/has; whose = possession, who's = who is/has.",
+                    "Singular nouns take 's (Rina's book); plural nouns ending in -s take the apostrophe alone (the boys' room); irregular plurals take 's (the children's books). Time, distance and measure take 's (a day's work, ten minutes' break), things normally use of (the leg of the table), and the double possessive appears in a friend of mine.",
+                    "Joint ownership puts 's on the last noun only (Rahim and Karim's room = one shared room), but separate ownership puts 's on each (Rahim's and Karim's rooms = two rooms). This/that goes with singular or uncountable nouns and these/those with plurals; in comparisons that of and those of replace a repeated noun phrase (The climate of Dhaka is warmer than that of Rajshahi).",
+                    "Another is one word with a singular countable noun (another book, not another books). Other is an adjective with plurals or uncountables (other books); the other marks the second of two (the other pen is blue); others is a pronoun (Some came early; others were late); the others means the remaining ones. Use one ... the other for two and one ... another ... the third for three or more.",
+                    "Each, every and either take a singular noun and singular verb (Each student has a book; Either answer is acceptable); neither is singular (Neither of the two answers is correct); both takes a plural noun and plural verb. Every views the group as a whole (Every player was given a medal), while each singles out members one by one."
+                  ],
+                  "check": {
+                    "prompt": "Fill in: (a) ___ (Whose/Who's) umbrella is this? (b) ___ (Whose/Who's) coming with us? (c) The dog wagged ___ (its/it's) tail. (d) Neither of the boys ___ (is/are) ready.",
+                    "answer": "(a) Whose (possessive); (b) Who's (= who is); (c) its (possessive, no apostrophe); (d) is (neither of + plural noun takes a singular verb)."
+                  }
+                },
+                {
+                  "title": "Fixed determiner patterns and exam traps",
+                  "minutes": 3,
+                  "points": [
+                    "'The + adjective' names a class and takes a plural verb: The rich are not always happy; The poor need help. Such adjectives never add -s, and 'the poor is' is wrong when poor people are meant.",
+                    "'The + comparative ..., the + comparative ...' expresses parallel change: The more you read, the more you learn. Do not add more twice or drop either the.",
+                    "Exclamations use what a/an + adjective + singular countable (What a lovely day!), but what + adjective + uncountable or plural (What lovely weather!; What beautiful flowers!). With such, keep the article only for singular countables (such a nice boy, such fine weather). Trap: 'What a lovely weather!' is wrong because weather is uncountable.",
+                    "One of the + superlative + plural noun takes a singular verb (One of the best students is absent). In He is one of the boys who are always late, who refers to boys (plural); in He is the only one of the boys who is always late, who refers to one (singular). Many a + singular noun and more than one + singular noun also take singular verbs (Many a student was absent; More than one boy was punished).",
+                    "With fractions and quantifier phrases the verb agrees with the noun after of: Half of the water is gone; Half of the students are absent; Most of the money was spent; None of the students is/are ready (formal grammar prefers is). No one, nobody and nothing take singular verbs."
+                  ],
+                  "check": {
+                    "prompt": "Correct the errors: (a) She gave me many informations. (b) Every students has a book. (c) What a lovely weather! (d) One of the boys are absent.",
+                    "answer": "(a) She gave me much/a lot of information. (b) Every student has a book. (c) What lovely weather! (d) One of the boys is absent."
+                  }
+                }
               ],
-              "example": {
-                "q": "Choose the correct sentence.",
-                "options": [
-                  "She gave me an useful advice.",
-                  "She gave me a useful advice.",
-                  "She gave me some useful advice.",
-                  "She gave me many useful advices."
-                ],
-                "answer": 2,
-                "explanation": "Advice is uncountable, so it takes no a/an and has no plural advices. Some useful advice is correct. Useful begins with the consonant sound /j/, so even a countable noun would take a, not an.",
-                "sourceType": "bcs-style",
-                "sourceYear": ""
-              },
-              "recall": {
-                "prompt": "Fill in: ___ hour, ___ university, and choose the correct one: much information / many information.",
-                "answer": "an hour, a university; much information (information is uncountable)."
-              }
+              "drill": [
+                {
+                  "q": "Fill in the blanks: She waited for ___ hour for ___ taxi.",
+                  "options": [
+                    "an, a",
+                    "a, a",
+                    "an, an",
+                    "a, an"
+                  ],
+                  "answer": 0,
+                  "explanation": "Hour begins with a vowel sound because the h is silent, so it takes an; taxi begins with the consonant sound /t/, so it takes a. The other combinations misapply the sound rule to one or both blanks.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Choose the correct sentence.",
+                  "options": [
+                    "A number of students is absent today.",
+                    "The number of students are increasing every year.",
+                    "A number of students are absent today.",
+                    "The number of students have increased this year."
+                  ],
+                  "answer": 2,
+                  "explanation": "'A number of students' means 'several students', so the plural verb are is correct. 'The number of students' names the figure and needs a singular verb, so 'are increasing' and 'have increased' are wrong; A wrongly uses 'is' with 'a number of'.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "She gave me ___ useful advice.",
+                  "options": [
+                    "many",
+                    "a few",
+                    "a great many",
+                    "a piece of"
+                  ],
+                  "answer": 3,
+                  "explanation": "Advice is uncountable and cannot be counted directly, so the partitive 'a piece of' is correct. Many, a few and a great many all modify plural countable nouns and cannot stand directly before advice.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Neither of the two answers ___ correct.",
+                  "options": [
+                    "are",
+                    "is",
+                    "were",
+                    "have been"
+                  ],
+                  "answer": 1,
+                  "explanation": "Neither of + plural noun takes a singular verb in formal grammar, so 'is correct' is right. 'Are' and 'were' wrongly treat neither as plural, and 'have been' is plural and past.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "To ___ did you speak yesterday?",
+                  "options": [
+                    "Whom",
+                    "Who",
+                    "Whose",
+                    "Who's"
+                  ],
+                  "answer": 0,
+                  "explanation": "After the preposition to we need the object form whom. Who is the subject form; whose is possessive and needs a noun; who's is the contraction of 'who is' or 'who has'.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "It was ___ lovely weather that we stayed indoors.",
+                  "options": [
+                    "such a",
+                    "so",
+                    "such",
+                    "such an"
+                  ],
+                  "answer": 2,
+                  "explanation": "Weather is uncountable, so the pattern is such + adjective + uncountable noun without an article. 'Such a' and 'such an' need a singular countable noun, and 'so' would require 'so lovely ... that' with the adjective standing alone.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                }
+              ],
+              "recalls": [
+                {
+                  "prompt": "State the rule for choosing a or an, and fill in: ___ hour, ___ university, ___ European, ___ MP, ___ one-way street.",
+                  "answer": "Choose by the initial sound, not the letter: an hour (silent h), a university (/j/ sound), a European (/j/ sound), an MP (vowel sound in 'em'), a one-way street (/w/ sound)."
+                },
+                {
+                  "prompt": "Explain the verb agreement in 'A number of students are...' versus 'The number of students is...'.",
+                  "answer": "'A number of' means 'several', so it takes a plural verb; 'The number of' means 'the figure/count', so it takes a singular verb."
+                },
+                {
+                  "prompt": "Correct the errors: (a) She gave me many informations. (b) Every students has a book. (c) Its raining and the dog wagged it's tail. (d) Neither of the boys are present.",
+                  "answer": "(a) She gave me much/a lot of information. (b) Every student has a book. (c) It's raining and the dog wagged its tail. (d) Neither of the boys is present."
+                }
+              ]
             },
             {
               "id": "en-grammar-noun-02",
@@ -64,31 +196,163 @@
               ],
               "patternId": "en-pat-1",
               "ready": true,
-              "why": "Noun gender, number and countability rules recur in correction and fill-in items; one clean rule set separates most singular/plural traps.",
-              "learn": [
-                "Gender: masculine (man, lion, hero), feminine (woman, lioness, heroine), common (child, teacher, friend—either sex), neuter (table, book—no sex). Some feminines use a different word: nephew/niece, dog/bitch, cock/hen, bull/cow, horse/mare, monk/nun.",
-                "Regular plurals: add -s; -es after s, x, z, ch, sh and most -o (bus/buses, box/boxes, watch/watches, hero/heroes); consonant + y → -ies (city/cities); -f/-fe → -ves (leaf/leaves, knife/knives).",
-                "Irregular plurals: man/men, woman/women, child/children, tooth/teeth, foot/feet, mouse/mice, goose/geese, ox/oxen, louse/lice; same form in singular and plural: sheep, deer, species, series, aircraft, offspring, means, headquarters.",
-                "Foreign and tricky plurals: analysis/analyses, crisis/crises, criterion/criteria, phenomenon/phenomena, datum/data, medium/media, index/indices (or indexes), radius/radii, alumnus/alumni; compound nouns pluralise the chief word: mothers-in-law, passers-by, commanders-in-chief.",
-                "Countable nouns have singular and plural forms and take a/an or many/few; uncountable nouns have no plural and take much/little (advice, information, furniture, luggage, equipment, news, scenery, work). Some change meaning in the plural: paper/papers, water/waters, hair/hairs, work/works, room/rooms."
+              "why": "Noun questions test four connected systems: gender pairs, plural formation, countability and case/agreement. Learning each pattern with its exception list lets you classify a noun at once and reject near-miss options.",
+              "clusters": [
+                {
+                  "title": "Gender: masculine, feminine, common and neuter",
+                  "minutes": 3,
+                  "points": [
+                    "English nouns have four genders: masculine (man, lion, hero), feminine (woman, lioness, heroine), common (child, teacher, friend, cousin, doctor, parent, guest), which denotes either sex, and neuter (table, book, city), which denotes things without sex. Trap: a common-gender noun is not feminine merely because it names a person.",
+                    "Many feminines add a suffix: -ess (actress, hostess, lioness, waitress, princess, mistress, empress, duchess, goddess), -ine (heroine) and -trix (executrix). Spelling traps: heroine (female hero) differs from heroin (a drug); waitress and mistress keep double s.",
+                    "Many feminines are different words: nephew/niece, dog/bitch, cock/hen, stallion/mare, bull/cow, gander/goose, ram/ewe, boar/sow, drake/duck, fox/vixen, monk/nun, wizard/witch, king/queen, lord/lady, duke/duchess, emperor/empress, prince/princess, sir/madam, bridegroom/bride, widower/widow, bachelor/spinster, son/daughter, brother/sister, uncle/aunt, father/mother.",
+                    "Trap forms: hero/heroine (not 'heroin'), fox/vixen (not 'foxess'), monk/nun (not 'monkess'), wizard/witch (not 'wizardess') and dog/bitch (not 'dogess'). Traditional grammar also recognises actor/actress, author/authoress, poet/poetess and manager/manageress, though modern usage often avoids the -ess forms.",
+                    "In poetic personification the sun is masculine, while the moon, earth, nature, a ship, a country, liberty and justice are often feminine ('The sun smiled in his strength'). This is a literary convention; in ordinary use such objects stay neuter (The ship lost its mast)."
+                  ],
+                  "check": {
+                    "prompt": "Give the feminine forms of: nephew, bull, horse, monk, hero, wizard, gander.",
+                    "answer": "niece, cow, mare, nun, heroine, witch, goose."
+                  }
+                },
+                {
+                  "title": "Number: regular, irregular, foreign and compound plurals",
+                  "minutes": 3,
+                  "points": [
+                    "Regular plurals add -s (book/books) and -es after s, x, z, ch, sh and most consonant + o (bus/buses, box/boxes, church/churches, dish/dishes, hero/heroes, potato/potatoes, tomato/tomatoes, mango/mangoes). Exceptions take -s only: pianos, photos, radios, studios, videos, kilos, solos, memos, zoos, bamboos, kangaroos; volcano, tornado and zero allow both.",
+                    "Consonant + y becomes -ies (city/cities, baby/babies, lady/ladies), while vowel + y keeps -ys (boy/boys, key/keys, monkey/monkeys, day/days). Most -f/-fe words become -ves (leaf/leaves, knife/knives, wife/wives, life/lives, wolf/wolves, shelf/shelves, thief/thieves, half/halves, calf/calves, loaf/loaves); exceptions keep -s: roofs, chiefs, beliefs, proofs, safes, cliffs, chefs, briefs, gulfs, reefs.",
+                    "Irregular plurals: man/men, woman/women, foot/feet, tooth/teeth, goose/geese, mouse/mice, louse/lice, ox/oxen, child/children; brothers (sons) versus brethren (fellow members). Unchanged plurals: sheep, deer, fish (fishes = kinds), species, series, aircraft, spacecraft, offspring, headquarters, means, crossroads, swine, salmon, trout, corps. Numbers stay unchanged after a numeral (two hundred) but take -s in hundreds of, thousands of.",
+                    "Foreign plurals: analysis/analyses, crisis/crises, basis/bases, hypothesis/hypotheses, thesis/theses, oasis/oases, axis/axes; criterion/criteria, phenomenon/phenomena; datum/data, medium/media, bacterium/bacteria, memorandum/memoranda, curriculum/curricula, stratum/strata; alumnus/alumni, radius/radii, stimulus/stimuli, nucleus/nuclei, cactus/cacti or cactuses, fungus/fungi, syllabus/syllabi or syllabuses; alumna/alumnae, larva/larvae, formula/formulae or formulas; index/indices or indexes, appendix/appendices or appendixes, matrix/matrices.",
+                    "Compound nouns pluralise the chief word: mother-in-law/mothers-in-law, passer-by/passers-by, looker-on/lookers-on, commander-in-chief/commanders-in-chief, runner-up/runners-up, man-of-war/men-of-war, woman-doctor/women-doctors, court-martial/courts-martial, attorney general/attorneys general. Nouns in -ful add -s at the end (handfuls, mouthfuls, cupfuls). Letters and numbers take no apostrophe (MPs, PhDs, 1990s)."
+                  ],
+                  "check": {
+                    "prompt": "Give the plurals of: analysis, criterion, medium, radius, leaf, roof, sheep, mother-in-law, handful, man-of-war.",
+                    "answer": "analyses, criteria, media, radii, leaves, roofs, sheep (unchanged), mothers-in-law, handfuls, men-of-war."
+                  }
+                },
+                {
+                  "title": "Countable and uncountable nouns, partitives and meaning shifts",
+                  "minutes": 3,
+                  "points": [
+                    "Countable nouns have singular and plural forms, take a/an and many/few, and agree accordingly (a chair, two chairs; The chairs are new). Uncountable nouns have no plural, take no a/an, take much/little and always a singular verb: advice, information, furniture, luggage, baggage, equipment, machinery, news, weather, traffic, work (= employment), homework, knowledge, progress, research, evidence, bread, money, music, poetry, scenery, rubbish, clothing, jewellery, stationery, software, hardware, feedback, accommodation, behaviour, luck, fun, damage.",
+                    "Partitives count uncountables: a piece of advice/information/furniture/luggage/equipment/news/bread/paper; an item of news; an article of furniture/clothing; a loaf or slice of bread; a bar of chocolate/soap; a sheet of paper; a lump of sugar; a grain of rice; a drop or glass of water; a cup of tea; a flash of lightning; a peal of thunder; a gust of wind; a burst of applause; a fit of anger; a stroke of luck.",
+                    "Many nouns shift meaning between uncountable and countable: paper (material)/papers (documents, newspapers); water/waters (seas); hair/hairs (strands); work/works (writings, factory); room/rooms; glass/glasses (cups, spectacles); iron/irons; wood/woods (forest); sand/sands; air/airs (proud manner); good/goods (merchandise); manner/manners; custom/customs (import duties); spectacle/spectacles; content/contents; time/times; pain/pains (efforts); saving/savings; respect/respects; damage/damages (compensation).",
+                    "Normally uncountable nouns take a/an when qualified or particularised: a knowledge of English, a good education, a sudden noise, a business (a firm) versus business (trade), a pity, a shame, a nuisance, a great help, a waste of time, a success (a successful thing) versus success (achievement). Trap: 'What a good news!' is wrong; say What good news! or What a piece of good news!",
+                    "Agreement traps: news, mathematics, physics, economics, statistics (the subject), politics (the subject), measles, mumps, rickets, athletics, innings, the United States and the United Nations take singular verbs (The news is good; Mathematics is easy). Police, cattle, people, clergy, vermin, poultry and 'the + adjective' take plural verbs (The police have arrested him; The cattle are grazing). Amounts and distances treated as one unit are singular: Twenty years is a long time."
+                  ],
+                  "check": {
+                    "prompt": "Correct the errors and supply the verb: (a) He gave me two informations. (b) The furnitures are new. (c) What a good news! (d) The news ___ (is/are) shocking. (e) The police ___ (has/have) arrested the thief.",
+                    "answer": "(a) He gave me two pieces of information. (b) The furniture is new. (c) What good news! (d) is; (e) have."
+                  }
+                },
+                {
+                  "title": "Case, apposition, collectives and plural-only traps",
+                  "minutes": 3,
+                  "points": [
+                    "Nouns have three cases: nominative/subjective for the subject, objective/accusative for the object or object of a preposition, and possessive/genitive for ownership (the boy's bat; She praised the boy; She spoke to the boy). Possessive -s is usual with people and animals, with time, distance and measure (a day's journey, ten minutes' walk), and in phrases such as for goodness' sake; things normally use of (the roof of the house).",
+                    "Possessive spelling: singular + 's (the girl's bag, James's book); plural ending in -s + apostrophe only (the girls' bags, the boys' shoes); irregular plural + 's (the children's books, men's shirts). The double possessive appears in a friend of Rahim's, a cousin of mine. Trap: its has no apostrophe, and plurals never take 's (three boys, not three boy's).",
+                    "Apposition places two noun phrases for the same person or thing side by side, usually with commas: Rahim, my best friend, is a doctor; Dhaka, the capital of Bangladesh, is a busy city. The verb agrees with the head noun (My friend Rahim is a doctor). In 'Rahim's friend' the friend is someone else; in 'Rahim, my friend, ...' both nouns name Rahim.",
+                    "Collective nouns (committee, jury, family, team, class, crowd, audience, government, staff, crew) take a singular verb and pronoun when the group acts as a unit (The committee has issued its report) and a plural verb and pronoun when members act individually (The jury were divided in their opinions; The family are all early risers). In British usage both agreements are accepted according to meaning.",
+                    "Plural-form nouns take plural verbs: scissors, trousers, spectacles, glasses, jeans, shorts, pyjamas, pliers, tongs, scales, clothes, thanks, riches, wages, alms, outskirts, surroundings, belongings, congratulations, earnings, goods, premises, savings, stairs (My scissors are sharp; His trousers are torn). With 'a pair of', the verb agrees with pair (A pair of scissors is on the table). Nouns in -s that are singular include news, mathematics, physics, economics, statistics, politics, measles, mumps, summons, innings, means, series, species."
+                  ],
+                  "check": {
+                    "prompt": "Supply the correct verb: (a) The jury ___ (is/are) divided in their opinions. (b) Mathematics ___ (is/are) an interesting subject. (c) The police ___ (has/have) caught the robber. (d) A pair of scissors ___ (is/are) kept in the drawer. (e) My trousers ___ (is/are) new.",
+                    "answer": "(a) are (members act individually; 'their' signals this); (b) is (school subject); (c) have (police is plural); (d) is (the pair is the subject); (e) are (trousers is plural)."
+                  }
+                }
               ],
-              "example": {
-                "q": "Choose the correct plural form: 'mother-in-law'.",
-                "options": [
-                  "mother-in-laws",
-                  "mothers-in-law",
-                  "mother-in-lawes",
-                  "mothers-in-laws"
-                ],
-                "answer": 1,
-                "explanation": "In a compound noun the chief word takes the plural, so mother becomes mothers and the rest stays unchanged: mothers-in-law. The same pattern gives passers-by and commanders-in-chief.",
-                "sourceType": "bcs-style",
-                "sourceYear": ""
-              },
-              "recall": {
-                "prompt": "Name the four genders with examples; give plurals of child, tooth, analysis, sheep and mother-in-law; state the countable/uncountable rule with two examples.",
-                "answer": "Masculine, feminine, common, neuter; children, teeth, analyses, sheep, mothers-in-law; countable takes a/an and many/few, uncountable takes much/little and no plural (advice, furniture)."
-              }
+              "drill": [
+                {
+                  "q": "Choose the correct plural of 'phenomenon'.",
+                  "options": [
+                    "phenomenons",
+                    "phenomena",
+                    "phenomenae",
+                    "phenomeni"
+                  ],
+                  "answer": 1,
+                  "explanation": "Phenomenon is a Greek-derived -on noun whose plural is phenomena, like criterion/criteria. 'Phenomenons' applies the wrong English -s ending, 'phenomenae' is an invented form, and 'phenomeni' wrongly treats it as a Latin -us noun.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Choose the correct plural of 'hero'.",
+                  "options": [
+                    "heroes",
+                    "heros",
+                    "heroies",
+                    "hero's"
+                  ],
+                  "answer": 0,
+                  "explanation": "Most consonant + o nouns take -es: hero/heroes, potato/potatoes, tomato/tomatoes, mango/mangoes. 'Heros' omits the -e, 'heroies' wrongly treats it like a consonant + y noun, and 'hero's' is a singular possessive or contraction of 'hero is', not a plural.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Which sentence is grammatically correct?",
+                  "options": [
+                    "He gave me a valuable advices.",
+                    "He gave me a valuable information.",
+                    "He gave me a valuable advice.",
+                    "He gave me a piece of valuable advice."
+                  ],
+                  "answer": 3,
+                  "explanation": "Advice is uncountable, so it takes no a/an and no plural -s; a piece of advice is the correct partitive form. A wrongly pluralises advice, B puts a before uncountable information, and C puts a before uncountable advice.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Choose the correct plural of 'mother-in-law'.",
+                  "options": [
+                    "mother-in-laws",
+                    "mothers-in-law",
+                    "mother-in-lawes",
+                    "mothers-in-laws"
+                  ],
+                  "answer": 1,
+                  "explanation": "In a hyphenated compound noun the chief word takes the plural, so mother becomes mothers while the rest stays unchanged: mothers-in-law, like passers-by and commanders-in-chief. The other options wrongly pluralise the whole compound or the wrong element.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "The plural of 'man-of-war' is:",
+                  "options": [
+                    "man-of-wars",
+                    "man-of-war",
+                    "men-of-war",
+                    "men-of-wars"
+                  ],
+                  "answer": 2,
+                  "explanation": "The compound's chief word 'man' becomes men, giving men-of-war. 'Man-of-wars' and 'men-of-wars' wrongly add -s to the last element, and the unchanged form 'man-of-war' is singular only.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "A pair of scissors ___ kept on the table.",
+                  "options": [
+                    "are",
+                    "were",
+                    "have been",
+                    "is"
+                  ],
+                  "answer": 3,
+                  "explanation": "When 'a pair of' precedes a plural-form noun, the head of the subject is 'pair' (singular), so the verb is singular: is kept. 'Are' and 'were' would agree with scissors alone; 'have been' is plural and would need the singular 'has been' with 'a pair'.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                }
+              ],
+              "recalls": [
+                {
+                  "prompt": "Name the four genders with one example each, and give the feminine of: bull, gander, monk, nephew, hero, wizard.",
+                  "answer": "Masculine (man), feminine (woman), common (child, teacher), neuter (table, book); feminine forms: cow, goose, nun, niece, heroine, witch."
+                },
+                {
+                  "prompt": "Give the plurals of: analysis, criterion, medium, index, radius, leaf, roof, sheep, handful, mother-in-law, passer-by, court-martial.",
+                  "answer": "analyses, criteria, media, indices/indexes, radii, leaves, roofs, sheep, handfuls, mothers-in-law, passers-by, courts-martial."
+                },
+                {
+                  "prompt": "Correct the errors: (a) The news are shocking. (b) Mathematics are my favourite subject. (c) I need some furnitures. (d) The police is investigating the case.",
+                  "answer": "(a) The news is shocking. (b) Mathematics is my favourite subject. (c) I need some furniture. (d) The police are investigating the case."
+                }
+              ]
             },
             {
               "id": "en-grammar-pronoun-01",
@@ -101,31 +365,163 @@
               ],
               "patternId": "en-pat-1",
               "ready": true,
-              "why": "Pronoun case, agreement and who/whom decisions are staple correction items; they also tighten sentence reference and concise style.",
-              "learn": [
-                "A pronoun replaces a noun and agrees with its antecedent in number, person and gender. Keep reference clear: 'When Rina met Maya, she...' is ambiguous.",
-                "Subject pronouns: I, we, you, he, she, it, they, who. Object pronouns: me, us, you, him, her, it, them, whom—used as objects and after prepositions.",
-                "Possessives: my, our, your, his, her, its, their + noun; mine, ours, yours, his, hers, its, theirs stand alone. Reflexives (-self/-selves) point back to the subject: 'He hurt himself.'",
-                "Who = subject; whom = object or after prepositions: 'Who called?' / 'Whom did you call?' / 'To whom did you speak?' Whose = possessive; which = things; that = persons or things in defining clauses.",
-                "Each, either, neither, everyone, someone, no one are singular: 'Each of the girls has her book.' In 'one of the boys who...', who is plural; in 'the only one who...', it is singular."
+              "why": "Pronoun items test case (I/me, who/whom), agreement with antecedents and clear reference. Checking the slot each pronoun fills and applying antecedent rules removes most confusion between look-alike options.",
+              "clusters": [
+                {
+                  "title": "Personal pronoun case: subject, object and comparison",
+                  "minutes": 3,
+                  "points": [
+                    "Subject pronouns (I, we, you, he, she, it, they, who) act as subjects and, formally, after be (It is I who am responsible). Object pronouns (me, us, you, him, her, it, them, whom) act as objects of verbs, prepositions and infinitives: She praised him; between you and me.",
+                    "With compound subjects and objects, drop the other noun to test the case: 'He and I are going' reduces to 'I am going', but 'Between you and I' reduces to 'Between I', so use between you and me. Likewise say The teacher praised Rina and me and Let him and me go.",
+                    "Use object pronouns after prepositions: between you and me, with him and her, to us, except me, according to her. But and except are prepositions in Everyone except me was invited and Nobody but him knew the answer.",
+                    "After than or as, formal grammar uses a subject pronoun with the omitted verb supplied: He is taller than I (am); She works as hard as we (do). Meaning shifts without the verb: 'She likes him more than I' = than I like him; 'than me' = than she likes me.",
+                    "Who is a subject pronoun and whom an object pronoun: Who called you?; Whom did you call?; To whom did you speak? With 'do you think', decide by the role inside the clause: Who do you think will win? (subject of will win) versus Whom do you think he will invite? (object of invite)."
+                  ],
+                  "check": {
+                    "prompt": "Fill in: (a) Between you and ___ (I/me), the plan is risky. (b) He is older than ___ (I/me) (formal grammar). (c) ___ (Who/Whom) did you invite? (d) ___ (Who/Whom) called you?",
+                    "answer": "(a) me (object of the preposition between); (b) I (am ...); (c) Whom (object of invite); (d) Who (subject of called)."
+                  }
+                },
+                {
+                  "title": "Possessives, reflexives and reciprocal pronouns",
+                  "minutes": 3,
+                  "points": [
+                    "Possessive determiners stand before a noun (my, our, your, his, her, its, their + noun: my book); possessive pronouns stand alone (mine, ours, yours, his, hers, its, theirs: The book is mine), and none takes an apostrophe. Trap: it's = it is/has, whose = possessive, while its shows possession and who's = who is/has.",
+                    "Reflexives (myself, yourself, himself, herself, itself, ourselves, yourselves, themselves) are used when subject and object are the same person (He hurt himself), after verbs requiring a reflexive object (avail yourself of the chance, absent himself from the meeting, enjoy oneself) and for emphasis (I myself saw it).",
+                    "Do not use reflexives in ordinary subject or object slots: say Rahim and I went, not 'Myself and Rahim went', and The teacher praised me, not 'praised myself'. 'We met at the station' already has reciprocal meaning, and 'I feel tired' takes no myself.",
+                    "Reciprocals express mutual action: each other for two (Rahim and Karim helped each other) and one another for more than two (The five brothers quarrelled with one another). Modern usage often allows both, but traditional grammar items keep the two-versus-more-than-two distinction; the possessive is each other's.",
+                    "The indefinite one keeps one's consistently: One must do one's duty. Use one/ones for countable substitutes (I like the red one) and that/those for uncountables or situations (The weather here is warmer than that of Dhaka). Formal English uses a possessive with gerunds: Excuse my being late."
+                  ],
+                  "check": {
+                    "prompt": "Fill in: (a) ___ (Whose/Who's) coming to the meeting? (b) ___ (Whose/Who's) umbrella is this? (c) The cat cleaned ___ (its/it's) paws. (d) Rahim and Karim helped ___ (each other/one another) in the exam.",
+                    "answer": "(a) Who's (= who is); (b) Whose (possessive); (c) its (no apostrophe); (d) each other (traditional rule for two people)."
+                  }
+                },
+                {
+                  "title": "Agreement with antecedents: indefinite, compound and collective subjects",
+                  "minutes": 3,
+                  "points": [
+                    "Each, either, neither, everyone, everybody, someone, somebody, anyone, anybody, no one, nobody, nothing, everything and something are singular: Each of the girls has her book; Everyone must do his duty; Neither of the two boys was present. Informal 'everyone ... their' is common, but formal exam grammar expects singular his/her.",
+                    "In 'one of the + plural noun + who/that', the verb is plural because who refers to the plural noun: He is one of the boys who are always late. With 'the only one of', the sense is singular: He is the only one of the boys who is always late.",
+                    "With either ... or and neither ... nor, the verb agrees with the nearer subject: Either the teacher or the students were present; Neither the students nor the teacher was present. One combined idea joined by and stays singular: Bread and butter is my breakfast; The poet and philosopher is dead (one person).",
+                    "As well as, along with, together with, accompanied by, including, besides, in addition to and no less than do not change the real subject: The teacher, along with his students, was present; The students, as well as the teacher, were present; The captain, accompanied by his players, has arrived.",
+                    "Collective nouns take a singular verb and pronoun as one unit (The committee has issued its report) and a plural verb and pronoun when members act individually (The jury were divided in their opinions). With fractions and quantifiers the verb follows the noun after of: Most of the water is polluted; None of the money was spent."
+                  ],
+                  "check": {
+                    "prompt": "Supply the correct verb: (a) Neither of the answers ___ (is/are) correct. (b) He is one of the students who ___ (is/are) always punctual. (c) The teacher, together with the students, ___ (was/were) present. (d) The jury ___ (was/were) divided in their opinions.",
+                    "answer": "(a) is; (b) are (who = students, plural); (c) was (the subject is teacher); (d) were (the members were divided)."
+                  }
+                },
+                {
+                  "title": "Reference, relative pronouns and redundancy",
+                  "minutes": 3,
+                  "points": [
+                    "A pronoun should refer clearly to one antecedent and agree with it in number, person and gender. 'When Rina met Maya, she told her the good news' is ambiguous; rewrite with names: 'When Rina met Maya, Rina told Maya the good news.'",
+                    "Who = people as subject (The man who came); whom = people as object (The man whom I met); whose = possession (The boy whose bike was stolen); which = things and animals; that = people or things only in defining clauses. Trap: which is never used for people, and whose is not who's.",
+                    "Defining clauses identify the noun, take no commas and allow that (The book that/which I bought is expensive); the object pronoun may be omitted (The book I bought is new), but the subject pronoun may not. Non-defining clauses take commas and use who/which, never that: My father, who is a doctor, lives in Dhaka.",
+                    "Which can refer to a whole preceding clause in a non-defining clause: He passed the exam, which surprised everyone. What means 'the thing that': I know what he wants; All that glitters is not gold (not 'All what glitters'). Trap: no resumptive pronoun after a relative object: 'The book which I bought it is new' is wrong.",
+                    "Another = one more (another book); other + plural noun (other books); the other = the second of two (the other pen is red); others = other people or things (Some stayed; others left). Avoid double subjects such as 'My father he is a teacher' or 'The girl she came late'."
+                  ],
+                  "check": {
+                    "prompt": "Correct the errors: (a) The book which I read it was good. (b) My friend he is a doctor. (c) Rina told Maya that she had passed. (d) This is the boy which won the prize.",
+                    "answer": "(a) The book which I read was good. (b) My friend is a doctor. (c) Rina told Maya that Maya had passed. (d) This is the boy who won the prize."
+                  }
+                }
               ],
-              "example": {
-                "q": "Choose the correct sentence.",
-                "options": [
-                  "Between you and I, the plan is risky.",
-                  "He and I are going to the library.",
-                  "The teacher gave the book to she.",
-                  "Whom is coming tomorrow?"
-                ],
-                "answer": 1,
-                "explanation": "'He and I' is the compound subject, so the subject pronoun I is correct. After the preposition between we need me; after to we need her; the subject of is coming needs who. Whom is for objects.",
-                "sourceType": "bcs-style",
-                "sourceYear": ""
-              },
-              "recall": {
-                "prompt": "List subject, object and possessive pronouns; explain who vs whom; give one reflexive and one agreement example.",
-                "answer": "Subject—I, we, you, he, she, it, they, who; object—me, us, you, him, her, it, them, whom; possessive—my/mine, our/ours, your/yours, his, her/hers, its, their/theirs; who = subject, whom = object; He hurt himself; Each of the girls has her book."
-              }
+              "drill": [
+                {
+                  "q": "Choose the correct sentence.",
+                  "options": [
+                    "Between you and I, this plan will not work.",
+                    "The teacher gave the prizes to he and she.",
+                    "He and I have finished the project.",
+                    "Whom is knocking at the door?"
+                  ],
+                  "answer": 2,
+                  "explanation": "In C, 'He and I' is the compound subject of 'have finished', so subject pronouns are correct. A uses I after between (between you and me); B uses subject pronouns after to (to him and her); D uses whom as subject of is knocking (who is knocking).",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "To ___ did you speak yesterday?",
+                  "options": [
+                    "Whom",
+                    "Who",
+                    "Whose",
+                    "Who's"
+                  ],
+                  "answer": 0,
+                  "explanation": "After the preposition to we need the object pronoun whom. Who is the subject form; whose is possessive and needs a following noun or independent possessive sense; who's is the contraction of who is or who has.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Neither Rahim nor his brothers ___ present at the meeting.",
+                  "options": [
+                    "was",
+                    "is",
+                    "were",
+                    "has been"
+                  ],
+                  "answer": 2,
+                  "explanation": "With neither ... nor the verb agrees with the nearer subject. 'His brothers' is plural, so 'were' is correct. The singular forms fit only when the nearer subject is singular, as in 'Neither his brothers nor Rahim was present'.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "He is one of the students who ___ very hard.",
+                  "options": [
+                    "works",
+                    "work",
+                    "is working",
+                    "has worked"
+                  ],
+                  "answer": 1,
+                  "explanation": "Who refers to plural 'students', not to 'one', so plural 'work' is correct. 'Works', 'is working' and 'has worked' are singular and fit only with 'the only one of the students who works ...'.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Choose the correct sentence.",
+                  "options": [
+                    "Each of the girls have brought her book.",
+                    "Everyone must do his or her duty.",
+                    "Myself and my brother went to the market.",
+                    "The dog wagged it's tail happily."
+                  ],
+                  "answer": 1,
+                  "explanation": "Everyone is singular and takes a singular verb and pronoun, so B is correct. A uses 'have' with singular 'each'; C uses a reflexive as subject (say My brother and I went); D uses it's (= it is/has) for the possessive its.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "The teacher, along with his students, ___ the experiment in the laboratory.",
+                  "options": [
+                    "are performing",
+                    "were performing",
+                    "have performed",
+                    "is performing"
+                  ],
+                  "answer": 3,
+                  "explanation": "'Along with his students' does not change the subject; the verb agrees with the singular 'teacher', giving 'is performing'. 'Are performing', 'were performing' and 'have performed' wrongly agree with the plural 'students'.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                }
+              ],
+              "recalls": [
+                {
+                  "prompt": "List subject, object and possessive pronouns, then fill in: (a) Between you and ___ (I/me), he is wrong. (b) She is taller than ___ (I/me). (c) Let ___ (he/him) and ___ (I/me) go.",
+                  "answer": "Subject: I, we, you, he, she, it, they, who; object: me, us, you, him, her, it, them, whom; possessive: my/mine, our/ours, your/yours, his, her/hers, its, their/theirs. (a) me; (b) I; (c) him, me."
+                },
+                {
+                  "prompt": "Explain who, whom, whose and who's with one example each.",
+                  "answer": "Who = subject (Who called you?); whom = object, after a preposition or verb (To whom did you speak?); whose = possessive (Whose bag is this?); who's = who is or who has (Who's coming tonight?)."
+                },
+                {
+                  "prompt": "Correct the errors: (a) Each of the boys have his book. (b) He is the only one of the players who play well. (c) The students, as well as the teacher, was absent. (d) I don't mind him coming late (formal).",
+                  "answer": "(a) has; (b) who plays well; (c) were absent; (d) I don't mind his coming late."
+                }
+              ]
             },
             {
               "id": "en-grammar-verb-01",
@@ -138,31 +534,163 @@
               ],
               "patternId": "en-pat-1",
               "ready": true,
-              "why": "Recognising finite and transitive–intransitive use prevents passive-voice and lie/lay errors in correction and transformation questions.",
-              "learn": [
-                "A finite verb shows tense, person, number and mood and agrees with its subject: 'She writes.' Non-finite forms are infinitives (to write), gerunds (writing) and participles (written/writing); they are not the main verb.",
-                "A transitive verb takes a direct object and can usually form a passive: 'She wrote a letter' → 'A letter was written by her.' An intransitive verb takes no direct object and normally has no passive: 'He sleeps.'",
-                "Many verbs can be both: 'The bell rang' / 'She rang the bell'; 'He runs fast' / 'He runs a shop'; 'She grows roses' / 'The child grows quickly.'",
-                "Object patterns: monotransitive (one object); ditransitive (indirect + direct: 'She gave me a book'); complex transitive (object + complement: 'They elected him captain').",
-                "Pairs: lie–lay–lain (recline) vs lay–laid–laid (put); rise–rose–risen (go up) vs raise–raised–raised (lift); sit vs set; fall–fell–fallen vs fell–felled–felled."
+              "why": "Finite and non-finite forms, transitive-intransitive valency, confusable verb pairs and voice/mood patterns form the core of English verb questions. Sorting each item by verb type and required form turns correction tasks into rule checks.",
+              "clusters": [
+                {
+                  "title": "Finite and non-finite verbs; auxiliaries and agreement anchors",
+                  "minutes": 3,
+                  "points": [
+                    "A finite verb shows tense, person, number and mood and agrees with its subject (She writes; They wrote); every sentence needs one. Non-finite forms lack such agreement: infinitives (to write), gerunds (writing), present participles (writing) and past participles (written).",
+                    "Auxiliaries are be, have, do and modals (can, could, may, might, shall, should, will, would, must, ought to, used to, dare, need). In 'He can swim', can is finite and swim is a bare infinitive; in 'She has finished', has is finite and finished is a past participle.",
+                    "Agreement anchors: each/every/either/neither + singular noun takes a singular verb; either ... or / neither ... nor agrees with the nearer subject (Neither the teacher nor the students were present); as well as, along with and accompanied by leave the first subject in control (The captain, along with his players, was present).",
+                    "Also plural: 'the + adjective' (The poor are helpless), police, cattle, people. Singular: news, mathematics, physics, economics, politics (the subject), measles, mumps, athletics, innings, and amounts treated as one unit (Twenty years is a long time).",
+                    "The bare infinitive follows modals (He can sing), had better, would rather, and make, let, see, hear, watch, feel, notice + object in the active voice (He made me laugh; Let him go; I saw her enter). Trap: 'He can sings', 'He made me to laugh' and 'I saw him to enter' are wrong."
+                  ],
+                  "check": {
+                    "prompt": "Correct the errors and name the finite verb: (a) He can sings well. (b) I saw him to enter. (c) He had better to consult a doctor. (d) She was made laugh.",
+                    "answer": "(a) He can sing (finite: can). (b) I saw him enter (saw). (c) He had better consult a doctor (had). (d) She was made to laugh (was)."
+                  }
+                },
+                {
+                  "title": "Transitive and intransitive verbs; object patterns",
+                  "minutes": 3,
+                  "points": [
+                    "A transitive verb takes a direct object and usually forms the passive (She wrote a letter -> A letter was written). An intransitive verb takes no direct object and normally has no passive (He sleeps). Some verbs are both: The door opened / She opened the door.",
+                    "Meaning shifts: The bell rang / She rang the bell; He runs fast / He runs a shop; She grows roses / The child grows quickly; He flew a kite / The bird flew. The transitive use answers 'what?' or 'whom?'.",
+                    "Ditransitive pattern (verb + indirect object + direct object): She gave me a book. The indirect object can be rephrased with to or for: She gave a book to me; She bought me a pen -> She bought a pen for me. Verbs: give, send, offer, show, tell, teach, buy, make, throw.",
+                    "Complex transitive pattern (verb + object + object complement): They elected him captain; We painted the wall red; The jury found him guilty. The complement describes or renames the object, not the subject. Compare 'The soup smells good' (subject complement) with 'We consider the soup good' (object complement).",
+                    "Linking verbs join the subject to a complement: be, become, seem, appear, remain, look, feel, smell, taste, sound, grow, turn, prove. The complement is an adjective or noun, not an adverb: The soup smells good; She feels tired. Compare She looked at the painting (action) with She looked happy (linking)."
+                  ],
+                  "check": {
+                    "prompt": "State transitive or intransitive and name any object: (a) She rang the bell. (b) The bell rang. (c) He runs a shop. (d) The child grows quickly. (e) They elected him captain. (f) The soup smells good.",
+                    "answer": "(a) transitive, object 'the bell'; (b) intransitive; (c) transitive, object 'a shop'; (d) intransitive (linking); (e) complex transitive, object 'him'; (f) linking verb, 'good' is a subject complement."
+                  }
+                },
+                {
+                  "title": "Confusable verb pairs and principal parts",
+                  "minutes": 3,
+                  "points": [
+                    "lie (recline; intransitive) - lay - lain - lying: He lay on the bed; The book was lying on the table. lay (put; transitive) - laid - laid - laying: She laid the book on the table. Trap: The book is lying, not laying; lie (tell an untruth) is regular: He lied - has lied.",
+                    "rise (go up) - rose - risen: The sun rose at six; Prices have risen. raise (lift; transitive) - raised - raised: He raised his hand. sit - sat - sat; set - set - set: She set the vase on the table; The sun sets in the west (intransitive).",
+                    "fall (go down; intransitive) - fell - fallen: He fell down. fell (cut down; transitive) - felled - felled: The woodcutter felled the tree. Trap: 'fell' is both the past of fall and the base of transitive fell, so 'The woodcutter fell the tree' is wrong for past time.",
+                    "Hang - hung - hung (suspend: The picture hung on the wall) differs from hang - hanged - hanged (execute: The murderer was hanged). Bear - bore - borne (carry, endure, give birth): She has borne three children. Born appears only in the birth passive: He was born in Dhaka.",
+                    "Other pairs: find - found - found (discover) versus found - founded - founded (establish); shine - shone - shone (emit light) versus shine - shined - shined (polish); arise - arose - arisen; bid - bid - bid (auction) versus bid - bade - bidden (command). Irregulars: read - read - read; lead - led - led; pay - paid - paid; teach - taught - taught; buy - bought - bought."
+                  ],
+                  "check": {
+                    "prompt": "Fill in: (a) The hen ___ (lay) an egg yesterday. (b) He ___ (lie) on the bed yesterday afternoon. (c) The sun ___ (rise) at six yesterday. (d) The woodcutter ___ (fell) the tree. (e) The murderer was ___ (hang) at dawn.",
+                    "answer": "(a) laid; (b) lay; (c) rose; (d) felled; (e) hanged."
+                  }
+                },
+                {
+                  "title": "Voice, mood, inversion and tricky verb patterns",
+                  "minutes": 3,
+                  "points": [
+                    "Only transitive verbs form the passive: She wrote a letter -> A letter was written. Ditransitives allow two passives (I was given a book / A book was given to me), and complex transitives keep the complement (He was elected captain). Intransitives have no passive: 'He was slept' is wrong.",
+                    "Make, see, hear, watch, feel and notice take a bare infinitive in the active (He made me do it) but restore to in the passive (He was made to do it). Let keeps the bare infinitive in the passive (He was let go). Causative: I had my hair cut.",
+                    "Subjunctive: If I were you, I would not go. After demand, suggestion and necessity, use (should) + base form: The doctor insisted that she (should) stay in bed. After 'It is high time' use the past: It is high time you changed your habit.",
+                    "Conditionals: Type 1: If it rains, we shall stay at home. Type 2: If I had time, I would help you. Type 3: If I had known, I would have come. Inversion drops if: Had I known, I would have come; Were I you, I would not go. Trap: 'If I would have known' is wrong.",
+                    "Inversion follows negative adverbials: Never have I seen such a sight; Hardly had he left when the phone rang; No sooner had he arrived than he was called in. Pairs: no sooner ... than, hardly ... when. Tags take opposite polarity: He is a doctor, isn't he?; Let's go, shall we?; Nobody phoned, did they?"
+                  ],
+                  "check": {
+                    "prompt": "Correct the errors: (a) He was made do it. (b) If I was you, I would not go. (c) Hardly he had left when the phone rang. (d) Let's go, will we? (e) Work hard lest you should not fail.",
+                    "answer": "(a) He was made to do it. (b) If I were you, I would not go. (c) Hardly had he left when the phone rang. (d) Let's go, shall we? (e) Work hard lest you should fail (no not after lest)."
+                  }
+                }
               ],
-              "example": {
-                "q": "Choose the sentence in which the verb is used transitively.",
-                "options": [
-                  "The baby slept peacefully.",
-                  "She laid the book on the table.",
-                  "He fell down on the road.",
-                  "The sun rose at six."
-                ],
-                "answer": 1,
-                "explanation": "'Laid' comes from the transitive verb lay–laid–laid and takes the direct object 'the book'. Slept, fell and rose are intransitive verbs with no direct object.",
-                "sourceType": "bcs-style",
-                "sourceYear": ""
-              },
-              "recall": {
-                "prompt": "Define finite and non-finite verbs; distinguish transitive and intransitive with one verb used both ways; give forms of lie/lay and rise/raise.",
-                "answer": "Finite shows tense/person and agrees with subject; non-finite = infinitive, gerund, participle; transitive takes an object and can be passive, intransitive does not; bell rang/rang the bell; lie–lay–lain vs lay–laid–laid; rise–rose–risen vs raise–raised–raised."
-              }
+              "drill": [
+                {
+                  "q": "Choose the sentence in which the verb is used intransitively.",
+                  "options": [
+                    "She laid the book on the table.",
+                    "The baby slept peacefully.",
+                    "He raised his hand.",
+                    "They elected him captain."
+                  ],
+                  "answer": 1,
+                  "explanation": "In B, slept takes no direct object and cannot be passive, so it is intransitive. A takes the object 'the book', C takes 'his hand', and D takes 'him' plus the complement 'captain' (complex transitive).",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "The murderer was ___ at dawn.",
+                  "options": [
+                    "hanged",
+                    "hung",
+                    "hang",
+                    "hanging"
+                  ],
+                  "answer": 0,
+                  "explanation": "For execution the paradigm is hang-hanged-hanged, so 'was hanged' is correct. Hung belongs to hang-hung-hung for suspending objects (The picture was hung on the wall); hang and hanging do not fit 'was + past participle'.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "The sun ___ in the east and ___ in the west.",
+                  "options": [
+                    "rises, sets",
+                    "raises, sets",
+                    "rises, sits",
+                    "raises, sits"
+                  ],
+                  "answer": 0,
+                  "explanation": "Rise (rise-rose-risen) is intransitive and means 'go up', so 'rises' fits the sun; set is intransitive for the sun's going down. Raise is transitive and needs an object, and sit means 'take a seat'.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Choose the correct sentence.",
+                  "options": [
+                    "The woodcutter fall the tree yesterday.",
+                    "The woodcutter fell the tree yesterday.",
+                    "The woodcutter felled the tree yesterday.",
+                    "The woodcutter was fell the tree yesterday."
+                  ],
+                  "answer": 2,
+                  "explanation": "The transitive verb fell is fell-felled-felled, so 'felled' is correct for past time. 'Fall' is present; 'fell' in B is past of fall; D uses 'fell' instead of 'felled' and keeps an object after a passive verb.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "She had her hair ___ yesterday.",
+                  "options": [
+                    "to cut",
+                    "cutting",
+                    "cutted",
+                    "cut"
+                  ],
+                  "answer": 3,
+                  "explanation": "The causative 'have + object + past participle' gives 'had her hair cut' (someone else cut it). 'To cut' and 'cutting' do not fit this pattern, and 'cutted' is not a word: cut-cut-cut is unchanged.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "It is high time you ___ your bad habits.",
+                  "options": [
+                    "change",
+                    "changed",
+                    "will change",
+                    "have changed"
+                  ],
+                  "answer": 1,
+                  "explanation": "After 'It is high time' English uses the past tense with present meaning (or 'for you to change'), so 'changed' is correct. The present, future and present perfect forms do not follow this fixed pattern.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                }
+              ],
+              "recalls": [
+                {
+                  "prompt": "Define finite and non-finite verbs with one example each, and name the main non-finite forms.",
+                  "answer": "A finite verb shows tense, person, number and mood and agrees with its subject (She writes; He can swim). A non-finite verb shows no such agreement (to write, writing, written). Forms: infinitive, gerund and participle."
+                },
+                {
+                  "prompt": "Give the principal parts (present - past - past participle) of: lie (recline), lay (put), lie (tell an untruth), rise, raise, sit, set, fall, fell, hang (suspend), hang (execute), bear, found (establish).",
+                  "answer": "lie-lay-lain; lay-laid-laid; lie-lied-lied; rise-rose-risen; raise-raised-raised; sit-sat-sat; set-set-set; fall-fell-fallen; fell-felled-felled; hang-hung-hung; hang-hanged-hanged; bear-bore-borne; found-founded-founded."
+                },
+                {
+                  "prompt": "Correct the errors: (a) He discussed about the matter. (b) She married with a doctor. (c) The teacher explained us the lesson. (d) He was made apologize.",
+                  "answer": "(a) He discussed the matter. (b) She married a doctor. (c) The teacher explained the lesson to us. (d) He was made to apologize."
+                }
+              ]
             },
             {
               "id": "en-grammar-verb-02",
@@ -175,31 +703,163 @@
               ],
               "patternId": "en-pat-1",
               "ready": true,
-              "why": "Gerund vs infinitive and participle errors are core English grammar patterns; one rule set covers both direct MCQs and correction questions.",
-              "learn": [
-                "A finite verb shows tense and agrees with its subject; a non-finite verb does not: to go, going, gone, written.",
-                "Gerund = verb + ing used as a noun: Reading is fun; I enjoy reading. Infinitive = to + verb: I want to read.",
-                "Use a gerund after prepositions and expressions such as look forward to, be used to, enjoy, avoid, mind, finish, suggest and worth. Use an infinitive after decide, hope, promise, agree, refuse, fail and manage, and after many adjectives.",
-                "Participles modify nouns: a broken chair (past participle), a barking dog (present participle). The doer of the participle must be the subject of the main clause.",
-                "Use the bare infinitive after modals and after make/let + object: He made me laugh; I saw her enter. In the passive, to returns: She was made to laugh."
+              "why": "Non-finite verbs cover gerunds, infinitives and participles, and their choice follows fixed verb, preposition and adjective patterns. Grouping those patterns by trigger word and meaning contrast resolves both fill-in items and participle-correction questions.",
+              "clusters": [
+                {
+                  "title": "Gerunds: forms, triggers and meaning contrasts",
+                  "minutes": 3,
+                  "points": [
+                    "A gerund is the -ing form used as a noun: subject (Reading is fun), object of a verb (I enjoy reading) or object of a preposition (good at painting). Formal English uses a possessive before it: His smoking annoyed everyone; Excuse my being late.",
+                    "Use a gerund after prepositions, including the to in look forward to, be used to, object to, addicted to and in addition to: I look forward to hearing from you; She is used to working late; He objected to being treated like a child.",
+                    "Verbs taking a gerund only: enjoy, avoid, mind, finish, suggest, recommend, consider, admit, deny, postpone, practise, risk, miss, give up, put off, can't help, can't stand, appreciate. Frames: be worth seeing, be busy cooking, it is no use crying, there is no point in arguing, cannot help laughing.",
+                    "Stop + gerund = cease (He stopped smoking = quit); stop + infinitive = pause in order to (He stopped to smoke). Remember/forget + gerund = past action (I remember meeting him); + infinitive = required task (Remember to post the letter). Regret + gerund = sorry about the past; + infinitive = sorry to announce (I regret to inform you).",
+                    "Go on + gerund = continue; + infinitive = move to a new activity. Try + gerund = experiment (Try restarting the computer); + infinitive = make an effort (He tried to lift the box). Mean + gerund = involve; + infinitive = intend. Need + gerund is passive (The window needs cleaning = needs to be cleaned)."
+                  ],
+                  "check": {
+                    "prompt": "Complete: (a) I look forward to ___ (hear) from you. (b) She is used to ___ (work) late. (c) He stopped ___ (smoke) last year. (d) On the way home he stopped ___ (buy) some fruit. (e) I remember ___ (lock) the door before leaving.",
+                    "answer": "(a) hearing; (b) working (accustomed to); (c) smoking (quit); (d) to buy (purpose); (e) locking (past action)."
+                  }
+                },
+                {
+                  "title": "Infinitives: forms, trigger verbs and bare infinitive",
+                  "minutes": 3,
+                  "points": [
+                    "The to-infinitive acts as a noun (To err is human) and follows adjectives (eager to learn, easy to read). Patterns: in order to, too + adjective + to (too weak to walk), adjective + enough + to (strong enough to lift it), only to for surprising results (He went only to find the train gone).",
+                    "Verbs followed by a to-infinitive: decide, hope, promise, agree, refuse, fail, manage, plan, expect, intend, want, wish, learn, afford, choose, pretend, offer, seem, appear, tend, would like/love/prefer. Examples: She decided to resign; They refused to pay; She managed to finish the work.",
+                    "Verb + object + to-infinitive: advise, allow, ask, encourage, expect, forbid, force, get, invite, order, permit, persuade, remind, teach, tell, warn. She advised us to work harder; He reminded me to post the letter. Trap: say She suggested taking a taxi or She suggested that we take a taxi, not 'suggested me to take'.",
+                    "Bare infinitive: after modals, had better (You had better see a doctor), would rather, why not (Why not join us?), and make, let, see, hear, watch, feel, notice + object in the active voice (He made me laugh; Let him go; I saw her enter). Help allows both: He helped me (to) clean.",
+                    "In the passive, to returns after make, see, hear, watch, feel and notice: He was made to apologize; She was seen to enter. Let keeps the bare infinitive: He was let go. Other forms: perfect (He seems to have forgotten us), passive (This letter is to be typed), negative (He promised not to be late)."
+                  ],
+                  "check": {
+                    "prompt": "Complete: (a) He made me ___ (wait) for an hour. (b) She was made ___ (wait) outside. (c) He seems ___ (forget) our address. (d) The teacher suggested ___ (take) a taxi. (e) She advised us ___ (take) a taxi.",
+                    "answer": "(a) wait (make + object); (b) to wait (passive); (c) to have forgotten (earlier action); (d) taking (suggest + gerund); (e) to take (advise + object + to-infinitive)."
+                  }
+                },
+                {
+                  "title": "Participles: present, past, perfect, dangling and absolute",
+                  "minutes": 3,
+                  "points": [
+                    "The present participle (-ing) is active or ongoing (a barking dog, the rising sun); the past participle (-ed/-en) is passive or completed (a broken chair, the fallen leaves). Having + past participle shows an earlier action. Participles replace relative clauses: The man standing at the gate is my uncle.",
+                    "Participial adjectives: -ing describes the cause of a feeling, -ed the person experiencing it: a tiring journey / tired travellers; an interesting book / interested readers; a frightening noise / a frightened child. Trap: The students were bored, not 'boring'.",
+                    "Dangling participle rule: the participle's subject must be the main clause subject. Wrong: Walking along the road, a snake bit him -> Right: Walking along the road, he was bitten by a snake. Wrong: Having finished the work, the lights were switched off -> Right: Having finished the work, he switched them off.",
+                    "Accepted sentence adverbs need no reference to the main subject: generally/strictly/roughly speaking, judging by/from, considering, taking everything into consideration. Examples: Generally speaking, the rule holds true; Judging from his face, he is ill. Do not treat these fixed phrases as dangling participles.",
+                    "Absolute construction: the participle has its own subject (Weather permitting, we shall play; The sun having set, we returned home). Perception/causative patterns: I saw him crossing the road (in progress) versus I saw him cross the road (complete); I had my car repaired; She could not make herself heard."
+                  ],
+                  "check": {
+                    "prompt": "Correct or complete: (a) Walking along the road, a snake bit him. (b) Having finished the work, the lights were switched off. (c) The film was very bored. (d) Weather ___ (permit), we shall play. (e) The boy ___ (injure) in the accident was taken to hospital.",
+                    "answer": "(a) Walking along the road, he was bitten by a snake. (b) Having finished the work, he switched off the lights. (c) The film was very boring. (d) permitting. (e) injured."
+                  }
+                },
+                {
+                  "title": "Fixed non-finite patterns and combined traps",
+                  "minutes": 3,
+                  "points": [
+                    "Verb + gerund: enjoy, avoid, mind, finish, suggest, recommend, practise, miss, give up, put off, can't help, can't stand. Verb + infinitive: decide, hope, promise, agree, refuse, fail, manage, plan, expect, intend, want, wish, learn, afford, choose, pretend, offer, seem, appear, tend. Both with little change: begin, start, continue, like, love, hate, prefer.",
+                    "Prefer + gerund + to + gerund (I prefer reading to watching TV); prefer + to-infinitive + rather than + bare infinitive (I prefer to read rather than watch TV); would rather + bare infinitive + than + bare infinitive (I would rather read than watch); had better + bare infinitive. Trap: 'I prefer reading than watching TV' is wrong.",
+                    "Fixed frames: cannot help + gerund (I cannot help laughing) versus cannot but + bare infinitive (I cannot but laugh); it is no use/no good + gerund; there is no point in + gerund; worth + gerund (The book is worth reading); be busy + gerund; prevent/stop somebody from + gerund; insist on + gerund.",
+                    "Question frames: Would you mind + gerund? (Would you mind opening the window?); How about + gerund? (How about going for a walk?); Why not + bare infinitive? (Why not join us?); It is high time + past (It is high time we went). Trap: 'Would you mind to open' is wrong.",
+                    "Combined traps: say needs cleaning or needs to be cleaned, not 'needs to clean'; is used to getting up early (accustomed), but used to get up early (past habit); denied taking/having taken the money, not 'denied to take'; suggested waiting or suggested that I wait, not 'suggested me to wait'."
+                  ],
+                  "check": {
+                    "prompt": "Complete or correct: (a) It is no use ___ (cry) over spilt milk. (b) You had better ___ (consult) a doctor. (c) I prefer reading to ___ (watch) TV. (d) The grass needs ___ (cut). (e) Would you mind ___ (open) the door?",
+                    "answer": "(a) crying; (b) consult; (c) watching (prefer + gerund + to + gerund); (d) cutting (passive meaning); (e) opening."
+                  }
+                }
               ],
-              "example": {
-                "q": "Choose the correct option: I look forward to ___ from you soon.",
-                "options": [
-                  "hear",
-                  "hearing",
-                  "heard",
-                  "be heard"
-                ],
-                "answer": 1,
-                "explanation": "In look forward to, the word to is a preposition, so it takes a gerund: hearing. The common trap is treating to as the infinitive marker and choosing hear.",
-                "sourceType": "bcs-style",
-                "sourceYear": ""
-              },
-              "recall": {
-                "prompt": "Complete: She is used to ___ (work) late. He made me ___ (wait).",
-                "answer": "working (to is a preposition here); wait (bare infinitive after make + object)."
-              }
+              "drill": [
+                {
+                  "q": "I am looking forward to ___ you at the ceremony.",
+                  "options": [
+                    "see",
+                    "seeing",
+                    "saw",
+                    "be seen"
+                  ],
+                  "answer": 1,
+                  "explanation": "In 'look forward to', to is a preposition, so the gerund seeing is correct. 'See' wrongly treats to as an infinitive marker; 'saw' is a finite past form; 'be seen' is a passive bare infinitive.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "She is not used to ___ up early.",
+                  "options": [
+                    "get",
+                    "got",
+                    "getting",
+                    "to get"
+                  ],
+                  "answer": 2,
+                  "explanation": "Be used to means 'accustomed to'; to is a preposition, so getting is correct. 'Get' is a bare infinitive, 'got' a past form, and 'to get' repeats the infinitive marker.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "The teacher made the students ___ the poem twice.",
+                  "options": [
+                    "to read",
+                    "reading",
+                    "reads",
+                    "read"
+                  ],
+                  "answer": 3,
+                  "explanation": "After make + object in the active voice, use the bare infinitive: made the students read. 'To read' fits only the passive (were made to read); 'reading' and 'reads' do not fit the pattern.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Which sentence is grammatically correct?",
+                  "options": [
+                    "Having finished the work, the lights were switched off.",
+                    "Walking in the garden, a snake bit him.",
+                    "Having finished the work, he switched off the lights.",
+                    "Being tired, the work was stopped."
+                  ],
+                  "answer": 2,
+                  "explanation": "A participle must share its subject with the main clause. In C, 'he' finished the work and switched off the lights. In A the lights cannot finish work, in B the snake was not walking, and in D the work cannot be tired.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "It is no use ___ to persuade him; he has already decided.",
+                  "options": [
+                    "trying",
+                    "to try",
+                    "try",
+                    "tried"
+                  ],
+                  "answer": 0,
+                  "explanation": "The fixed frame 'It is no use' takes a gerund, so 'trying' is correct. 'To try' does not fit this frame, 'try' is a bare infinitive needing a subject, and 'tried' is a past form.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "The grass needs ___.",
+                  "options": [
+                    "cut",
+                    "to cut",
+                    "being cut",
+                    "cutting"
+                  ],
+                  "answer": 3,
+                  "explanation": "Need + gerund has passive sense: the grass needs cutting means it needs to be cut. 'Cut' and 'to cut' would make the grass the agent that cuts; 'being cut' is not used in this pattern.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                }
+              ],
+              "recalls": [
+                {
+                  "prompt": "Complete: (a) I look forward to ___ (hear) from you. (b) She is used to ___ (work) late. (c) He stopped ___ (smoke) five years ago. (d) On the way home, he stopped ___ (buy) some bread.",
+                  "answer": "(a) hearing; (b) working; (c) smoking (give up the habit); (d) to buy (pause in order to buy)."
+                },
+                {
+                  "prompt": "Explain the difference: (a) I remember locking / I remembered to lock. (b) He tried opening / He tried to open. (c) I regret saying / I regret to say.",
+                  "answer": "(a) Remember + gerund = recall a past action; + infinitive = remember a required task. (b) Try + gerund = experiment; + infinitive = make an effort. (c) Regret + gerund = sorry about the past; + infinitive = sorry to announce now."
+                },
+                {
+                  "prompt": "Correct: (a) Walking along the road, a snake bit him. (b) The teacher advised us taking a taxi. (c) He suggested me to wait. (d) She is used to get up early.",
+                  "answer": "(a) Walking along the road, he was bitten by a snake. (b) The teacher advised us to take a taxi. (c) He suggested waiting / suggested that I wait. (d) She is used to getting up early."
+                }
+              ]
             },
             {
               "id": "en-grammar-verb-03",
@@ -212,31 +872,164 @@
               ],
               "patternId": "en-pat-1",
               "ready": true,
-              "why": "Linking verbs and phrasal verbs are common in error correction; knowing complement type and particle placement fixes both quickly.",
-              "learn": [
-                "A linking (copular) verb joins the subject to a complement describing or renaming it: be, become, seem, appear, remain, look, feel, smell, taste, sound. The complement is an adjective or noun, not an adverb: 'The soup smells good.'",
-                "Compare: 'She looked at the painting' (action + object) / 'She looked happy' (linking + adjective); 'He tasted the soup' (action) / 'The soup tastes salty' (linking).",
-                "A phrasal verb is verb + particle with a new meaning: give up = quit, look after = care for, put off = postpone, break down = stop working, carry out = perform.",
-                "Separable phrasal verbs put a pronoun object between verb and particle: 'turn off the light' / 'turn it off' (not 'turn off it').",
-                "Inseparable phrasal verbs keep the particle next to the verb: 'look after the child' / 'look after him', 'call on the manager', 'put up with the noise'."
+              "why": "Linking verbs decide between an adjective and an adverb after the verb, while phrasal verbs test meaning and pronoun position. This card pairs both rule sets with the traps behind error-correction and fill-in options.",
+              "clusters": [
+                {
+                  "title": "Linking verbs: adjective complements",
+                  "minutes": 3,
+                  "points": [
+                    "A linking verb joins the subject to a complement describing or renaming it and shows no action: be, become, seem, appear, remain, prove, grow, turn, look, feel, smell, taste, sound. The complement is an adjective or noun, never an adverb: “The soup smells good”, not “smells well”.",
+                    "Test by replacing the verb with be. “She looked happy” (= seemed happy) is linking and takes the adjective happy; “She looked at the painting” is an action verb with at + object. Compare “He tasted the soup” with “The soup tastes salty”.",
+                    "The same verb can work both ways. Linking: “The music sounds loud”; “The cloth feels soft”. Action: “He spoke loudly”; “She gently felt the cloth”. After a linking verb the word describes the subject; after an action verb an -ly adverb describes how the action is done.",
+                    "Become, get, grow, turn and go take an adjective naming the new state: “He became angry”; “The leaves turned yellow”; “The milk went sour”. Go signals a negative change: go bad, go blind, go mad, go wrong.",
+                    "“Well” is an adverb (“She sings well”) and an adjective only of health (“She is not well”). Quality needs “good”: “The soup tastes good”, not “tastes well”. “I feel well” and “I feel good” are both accepted."
+                  ],
+                  "check": {
+                    "prompt": "Fill in with adjective or adverb: The roses smell ___ (sweet/sweetly). She smelled them ___ (careful/carefully). The milk turned ___ (sour/sourly). The music sounds ___ (loud/loudly).",
+                    "answer": "sweet, carefully, sour, loud. Smell, turn and sound are linking verbs taking adjectives; smelled is an action verb taking the adverb carefully."
+                  }
+                },
+                {
+                  "title": "Linking constructions: noun complements and like",
+                  "minutes": 3,
+                  "points": [
+                    "Linking verbs also take noun complements: “She became a doctor”; “He remained a loyal friend”. Do not add as after become (“became a doctor”, not “became as a doctor”). Use as for roles and jobs: “He works as a teacher”.",
+                    "Seem and appear take an adjective, a noun or to be: “She seems tired”; “She seems (to be) a reliable worker”. “She seems tiredly” is wrong because the word describes her, not the seeming.",
+                    "Be takes an adverb only when the complement answers where or when: “She is upstairs”; “The class is over”. A word describing the subject is still an adjective: “She is happy”, not “She is happily”.",
+                    "In “There is/are ...” the verb agrees with the following subject: “There is a book”; “There are two books”; “There are many reasons”. Keep and make take object + adjective: “Keep the door open”; “The news made him happy”.",
+                    "Use like + noun when a linking verb compares: “He looks like his father”; “It smells like rain”. Without like it states a quality: “He looks tired”. Feel like + noun or gerund means want: “I feel like going out”."
+                  ],
+                  "check": {
+                    "prompt": "Fill in: The rumour sounds ___ thunder. (like/as) He works ___ a cashier. (like/as) The fish went ___ overnight. (bad/badly) The plan seems ___ (sensible/sensibly).",
+                    "answer": "like; as; bad (go + adjective for a negative change); sensible (adjective after linking seems)."
+                  }
+                },
+                {
+                  "title": "Phrasal verbs: meaning, types and pronoun position",
+                  "minutes": 3,
+                  "points": [
+                    "A phrasal verb is a verb plus a particle (up, out, off, down, away, back, over, on, in) with a meaning beyond the two words: give up = quit; give in = surrender; put off = postpone; call off = cancel; break down = stop working; run out of = exhaust a supply.",
+                    "Three patterns: intransitive ones take no object (“The car broke down”); separable ones allow the object before or after the particle (“Turn off the fan” / “Turn the fan off”); inseparable ones keep verb and particle together (“Look after the baby”).",
+                    "With separable phrasal verbs a pronoun object must sit between verb and particle: “Turn it off”; “Give them up”; “Pick it up”; “Write it down”. “Turn off it” is wrong. With a full noun both orders work: “Put on your coat” / “Put your coat on”.",
+                    "Prepositional verbs (verb + preposition) are inseparable: listen to, look at, wait for, depend on, arrive at, agree with. Three-part verbs are inseparable too: put up with, look forward to, run out of, make up for, come up with. Say “look after her”.",
+                    "The particle changes meaning: look up = search in a reference, look up to = respect; take after = resemble, take off = remove; put off = postpone, put out = extinguish; turn up = arrive, turn down = reject; run into = meet by chance."
+                  ],
+                  "check": {
+                    "prompt": "Replace the words in capitals with a phrasal verb: The meeting was CANCELLED. The lift STOPPED WORKING. She RESEMBLES her mother. We must TOLERATE the noise.",
+                    "answer": "was called off; broke down; takes after her mother; put up with the noise."
+                  }
+                },
+                {
+                  "title": "Phrasal verbs in context: fixed partners and traps",
+                  "minutes": 3,
+                  "points": [
+                    "Phrasal verbs do not front their particle in questions: “What are you looking for?”, not “For what are you looking?”; “Which form do I have to fill in?”. Formal style may front a preposition (“To whom are you speaking?”), but a particle stays at the end.",
+                    "Many combinations are fixed and never split: take after, look after, call on, look into, run into, come across, get over, go through, stand for. “She takes after her mother”; “I ran into an old friend”; “The committee will look into the matter”.",
+                    "Do not add a preposition the verb does not need: “look after her”, not “look after to her”; “call on the manager”, not “call on to the manager”; “discuss the plan”, not “discuss about the plan”; “enter the room”, not “enter into the room”.",
+                    "Watch verbs that change meaning: give up = stop doing (+ gerund: “He gave up smoking”), give away = distribute or reveal; turn out = prove to be, turn up = appear; put on = wear, put away = store, put out = extinguish, put off = postpone.",
+                    "Match particles to meanings: hand in = submit; call off = cancel; call for = require; call up = telephone or summon; carry on = continue; carry out = perform; find out = discover; give in = yield; make up for = compensate for; work out = solve.",
+                    "The tense ending goes on the verb, not the particle: give up → gave up → given up; put off → put off (past), putting off (double t); run out of → ran out of. Keep pronoun objects inside separable verbs: “She turned it off”."
+                  ],
+                  "check": {
+                    "prompt": "Correct: Please turn off it. She takes her mother after. He gave up to smoke. The teacher called on to the new student.",
+                    "answer": "Please turn it off. She takes after her mother. He gave up smoking. The teacher called on the new student (call on takes no extra to)."
+                  }
+                }
               ],
-              "example": {
-                "q": "Which sentence uses the phrasal verb correctly?",
-                "options": [
-                  "She looks after her grandmother.",
-                  "She looks her grandmother after.",
-                  "She looks after to her grandmother.",
-                  "She looks after of her grandmother."
-                ],
-                "answer": 0,
-                "explanation": "'Look after' is inseparable: the object comes after the particle, so 'looks after her grandmother' is correct. The other options split the phrasal verb or add an unnecessary preposition.",
-                "sourceType": "bcs-style",
-                "sourceYear": ""
-              },
-              "recall": {
-                "prompt": "Explain linking verbs with an adjective complement; distinguish look as an action and linking verb; give three separable and three inseparable phrasal verbs with sentences.",
-                "answer": "Linking verb + adjective describes subject (soup smells good); action look needs at + object, linking look takes adjective (looks happy); separable—turn it off, put the book down, give it up; inseparable—look after him, call on her, put up with noise."
-              }
+              "drill": [
+                {
+                  "q": "Which sentence uses a linking verb correctly?",
+                  "options": [
+                    "The soup tastes deliciously.",
+                    "The music sounds loudly.",
+                    "The soup tastes delicious.",
+                    "The flowers smell sweetly."
+                  ],
+                  "answer": 2,
+                  "explanation": "Taste is a linking verb joining the soup to its adjective complement delicious. The other options attach adverbs to linking verbs (tastes deliciously, sounds loudly, smell sweetly); these verbs describe the subject, so they need adjectives: delicious, loud, sweet.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Choose the correct option: The opening ceremony had to be ___ because of heavy rain.",
+                  "options": [
+                    "called on",
+                    "called at",
+                    "called up",
+                    "called off"
+                  ],
+                  "answer": 3,
+                  "explanation": "Called off means cancelled, fitting a ceremony stopped by rain. Called on means visited a person or invited someone to speak; called at means visited a place; called up means telephoned or summoned, often for military service.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "The committee has promised to ___ the complaint and report back next week.",
+                  "options": [
+                    "look after",
+                    "look into",
+                    "look up",
+                    "look forward to"
+                  ],
+                  "answer": 1,
+                  "explanation": "Look into means investigate, matching a committee examining a complaint. Look after means take care of; look up means search for information in a reference; look forward to means await with pleasure, which does not fit a complaint.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Which sentence places the object pronoun correctly?",
+                  "options": [
+                    "I ran into him at the railway station yesterday.",
+                    "I ran him into at the railway station yesterday.",
+                    "I looked up it in the dictionary.",
+                    "She gave up it two years ago."
+                  ],
+                  "answer": 0,
+                  "explanation": "Run into (= meet by chance) is inseparable, so the pronoun follows the whole verb: ran into him. Look up and give up are separable, so a pronoun must sit between verb and particle: looked it up, gave it up; the last two options wrongly put it after the particle.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "The noise from the construction site was so loud that the residents could not ___ it any longer.",
+                  "options": [
+                    "put off",
+                    "put out",
+                    "put on",
+                    "put up with"
+                  ],
+                  "answer": 3,
+                  "explanation": "Put up with means tolerate, which fits enduring noise. Put off means postpone; put out means extinguish a fire or light; put on means wear or switch on. Only put up with carries the idea of tolerating something unpleasant.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "She was so exhausted after the journey that she did not feel like ___ anything.",
+                  "options": [
+                    "eat",
+                    "to eat",
+                    "eating",
+                    "ate"
+                  ],
+                  "answer": 2,
+                  "explanation": "In feel like (= want), like is a preposition, so it takes a noun or gerund: feel like eating. Eat and ate are bare or finite forms that cannot follow a preposition, and to eat would wrongly treat like as an infinitive marker.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                }
+              ],
+              "recalls": [
+                {
+                  "prompt": "Explain why “The soup smells good” is correct but “The soup smells well” is not, and contrast “She looked happy” with “She looked at the picture happily”.",
+                  "answer": "Smell is a linking verb describing the soup, so it takes the adjective good; well there could only be an adverb, and is an adjective only of health (“She is not well”). Looked happy links the subject to an adjective (she seemed happy); looked at is an action verb with an object, so the adverb happily describes how she looked at the picture."
+                },
+                {
+                  "prompt": "State the placement rule for pronoun objects with separable and inseparable phrasal verbs, and illustrate it with turn off, give up, look after and put up with.",
+                  "answer": "With separable phrasal verbs a pronoun object must come between verb and particle: turn it off (not turn off it), give it up. With inseparable phrasal verbs the pronoun comes after the whole verb: look after her (not look her after), put up with it (not put up it with)."
+                },
+                {
+                  "prompt": "Give the meaning of each phrasal verb: call off, call on, look into, run out of, take after, put up with.",
+                  "answer": "Call off = cancel; call on = visit a person or invite to speak; look into = investigate; run out of = exhaust a supply of; take after = resemble a parent or relative; put up with = tolerate."
+                }
+              ]
             },
             {
               "id": "en-grammar-verb-04",
@@ -249,31 +1042,163 @@
               ],
               "patternId": "en-pat-1",
               "ready": true,
-              "why": "Modals carry permission, obligation and deduction; mastering their form rules and must/mustn't/needn't contrasts answers many grammar items.",
-              "learn": [
-                "Modals (can, could, may, might, shall, should, will, would, must) never take -s, never follow to (except ought to) and take a bare infinitive: 'She can swim.' Never use two modals together.",
-                "Past deduction: modal + have + past participle—'She must have missed the bus' (certainty), 'He might have forgotten' (possibility), 'You should have told me' (unfulfilled duty).",
-                "Obligation: must = speaker's strong obligation; have to = external rule; should/ought to = advice. Prohibition = mustn't/can't; no obligation = needn't/don't have to. 'You mustn't smoke' ≠ 'You don't have to smoke.'",
-                "Deduction: must be = certainty; can't be = impossibility; may/might/could be = possibility. Past: must have been / can't have been / may have been; expectation: should be.",
-                "Permission/requests: can/may (may formal); could/would for polite requests; shall I/we...? for suggestions. Ability: can (present), could (past), be able to elsewhere. Habit: will/would."
+              "why": "Modal auxiliaries follow strict form rules and carry subtle differences of obligation, permission and deduction. This card pairs those forms with the must/mustn’t/needn’t and must have/should have contrasts that decide exam options.",
+              "clusters": [
+                {
+                  "title": "Modal form rules and semi-modals",
+                  "minutes": 3,
+                  "points": [
+                    "The core modals are can, could, may, might, shall, should, will, would and must. They take no -s in the third person (“She can swim”, not “can swims”), take a bare infinitive without to (“He must go”, not “must to go”), and form questions and negatives without do.",
+                    "Modals have no -ing or -ed forms and two modals cannot stand together. Use be able to or have to instead: “She will be able to come” (not “will can come”); “He might have to leave” (not “might must leave”).",
+                    "Past meaning is modal + have + past participle: “She must have missed the train”; “You should have told me”. Use the third form: “should have gone”, not “should have went”.",
+                    "Negatives add not after the modal: cannot (one word), could not, must not. Ought keeps to: “You ought to apologise”; “Ought I to wait?”. Need and dare can act as modals (“He need not go”; “Dare he jump?”) or as ordinary verbs with do or to (“He doesn’t need to go”).",
+                    "Had better and would rather take a bare infinitive: “You had better see a doctor”, not “had better to see”; “You had better not be late”; “I would rather walk than take a crowded bus”."
+                  ],
+                  "check": {
+                    "prompt": "Correct the errors: She cans speak French. He must to leave now. You had better to rest. She will can come tomorrow.",
+                    "answer": "She can speak French (no -s on a modal). He must leave now (bare infinitive after must). You had better rest (no to after had better). She will be able to come (no two modals)."
+                  }
+                },
+                {
+                  "title": "Ability, permission, requests and offers",
+                  "minutes": 3,
+                  "points": [
+                    "Can marks present ability and general possibility: “She can drive”; “Smoking can cause cancer”. Could marks general past ability: “He could swim when he was five”. For one specific past achievement use was/were able to or managed to: “All the guests were able to escape”.",
+                    "Couldn’t covers both general and particular past ability: “He couldn’t finish the paper”. Future and perfect ability use will be able to / have been able to: “She will be able to join us”; “He hasn’t been able to sleep”.",
+                    "Permission: can (informal), may (formal), could/might (very polite): “May I come in?”; “Could I borrow your pen?”. Refusal: can’t or mustn’t. Past permission in a particular case: was/were allowed to (“We were allowed to leave early”).",
+                    "Requests: Can you, Could you, Would you and Would you mind + gerund (“Would you mind opening the window?”). Polite agreement is “No, not at all”; “Yes, I would” refuses. Could and would here refer to the present.",
+                    "Offers and suggestions: Shall I/we ...? (“Shall I carry your bag?”; “Shall we begin?”); Can I ...? Will expresses willingness or a spontaneous decision (“I’ll answer the phone”). Possibility: may, might, could; impossibility: can’t (“That can’t be true”)."
+                  ],
+                  "check": {
+                    "prompt": "Fill in: ___ I use your telephone? (formal permission) Although the test was hard, she ___ finish it in time. (was able to / could) Would you mind ___ (open) the door? He ___ be at home; I saw him leave. (can’t / mustn’t)",
+                    "answer": "May; was able to (specific past achievement); opening (gerund after the preposition to in mind); can’t (logical impossibility, whereas mustn’t is prohibition)."
+                  }
+                },
+                {
+                  "title": "Obligation, necessity, advice and prohibition",
+                  "minutes": 3,
+                  "points": [
+                    "Must expresses obligation felt by the speaker: “I must finish this tonight”. Have to expresses external obligation from rules or circumstances: “We have to wear a uniform at school”. Past and future: had to / will have to (“I had to leave early yesterday”).",
+                    "The negatives are opposites. Mustn’t = prohibition (“You mustn’t smoke here”); needn’t / don’t have to / don’t need to = no obligation (“You needn’t bring your own book”; “You don’t have to come”). “You mustn’t come” forbids; “You don’t have to come” leaves the choice open.",
+                    "Needn’t have done = the action was done but was unnecessary (“You needn’t have bought milk”). Didn’t need to do = it was unnecessary and may not have been done. Must have done is never past obligation; the past of obligation must is had to.",
+                    "Should and ought to give advice or express expectation: “You should see a doctor”; “He ought to be home by now”. Should have done = unfulfilled duty or regret (“I should have studied harder”); shouldn’t have done = an unwise past action (“You shouldn’t have shouted at her”).",
+                    "Must can also express deduction: “He must be ill” = I am certain he is ill; “He has to be at the office by nine” = duty or rule. In the past, deduction is must have been (“She must have been tired”), never had to be."
+                  ],
+                  "check": {
+                    "prompt": "Explain the difference in meaning: (a) You mustn’t leave now. (b) You don’t have to leave now. (c) You needn’t have left so early.",
+                    "answer": "(a) Prohibition: you are forbidden to leave. (b) No obligation: leaving is not necessary, but you may leave if you wish. (c) Past unnecessary action: you left early, but it was not necessary."
+                  }
+                },
+                {
+                  "title": "Deduction, speculation and habit",
+                  "minutes": 3,
+                  "points": [
+                    "Present deduction: must + bare infinitive for certainty (“The lights are on; he must be at home”). Strong negative deduction is can’t/couldn’t, never mustn’t (“He can’t be at home; I saw him leave”). May, might and could show weaker possibility (“She may be at the airport”).",
+                    "Past deduction: must have + V3 = certainty (“The ground is wet; it must have rained last night”); can’t/couldn’t have + V3 = impossibility (“He can’t have finished so quickly”); may/might/could have + V3 = past possibility (“She might have taken the wrong turn”).",
+                    "Should have and ought to have express unfulfilled expectation or duty (“The train should have arrived by now”; “You ought to have informed us”). Would have + V3 marks an unreal past result (“I would have called you if I had known”). Might have + V3 can carry reproach (“You might have told me”).",
+                    "Should be and ought to be express reasoned expectation (“She should be here within an hour”). Will can express confident present assumption: “That will be the postman”; “This will be the room you are looking for”.",
+                    "Used to marks past states and habits (“We used to live in Dhaka”); would marks repeated past actions (“We would play by the river”) but not past states. Be used to + gerund = be accustomed (“She is used to waking early”). Idioms: might as well (“We might as well walk”); can’t help + gerund (“I can’t help laughing”)."
+                  ],
+                  "check": {
+                    "prompt": "Fill in with the correct deduction: The road was closed for three hours yesterday. There ___ an accident. (must be / must have been) She ___ be at home; the lights are off. (mustn’t / can’t)",
+                    "answer": "must have been (certainty about a past event); can’t (negative deduction in the present; mustn’t would mean prohibition)."
+                  }
+                }
               ],
-              "example": {
-                "q": "She hasn't eaten since morning; she ___ be very hungry.",
-                "options": [
-                  "must",
-                  "mustn't",
-                  "needn't",
-                  "shouldn't"
-                ],
-                "answer": 0,
-                "explanation": "'Must be' expresses strong logical certainty from the evidence. 'Mustn't' is prohibition, 'needn't' is absence of obligation, and 'shouldn't' gives advice, so none fits the deduction.",
-                "sourceType": "bcs-style",
-                "sourceYear": ""
-              },
-              "recall": {
-                "prompt": "State three form rules for modals; distinguish must, have to, mustn't and needn't; give past-deduction examples with must/might/should + have + V3.",
-                "answer": "No -s, no to before bare infinitive, no two modals; must = speaker's strong obligation/certainty, have to = external obligation, mustn't = prohibition, needn't = no obligation; must have missed, might have forgotten, should have told."
-              }
+              "drill": [
+                {
+                  "q": "Choose the correct sentence.",
+                  "options": [
+                    "She can sings well.",
+                    "She cans sing well.",
+                    "She can sing well.",
+                    "She can to sing well."
+                  ],
+                  "answer": 2,
+                  "explanation": "The correct sentence follows both form rules: a modal takes no -s and is followed by a bare infinitive, giving can sing. The first option adds -s to the main verb, the second adds -s to the modal, and the fourth puts to before the bare infinitive.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "You ___ smoke here; it is strictly forbidden by law.",
+                  "options": [
+                    "needn’t",
+                    "don’t have to",
+                    "might not",
+                    "mustn’t"
+                  ],
+                  "answer": 3,
+                  "explanation": "Mustn’t expresses prohibition, which fits a legal ban on smoking here. Needn’t and don’t have to mean there is no obligation, so they would suggest smoking is allowed; might not expresses a possibility, not a ban.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "The road was closed for three hours yesterday. There ___ an accident.",
+                  "options": [
+                    "must be",
+                    "must have been",
+                    "had to be",
+                    "should have been"
+                  ],
+                  "answer": 1,
+                  "explanation": "The closure is past evidence, so certainty about a past event needs must have + past participle: must have been. Must be is present deduction; had to be expresses past obligation; should have been expresses an expectation that may not have been met.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "The baby ___ be hungry; she has just had a full meal.",
+                  "options": [
+                    "needn’t",
+                    "mustn’t",
+                    "shouldn’t",
+                    "can’t"
+                  ],
+                  "answer": 3,
+                  "explanation": "Can’t expresses logical impossibility, the negative of deduction, which fits a baby who has just eaten. Needn’t expresses absence of obligation, mustn’t expresses prohibition, and shouldn’t gives advice; none states a conclusion from evidence.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "I failed the test. I ___ harder.",
+                  "options": [
+                    "should have studied",
+                    "must have studied",
+                    "needn’t have studied",
+                    "must study"
+                  ],
+                  "answer": 0,
+                  "explanation": "Should have + past participle expresses an unfulfilled duty or regret: I did not study harder and now regret it. Must have studied states a deduction that I did study, contradicting failure; needn’t have studied says the studying happened but was unnecessary; must study is a present obligation.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "The fire spread rapidly, but all the guests ___ escape through the back door.",
+                  "options": [
+                    "can",
+                    "must",
+                    "were able to",
+                    "had to"
+                  ],
+                  "answer": 2,
+                  "explanation": "For a single past achievement, English uses was/were able to or managed to: were able to escape. Could is reserved for general past ability, not one successful occasion. Can is present, must is present deduction or obligation, and had to expresses obligation rather than success.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                }
+              ],
+              "recalls": [
+                {
+                  "prompt": "State four form rules of modal auxiliaries and correct: She cans swim. / He must to go. / You had better to rest. / She will can come.",
+                  "answer": "Modals take no -s, take a bare infinitive without to, form negatives and questions without do, and cannot be combined two at a time. Corrections: She can swim. He must go. You had better rest. She will be able to come."
+                },
+                {
+                  "prompt": "Distinguish must, mustn’t, needn’t and don’t have to with examples, then explain needn’t have done versus didn’t need to do.",
+                  "answer": "Must = speaker’s strong obligation (“I must go”) or certainty (“He must be ill”); mustn’t = prohibition (“You mustn’t smoke here”); needn’t / don’t have to = no obligation. Needn’t have done = did it, but it was unnecessary; didn’t need to do = it was unnecessary, so probably not done."
+                },
+                {
+                  "prompt": "Give the forms for present and past deduction (certainty, impossibility, possibility) and complete: The ground is wet; it ___ (rain) last night. She ___ (be) at home; the lights are off.",
+                  "answer": "Present: must be, can’t/couldn’t be, may/might/could be. Past: must have been, can’t/couldn’t have been, may/might/could have been. It must have rained last night; she can’t be at home."
+                }
+              ]
             },
             {
               "id": "en-grammar-adjadv-01",
@@ -286,31 +1211,163 @@
               ],
               "patternId": "en-pat-1",
               "ready": true,
-              "why": "Adjective-adverb choice, adjective order and comparison are regular error-correction targets; a few rules settle most options quickly.",
-              "learn": [
-                "An adjective describes a noun or pronoun; an adverb modifies a verb, adjective or another adverb. After linking verbs (be, seem, feel, look, taste, smell, sound), use an adjective: She looks calm; The soup tastes good.",
-                "Adjective order before a noun follows opinion, size, age, shape, colour, origin, material, purpose: a lovely small old round brown French wooden dining table.",
-                "Short adjectives take -er/-est (tall, taller, tallest); longer ones take more/most (careful, more careful, most careful). Use than after a comparative and the before a superlative; avoid double forms such as more better.",
-                "Irregular forms: good/well/better/best, bad/badly/worse/worst, little/less/least, far/farther or further/farthest or furthest; as ... as shows equality.",
-                "Frequency adverbs go mid-position (She often comes late; He is never absent); manner adverbs usually follow the verb or object (She spoke softly); enough follows an adjective or adverb, and too comes before it."
+              "why": "Adjective or adverb, adjective order and comparative forms each follow a small set of rules that decides error-correction and fill-in items. This card groups those rules with the irregular forms and position traps.",
+              "clusters": [
+                {
+                  "title": "Adjective or adverb: form and the linking-verb rule",
+                  "minutes": 3,
+                  "points": [
+                    "An adjective describes a noun or pronoun: “a careful driver”; “the book is new”. An adverb modifies a verb, an adjective or another adverb: “She drives carefully”; “an extremely careful driver”; “He runs very fast”.",
+                    "Manner adverbs are formed by adding -ly: quick → quickly, careful → carefully. Some words are both adjective and adverb: fast, hard, late, early, high, low, deep, near, right, wrong, straight, long, much: “He runs fast”; “She works hard”.",
+                    "Adjectives ending in -ly are never adverbs: friendly, lovely, lonely, likely, ugly, silly, deadly, costly, cowardly, timely. Say “in a friendly way”, not “spoke friendly”; “He is likely to win”. Daily, weekly and monthly are both: “a daily paper”, “published daily”.",
+                    "Pairs differ in meaning: hard = with effort, hardly = almost not; late = not on time, lately = recently; high = to a high level, highly = very much; near = close, nearly = almost; deep = to a depth, deeply = very much; most = superlative, mostly = mainly.",
+                    "After linking verbs use an adjective describing the subject: “The soup tastes good”; “She looks happy”; “He felt bad about the mistake”. Well is an adverb of manner (“She sings well”) and an adjective only of health (“He is not well today”)."
+                  ],
+                  "check": {
+                    "prompt": "Correct the errors: She sings very good. He drives very fastly. She spoke to me friendly. The soup tastes well. He is never absent.",
+                    "answer": "very well; very fast (fast is both adjective and adverb); in a friendly way (friendly is only an adjective); tastes good (adjective after linking verb); never absent is already correct (after be)."
+                  }
+                },
+                {
+                  "title": "Position and order of adjectives and adverbs",
+                  "minutes": 3,
+                  "points": [
+                    "Adjectives before a noun follow opinion, size, age, shape, colour, origin, material, purpose: “a lovely small old round brown French wooden dining table”; “a nice new red Italian sports car”; “a big old wooden box”. Opinion precedes fact: “an old grey building”, not “a grey old building”.",
+                    "Adjectives come after indefinite pronouns: “something cold”; “nothing new”; “anything interesting”; “somewhere quiet” (not “cold something”). They also follow be and other linking verbs: “The journey was long and tiring”; “She looks tired”.",
+                    "Manner adverbs follow the verb, or follow the object of a transitive verb: “She spoke softly”; “He read the letter quickly”; “She speaks English fluently” (not “speaks fluently English”). Do not separate a verb from its direct object with a manner adverb.",
+                    "Frequency adverbs go mid-position: before the main verb, after be, after the first auxiliary: “I always get up early”; “He is seldom late”; “She has just left”; “We will never forget”.",
+                    "Fronted negative adverbs cause inversion: “Never have I seen such a sight”; “Seldom does he complain”; “Hardly had I arrived when the bell rang”; “No sooner had she left than it began to rain”. Note hardly ... when and no sooner ... than, not hardly ... than."
+                  ],
+                  "check": {
+                    "prompt": "Order the adjectives: a ___ table (wooden/old/small/round). Place the adverbs: She is late for class. (often) He speaks English. (well) I have met him. (never)",
+                    "answer": "a small old round wooden table (size–age–shape–material); She is often late for class (after be); He speaks English well (after the object); I have never met him (after have)."
+                  }
+                },
+                {
+                  "title": "Comparison: forms, irregulars and structures",
+                  "minutes": 3,
+                  "points": [
+                    "One-syllable adjectives take -er and -est: tall → taller → tallest; large → larger → largest; big → bigger → biggest; dry → drier → driest. Two-syllable adjectives in -y change y to i: happy → happier → happiest. Longer adjectives take more and most: careful → more careful → most careful.",
+                    "Irregulars: good/well → better → best; bad/badly → worse → worst; little → less → least; much/many → more → most; far → farther/further → farthest/furthest; old → older/elder → oldest/eldest. Elder and eldest are used only before nouns for family (“my elder sister”); say “older than me”, not “elder than me”.",
+                    "Never use a double comparative or superlative: “more better”, “most tallest” and “more happier” are wrong. Use than after a comparative (“He is taller than I am”) and the before a superlative (“She is the tallest of the three”; “the best film I have seen”).",
+                    "Equality uses as + adjective/adverb + as: “She is as tall as her sister”; the negative is “not as/so ... as”. Parallel change uses the + comparative, the + comparative: “The harder you work, the luckier you get”; repeated change uses “hotter and hotter”.",
+                    "Use less with uncountable nouns and fewer with plural count nouns: “less water”, “fewer books”. Most can mean very: “a most interesting book”. Modify comparatives with much, far, a lot, even, no (“much better”) — never “very better” — and use to after superior, inferior, senior, junior, prior and prefer."
+                  ],
+                  "check": {
+                    "prompt": "Correct: She is more taller than me. This is the most happiest day of my life. He is elder than his brother. This model is superior than that one. There is less students today.",
+                    "answer": "She is taller than I am. This is the happiest day of my life. He is older than his brother (elder only before a noun). This model is superior to that one. There are fewer students today."
+                  }
+                },
+                {
+                  "title": "Adverb comparison, degree and exam traps",
+                  "minutes": 3,
+                  "points": [
+                    "Short adverbs take -er and -est: fast → faster → fastest; hard → harder → hardest; early → earlier → earliest. Adverbs in -ly take more and most: more carefully, most fluently. Irregular adverbs: well → better → best; badly → worse → worst; little → less → least; much → more → most.",
+                    "Better and worse are both adjectives and adverbs: “He is a better player”; “He plays better than his brother”; “I feel better today”. Worst is both superlative adjective and adverb: “the worst day of my life”; “He played worst of all”.",
+                    "Very, quite and rather modify positive degree (“very good”); much, far, a lot and even modify comparatives (“much better”). Too comes before an adjective or adverb and implies excess (“too weak to walk”). Enough follows an adjective or adverb but precedes a noun: “strong enough”; “enough money”.",
+                    "So ... that and such ... that express result: “He was so tired that he fell asleep”; “It was such a hot day that we stayed indoors”. Patterns: so + adjective/adverb; such + (a/an) + adjective + noun; compare “so hot a day” and “such a hot day”.",
+                    "Comment adverbs (fortunately, luckily, surprisingly, frankly) generally come first: “Fortunately, no one was hurt”. Focus adverbs also, only, even and just stand before the word they emphasise: “Only Rahim passed”; “Even the teacher laughed”. Place adverbs follow the verb: “She lives here”."
+                  ],
+                  "check": {
+                    "prompt": "Fill in: He works ___ (hard/hardly) to support his family. She has ___ (late/lately) been very busy. We ___ (near/nearly) missed the train. He is ___ (deep/deeply) moved. The box is ___ (enough heavy/heavy enough).",
+                    "answer": "hard (with effort; hardly = almost not); lately (recently); nearly (almost); deeply (very much); heavy enough (enough follows the adjective)."
+                  }
+                }
               ],
-              "example": {
-                "q": "Choose the natural order of adjectives for the blank: a ____ table.",
-                "options": [
-                  "old small brown round wooden",
-                  "round small old wooden brown",
-                  "wooden small old round brown",
-                  "small old round brown wooden"
-                ],
-                "answer": 3,
-                "explanation": "The usual order is opinion, size, age, shape, colour, origin, material, purpose; here size (small), age (old), shape (round), colour (brown) and material (wooden) give 'small old round brown wooden table'. The other options scramble that sequence.",
-                "sourceType": "bcs-style",
-                "sourceYear": ""
-              },
-              "recall": {
-                "prompt": "Write the usual order of adjectives before a noun; correct: She sings more better than her sister. / He is never late. / The soup tastes well.",
-                "answer": "Opinion–size–age–shape–colour–origin–material–purpose; She sings better than her sister; He is never late (correct); The soup tastes good."
-              }
+              "drill": [
+                {
+                  "q": "Choose the option that gives the natural order of adjectives: a ___ bag.",
+                  "options": [
+                    "nice new brown leather",
+                    "nice brown new leather",
+                    "new nice brown leather",
+                    "leather brown new nice"
+                  ],
+                  "answer": 0,
+                  "explanation": "The order is opinion (nice), age (new), colour (brown), material (leather), so the first option is natural. The second puts colour before age, the third puts age before opinion, and the fourth reverses the sequence.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Which sentence is grammatically correct?",
+                  "options": [
+                    "The soup tastes well.",
+                    "The flowers smell sweetly.",
+                    "The theory proved false.",
+                    "The milk turned sourly."
+                  ],
+                  "answer": 2,
+                  "explanation": "Proved is a linking verb here and takes the adjective false, which describes the theory. The other options attach adverbs to linking verbs (tastes, smell, turned); these verbs describe the subject, so they need adjectives: tastes good, smell sweet, turned sour.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Choose the correct sentence.",
+                  "options": [
+                    "She is more taller than her sister.",
+                    "She is tallest than her sister.",
+                    "She is more tall than her sister.",
+                    "She is taller than her sister."
+                  ],
+                  "answer": 3,
+                  "explanation": "The last option uses the one-syllable comparative taller followed by than. The first uses a double comparative (more + taller); the second uses the superlative tallest with than; the third adds more to a short adjective that must take -er.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "This laptop is ___ more expensive than the one I bought last year.",
+                  "options": [
+                    "very",
+                    "much",
+                    "too",
+                    "most"
+                  ],
+                  "answer": 1,
+                  "explanation": "Much, like far, a lot, even or slightly, can modify a comparative: much more expensive. Very and too modify positive degree (very expensive, too expensive), and most forms a superlative, so it cannot precede more.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Choose the correct word: ___ students failed the examination this year than last year.",
+                  "options": [
+                    "Less",
+                    "Fewest",
+                    "Fewer",
+                    "Lesser"
+                  ],
+                  "answer": 2,
+                  "explanation": "Fewer is used with a plural count noun such as students and is the comparative needed with than. Less goes with uncountable nouns (less time); fewest is a superlative and would need the; lesser means lower in importance, as in a lesser writer.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "He studied ___ for the scholarship examination and won it.",
+                  "options": [
+                    "hard",
+                    "hardly",
+                    "fastly",
+                    "lately"
+                  ],
+                  "answer": 0,
+                  "explanation": "Hard is both adjective and adverb, so studied hard means studied with effort and fits winning the scholarship. Hardly means almost not, which contradicts winning; fastly is not a standard word; lately means recently and does not describe effort.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                }
+              ],
+              "recalls": [
+                {
+                  "prompt": "Write the usual order of adjectives before a noun with one full example, and state where adjectives are placed with indefinite pronouns (something, nothing, anything).",
+                  "answer": "Opinion–size–age–shape–colour–origin–material–purpose, e.g. a lovely small old round brown French wooden dining table. With indefinite pronouns the adjective comes after the pronoun: something cold, nothing new, anything interesting."
+                },
+                {
+                  "prompt": "Correct: She sings very good. / He drives very fastly. / The soup tastes well. / She is more taller than me. / He is elder than his brother. / This model is superior than that one.",
+                  "answer": "She sings very well. He drives very fast. The soup tastes good (linking verb + adjective). She is taller than I am. He is older than his brother (elder is used before a noun: his elder brother). This model is superior to that one."
+                },
+                {
+                  "prompt": "Distinguish each pair with one sentence: hard / hardly, late / lately, high / highly, near / nearly, deep / deeply.",
+                  "answer": "He works hard (with effort) / He hardly works (almost not). She arrived late (not on time) / She has been busy lately (recently). The bird flew high (to a high level) / He is highly respected (very much). He lives near the school (close) / He nearly missed the bus (almost). They dug deep (to a depth) / We were deeply moved (very much)."
+                }
+              ]
             }
           ]
         },
@@ -330,31 +1387,163 @@
               ],
               "patternId": "en-pat-1",
               "ready": true,
-              "why": "Prepositions are a high-value English grammar area; time/place rules plus fixed collocations answer many items on sight.",
-              "learn": [
-                "Time: at a clock time, noon, night or the weekend (BrE); on a day, date or weekday; in a month, year, season or part of the day. Use for + duration, since + starting point, by + deadline, within + period.",
-                "Place: at a point or small place (at the door, at school); in an enclosed area, city or country; on a surface, floor or street name.",
-                "Movement: to a destination, into an enclosed space, onto a surface, towards a direction, through/across/along/over; from a source, out of a container.",
-                "Fixed pairs: good at, afraid of, interested in, proud of, angry with a person / at a thing, married to, depend on, consist of, capable of, prefer X to Y, comply with.",
-                "No preposition after enter, discuss, reach, resemble, marry (with a direct object), attack, order or join: discuss the matter, not discuss about the matter."
+              "why": "Time, place and movement prepositions are decided by a handful of contrasts such as at/on/in, since/for/by/until and into/onto/off. This card organises those contrasts into rules with examples and the fixed phrases that must be memorised.",
+              "clusters": [
+                {
+                  "title": "Time: at, on, in and duration prepositions",
+                  "minutes": 3,
+                  "points": [
+                    "At with clock times and points in the day: at five o’clock, at noon, at night. On with a day or date: on Monday, on 16 December, on the morning of 5 May. In with a month, year, season or part of the day: in May, in 1971, in winter, in the morning.",
+                    "At night = during nights in general, but in the night = during one particular night. Note at the weekend (British) / on the weekend (American), at Christmas (holiday period) / on Christmas Day, and in time (= before it is too late) versus on time (= punctual).",
+                    "For + length of time; since + starting point with present perfect or past perfect: “I have known him for ten years”; “I have lived here since 2015”. Never “since ten years”. From pairs with to/till: “from 2005 to 2010”.",
+                    "By = not later than a deadline (“Submit the form by Friday”; “I will have finished it by Monday”); until/till = how long a state continues (“Wait here until I return”). Until cannot replace by in a one-time completion.",
+                    "During + noun phrase (“during the meeting”); while + clause (“while I was reading”). For + a period replaces during with an activity: “for two hours”, not “during two hours”. Within = before a period ends: “Reply within three days”."
+                  ],
+                  "check": {
+                    "prompt": "Fill in: I have lived in this house ___ 2015. She will finish the work ___ two hours. We must submit the form ___ Friday. He was born ___ the morning of 2 April. The shop is closed ___ Friday afternoon.",
+                    "answer": "since (starting point with present perfect); within or in (for a future completion); by (deadline); on (a specific morning); on (the particular afternoon of a Friday)."
+                  }
+                },
+                {
+                  "title": "Place: at, in, on and spatial contrasts",
+                  "minutes": 3,
+                  "points": [
+                    "At for a point or small place: at the door, at the station, at the corner. In for an enclosed space or large area: in a box, in the room, in Dhaka, in a row. On for a surface or line: on the table, on the wall, on the left, on the first floor.",
+                    "Some places differ: at school = attending school, in the school = inside the building; at sea = on a voyage, in the sea = in the water; in hospital (British) = as a patient, at the hospital = visiting; in bed = resting, on the bed = on the mattress.",
+                    "Transport: on a bus, train, plane, bike or horseback, but in a car or taxi; get on/off a bus, get in/out of a car. Over = directly above or covering (“a bridge over the river”); above = higher than (“above the clouds”); under = directly below; below = lower than (“below sea level”).",
+                    "Between for two or more things seen individually (“between you and me”; “a treaty between the five countries”); among for a group (“among the crowd”). Use the object pronoun after between. Beside = at the side of; besides = in addition to; opposite = facing (“opposite the post office”, no to).",
+                    "In front of = before something (“in front of the building”); in the front of = in the forward part (“in the front of the car”). Over and under also mean more or less than: “over 50 people”, “under 18”."
+                  ],
+                  "check": {
+                    "prompt": "Fill in: She is ___ hospital with fever. The shop is ___ the corner. He lives ___ the third floor. They arrived ___ Dhaka ___ 9 o’clock. The bank is ___ the post office.",
+                    "answer": "in (as a patient); at or on (at/on the corner); on (a floor); in, at (arrive in a city, at a clock time); opposite or across from."
+                  }
+                },
+                {
+                  "title": "Movement and direction",
+                  "minutes": 3,
+                  "points": [
+                    "To marks destination: go to school, fly to London. Arrive in + city or country, arrive at + building or small place: arrive in Dhaka, arrive at the airport. Get to + place. Home is an adverb: arrive home, get home, go home, without to.",
+                    "Into = movement to the inside (“jumped into the pool”); onto = movement to a surface (“jumped onto the table”); out of and off are the opposites for exit (“got out of the car”; “fell off the ladder”).",
+                    "Through = inside something from side to side (“through the tunnel”); across = from side to side of a surface (“swam across the river”); along = following the length (“along the river bank”); around = in a circle (“around the fire”); past = beyond (“walked past the bank”).",
+                    "Over = movement above or across (“jumped over the wall”); under = beneath (“under the bed”); up/down = vertical movement (“climb up the hill”; “walk down the stairs”). Towards = direction only (“walked towards the station”); toward is the American spelling. From = source (“from Dhaka to Chittagong”).",
+                    "By + transport without an article: by bus, by train, by plane, by air, by sea; but on foot, on horseback. With a determiner use in or on: in his car, on the 7 o’clock train. With = tool (“Write with a pen”); by + gerund = method (“He succeeded by working hard”)."
+                  ],
+                  "check": {
+                    "prompt": "Fill in: They arrived ___ the airport ___ 6 a.m. and left ___ London. She got ___ the bus and walked ___ the bridge ___ the other side. He fell ___ his bike and ran ___ the house.",
+                    "answer": "at, at, for (arrive at a place, at a time; leave for a destination); off, across, to; off, into."
+                  }
+                },
+                {
+                  "title": "Fixed phrases, no-preposition verbs and traps",
+                  "minutes": 3,
+                  "points": [
+                    "Fixed phrases: at present, at once, at last, at least; in fact, in a hurry, in advance, in trouble, in charge of; on purpose, on business, on holiday, on duty, on strike, on fire, on foot, on the whole. In the end = finally; at the end of = at the closing point.",
+                    "No preposition before the object: discuss the matter, enter the room, reach home, resemble her mother, marry someone, join a club, accompany me, answer the question, approach the gate, contact the manager, mention the subject. Never “discuss about” or “enter into the room”.",
+                    "Special senses: enter into an agreement; join in the game; answer to the manager (= be accountable to); answer for a mistake (= be responsible for); reach an agreement. Explain, describe and say take to before the person: “Explain the rule to me” (not “explain me the rule”).",
+                    "Tell, ask, show and give take a person without to: “Tell me the truth”; “Show me the photo”. In relative clauses: “the house in which he lives” or “the house he lives in”; that cannot follow a preposition directly (“the book about which I told you”).",
+                    "Learn the pairs: since + point / for + period; by + deadline / until + end point; during + noun / while + clause; in time / on time; made of / made from / made by; composed of; different from or to."
+                  ],
+                  "check": {
+                    "prompt": "Correct: We discussed about the problem. She entered into the classroom. He reached at home late. She is married with a doctor. Please explain me the rule.",
+                    "answer": "We discussed the problem. She entered the classroom (enter into only for agreements). He reached home late. She is married to a doctor. Please explain the rule to me."
+                  }
+                }
               ],
-              "example": {
-                "q": "She has been living in Dhaka ___ 2018 and will stay ___ the end of this year.",
-                "options": [
-                  "for / by",
-                  "since / until",
-                  "from / by",
-                  "since / since"
-                ],
-                "answer": 1,
-                "explanation": "Since marks a starting point (2018); until marks an end point. For would need a duration such as six years; by means a deadline, not a state continuing up to that time.",
-                "sourceType": "bcs-style",
-                "sourceYear": ""
-              },
-              "recall": {
-                "prompt": "Fill in: He is good ___ mathematics, married ___ my cousin, and has worked here ___ 2020.",
-                "answer": "at, to, since."
-              }
+              "drill": [
+                {
+                  "q": "I have been teaching in this college ___ 2010.",
+                  "options": [
+                    "for",
+                    "since",
+                    "from",
+                    "by"
+                  ],
+                  "answer": 1,
+                  "explanation": "Since marks a starting point with the present perfect: since 2010. For would need a duration such as for fifteen years; from needs a matching to/till or a past-tense span; by marks a deadline.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "He was born ___ 5 May ___ a small village in Sylhet.",
+                  "options": [
+                    "on / in",
+                    "in / at",
+                    "at / in",
+                    "in / in"
+                  ],
+                  "answer": 0,
+                  "explanation": "A particular date takes on (on 5 May) and a village seen as an area takes in (in a small village). In does not work with a single date, and at is not used for dates.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Choose the correct sentence.",
+                  "options": [
+                    "I fell asleep during I was watching television.",
+                    "I fell asleep during two hours.",
+                    "I fell asleep while I was watching television.",
+                    "I fell asleep while the film."
+                  ],
+                  "answer": 2,
+                  "explanation": "While is a conjunction followed by a clause with a subject and verb (I was watching). During is a preposition and needs a noun phrase, not a clause or a bare duration (for two hours is needed); the last option has while without a verb.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "You must return the library book ___ Friday; otherwise the fine will increase.",
+                  "options": [
+                    "until",
+                    "since",
+                    "during",
+                    "by"
+                  ],
+                  "answer": 3,
+                  "explanation": "By means not later than a deadline, fitting a book returned before the fine rises. Until is not used for a one-time completion; since marks a starting point; during is followed by a noun naming a period.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "The thief climbed ___ the wall and escaped ___ the woods.",
+                  "options": [
+                    "over / into",
+                    "on / in",
+                    "above / into",
+                    "over / to"
+                  ],
+                  "answer": 0,
+                  "explanation": "Over shows movement across something high (climbed over the wall); into shows movement to the inside of the woods. On and above do not express crossing the wall; to marks destination but not movement inside.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "She is ___ hospital with a broken leg, and her mother is ___ the hospital to see her.",
+                  "options": [
+                    "at / in",
+                    "in / at",
+                    "in / in",
+                    "on / in"
+                  ],
+                  "answer": 1,
+                  "explanation": "In hospital (British English) means as a patient, fitting the broken leg; at the hospital means visiting or present for a purpose, fitting the mother. At hospital without the article is not the standard patient phrase, and on hospital is impossible.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                }
+              ],
+              "recalls": [
+                {
+                  "prompt": "State the rules for at, on and in with time and place, giving two examples for each.",
+                  "answer": "Time: at + clock time or point in the day (at 5 p.m., at night); on + day or date (on Monday, on 5 May); in + month, year or season (in June, in 1971). Place: at + point (at the door, at the station); on + surface (on the table, on the wall); in + enclosed space or area (in the box, in Dhaka)."
+                },
+                {
+                  "prompt": "Distinguish with examples: for / since, by / until, during / while, on time / in time.",
+                  "answer": "For + duration (for two years), since + starting point (since 2018). By + deadline (by Friday), until + how long something continues (until Friday). During + noun (during the meeting), while + clause (while we were meeting). On time = punctual; in time = before it is too late."
+                },
+                {
+                  "prompt": "Fill in: arrive ___ Dhaka; arrive ___ the airport; get ___ the bus; get ___ a car; jump ___ the pool; walk ___ the bridge; leave ___ London; wait ___ 5 p.m.",
+                  "answer": "in; at; on; into; into; across; for; until."
+                }
+              ]
             },
             {
               "id": "en-grammar-prep-02",
@@ -367,31 +1556,163 @@
               ],
               "patternId": "en-pat-1",
               "ready": true,
-              "why": "Prepositional collocations decide correction and fill-in questions; fixed pairs plus gerund rules remove most wrong options.",
-              "learn": [
-                "A preposition takes a noun, pronoun or gerund, never a bare infinitive: good at swimming, interested in learning, look forward to seeing you. In 'look forward to', to is a preposition.",
-                "Fixed pairs: interested in, good/bad at, afraid of, fond of, proud of, capable of, different from/to, similar to, married to, responsible for, famous for.",
-                "Verb + preposition: depend on, rely on, insist on, congratulate someone on, apologize to someone for, accuse someone of, prefer X to Y; agree with a person, agree to a plan.",
-                "Avoid wrong prepositions: discuss the matter, enter the room (enter into an agreement), reach home, attend the meeting, reply to a letter, listen to music, wait for someone.",
-                "Time/place: at night/noon, in the morning, on Monday, on foot, by bus, at home, at/on time; since + point of time, for + duration, by + deadline, during + noun, while + clause."
+              "why": "Prepositional collocations cannot be guessed from meaning alone, and preposition-plus-gerund patterns decide many correction items. This card groups the key adjective, verb and gerund combinations with the errors they are designed to catch.",
+              "clusters": [
+                {
+                  "title": "Adjective + preposition collocations",
+                  "minutes": 3,
+                  "points": [
+                    "At: good at, bad at, clever at, expert at; angry at a thing but angry with a person; annoyed at/about a thing but with a person; surprised at/by; disappointed at a thing but in/with a person. “She is good at mathematics”.",
+                    "Of: afraid of, frightened of, fond of, proud of, ashamed of, capable of, incapable of, jealous of, aware of, guilty of, tired of, sick of, sure of, full of, short of. Note capable of + gerund: “capable of doing the work alone”.",
+                    "In: interested in, involved in, engaged in, absorbed in, experienced in, rich in, weak in, confident in, successful in. For: famous for, responsible for, suitable for, fit for, good for, bad for, ready for, grateful for, eager for, eligible for, sorry for, anxious for (= eager) but anxious about (= worried).",
+                    "To: married to, different from/to, superior to, inferior to, senior to, junior to, prior to, kind to, harmful to, beneficial to, subject to, addicted to, accustomed to, exposed to, allergic to. Never than after superior, senior or junior.",
+                    "With and from: satisfied with, bored with, fed up with, busy with, familiar with a thing but familiar to a person; different from, absent from, made from, suffer from; worried about, excited about, curious about."
+                  ],
+                  "check": {
+                    "prompt": "Fill in: She is good ___ English and married ___ an engineer. He apologised ___ me ___ being late. I am looking forward to ___ (hear) from you. He is capable ___ doing it.",
+                    "answer": "at; to; to, for; hearing (to is a preposition); of."
+                  }
+                },
+                {
+                  "title": "Verb + preposition collocations",
+                  "minutes": 3,
+                  "points": [
+                    "Verb + at: arrive at (a place or decision), look at, laugh at, smile at, knock at/on, point at, shout at (in anger) but shout to (so as to be heard), throw at (to hit) but throw to (so as to catch), hint at.",
+                    "Verb + of: accuse of, approve of, consist of, die of (hunger or disease), remind of, suspect of, think of (imagine) but think about (consider), hear of (know of) but hear from (receive news from), inform of, warn of/about.",
+                    "Verb + for: apologise to someone for something, thank someone for, apply for (a job), ask for (a thing) but ask a question, wait for, care for, look for, pay for, blame someone for, account for, answer for, leave for (a destination).",
+                    "Verb + with/against/about: agree with a person, agree to a plan, agree on a matter; deal with, cope with, interfere with, quarrel with a person about a matter, compare with (differences) or to (liken), compete with rivals for a prize.",
+                    "Verb + on: depend on, rely on, count on, insist on, congratulate someone on, concentrate on, comment on, spend time or money on, call on a person, decide on, agree on, act on, base on (“based on a novel”)."
+                  ],
+                  "check": {
+                    "prompt": "Fill in: We congratulate you ___ your success. The accident resulted ___ careless driving. She prefers tea ___ coffee. He was accused ___ stealing. I have not heard ___ him for a month.",
+                    "answer": "on; from (result from = be caused by); to (prefer X to Y); of; from (hear from = receive news from)."
+                  }
+                },
+                {
+                  "title": "Preposition + gerund, and to as a preposition",
+                  "minutes": 3,
+                  "points": [
+                    "A preposition is followed by a noun, pronoun or gerund, never a bare infinitive: good at swimming, interested in learning, tired of waiting, instead of going, before leaving, by working hard, without saying goodbye, in spite of being ill.",
+                    "In fixed expressions to is a preposition and takes a noun or gerund: look forward to, be/get used to, object to, be accustomed to, be addicted to, admit to, in addition to, with a view to, prior to, when it comes to. “I look forward to hearing from you”; “She is used to working late”.",
+                    "Elsewhere to is the infinitive marker: want to go, decide to go, hope to see, agree to help, refuse to answer, able to swim, too tired to walk. Contrast “She is used to living alone” (accustomed) with “She used to live alone” (past habit); “He objected to paying” with “He refused to pay”.",
+                    "Verb + preposition + gerund: think of buying, dream of winning, insist on paying, apologise for being late, thank someone for helping, accuse someone of stealing, congratulate someone on winning, prevent someone from entering, succeed in passing, decide against buying, give up smoking.",
+                    "Adjective and noun patterns: afraid of flying, capable of doing, fond of reading, proud of winning, tired of waiting, interested in joining, good at drawing, famous for singing. Also: there is no point in waiting; worth reading; busy preparing; a knife is used for cutting."
+                  ],
+                  "check": {
+                    "prompt": "Fill in: She is used to ___ (work) late. He used to ___ (work) late. I object to ___ (pay) the fine. He refused ___ (pay) the fine. The film is worth ___ (watch).",
+                    "answer": "working (be used to + gerund); work (past habit); paying (object to + gerund); to pay (refuse + infinitive); watching (worth + gerund)."
+                  }
+                },
+                {
+                  "title": "No-preposition verbs and standard trap pairs",
+                  "minutes": 3,
+                  "points": [
+                    "No preposition before the object: discuss the matter, enter the room, reach home, resemble her mother, marry someone, accompany me, answer the question, approach the gate, contact the manager. Say “discuss the problem”, not “discuss about the problem”.",
+                    "Special senses: enter into an agreement or discussion; join in the game; reach an agreement (no preposition); reply to a letter (but answer a letter); listen to music (but hear music); wait for someone (but await someone); search the room for the key.",
+                    "Explain, describe, report, suggest and say need to before the person: “Explain the rule to me” (not “explain me the rule”); “Say it to her”. Tell, ask, show, give and send take a person without to: “Tell me the truth”; “Show me the photo”.",
+                    "Avoid these errors: married with a doctor → married to a doctor; senior than me → senior to me; different than → different from/to; capable to do → capable of doing; good in mathematics → good at mathematics; angry on him → angry with him; prefer tea than coffee → prefer tea to coffee; enter into the room → enter the room.",
+                    "Pairs that differ: afraid of dogs (fear) but afraid for his life (worried); angry with a person but angry at a thing; good at English (skill) but good for health (beneficial); tired of waiting (fed up) but tired from walking (exhausted); die of hunger but die from a wound; made of wood but made from milk; agree with a person, to a plan, on a price."
+                  ],
+                  "check": {
+                    "prompt": "Correct the errors: discuss about the matter; enter into the classroom; she is married with a doctor; I am interested to learn French; explain me the rule; despite of the rain; reply the letter; he is senior than me.",
+                    "answer": "Discuss the matter; enter the classroom; she is married to a doctor; I am interested in learning French; explain the rule to me; despite the rain; reply to the letter; he is senior to me."
+                  }
+                }
               ],
-              "example": {
-                "q": "Choose the correct sentence.",
-                "options": [
-                  "She is married with a doctor.",
-                  "She is married to a doctor.",
-                  "She married with a doctor.",
-                  "She is married at a doctor."
-                ],
-                "answer": 1,
-                "explanation": "The state 'married' takes the preposition to: married to a doctor. The verb 'marry' takes a direct object without a preposition ('She married a doctor'), so with and at are wrong here.",
-                "sourceType": "bcs-style",
-                "sourceYear": ""
-              },
-              "recall": {
-                "prompt": "Give five adjective/verb + preposition collocations; explain preposition + gerund; correct discuss about, enter into, reach at and married with.",
-                "answer": "interested in, good at, afraid of, depend on, congratulate on; preposition + V-ing (good at swimming); discuss the matter, enter the room/enter into an agreement, reach home, married to."
-              }
+              "drill": [
+                {
+                  "q": "She is capable ___ handling the project on her own.",
+                  "options": [
+                    "to",
+                    "of",
+                    "for",
+                    "in"
+                  ],
+                  "answer": 1,
+                  "explanation": "Capable is followed by of + gerund: capable of handling. To would wrongly treat capable as if it took an infinitive; for and in do not collocate with capable in this sense.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "He was accused ___ theft but charged ___ receiving stolen goods.",
+                  "options": [
+                    "of / with",
+                    "for / of",
+                    "with / for",
+                    "of / for"
+                  ],
+                  "answer": 0,
+                  "explanation": "The standard pairs are accuse someone of something and charge someone with something. For is used with blame and thank, not with accuse or charge; with cannot follow accused.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Choose the correct sentence.",
+                  "options": [
+                    "I look forward to meet you soon.",
+                    "I look forward to met you soon.",
+                    "I look forward to meeting you soon.",
+                    "I look forward to be meeting you soon."
+                  ],
+                  "answer": 2,
+                  "explanation": "In look forward to, to is a preposition, so it must be followed by a noun or gerund: meeting. Meet is a bare infinitive, met is a past form, and be meeting cannot follow a preposition.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Which sentence is correct?",
+                  "options": [
+                    "We discussed about the problem for an hour.",
+                    "She entered into the room quietly.",
+                    "He reached at home late at night.",
+                    "We discussed the problem at length."
+                  ],
+                  "answer": 3,
+                  "explanation": "Discuss takes a direct object with no preposition. The first adds an unnecessary about; the second uses enter into instead of enter the room; the third adds at after reach, which takes no preposition before home.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "He apologised ___ the teacher ___ his rude behaviour.",
+                  "options": [
+                    "with / for",
+                    "to / for",
+                    "to / about",
+                    "for / to"
+                  ],
+                  "answer": 1,
+                  "explanation": "The pattern is apologise to someone for something: apologise to the teacher for his behaviour. With does not mark the person apologised to, about is not the standard complement here, and for cannot introduce the person.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "She is not used to ___ at night.",
+                  "options": [
+                    "worked",
+                    "be working",
+                    "working",
+                    "to work"
+                  ],
+                  "answer": 2,
+                  "explanation": "Be used to means be accustomed to; to is a preposition, so it takes a gerund: used to working. Worked is a past form, be working cannot follow a preposition, and to work would give the past-habit pattern used to work.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                }
+              ],
+              "recalls": [
+                {
+                  "prompt": "Give five adjective + preposition collocations and five verb + preposition collocations, each in a short sentence.",
+                  "answer": "Adjective + preposition: good at (“She is good at drawing”), afraid of (“He is afraid of heights”), interested in (“I am interested in history”), married to (“She is married to a doctor”), proud of (“We are proud of you”). Verb + preposition: depend on (“We depend on him”), apologise for (“He apologised for the delay”), congratulate on (“They congratulated her on winning”), insist on (“She insisted on paying”), look after (“He looks after his parents”)."
+                },
+                {
+                  "prompt": "Explain why “look forward to hearing” uses a gerund, distinguish be used to from used to, and list six expressions in which to is a preposition.",
+                  "answer": "In look forward to, to is a preposition, and a preposition takes a noun or gerund, so hearing is required. Be used to + gerund means be accustomed (“She is used to waking early”); used to + bare infinitive marks a past habit or state (“She used to wake early”). Prepositional to: look forward to, be used to, object to, in addition to, be accustomed to, with a view to."
+                },
+                {
+                  "prompt": "Correct the errors: discuss about the matter; enter into the classroom; she is married with a doctor; I am interested to learn French; explain me the rule; despite of the rain; reply the letter; he is senior than me.",
+                  "answer": "Discuss the matter; enter the classroom; she is married to a doctor; I am interested in learning French; explain the rule to me; despite the rain; reply to the letter; he is senior to me."
+                }
+              ]
             },
             {
               "id": "en-grammar-conj-01",
@@ -404,31 +1725,163 @@
               ],
               "patternId": "en-pat-1",
               "ready": true,
-              "why": "Conjunctions control clause linkage, parallelism and subject–verb agreement; paired conjunctions are a standard error-correction trap.",
-              "learn": [
-                "Coordinating conjunctions (for, and, nor, but, or, yet, so) join equal elements or two independent clauses: 'He was tired, but he continued.' Subordinating conjunctions (because, although, if, unless, when, while, until, after, before, as, so that) attach a dependent clause.",
-                "Correlative pairs: both...and, either...or, neither...nor, not only...but also, whether...or, no sooner...than, hardly...when, such...that, so...that, as...as. Keep parallel form after each half.",
-                "Agreement: with either...or and neither...nor, the verb agrees with the nearer subject—'Neither the teacher nor the students were present.' Both...and takes a plural verb.",
-                "Do not double conjunctions: although...but, because...so and unless...not are wrong. Say 'Although he was tired, he continued', 'Because he was tired, he stopped', 'Unless you hurry, you will miss it.'",
-                "Purpose/result/comparison: so that + may/might/can; so + adjective + that / such + noun + that; lest + should (never 'lest...not'); than after comparative, as...as in positive degree."
+              "why": "Conjunctions decide how clauses link, which verb form follows, and whether paired structures stay parallel. This card covers coordinating and subordinating conjunctions, correlative pairs, agreement with either/or and neither/nor, and the double-conjunction errors that appear in correction items.",
+              "clusters": [
+                {
+                  "title": "Coordinating vs subordinating conjunctions",
+                  "minutes": 3,
+                  "points": [
+                    "Coordinating conjunctions — for, and, nor, but, or, yet, so (remember FANBOYS) — join two independent clauses or two items of equal grammatical rank: 'He was tired, but he continued working.' Both clauses in that example could stand alone as sentences.",
+                    "A comma goes before the coordinating conjunction when it joins two full clauses; when it joins only two words or phrases, no comma is needed: 'She sings and dances.' A comma splice ('He was tired, he continued') is not repaired unless a conjunction is actually present.",
+                    "Subordinating conjunctions — because, although, though, if, unless, when, while, until, since, after, before, as, so that, whenever — introduce a dependent clause and attach it to a main clause: 'We stayed indoors because it was raining.' The dependent clause cannot stand alone.",
+                    "When the dependent clause comes first, put a comma after it: 'Because it was raining, we stayed indoors.' When the main clause comes first, no comma is needed: 'We stayed indoors because it was raining.'",
+                    "Do not treat a subordinating conjunction like a coordinating one: 'Although he was tired.' is a fragment because the connector makes the clause dependent. 'Although he was tired, he continued.' is complete."
+                  ],
+                  "check": {
+                    "prompt": "Sort these connectors into coordinating and subordinating: but, because, yet, although, so, unless.",
+                    "answer": "Coordinating: but, yet, so (with for, and, nor, or). Subordinating: because, although, unless."
+                  }
+                },
+                {
+                  "title": "Correlative pairs and parallelism",
+                  "minutes": 3,
+                  "points": [
+                    "Correlative conjunctions are fixed two-part pairs: both ... and, either ... or, neither ... nor, not only ... but also, whether ... or, no sooner ... than, hardly/scarcely ... when, such ... that, so ... that, as ... as.",
+                    "The two halves must frame matching grammatical structures (parallelism): 'She is good at both singing and dancing' (gerund + gerund) is correct, but 'She is good at both singing and to dance' is not. After not only ... but also the same form must follow each part: 'He not only wrote the play but also directed it.'",
+                    "Keep the fixed pairings: no sooner ... than (not 'no sooner ... when'), hardly/scarcely ... when (not 'hardly ... than'), such + (a/an) + adjective + noun + that, so + adjective/adverb + that. For comparisons use as ... as for equality ('He is as tall as his father') and not so ... as in negative comparisons ('He is not so tall as his brother').",
+                    "When no sooner or hardly/scarcely begins a sentence, the first clause takes the past perfect and inversion (auxiliary before subject): 'No sooner had he arrived than the bell rang.' 'Hardly had she entered when the phone rang.'",
+                    "Use whether ... or — not either ... or — to present alternatives inside a noun clause: 'I do not know whether he will come or stay.' With 'or not', formal English also prefers whether: 'I do not know whether or not he will come.'"
+                  ],
+                  "check": {
+                    "prompt": "Complete with the correct correlative: ____ had she sat down ____ the phone rang.",
+                    "answer": "No sooner had she sat down than the phone rang. (Hardly/scarcely had she sat down when the phone rang is also correct.)"
+                  }
+                },
+                {
+                  "title": "Agreement and case with paired conjunctions",
+                  "minutes": 3,
+                  "points": [
+                    "When either ... or, neither ... nor, or not only ... but also joins two subjects, the verb agrees with the subject nearer to it: 'Neither the teacher nor the students were present.' 'Neither the students nor the teacher was present.'",
+                    "Both ... and always makes a compound plural subject and takes a plural verb: 'Both the manager and the clerk are responsible.'",
+                    "Pronoun case after either/neither also follows the nearer subject: 'Either you or I am to blame' (nearer subject I, so am), and 'Neither he nor they know the answer' (nearer subject they, so know).",
+                    "Phrases such as as well as, with, along with, together with and accompanied by do not join subjects: the verb agrees with the first subject only. 'The captain, as well as the players, was honoured.'",
+                    "Do not mix the pairs: 'both ... as well as', 'either ... nor' and 'neither ... or' are wrong; each fixed pair must be completed by its own second half: both ... and, either ... or, neither ... nor."
+                  ],
+                  "check": {
+                    "prompt": "Fill in the verbs: Neither the manager nor the clerks ____ (was/were) present. / Both the manager and the clerk ____ (is/are) responsible.",
+                    "answer": "were; are."
+                  }
+                },
+                {
+                  "title": "Double conjunctions, purpose/result and other traps",
+                  "minutes": 3,
+                  "points": [
+                    "Never use although/though with but, because with so, or unless with not: 'Although he was tired, he continued' (not 'Although ... but'), 'Because he was tired, he stopped' (not 'Because ... so'), 'Unless you hurry, you will miss it' (unless already means if not).",
+                    "Lest already carries a negative meaning; it is followed by should + base verb and never by not: 'Work hard lest you should fail.' (not 'lest you should not fail').",
+                    "Purpose is expressed by so that or in order that + subject + may/might/can/could: 'Study regularly so that you may pass.' Result is expressed by so + adjective/adverb + that or such + (a/an) + adjective + noun + that: 'It was so hot that we stayed in.' 'It was such a hot day that we stayed indoors.'",
+                    "Reason: because, since, as and now that introduce a clause; because of and due to are prepositions and take a noun phrase: 'because it rained' but 'because of the rain'. 'For' is a coordinating conjunction that adds a reason after the main clause.",
+                    "Until/till marks time (a limit), while unless marks condition: 'Wait until I return' but 'Do not go unless I return.' With 'no sooner ... than' the earlier clause takes the past perfect: 'No sooner had the bell rung than the students left.'"
+                  ],
+                  "check": {
+                    "prompt": "Correct these sentences: (a) Although he was ill, but he came to school. (b) Work hard lest you should not fail.",
+                    "answer": "(a) Although he was ill, he came to school. (b) Work hard lest you should fail."
+                  }
+                }
               ],
-              "example": {
-                "q": "Choose the correct sentence.",
-                "options": [
-                  "Although he was tired, but he continued.",
-                  "He was tired, but he continued.",
-                  "Because he was tired, so he stopped.",
-                  "Unless you do not hurry, you will miss it."
-                ],
-                "answer": 1,
-                "explanation": "'But' already joins the two clauses, so the sentence is correct. 'Although...but' and 'because...so' double the conjunction, and 'unless' already means 'if not', so 'unless...not' is wrong.",
-                "sourceType": "bcs-style",
-                "sourceYear": ""
-              },
-              "recall": {
-                "prompt": "Classify conjunctions with examples; list five correlative pairs; state either/or agreement; correct although...but, because...so and lest...not.",
-                "answer": "Coordinating join equal parts (and, but, or, so); subordinating attach dependent clauses (because, although, if, when); both...and, either...or, neither...nor, not only...but also, no sooner...than; verb agrees with nearer subject; drop but/so/not after although/because/unless/lest."
-              }
+              "drill": [
+                {
+                  "q": "Choose the correct sentence.",
+                  "options": [
+                    "Although he was tired, but he continued his work.",
+                    "Although he was tired, he continued his work.",
+                    "Although he was tired, so he continued his work.",
+                    "Although he was tired, and he continued his work."
+                  ],
+                  "answer": 1,
+                  "explanation": "Option B is correct because 'although' alone marks the concession and joins the dependent clause to the main clause. A, C and D add a second conjunction ('but', 'so', 'and') that has no role to play; such double conjunctions are rejected in standard English.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "The teacher spoke slowly ____ the students could follow the lesson.",
+                  "options": [
+                    "so that",
+                    "in order to",
+                    "lest",
+                    "because of"
+                  ],
+                  "answer": 0,
+                  "explanation": "'So that' introduces an adverbial clause of purpose and is followed by subject + modal ('the students could follow'). 'In order to' must be followed by a base verb, not a finite clause; 'lest' means 'for fear that' and requires 'should' after it; 'because of' is a preposition and takes a noun phrase, not a clause.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "No sooner ____ the station than the train left.",
+                  "options": [
+                    "he reached",
+                    "did he reach",
+                    "he had reached",
+                    "had he reached"
+                  ],
+                  "answer": 3,
+                  "explanation": "The fixed pair is 'no sooner ... than', and the earlier action (reaching) is expressed in the past perfect. Because the negative expression 'no sooner' opens the sentence, inversion puts 'had' before the subject: 'No sooner had he reached the station than the train left.' A and C lack inversion; B uses the wrong tense.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Neither the manager nor his assistants ____ willing to sign the document.",
+                  "options": [
+                    "was",
+                    "is",
+                    "were",
+                    "has been"
+                  ],
+                  "answer": 2,
+                  "explanation": "With 'neither ... nor', the verb agrees with the nearer subject, 'assistants', which is plural, so 'were' is correct. 'Was', 'is' and 'has been' are all singular forms and would be right only if the nearer subject were singular, as in 'Neither the manager nor his clerk was present.'",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Which sentence is grammatically correct?",
+                  "options": [
+                    "She is both intelligent as well as hardworking.",
+                    "She is both intelligent but also hardworking.",
+                    "She is both intelligent and she is hardworking.",
+                    "She is both intelligent and hardworking."
+                  ],
+                  "answer": 3,
+                  "explanation": "D keeps the fixed pair 'both ... and' and balances two adjectives (intelligent, hardworking). A mixes 'both' with 'as well as'; B mixes 'both' with 'but also'; C is not parallel because the second part is a full clause ('she is hardworking') rather than an adjective matching 'intelligent'.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "It was ____ a difficult problem that nobody could solve it.",
+                  "options": [
+                    "so",
+                    "very",
+                    "such",
+                    "too"
+                  ],
+                  "answer": 2,
+                  "explanation": "'Such' comes before 'a + adjective + noun' in the result pattern 'such ... that': 'such a difficult problem that ...'. 'So' needs the order 'so difficult a problem that ...', so 'so a difficult problem' is wrong; 'very' does not license a 'that' result clause, and 'too' takes 'to' plus an infinitive ('too difficult to solve').",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                }
+              ],
+              "recalls": [
+                {
+                  "prompt": "Name the seven coordinating conjunctions and give one subordinating conjunction for each of: cause, concession, condition, time, purpose.",
+                  "answer": "for, and, nor, but, or, yet, so; cause - because/since/as; concession - although/though/even though; condition - if/unless; time - when/while/until/after/before; purpose - so that/in order that/lest."
+                },
+                {
+                  "prompt": "Fill in the correct verb and explain: Neither the captain nor the players ____ (was/were) satisfied; Both the captain and the coach ____ (was/were) satisfied.",
+                  "answer": "were - with neither ... nor the verb agrees with the nearer subject (players, plural); were - both ... and makes a compound plural subject."
+                },
+                {
+                  "prompt": "Correct these sentences: (a) Because he was late, so he missed the bus. (b) Work hard lest you should not fail. (c) No sooner he had left than it rained.",
+                  "answer": "(a) Because he was late, he missed the bus. (b) Work hard lest you should fail. (c) No sooner had he left than it rained."
+                }
+              ]
             },
             {
               "id": "en-grammar-clause-01",
@@ -441,31 +1894,166 @@
               ],
               "patternId": "en-pat-1",
               "ready": true,
-              "why": "Clause identification is a standard BCS grammar item and a prerequisite for transformation; the connector’s function decides the label.",
-              "learn": [
-                "Every clause has a subject and a finite verb. A principal (independent) clause can stand alone; a subordinate clause begins with a connector and works inside the principal clause.",
-                "A noun clause does the work of a noun: subject, object, complement or object of a preposition. What he said is true; I know that she is honest; Ask him where he lives.",
-                "Common noun-clause connectors: that, whether/if, what, who, whoever, which, when, where, why, how, whatever, whichever.",
-                "An adjective (relative) clause modifies a noun or pronoun and follows it: The book that I bought is new; The man who called is my uncle. Connectors include who, whom, whose, which, that, when, where, why.",
-                "Test: replace the subordinate clause with something (noun) or check whether it describes the noun just before it (adjective). Do not call every that-clause a noun clause."
+              "why": "Clause identification turns on what the connector does inside the sentence: naming a role for the whole clause, or modifying a noun. This card separates principal, noun and adjective (relative) clauses, fixes the choice of relative pronoun, and gives tests for the classic 'that' traps.",
+              "clusters": [
+                {
+                  "title": "Clause basics and the principal clause",
+                  "minutes": 3,
+                  "points": [
+                    "A clause is a group of words containing a subject and a finite verb; a phrase has no subject-verb pair. 'in the morning' is a phrase, while 'when the morning came' is a clause.",
+                    "A principal (main/independent) clause expresses the central idea and can stand alone as a sentence: in 'The bell rang when the students were entering', 'The bell rang' is the principal clause.",
+                    "A subordinate (dependent) clause begins with a connector and works as a single part of speech inside the sentence — noun, adjective or adverb. It cannot stand alone as a sentence.",
+                    "In a complex sentence the principal clause carries the main statement and at least one subordinate clause supports it; in a compound sentence two or more principal clauses are joined by coordinating conjunctions: 'The bell rang and the students left.'",
+                    "In 'The boy who won the prize is my brother', the principal clause is 'The boy is my brother' and 'who won the prize' is subordinate; in 'What he said was true', the noun clause 'What he said' is the subject and 'was true' is the principal clause."
+                  ],
+                  "check": {
+                    "prompt": "Identify the principal clause: 'When the rain stopped, the children ran outside.'",
+                    "answer": "'the children ran outside' is the principal clause; 'When the rain stopped' is an adverbial clause of time."
+                  }
+                },
+                {
+                  "title": "Noun clauses: functions and connectors",
+                  "minutes": 3,
+                  "points": [
+                    "A noun clause does the work of a noun: subject ('What he said is true'), object of a verb ('I know that she is honest'), complement ('The fact is that he lied'), object of a preposition ('Listen to what he says'), or in apposition ('The news that he won surprised us').",
+                    "Connectors: that (adds no meaning of its own and is followed by a complete clause), whether/if (uncertainty), and the wh-words what, who, whom, whose, which, when, where, why, how, whatever, whoever, however.",
+                    "'That' can be omitted in an object clause ('I think he will come') but not when the clause is the subject: 'That he will come is certain', not 'He will come is certain.'",
+                    "Word order inside a noun clause is statement order (subject + verb), not question order: 'I don't know where he lives' (not 'where does he live'); 'Tell me what he said' (not 'what did he say').",
+                    "Whether and if both introduce an indirect yes/no question, but only whether (not if) is used directly after a preposition ('It depends on whether it rains') and before 'or not' in formal style ('whether or not he agrees'). 'If' can also mean 'on condition', which is not a noun-clause meaning.",
+                    "After verbs of demanding, suggesting, ordering and recommending — suggest, demand, insist, order, recommend, propose — a that-clause takes the base subjunctive: 'He suggested that she (should) go.'"
+                  ],
+                  "check": {
+                    "prompt": "Identify the noun clause and its function: 'Whoever finishes first will win the prize.'",
+                    "answer": "'Whoever finishes first' is a noun clause acting as the subject of 'will win'."
+                  }
+                },
+                {
+                  "title": "Adjective (relative) clauses and relative pronouns",
+                  "minutes": 3,
+                  "points": [
+                    "An adjective (relative) clause modifies a noun or pronoun and normally comes immediately after it: 'The book that I bought is new.' It answers 'which one?' about the noun.",
+                    "Relative pronouns: who (person, subject), whom (person, object), whose (possession), which (thing or animal), that (person or thing, defining clauses), and the relative adverbs when, where and why after time, place and reason nouns: 'the day when we met', 'the house where he lives'.",
+                    "Use who, not that or which, for a person in a non-defining clause: 'My brother, who lives in Dhaka, is a doctor.' 'Whom' is the object form: 'The man whom we met is a teacher' (informal 'who' is also heard).",
+                    "Defining (restrictive) clauses give essential information, take no commas and can use that: 'The students who passed were praised.' Non-defining (non-restrictive) clauses add removable information, take commas and cannot use that: 'The students, who passed, were praised' (it is implied that all the students passed).",
+                    "After a preposition use which for things and whom for people, not that: 'the pen with which he wrote', 'the girl to whom I spoke'. 'Whose' is the possessive form ('a boy whose father is a doctor'); 'who's' is only the short form of 'who is' or 'who has'.",
+                    "'Which' can refer to a whole previous clause in a non-defining clause: 'He passed the exam, which surprised us.'"
+                  ],
+                  "check": {
+                    "prompt": "Identify the adjective clause and the noun it modifies: 'The man whose car was stolen called the police.'",
+                    "answer": "'whose car was stolen' is an adjective clause modifying the noun 'man'."
+                  }
+                },
+                {
+                  "title": "Telling noun, adjective and adverbial clauses apart",
+                  "minutes": 3,
+                  "points": [
+                    "The same connector can introduce different clause types; the label depends on the function, not on the word. 'That' in 'I know that he is honest' introduces a noun clause (object of know), in 'The book that I lost is new' an adjective clause (modifies book), and in 'He ran so fast that he fell' an adverbial clause of result.",
+                    "Replace the clause with 'something' to test a noun clause: 'What he said is true' becomes 'Something is true'; 'I know that he is honest' becomes 'I know something.' If the substitution works, the clause is nominal.",
+                    "Position test for adjective clauses: if the clause follows a noun, answers 'which one?' and can be replaced by an adjective ('the girl who sings' = 'the singing girl'), it is adjectival.",
+                    "A clause that modifies a verb, adjective or adverb — giving time, cause, condition, purpose, result, concession, manner, place or comparison — is adverbial: 'He left when the bell rang' can be tested by 'He left then.'",
+                    "Appositive noun clause vs relative clause: in 'The news that he passed is true' the that-clause states what the news is and is a noun clause in apposition; in 'The news that he told me is true' the clause means 'which he told me' and is an adjective clause. Check whether 'that' hides a 'which'.",
+                    "'What' clauses such as 'What he said' are noun clauses (fused relatives meaning 'the thing that he said'); do not call them adjective clauses, because no noun before them is being modified."
+                  ],
+                  "check": {
+                    "prompt": "Name the type of each clause: (a) 'that he will come' in 'I know that he will come'; (b) 'that he lied' in 'The fact that he lied shocked us'; (c) 'where he lives' in 'The house where he lives is old.'",
+                    "answer": "(a) noun clause, object of 'know'; (b) noun clause in apposition to 'fact'; (c) adjective clause modifying 'house'."
+                  }
+                }
               ],
-              "example": {
-                "q": "In the sentence ‘The book that you lent me is lost’, the clause ‘that you lent me’ is a/an ___ clause.",
-                "options": [
-                  "noun",
-                  "adjective",
-                  "adverb",
-                  "principal"
-                ],
-                "answer": 1,
-                "explanation": "The clause describes the noun book (which book?), so it is an adjective/relative clause. It is not the object of a verb, so it is not a noun clause.",
-                "sourceType": "bcs-style",
-                "sourceYear": ""
-              },
-              "recall": {
-                "prompt": "Name the clause type: I know that she is honest. / The girl who sings is my sister.",
-                "answer": "Noun clause (object of know); adjective/relative clause modifying girl."
-              }
+              "drill": [
+                {
+                  "q": "In the sentence 'The book that you lent me is lost', the clause 'that you lent me' is a/an ____ clause.",
+                  "options": [
+                    "noun",
+                    "adjective",
+                    "adverb",
+                    "principal"
+                  ],
+                  "answer": 1,
+                  "explanation": "The clause describes the noun 'book' (which book?), so it is an adjective (relative) clause. It is not a noun clause because the whole clause is not the subject or object of a verb (only the pronoun 'that' is the object of 'lent'); it does not modify a verb, so it is not adverbial, and it cannot stand alone, so it is not principal.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Which sentence contains a noun clause?",
+                  "options": [
+                    "I know what he wants.",
+                    "The man who called is my uncle.",
+                    "He left when the bell rang.",
+                    "The pen that I lost was new."
+                  ],
+                  "answer": 0,
+                  "explanation": "In A, 'what he wants' is the object of the verb 'know', so it is a noun clause. B and D contain adjective clauses ('who called' modifies 'man'; 'that I lost' modifies 'pen'), and C contains an adverbial clause of time ('when the bell rang').",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Choose the correct sentence.",
+                  "options": [
+                    "I don't know where does he live.",
+                    "I don't know where does he lives.",
+                    "I don't know where he lives.",
+                    "I don't know where he live."
+                  ],
+                  "answer": 2,
+                  "explanation": "A noun clause keeps statement word order (subject + verb), so 'where he lives' is correct even after 'I don't know'. A and B keep direct-question inversion with 'does'; D has a subject-verb agreement error ('he live').",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "The students, ____ passed the test, were given prizes.",
+                  "options": [
+                    "which",
+                    "whom",
+                    "whose",
+                    "who"
+                  ],
+                  "answer": 3,
+                  "explanation": "The clause is non-defining (set off by commas) and refers to people, so 'who' is required as the subject of 'passed'. 'Whom' is the object form and cannot be the subject; 'whose' shows possession; 'which' refers to things, not people, in clauses of this kind.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "The fact ____ she refused the offer surprised everyone.",
+                  "options": [
+                    "which",
+                    "that",
+                    "what",
+                    "whether"
+                  ],
+                  "answer": 1,
+                  "explanation": "'That she refused the offer' is a noun clause in apposition to 'fact', stating what the fact is, so 'that' is correct. 'Which' would make it a relative clause, but 'refused' already has its object 'the offer'; 'what' cannot follow the noun 'fact' in this way; 'whether' would express uncertainty, which conflicts with the definite 'the fact'.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "This is the reason ____ he gave for being late.",
+                  "options": [
+                    "because",
+                    "why",
+                    "that",
+                    "when"
+                  ],
+                  "answer": 2,
+                  "explanation": "The clause modifies 'reason' and the connector is the object of 'gave' (he gave the reason), so the relative pronoun 'that' (or 'which') is needed. 'Why' is a relative adverb and would leave 'gave' without its object; 'because' is a subordinating conjunction, not a relative pronoun; 'when' refers to time.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                }
+              ],
+              "recalls": [
+                {
+                  "prompt": "Define a clause and give one example each of a principal clause, a noun clause and an adjective clause.",
+                  "answer": "A clause is a group of words with a subject and a finite verb. Principal: 'The bell rang.' Noun: 'What he said is true.' Adjective: 'The book that I bought is new.'"
+                },
+                {
+                  "prompt": "Name the type and function of each clause: (a) 'that he will come' in 'That he will come is certain'; (b) 'who called you' in 'I know the man who called you'; (c) 'where he lives' in 'Tell me where he lives.'",
+                  "answer": "(a) noun clause, subject of 'is'; (b) adjective clause modifying 'man'; (c) noun clause, object of 'tell'."
+                },
+                {
+                  "prompt": "Complete with who, whom, whose or which and name the clause type: 'The girl ____ bag was lost is crying.' / 'This is the pen with ____ he wrote the letter.'",
+                  "answer": "whose (adjective clause modifying 'girl'); which (adjective clause, preposition + which; 'with that' is not allowed)."
+                }
+              ]
             },
             {
               "id": "en-grammar-clause-02",
@@ -478,31 +2066,165 @@
               ],
               "patternId": "en-pat-1",
               "ready": true,
-              "why": "Adverbial clauses label time, cause, condition, purpose, result, concession and manner; naming the relation quickly eliminates wrong conjunctions.",
-              "learn": [
-                "A clause has a subject and a finite verb. An adverbial clause modifies a verb, adjective or adverb in the main clause and begins with a subordinating conjunction.",
-                "Time: when, while, before, after, until, as soon as, since, whenever ('When the bell rang, the students left'). Place: where, wherever. Reason: because, since, as, now that.",
-                "Purpose: so that, in order that, lest + should ('Study regularly so that you may pass'). Result: so + adjective + that, such + noun + that. Condition: if, unless, provided that, as long as, in case.",
-                "Concession: although, though, even though, while, whereas ('Although it was cold, he went out'). Manner/comparison: as, as if/as though, than, as...as ('He speaks as if he knew everything').",
-                "Tense rule: use present, not will, in future time and condition clauses: 'When he comes, we will start.' Do not add but after although or not after unless."
+              "why": "Adverbial clauses modify a verb or the whole main clause and are classified by the relation they signal — time, cause, condition, purpose, result, concession, manner or comparison. Recognising the relation and applying the tense rule after time and condition conjunctions settles most identification and error-correction items.",
+              "clusters": [
+                {
+                  "title": "Definition, time, place and reason clauses",
+                  "minutes": 3,
+                  "points": [
+                    "An adverbial clause is a dependent clause that works like an adverb: it tells when, where, why, how, how much or under what condition the action of the main clause happens. It has its own subject and finite verb and begins with a subordinating conjunction.",
+                    "Time: when, whenever, while, as, before, after, until/till, as soon as, since, no sooner ... than, hardly/scarcely ... when. 'When the bell rang, the students left.' 'While I was reading, he was writing' presents two ongoing past actions.",
+                    "Place: where, wherever. 'Stay where you are.' 'Wherever he goes, people welcome him.'",
+                    "Reason/cause: because, since, as, now that, seeing that. 'Because he was ill, he did not attend the class.' Since and as are weaker than because and present a reason already known or assumed: 'Since you are my friend, I will help you.'",
+                    "'Because' answers a direct 'why?' and introduces the clause; 'because of' is a preposition that takes a noun ('because of illness'); 'for' is a coordinating conjunction that adds a reason after the main clause: 'He stayed home, for it was raining.'",
+                    "'Since' can also mark time ('I have lived here since 2015'); decide from meaning: if 'since' can be replaced by 'because', it is a reason clause; if it marks a starting point, it is a time clause."
+                  ],
+                  "check": {
+                    "prompt": "Name the type of adverbial clause: 'Wait here until I come back.' / 'As he was late, he missed the first class.'",
+                    "answer": "time ('until I come back'); reason ('As he was late')."
+                  }
+                },
+                {
+                  "title": "Condition, purpose and result clauses",
+                  "minutes": 3,
+                  "points": [
+                    "Condition: if, unless (= if ... not), provided/providing that, as long as, in case, on condition that. 'If he comes, I will go.' 'Unless you hurry, you will miss the train' (never 'unless you do not hurry').",
+                    "Purpose: so that, in order that, lest + subject + should, for fear that + should: 'Study regularly so that you may pass' (present/future); 'He worked hard so that he might pass' (past); 'Walk carefully lest you should fall' (never 'lest ... not').",
+                    "Result/consequence: so + adjective/adverb + that, such + (a/an) + adjective + noun + that: 'He was so tired that he fell asleep.' 'It was such a hot day that nobody went out.' Result states what actually happened, whereas purpose states an intention, with can/could/may/might.",
+                    "So or such: 'so' stands before an adjective, adverb, or 'many/much/few/little + noun' ('so many people that ...'); 'such' stands before a noun phrase, with or without an adjective ('such a beautiful garden that ...', 'such beautiful gardens that ...').",
+                    "Degree patterns that rewrite as result clauses: 'He is too weak to walk' = 'He is so weak that he cannot walk'; 'He is strong enough to lift it' = 'He is so strong that he can lift it.'"
+                  ],
+                  "check": {
+                    "prompt": "Complete: He ran ____ fast that he won the race. / ____ a hot day that we stayed indoors. / Walk carefully ____ you should fall.",
+                    "answer": "so; Such; lest."
+                  }
+                },
+                {
+                  "title": "Concession, manner and comparison clauses",
+                  "minutes": 3,
+                  "points": [
+                    "Concession/contrast: although, though, even though, even if, while, whereas, and however + adjective/adverb + subject + verb: 'Although he worked hard, he failed.' 'However hard he tried, he could not pass.' Never add 'but' after although or though.",
+                    "'Even though' accepts a real fact ('Even though it was raining, we played'), while 'even if' is hypothetical ('Even if it rains, we will play'). While/whereas set two facts side by side: 'While my brother likes tea, I prefer coffee.'",
+                    "Manner: as, as if, as though, the way: 'Do as I tell you.' 'He talks as if he knew everything.' Use the past subjunctive (knew, were) after as if/as though when the comparison is unreal or imaginary; use the present if the statement may be true.",
+                    "Comparison: than follows a comparative ('He is taller than I am'), as ... as marks equality ('She is as tall as her father'), and not so ... as is used in negative comparisons ('He is not so tall as his brother'). In formal English complete the comparison with the subject pronoun or verb: 'He is taller than I (am).'",
+                    "'No sooner ... than' and 'hardly/scarcely ... when' introduce time clauses and trigger inversion with the past perfect when they open the sentence: 'No sooner had the train left than it began to rain.' 'Hardly had he sat down when the bell rang.'"
+                  ],
+                  "check": {
+                    "prompt": "Identify the adverbial clause type: 'Although it was raining, they continued the match.' / 'He speaks as if he were the boss.'",
+                    "answer": "concession; manner."
+                  }
+                },
+                {
+                  "title": "Tense rules, punctuation and reduced clauses",
+                  "minutes": 3,
+                  "points": [
+                    "In a future-time clause introduced by when, until, as soon as, after, before, by the time, if or unless, use the present simple (or present perfect), not 'will': 'When he comes, we will start.' 'I will call you as soon as I have finished.'",
+                    "Conditional patterns: present simple in the if-clause with will in the result ('If he studies, he will pass'); past simple with would ('If he studied, he would pass'); past perfect with would have + V3 ('If he had studied, he would have passed').",
+                    "A 'will' clause after 'if' is possible only when 'if' means 'whether' and introduces an indirect question (noun clause): 'Ask him if he will come.' The same present-tense rule applies after 'in case': 'Take an umbrella in case it rains.'",
+                    "Punctuation: a fronted adverbial clause is followed by a comma ('When the bell rang, the students left'); an adverbial clause placed after the main clause needs no comma ('The students left when the bell rang').",
+                    "Reduced adverbial clauses use 'when/while + V-ing' or 'after/before + V-ing' when the subject of both clauses is the same: 'While walking in the garden, I saw a snake.' A dangling participle is wrong: 'Walking in the garden, a snake was seen' says, grammatically, that the snake was walking.",
+                    "Distinguish clause from phrase: 'On arriving home, he called me' is a phrase (preposition + gerund) and 'When he arrived home, he called me' is an adverbial clause; both can be swapped in a transformation."
+                  ],
+                  "check": {
+                    "prompt": "Correct: 'When he will come, I will tell him.' / 'If it will rain, we will stay at home.'",
+                    "answer": "When he comes, I will tell him. / If it rains, we will stay at home."
+                  }
+                }
               ],
-              "example": {
-                "q": "Which sentence contains an adverbial clause of concession?",
-                "options": [
-                  "Although he worked hard, he failed.",
-                  "He worked hard so that he could pass.",
-                  "As soon as he came, we left.",
-                  "If he comes, call me."
-                ],
-                "answer": 0,
-                "explanation": "'Although he worked hard' concedes or contrasts with the main clause 'he failed'. So that marks purpose, as soon as marks time, and if marks condition.",
-                "sourceType": "bcs-style",
-                "sourceYear": ""
-              },
-              "recall": {
-                "prompt": "Define an adverbial clause; list six types with conjunctions; give examples of time, condition, purpose, result and concession; state the tense rule after when/if.",
-                "answer": "Dependent clause modifying verb/adjective/adverb; time—when, while; place—where; reason—because; purpose—so that/lest; result—so...that; condition—if/unless; concession—although; manner—as/as if; use present not will after when/if."
-              }
+              "drill": [
+                {
+                  "q": "Which sentence contains an adverbial clause of concession?",
+                  "options": [
+                    "Although he worked hard, he failed.",
+                    "He worked hard so that he could pass.",
+                    "As soon as he came, we left.",
+                    "If he comes, call me."
+                  ],
+                  "answer": 0,
+                  "explanation": "'Although he worked hard' concedes or contrasts with the main clause 'he failed', so it is a clause of concession. 'So that he could pass' expresses purpose, 'As soon as he came' expresses time, and 'If he comes' expresses condition.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Wait here ____ I return.",
+                  "options": [
+                    "unless",
+                    "lest",
+                    "until",
+                    "because"
+                  ],
+                  "answer": 2,
+                  "explanation": "'Until' marks the time up to which the waiting continues and fits the sense of the sentence. 'Unless' would make the waiting conditional on not returning and changes the meaning; 'lest' means 'for fear that' and needs 'should' + base verb; 'because' would give a reason rather than a time limit.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "____ you hurry, you will miss the train.",
+                  "options": [
+                    "If",
+                    "Unless",
+                    "Although",
+                    "Lest"
+                  ],
+                  "answer": 1,
+                  "explanation": "'Unless' means 'if ... not', so 'Unless you hurry, you will miss the train' is logical. 'If' reverses the sense (hurrying would then lead to missing the train); 'Although' and 'Lest' do not fit a condition followed by a result clause, and 'lest' would require 'should' + base verb.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "He was ____ tired that he could not walk.",
+                  "options": [
+                    "such",
+                    "very",
+                    "too",
+                    "so"
+                  ],
+                  "answer": 3,
+                  "explanation": "'So + adjective + that' expresses result: 'so tired that he could not walk'. 'Such' must modify a noun phrase ('such a tired man that ...'); 'very' does not pair with a 'that' result clause; 'too' takes 'to + infinitive' ('too tired to walk').",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Hardly ____ the classroom when the bell rang.",
+                  "options": [
+                    "he had entered",
+                    "had he entered",
+                    "he entered",
+                    "did he entered"
+                  ],
+                  "answer": 1,
+                  "explanation": "'Hardly ... when' takes the past perfect in the first clause, and the fronted negative word 'hardly' forces inversion, giving 'Hardly had he entered the classroom when the bell rang'. A and C lack inversion (and C has the wrong tense); D is ungrammatical ('did ... entered') and uses the wrong tense.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "If it ____ tomorrow, we will cancel the trip.",
+                  "options": [
+                    "will rain",
+                    "would rain",
+                    "rains",
+                    "rained"
+                  ],
+                  "answer": 2,
+                  "explanation": "In a future condition clause after 'if', use the present simple, not 'will' or 'would': 'If it rains tomorrow, we will cancel the trip'. 'Rained' would need 'would cancel' in the main clause (unreal present), and 'would rain' does not fit a real condition.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                }
+              ],
+              "recalls": [
+                {
+                  "prompt": "List the main types of adverbial clauses and give two conjunctions for each of time, reason, purpose, condition, concession and manner/comparison.",
+                  "answer": "time - when, while, until, as soon as; reason - because, since, as; purpose - so that, in order that, lest; condition - if, unless, provided that; concession - although, though, even though; manner/comparison - as, as if, than."
+                },
+                {
+                  "prompt": "Correct the errors: (a) Although he was sick, but he came. (b) Unless you do not study, you will fail. (c) I will call you when I will reach home.",
+                  "answer": "(a) Although he was sick, he came. (b) Unless you study, you will fail. (c) I will call you when I reach home."
+                },
+                {
+                  "prompt": "State the tense rule for future time and condition clauses and illustrate it with an if-sentence in each pattern: present + will; past + would; past perfect + would have.",
+                  "answer": "Use the present (not will) in the if/when clause: 'If he comes, we will start.' 'If he came, we would start.' 'If he had come, we would have started.'"
+                }
+              ]
             }
           ]
         },
@@ -522,31 +2244,167 @@
               ],
               "patternId": "en-pat-2",
               "ready": true,
-              "why": "Tense and verb-correction items are easy points once you scan for time markers, sequence of tenses and subject–verb agreement.",
-              "learn": [
-                "Look for time markers: since + present perfect or present perfect continuous; ago + past simple; by + past time → past perfect; so far, already, yet, just, recently → present perfect.",
-                "Sequence of tenses: a past reporting verb usually takes a past tense in the reported clause (He said that he was tired). Universal truths stay present: The teacher said that the earth moves around the sun.",
-                "After It is time / It is high time, use the past subjunctive: It is high time we changed our habits. After wish, as if and as though, use the past subjunctive for an unreal present: I wish I knew his name.",
-                "Fix these common strings: I have seen him yesterday → I saw him yesterday; She is studying here since 2020 → She has been studying here since 2020.",
-                "Find the real subject before checking agreement: One of my friends is…; The number of students is…; A number of students are…; either/neither + or/nor agrees with the nearer subject."
+              "why": "Tense errors leave clues in the sentence: a time marker, a second verb, a reporting verb or a special pattern such as 'It is high time'. This card trains a scan order — time markers first, then sequence of tenses, then subjunctive frames and verb-form rules — for correction items.",
+              "clusters": [
+                {
+                  "title": "Time markers and tense matching",
+                  "minutes": 3,
+                  "points": [
+                    "Simple past goes with finished, definite past time: yesterday, last night/week/year, ago, in 2010, then, once, and a past 'when' clause. 'I met him last week.' Present perfect cannot take these markers: 'I have met him last week' is wrong.",
+                    "Present perfect (have/has + V3) links past to present: just, already, yet, so far, recently, lately, ever, never, since, for (up to now), several times. 'She has already finished the report.' 'Have you ever been to Cox's Bazar?'",
+                    "Since + starting point goes with present perfect or present perfect continuous: 'She has been studying here since 2020.' 'For + period' takes present perfect if the period is unfinished ('He has lived here for ten years') and past simple if it is finished ('He lived here for ten years').",
+                    "Present perfect continuous (have/has been + V-ing) stresses an activity continuing up to now: 'It has been raining since morning.' Past perfect (had + V3) marks the earlier of two past actions: 'When I reached the station, the train had left.'",
+                    "Past perfect continuous (had been + V-ing) shows duration up to a past point: 'He had been working there for five years before he resigned.' Future perfect (will have + V3) shows completion by a future time: 'By next June, I will have graduated.'",
+                    "'By the time' + past tense takes past perfect in the main clause; 'by the time' + present takes future perfect: 'By the time we arrived, the film had started.' 'By the time you come, I will have finished.'"
+                  ],
+                  "check": {
+                    "prompt": "Fill in the verbs: I ____ (see) him yesterday. / She ____ (live) in Dhaka since 2018. / The train ____ (leave) before we reached the station.",
+                    "answer": "saw; has been living (or has lived); had left."
+                  }
+                },
+                {
+                  "title": "Sequence of tenses and reported speech",
+                  "minutes": 3,
+                  "points": [
+                    "When the main verb is past, a reported clause normally shifts one step back: present → past (He said, 'I am tired' → He said that he was tired); past → past perfect (She said, 'I saw him' → She said that she had seen him); will → would; can → could; may → might; shall → should.",
+                    "Universal truths, permanent facts and scientific statements do not shift back: 'The teacher said that the earth moves around the sun.' 'He said that honesty is the best policy.'",
+                    "A past reporting verb with a simultaneous past state needs only the simple past, not the past perfect: 'He said that he was ill.' Use the past perfect only for an action earlier than the past reporting: 'He said that he had been ill for a month.'",
+                    "Reported questions keep statement order and drop do-support: 'He asked me where I lived.' (not 'where did I live'). Reported commands and requests use an infinitive: 'He told me to wait.' 'He asked me not to go.'",
+                    "'Wish' and 'if only' take a past tense for an unreal present and a past perfect for regret about the past, whatever the tense of the main verb: 'I wish I knew his address.' 'He wishes he had studied harder.'",
+                    "In past narration, a future-in-the-past idea uses would: 'She said that she would come when she had finished the work.' Keep the time clause consistent: the earlier action (finishing) takes the past perfect."
+                  ],
+                  "check": {
+                    "prompt": "Report these: He said, 'I will help you.' / She asked me, 'Where do you live?' / The teacher said, 'The earth is round.'",
+                    "answer": "He said that he would help me. / She asked me where I lived. / The teacher said that the earth is round."
+                  }
+                },
+                {
+                  "title": "Subjunctive frames: high time, wish, as if, conditionals",
+                  "minutes": 3,
+                  "points": [
+                    "'It is time / It is high time (that) + subject + past simple' (past subjunctive): 'It is high time we changed our habits.' 'It is time we went home.' The present form ('It is high time we change') is wrong; 'It is high time for us to change' is an alternative without a clause.",
+                    "Wish + past simple = unreal present: 'I wish I had more time.' Wish + past perfect = past regret: 'I wish I had studied medicine.' Wish + would = future wish or annoyance: 'I wish he would stop shouting.'",
+                    "As if / as though with an unreal present take the past simple: 'He talks as if he owned the place.' For an unreal past they take the past perfect: 'He looked as if he had seen a ghost.'",
+                    "'If only' follows the same patterns as wish: 'If only I had a car!' (present unreal), 'If only she had told me!' (past regret). 'Hope' uses ordinary tenses: 'I hope he will come' (not 'I hope he would come' for a simple future hope).",
+                    "Conditionals: real (If + present simple, will + base verb): 'If he comes, we will start.' Unreal present (If + past simple, would + base verb): 'If he came, we would start.' Unreal past (If + past perfect, would have + V3): 'If he had come, we would have started.'",
+                    "'Would rather' takes a base verb and 'than + base verb': 'I would rather walk than take a rickshaw.' When a different person is mentioned, use the past subjunctive: 'I would rather you came tomorrow.'"
+                  ],
+                  "check": {
+                    "prompt": "Correct: 'It is high time we start working.' / 'I wish I know his name.' / 'He talks as if he knows everything.' (he does not know everything)",
+                    "answer": "It is high time we started working. / I wish I knew his name. / He talks as if he knew everything."
+                  }
+                },
+                {
+                  "title": "Verb-form errors: modals, gerunds, participles, agreement",
+                  "minutes": 3,
+                  "points": [
+                    "After modal auxiliaries (can, could, may, might, shall, should, will, would, must) use the base verb: 'He can swim' (not 'can swims'). 'Had better' and 'would rather' also take the base verb: 'You had better consult a doctor.'",
+                    "'Used to' + base verb describes a past habit ('He used to smoke'), but 'be/get used to' + noun or gerund means be accustomed to ('He is used to smoking'). 'Need not' and 'dare not' take the base verb; 'need to' and 'dare to' take the infinitive.",
+                    "Verbs followed by a gerund: enjoy, avoid, mind, finish, stop, suggest, consider, deny, postpone, practise, look forward to, cannot help. 'He avoided answering.' Verbs followed by an infinitive: want, decide, hope, promise, refuse, manage, agree, afford, fail. 'He decided to leave.'",
+                    "Meaning changes with stop, remember and forget: 'He stopped smoking' (gave up the habit) vs 'He stopped to smoke' (paused in order to smoke); 'I remember locking the door' (a past action recalled) vs 'Remember to lock the door' (a future duty).",
+                    "Passive and participle forms: 'The book was written by him' (not 'was write'); 'Having finished the project, she went home' (perfect participle for an earlier action); 'He had his car repaired' (causative have + object + V3).",
+                    "Agreement is part of verb correction: 'One of my friends is a doctor'; 'The number of students is rising'; 'A number of students are absent'; 'Neither the teacher nor the students were present.'"
+                  ],
+                  "check": {
+                    "prompt": "Correct the verb forms: (a) He can plays football. (b) I am used to walk in the morning. (c) She avoided to answer my question. (d) It is high time we left.",
+                    "answer": "(a) He can play football. (b) I am used to walking in the morning. (c) She avoided answering my question. (d) Already correct."
+                  }
+                }
               ],
-              "example": {
-                "q": "Choose the correct sentence.",
-                "options": [
-                  "I have met him last week.",
-                  "I met him last week.",
-                  "I had met him last week.",
-                  "I am meeting him last week."
-                ],
-                "answer": 1,
-                "explanation": "Last week is a finished past time, so the simple past met is required. Present perfect cannot take a definite finished time; past perfect would need an earlier past reference.",
-                "sourceType": "bcs-style",
-                "sourceYear": ""
-              },
-              "recall": {
-                "prompt": "Correct the verbs: She has gone to Sylhet yesterday. / It is high time we start the work.",
-                "answer": "She went to Sylhet yesterday. / It is high time we started the work."
-              }
+              "drill": [
+                {
+                  "q": "Choose the correct sentence.",
+                  "options": [
+                    "I have met him last week.",
+                    "I met him last week.",
+                    "I had met him last week.",
+                    "I am meeting him last week."
+                  ],
+                  "answer": 1,
+                  "explanation": "'Last week' is a definite, finished past time, so the simple past 'met' is required. Present perfect (A) cannot take a finished-time expression; past perfect (C) needs an earlier past reference point; present continuous (D) cannot describe a completed past event marked by 'last week'.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "It is high time we ____ our habits.",
+                  "options": [
+                    "change",
+                    "have changed",
+                    "changed",
+                    "will change"
+                  ],
+                  "answer": 2,
+                  "explanation": "The fixed pattern 'It is high time + subject + past simple (past subjunctive)' expresses present unreal obligation, so 'changed' is correct. The present 'change' is exactly the error the pattern tests; 'have changed' and 'will change' do not fit the subjunctive frame.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "She ____ in this office since 2020.",
+                  "options": [
+                    "works",
+                    "is working",
+                    "had worked",
+                    "has been working"
+                  ],
+                  "answer": 3,
+                  "explanation": "'Since 2020' marks a starting point that continues to the present, which requires the present perfect continuous (or present perfect): 'has been working'. 'Works' and 'is working' do not connect the past starting point to now; 'had worked' needs a past reference point before which the duration ended.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "He said that he ____ tired.",
+                  "options": [
+                    "was",
+                    "is",
+                    "has been",
+                    "will be"
+                  ],
+                  "answer": 0,
+                  "explanation": "Under the sequence-of-tenses rule, the past reporting verb 'said' shifts the present tense back to the past, so 'was' is correct. 'Is' and 'has been' keep a present tense that clashes with the past frame, and 'will be' refers to the future without a future-time context.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "The teacher said that the earth ____ around the sun.",
+                  "options": [
+                    "moved",
+                    "had moved",
+                    "was moving",
+                    "moves"
+                  ],
+                  "answer": 3,
+                  "explanation": "A universal truth or scientific fact keeps the present simple even after a past reporting verb, so 'moves' is correct. 'Moved', 'had moved' and 'was moving' wrongly backshift a permanent fact as if it were only true in the past.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "He avoided ____ my question.",
+                  "options": [
+                    "to answer",
+                    "answering",
+                    "answer",
+                    "answered"
+                  ],
+                  "answer": 1,
+                  "explanation": "'Avoid' is followed by a gerund, so 'avoided answering' is correct. The infinitive 'to answer' is not used after 'avoid'; the bare verb 'answer' and the past form 'answered' cannot serve as the object of 'avoided'.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                }
+              ],
+              "recalls": [
+                {
+                  "prompt": "Correct the verbs: (a) She has gone to Sylhet yesterday. (b) He is studying here since 2020. (c) When we reached the station, the train already left.",
+                  "answer": "(a) She went to Sylhet yesterday. (b) He has been studying here since 2020. (c) When we reached the station, the train had already left."
+                },
+                {
+                  "prompt": "Supply the correct form: If he ____ (study) hard, he would pass. / I wish I ____ (know) his address. / It is high time we ____ (start) the work.",
+                  "answer": "studied; knew; started."
+                },
+                {
+                  "prompt": "Explain the tense rule in reported speech and convert: He said, 'I am writing a letter.' / He said to me, 'Please wait.'",
+                  "answer": "A past reporting verb shifts the present to the past: He said that he was writing a letter. A request is reported with an infinitive: He requested/asked me to wait."
+                }
+              ]
             },
             {
               "id": "en-grammar-corr-02",
@@ -559,31 +2417,167 @@
               ],
               "patternId": "en-pat-2",
               "ready": true,
-              "why": "Agreement errors are a core correction type; finding the real subject and checking determiners and numbers fixes many sentences at once.",
-              "learn": [
-                "Find the real subject and ignore phrases between subject and verb: The box of pens is…; One of the boys is….",
-                "Each/every/either/neither + singular verb; both/few/many + plural verb; one of + plural noun + singular verb; a number of + plural noun + plural verb; the number of + plural noun + singular verb.",
-                "With either…or and neither…nor, the verb agrees with the nearer subject: Neither the teacher nor the students were present.",
-                "Quantifiers: much/little + uncountable; many/few + countable; less + uncountable; fewer + countable; every + singular; all + plural or uncountable.",
-                "Collective nouns take a singular verb when acting as one unit and a plural verb when members act individually; pronouns must match their antecedent in number and gender."
+              "why": "Agreement and determiner errors hide behind interrupting phrases and misleading quantifiers. This card gives a reliable method: find the true subject, decide countability and number, then check the determiner, noun form or pronoun that must match it.",
+              "clusters": [
+                {
+                  "title": "Finding the real subject: subject-verb agreement",
+                  "minutes": 3,
+                  "points": [
+                    "Locate the finite verb, then ask 'who or what does it?' Ignore prepositional or parenthetical phrases between subject and verb: 'The box of pens is on the table.' 'The quality of the mangoes was not good.'",
+                    "'One of + plural noun + singular verb': 'One of my friends is a doctor.' Each, every, either, neither, everyone, somebody, nobody, each of and neither of take a singular verb: 'Each of the boys has a book.' 'Neither of the two answers is correct.'",
+                    "'A number of + plural noun + plural verb' ('A number of students are absent'), but 'the number of + plural noun + singular verb' ('The number of students is increasing'). 'Many a + singular noun + singular verb': 'Many a student is absent.'",
+                    "Either ... or, neither ... nor and not only ... but also take a verb agreeing with the nearer subject: 'Neither the teacher nor the students were present.' Both ... and takes a plural verb. Subjects joined by with, as well as, along with, together with or no less than do not change the number of the first subject: 'The captain, as well as the players, was praised.'",
+                    "Nouns plural in form but singular in meaning take singular verbs: news, mathematics, physics, economics, statistics (as a subject), measles, mumps, innings. 'The news is good.' 'Mathematics is my favourite subject.' Politics as a subject is singular, but as opinions it can be plural: 'His politics are left-wing.'",
+                    "Collective nouns (team, family, committee, jury, government, crowd) take a singular verb when the group acts as one unit ('The team has won the match') and a plural verb when members act individually ('The team are divided in their opinions')."
+                  ],
+                  "check": {
+                    "prompt": "Correct the verbs: The number of applicants ____ (is/are) increasing. / A number of applicants ____ (is/are) waiting. / Neither the manager nor the clerks ____ (was/were) present.",
+                    "answer": "is; are; were."
+                  }
+                },
+                {
+                  "title": "Countable and uncountable nouns; quantifiers",
+                  "minutes": 3,
+                  "points": [
+                    "Countable nouns have plural forms and take many, few, a few, fewer and number of: many books, few chairs, fewer mistakes. Uncountable nouns (advice, information, furniture, luggage, equipment, machinery, poetry, scenery, work, evidence, knowledge, progress, traffic, weather, bread, money) have no plural -s and take much, little, a little, less and amount of: much information, less furniture.",
+                    "Do not write 'an advice', 'many informations', 'furnitures' or 'equipments'. Use partitives: a piece of advice, items of information, articles of furniture, pieces of equipment. 'Works' means writings or a factory ('the works of Tagore'), not a count of work.",
+                    "'Few' and 'little' are negative (= hardly any); 'a few' and 'a little' are positive (= some): 'Few students passed' (almost none) against 'A few students passed' (some passed). 'Only a few' keeps the positive sense of 'some' while stressing smallness.",
+                    "Less + uncountable ('less water, less time, less money'); fewer + plural countable ('fewer books, fewer people, fewer mistakes'). In formal usage 'less people' is treated as wrong and 'fewer people' as correct. 'Amount of' goes with uncountables; 'number of' with countables.",
+                    "Much is used mainly in negatives and questions in statements ('I don't have much time'); many works in all sentence types with plural countables ('Many people came'). 'A lot of' and 'plenty of' work with both kinds of noun.",
+                    "'Each' + singular countable noun can refer to two or more items taken individually ('Each of the two boys has a prize'); 'every' + singular countable noun views three or more items as a group ('Every boy was present') and cannot stand alone as a pronoun: write 'each of the boys' or 'every one of the boys', not 'every of the boys'."
+                  ],
+                  "check": {
+                    "prompt": "Fill in: He gave me ____ (a few/a little) useful advice. / There are ____ (less/fewer) students in this class than before.",
+                    "answer": "a little; fewer."
+                  }
+                },
+                {
+                  "title": "Determiners, articles and pronoun agreement",
+                  "minutes": 3,
+                  "points": [
+                    "Articles: a/an with singular countable nouns; 'an' before a vowel sound ('an hour, an honest man, an M.A., an umbrella') and 'a' before a consonant sound ('a university, a European, a one-rupee note, a useful book'). The choice follows the sound, not the letter.",
+                    "'The' goes with unique things ('the sun'), superlatives ('the best'), ordinals ('the first'), rivers, seas, oceans, mountain ranges and deserts ('the Padma, the Alps, the Sahara'), a whole class ('The cow is a useful animal'), and 'same' ('the same book').",
+                    "No article before proper names of persons, countries, cities, single mountains, lakes or islands, languages, meals, games, and abstract nouns used generally (but 'the' stays in names such as the USA, the Netherlands and the Philippines). Institutions used for their normal purpose take no article ('He went to school' as a student), but take 'the' for another purpose or a particular building ('His father went to the school to meet the teacher').",
+                    "'One of + plural noun' ('one of the best students'); 'each/every + singular noun'; 'all + plural or uncountable' ('all the students, all the water'); 'both + plural' ('both the boys'); 'either/neither of + plural noun/pronoun + singular verb' ('Neither of the two answers is correct').",
+                    "A pronoun must match its antecedent in number, gender and person. 'Each of the girls has brought her own book.' With 'one', keep 'one ... one's': 'One should do one's duty' (not 'One should do his duty' in careful usage).",
+                    "Avoid an unclear pronoun reference: in 'When the boy met his teacher, he was happy', 'he' could mean the boy or the teacher, so repeat the noun instead. Institutions are normally 'it/its' in formal English: 'The company offered its employees a bonus' (not 'their')."
+                  ],
+                  "check": {
+                    "prompt": "Insert a/an/the where needed: He is ____ honest man. / ____ sun rises in ____ east. / She plays ____ football.",
+                    "answer": "an; The, the; no article (plays football)."
+                  }
+                },
+                {
+                  "title": "Number, gender and other agreement traps",
+                  "minutes": 3,
+                  "points": [
+                    "Compound nouns normally pluralise the last element ('boyfriends, grown-ups'), but noun + prepositional phrase compounds pluralise the first noun: 'mothers-in-law, passers-by, commanders-in-chief, men-of-war'. When the second element is man or woman, both parts become plural: 'men servants, women doctors'.",
+                    "Numbers used as adjectives stay singular: 'a five-year-old boy', 'a ten-mile journey', 'two hundred books' (not 'two hundreds'), 'three dozen eggs', 'five thousand taka'. Use plural forms before 'of': 'hundreds of people', 'dozens of eggs', 'thousands of books'.",
+                    "Pair nouns: 'a pair of shoes/trousers/scissors' as subject takes a singular verb when thought of as one unit ('A pair of trousers is lying on the bed'), but 'trousers' alone is plural ('My trousers are torn'). 'Means' and 'series' are the same in singular and plural: 'Every means has been tried'; 'Several means were tried.'",
+                    "Gender pairs: man/woman, boy/girl, actor/actress, host/hostess, waiter/waitress, lion/lioness, hero/heroine, duke/duchess, king/queen, nephew/niece, bridegroom/bride, wizard/witch, sir/madam. 'Bride' pairs with 'bridegroom'. Gender-neutral nouns (baby, child, student, teacher, parent, cousin, friend, doctor) can refer to either sex.",
+                    "In personifying style, ships and countries may be called 'she' ('Bangladesh is proud of her sons'); things and animals generally take 'it' unless an animal's sex is known.",
+                    "Fractions of phrases: 'One-third of the work is done' (uncountable → singular); 'Two-thirds of the students are present' (plural countable → plural). With 'every ... and every ...' the verb stays singular: 'Every man and every woman has a vote.'"
+                  ],
+                  "check": {
+                    "prompt": "Correct the nouns and numbers: (a) He bought two dozens eggs. (b) My trouser is torn. (c) I saw three women doctor.",
+                    "answer": "(a) He bought two dozen eggs. (b) My trousers are torn. (c) I saw three women doctors."
+                  }
+                }
               ],
-              "example": {
-                "q": "Choose the correct sentence.",
-                "options": [
-                  "One of my friends are a doctor.",
-                  "One of my friends is a doctor.",
-                  "One of my friend is a doctor.",
-                  "One of my friends were a doctor."
-                ],
-                "answer": 1,
-                "explanation": "The pattern is one of + plural noun + singular verb: One of my friends is a doctor. Options A and D use a wrong verb, while C uses singular friend after one of.",
-                "sourceType": "bcs-style",
-                "sourceYear": ""
-              },
-              "recall": {
-                "prompt": "Correct these: The number of students are rising. / Neither the manager nor the clerks was present.",
-                "answer": "The number of students is rising. / Neither the manager nor the clerks were present (the nearer subject clerks is plural)."
-              }
+              "drill": [
+                {
+                  "q": "Choose the correct sentence.",
+                  "options": [
+                    "One of my friends are a doctor.",
+                    "One of my friends is a doctor.",
+                    "One of my friend is a doctor.",
+                    "One of my friends were a doctor."
+                  ],
+                  "answer": 1,
+                  "explanation": "The pattern is 'one of + plural noun + singular verb': 'One of my friends is a doctor.' A and D use plural verbs ('are', 'were') that agree with 'friends' instead of the head word 'one'; C uses the singular 'friend' where the plural is required after 'one of'.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "The number of students ____ increasing every year.",
+                  "options": [
+                    "are",
+                    "were",
+                    "is",
+                    "have been"
+                  ],
+                  "answer": 2,
+                  "explanation": "'The number of' means the total figure and takes a singular verb: 'The number of students is increasing.' 'Are', 'were' and 'have been' would be right with 'a number of students', which means 'several students' and takes a plural verb.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "He gave me ____ useful advice.",
+                  "options": [
+                    "many",
+                    "a few",
+                    "an",
+                    "a little"
+                  ],
+                  "answer": 3,
+                  "explanation": "'Advice' is uncountable, so it takes 'a little'. 'Many' and 'a few' modify plural countable nouns; 'an' cannot modify an uncountable noun, and in any case 'useful' begins with a consonant sound, so 'a useful' would be the form required before a singular countable noun.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Neither the manager nor the clerks ____ present at the meeting.",
+                  "options": [
+                    "were",
+                    "was",
+                    "is",
+                    "has been"
+                  ],
+                  "answer": 0,
+                  "explanation": "With 'neither ... nor', the verb agrees with the nearer subject, 'clerks', which is plural, so 'were' is correct. 'Was', 'is' and 'has been' are singular forms and would fit only if the nearer subject were singular, as in 'Neither the clerks nor the manager was present.'",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "There are ____ students in this class than in the previous one.",
+                  "options": [
+                    "less",
+                    "little",
+                    "fewer",
+                    "fewest"
+                  ],
+                  "answer": 2,
+                  "explanation": "'Fewer' is the comparative for plural countable nouns and pairs with 'than': 'fewer students ... than'. 'Less' and 'little' are used with uncountables; 'fewest' is a superlative and cannot be followed by 'than' in this comparison.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "He is ____ honest man and works in ____ university.",
+                  "options": [
+                    "a; an",
+                    "an; a",
+                    "an; an",
+                    "a; a"
+                  ],
+                  "answer": 1,
+                  "explanation": "'Honest' begins with a vowel sound (the h is silent), so 'an honest man' is correct. 'University' begins with the consonant sound /j/, so 'a university' is correct. This shows that a/an follows sound, not spelling.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                }
+              ],
+              "recalls": [
+                {
+                  "prompt": "Correct these sentences: The number of students are rising. / Neither the manager nor the clerks was present. / The quality of the mangoes were not good.",
+                  "answer": "The number of students is rising. / Neither the manager nor the clerks were present (the nearer subject 'clerks' is plural). / The quality of the mangoes was not good (the subject 'quality' is singular)."
+                },
+                {
+                  "prompt": "Fill in with much/many, less/fewer or each/every: There isn't ____ water in the pot. / ____ than ten people attended. / ____ of the two boys has a prize.",
+                  "answer": "much; Fewer; Each."
+                },
+                {
+                  "prompt": "Give the plural forms: mother-in-law, passer-by, woman doctor, two dozen, a five-year-old boy.",
+                  "answer": "mothers-in-law, passers-by, women doctors, two dozen (unchanged after a number), five-year-old boys (the compound adjective stays singular; the noun pluralises)."
+                }
+              ]
             },
             {
               "id": "en-grammar-xform-01",
@@ -596,30 +2590,163 @@
               ],
               "patternId": "en-pat-2",
               "ready": true,
-              "why": "Transformation questions test sentence type, voice and degree under time pressure; fixed patterns make each conversion mechanical and checkable.",
-              "learn": [
-                "Simple = one finite clause; compound = two independent clauses joined by and/but/or/so; complex = main clause + subordinate clause. 'He worked hard and passed' ↔ 'Because he worked hard, he passed' ↔ 'Working hard, he passed.'",
-                "Active → passive: object becomes subject, use be + past participle, keep tense, add by + agent if useful. 'They are building a bridge' → 'A bridge is being built'; 'They must obey the rules' → 'The rules must be obeyed.'",
-                "Special passives: imperative 'Open the door' → 'Let the door be opened'; request 'Please help me' → 'You are requested to help me.'",
-                "Degree: 'No other boy is as tall as Rafi' → 'Rafi is taller than any other boy' → 'Rafi is the tallest boy in the class.' With 'very few': 'This is older than most other cities' → 'This is one of the oldest cities.'"
+              "why": "Transformation items reward pattern recognition rather than free composition: identify the clause structure, keep tense and auxiliaries intact in voice changes, and convert degree with the 'no other' and 'very few' triangles. This card drills each conversion until the moves are mechanical and the classic near-miss options are easy to reject.",
+              "clusters": [
+                {
+                  "title": "Simple, compound and complex: identifying and converting",
+                  "minutes": 3,
+                  "points": [
+                    "A simple sentence has one finite clause (one subject-verb core), even when it contains phrases or non-finite verb forms: 'Having finished his work, he went home' and 'He stood up and left' are both simple. 'He stood up and the guests left' is compound because it has two separate subject-verb cores.",
+                    "A compound sentence joins two or more independent (coordinate) clauses with a coordinating conjunction (for, and, nor, but, or, yet, so) or a semicolon: 'He worked hard and passed' / 'He worked hard, so he passed.' Two verbs sharing one subject ('He came and sat down') do not make a compound sentence.",
+                    "A complex sentence has one main clause plus at least one subordinate clause: 'Because he worked hard, he passed' (adverbial clause of reason), 'He who works hard succeeds' (adjective clause) and 'I know that he is honest' (noun clause). Removing the subordinate clause leaves a main clause that can still stand alone.",
+                    "Simple to compound: expand a phrase or participle into a coordinate clause. 'Being ill, he did not come' becomes 'He was ill, and so he did not come' (or simply 'He was ill, so he did not come'). 'In spite of his poverty, he is honest' becomes 'He is poor, but he is honest.'",
+                    "Compound to complex: replace the coordinator with a subordinator that preserves the logic. 'Work hard, or you will fail' becomes 'If you do not work hard, you will fail' (equivalently 'Unless you work hard, you will fail'), and 'He is poor but honest' becomes 'Though he is poor, he is honest.' Remember that 'because of' and 'in spite of' take a noun phrase, not a clause: 'Because of his poverty, he is honest' is simple, while 'Because he is poor, he is honest' is complex."
+                  ],
+                  "check": {
+                    "prompt": "Classify each sentence as simple, compound or complex: (a) Having finished his work, he went home. (b) He finished his work and went home. (c) When he had finished his work, he went home.",
+                    "answer": "(a) Simple: one finite verb 'went'; 'Having finished' is a participle phrase. (b) Simple: one subject 'He' with two verbs ('finished' and 'went'). (c) Complex: the subordinate clause 'When he had finished his work' is attached to the main clause 'he went home'."
+                  }
+                },
+                {
+                  "title": "Active to passive: tense-by-tense mechanics",
+                  "minutes": 3,
+                  "points": [
+                    "Three steps: the object of the active verb becomes the subject; the verb becomes the matching finite form of be + past participle (V3); the old subject becomes the agent after 'by' and is dropped when it is unknown, obvious or unimportant. 'They are building a new bridge' becomes 'A new bridge is being built (by them).'",
+                    "Keep the tense exactly: simple present am/is/are + V3; present continuous am/is/are being + V3; present perfect has/have been + V3; simple past was/were + V3; past continuous was/were being + V3; past perfect had been + V3; simple future will be + V3; future perfect will have been + V3; modals (can, must, should) + be + V3. 'They must obey the rules' becomes 'The rules must be obeyed.'",
+                    "Progressive tenses work in the present and past continuous ('is building' becomes 'is being built'), but the perfect progressive ('has been building') has no natural passive and must be rephrased. The 'going to' future keeps its shape: 'They are going to repair the road' becomes 'The road is going to be repaired.'",
+                    "Verbs with two objects allow two passives: 'They gave me a book' becomes 'I was given a book' (the indirect object as subject is the preferred form) or 'A book was given to me.' With explain, describe, suggest and announce the thing, not the person, must be the passive subject: 'He explained the rule to us' becomes 'The rule was explained to us,' not 'We were explained the rule.'",
+                    "Complements and following verbs survive the change: 'They elected him chairman' becomes 'He was elected chairman,' and 'I want him to do it' becomes 'I want it to be done.' After make, see, hear and feel the bare infinitive takes 'to' in the passive: 'They made him work late' becomes 'He was made to work late.' After 'let' use 'be allowed to': 'They let him go' becomes 'He was allowed to go.'"
+                  ],
+                  "check": {
+                    "prompt": "Put into the passive: (a) They are going to repair the road. (b) They made him work late. (c) I want him to do it.",
+                    "answer": "(a) The road is going to be repaired. (b) He was made to work late; the 'to' returns after 'made' in the passive. (c) I want it to be done."
+                  }
+                },
+                {
+                  "title": "Special passives, questions and verbs without a passive",
+                  "minutes": 3,
+                  "points": [
+                    "Imperatives: 'Open the door' becomes 'Let the door be opened,' and the negative 'Do not open the door' becomes 'Let the door not be opened.' A polite request takes a different frame: 'Please help me' becomes 'You are requested to help me.' Using 'You are requested to...' for a plain command is a common over-correction.",
+                    "Wh-questions keep the question word first and invert the auxiliary: 'Who broke the window?' becomes 'By whom was the window broken?'; 'What are you doing?' becomes 'What is being done by you?'; 'Did he write the letter?' becomes 'Was the letter written by him?' Option traps usually keep active word order ('By whom the window was broken?').",
+                    "Impersonal reporting passives: 'People say that he is honest' becomes 'It is said that he is honest' or 'He is said to be honest.' For a past event, 'They believe that he died in 1990' becomes 'It is believed that he died in 1990' or 'He is believed to have died in 1990'; the perfect infinitive 'to have died' marks the earlier action.",
+                    "Intransitive verbs (sleep, arrive, happen, occur, rise, die) and state or possession verbs (resemble, lack, own, possess, have meaning 'possess', suit meaning 'fit', comprise, consist of, cost) are not used in the passive. 'He resembles his father' and 'The book costs fifty taka' have no passive equivalents in standard English.",
+                    "Active forms with passive sense and quasi-passive forms are not true passives: 'This cloth feels soft,' 'The book sells well,' 'The house is under construction,' 'The problem is worth solving' and 'The essay is readable.' 'Get' + V3 (get married, get lost, get hurt, get arrested) is an informal passive-like form and is not the standard passive expected in transformation items."
+                  ],
+                  "check": {
+                    "prompt": "Change the voice: (a) Who wrote this letter? (b) Please help me. (c) They believe that he died in 1990.",
+                    "answer": "(a) By whom was this letter written? (b) You are requested to help me. (c) It is believed that he died in 1990. / He is believed to have died in 1990."
+                  }
+                },
+                {
+                  "title": "Degree: positive, comparative and superlative triangles",
+                  "minutes": 3,
+                  "points": [
+                    "Core triangle (all are alike, none is higher): 'No other boy in the class is as tall as Rafi' becomes 'Rafi is taller than any other boy in the class' becomes 'Rafi is the tallest boy in the class.' Use 'any other' so that Rafi is excluded from the group he is compared with.",
+                    "The 'very few' triangle (a few are equal, the rest are below): 'Very few cities in the world are as old as this' becomes 'This is older than most other cities in the world' becomes 'This is one of the oldest cities in the world.' Superlatives shaped 'one of the + superlative + plural noun' always convert to 'very few ... as ... as.'",
+                    "Unequal comparison flips the subject: 'Rafi is not as tall as Karim' becomes 'Karim is taller than Rafi.' 'Karim is as good as Rafi' can become 'Rafi is not better than Karim,' but not 'Rafi is worse than Karim,' which says something stronger than the original.",
+                    "Other fixed moves: 'The more you read, the more you learn' keeps its double comparative; 'He is taller than all other boys' becomes 'He is the tallest of all boys' (never 'the tallest of all other boys'); a possessive replaces 'the' before a superlative: 'He is my best friend,' not 'He is my the best friend.'",
+                    "Exam traps: double comparatives and superlatives ('more better', 'most tallest') are wrong; use 'than' after a comparative and 'of/in' after a superlative; keep the comparison logical. 'Dhaka is bigger than any city in Bangladesh' is false because Dhaka is itself a city in Bangladesh, so the correct form is 'Dhaka is bigger than any other city in Bangladesh.'"
+                  ],
+                  "check": {
+                    "prompt": "'Dhaka is one of the biggest cities in Bangladesh.' Rewrite it in the positive and comparative degrees.",
+                    "answer": "Positive: Very few cities in Bangladesh are as big as Dhaka. Comparative: Dhaka is bigger than most other cities in Bangladesh."
+                  }
+                }
               ],
-              "example": {
-                "q": "Choose the correct passive form of 'They are building a new bridge.'",
-                "options": [
-                  "A new bridge is built by them.",
-                  "A new bridge is being built by them.",
-                  "A new bridge was being built by them.",
-                  "A new bridge is being build by them."
-                ],
-                "answer": 1,
-                "explanation": "Present continuous active becomes is/are being + past participle: 'A new bridge is being built.' Option A is simple present passive, C is past continuous, and D uses the bare verb build instead of built.",
-                "sourceType": "bcs-style",
-                "sourceYear": ""
-              },
-              "recall": {
-                "prompt": "Convert one sentence into simple, compound and complex; state active-to-passive steps with a modal and an imperative example; transform 'No other boy is as tall as Rafi' into comparative and superlative.",
-                "answer": "He worked hard and passed / Because he worked hard, he passed / Working hard, he passed; object → subject + be + V3, modal must be obeyed, imperative let the door be opened; Rafi is taller than any other boy / Rafi is the tallest boy."
-              }
+              "drill": [
+                {
+                  "q": "Choose the correct passive form of 'Who broke the window?'",
+                  "options": [
+                    "Who was broken the window?",
+                    "By whom the window was broken?",
+                    "Whom was the window broken by?",
+                    "By whom was the window broken?"
+                  ],
+                  "answer": 3,
+                  "explanation": "'Who' as the agent becomes 'By whom', and the question keeps auxiliary-before-subject order: 'By whom was the window broken?' Option A makes the window the subject of 'broke' incorrectly; B has statement order ('the window was') inside a question; C uses 'whom' without 'by' and the wrong word order.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Choose the correct passive form of 'Open the door.'",
+                  "options": [
+                    "Let the door be opened.",
+                    "The door is opened.",
+                    "You are requested to open the door.",
+                    "The door was opened by you."
+                  ],
+                  "answer": 0,
+                  "explanation": "A plain command in the passive uses 'Let + object + be + past participle', so 'Let the door be opened' is correct. Option B is a statement that loses the command force; C is the pattern for a polite request ('Please open the door'), not a direct order; D changes the tense to the past.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Which of the following is the correct simple-sentence form of 'He worked hard and passed the examination'?",
+                  "options": [
+                    "He worked hard, so he passed the examination.",
+                    "He worked hard because he passed the examination.",
+                    "Working hard, he passed the examination.",
+                    "If he worked hard, he passed the examination."
+                  ],
+                  "answer": 2,
+                  "explanation": "'Working hard, he passed the examination' has only one finite verb ('passed'), so it is simple; 'Working hard' is a participle phrase. Option A is still compound, B and D are complex, and B also reverses the cause-and-effect relation.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "'The Padma is the longest river in Bangladesh.' Which sentence is its correct positive-degree transformation?",
+                  "options": [
+                    "Very few rivers in Bangladesh are as long as the Padma.",
+                    "No other river in Bangladesh is as long as the Padma.",
+                    "The Padma is longer than any river in Bangladesh.",
+                    "No other river in Bangladesh is longer than the Padma."
+                  ],
+                  "answer": 1,
+                  "explanation": "A superlative of the form 'the + superlative + in' converts to 'No other ... as + positive + as': 'No other river in Bangladesh is as long as the Padma.' Option A is the pattern for 'one of the longest rivers'; C is comparative in form and illogical because the Padma is itself a river in Bangladesh; D is a comparative sentence, not positive degree, even though it is true.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Which of the following sentences cannot be changed into the passive voice?",
+                  "options": [
+                    "They elected him chairman.",
+                    "She wrote a letter.",
+                    "He resembles his father.",
+                    "The teacher praised him."
+                  ],
+                  "answer": 2,
+                  "explanation": "'Resemble' is a state verb that is not used in the passive, so 'He resembles his father' has no passive form. The others passivise normally: 'He was elected chairman' (the complement stays), 'A letter was written by her' and 'He was praised by the teacher.'",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Choose the correct passive form of 'They made him work all day.'",
+                  "options": [
+                    "He was made work all day.",
+                    "He was made to work all day.",
+                    "He was made worked all day.",
+                    "He was making to work all day."
+                  ],
+                  "answer": 1,
+                  "explanation": "After 'make' the bare infinitive in the active ('him work') becomes a to-infinitive in the passive: 'He was made to work all day.' Option A drops the required 'to'; C wrongly uses a past participle after 'made'; D keeps the active progressive and is ungrammatical.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                }
+              ],
+              "recalls": [
+                {
+                  "prompt": "Turn 'He is ill. He cannot attend the class.' into (a) a simple sentence, (b) a compound sentence and (c) a complex sentence.",
+                  "answer": "(a) Being ill, he cannot attend the class. (b) He is ill, so he cannot attend the class. (c) As he is ill, he cannot attend the class. (Also acceptable for (c): He cannot attend the class because he is ill.)"
+                },
+                {
+                  "prompt": "Change the voice: (a) Please help me. (b) Who wrote this letter? (c) People believe that he died in 1990.",
+                  "answer": "(a) You are requested to help me. (b) By whom was this letter written? (c) It is believed that he died in 1990. / He is believed to have died in 1990."
+                },
+                {
+                  "prompt": "'Very few players in the team are as skilled as Salam.' Rewrite it in the comparative and superlative degrees.",
+                  "answer": "Comparative: Salam is more skilled than most other players in the team. Superlative: Salam is one of the most skilled players in the team."
+                }
+              ]
             },
             {
               "id": "en-grammar-idiom-01",
@@ -632,31 +2759,163 @@
               ],
               "patternId": "en-pat-2",
               "ready": true,
-              "why": "Idioms and phrasal expressions are meaning-in-context items; grouping them by particle and checking the sentence role beats word-by-word guessing.",
-              "learn": [
-                "An idiom is a fixed group of words with a figurative meaning beyond its literal words: 'to turn a deaf ear' = refuse to listen. A phrase acts as one grammatical unit.",
-                "Particle changes meaning: look after = care for; look for = search; look forward to = await; put off = postpone; put up with = tolerate; give up = quit.",
-                "More pairs: break out = begin suddenly; break down = stop working; come across = find by chance; get over = recover; take after = resemble.",
-                "In context: 'make up one's mind' = decide; 'make out' = understand; 'turn down' = reject; 'turn up' = arrive/appear.",
-                "Kinds: phrasal verbs (give up), prepositional idioms (in spite of), binomials (safe and sound), similes (as brave as a lion) and proverbs."
+              "why": "Idiom items are meaning-in-context questions: the words are fixed, the meaning is figurative, and distractors are built from the literal image or from an idiom sharing the same keyword. This card organises phrasal verbs by their particles, gives the standard idiom meanings, and trains you to identify the kind of expression as well as its sense.",
+              "clusters": [
+                {
+                  "title": "Idiom, phrase and kind: what the item is really testing",
+                  "minutes": 3,
+                  "points": [
+                    "An idiom is a fixed group of words whose figurative meaning cannot be worked out from the individual words: 'to turn a deaf ear' means to refuse to listen, not literally to lose one's hearing. Because the wording is fixed, idioms resist changes of article, number or word order ('kick the bucket,' not 'kick the buckets').",
+                    "A phrase is any group of words acting as one grammatical unit without a subject and finite verb ('in spite of', 'look after'); an idiom is defined by its non-literal meaning and may be a phrase, a clause or a whole sentence. Every multi-word idiom is a phrase, but not every phrase is an idiom.",
+                    "Kinds: phrasal verbs (verb + particle: give up, break down); prepositional idioms or compound prepositions (in spite of, at daggers drawn, by and large); binomial pairs (safe and sound, bread and butter, pros and cons - fixed order, joined by 'and' or 'or'); similes (as brave as a lion, as white as snow); compound idioms (a bolt from the blue, a white elephant); and proverbs (a stitch in time saves nine - complete sentences giving advice).",
+                    "Proverbs and idioms overlap in function but differ in form: a proverb is a full sentence stating a general truth or piece of advice ('Look before you leap'), while an idiom is a word-group that slots into a sentence ('to bell the cat'). 'To cry over spilt milk' is an idiomatic phrase; 'Don't cry over spilt milk' used as an admonition has proverbial force.",
+                    "Exam method: read the whole sentence, paraphrase the highlighted expression in plain words first, and only then match an option. Wrong options usually take the literal image (a white elephant = an actual elephant), borrow a neighbouring idiom with the same keyword (let the cat out of the bag versus rain cats and dogs), or reverse the emotion (add fuel to the fire versus pour oil on troubled waters)."
+                  ],
+                  "check": {
+                    "prompt": "Classify each expression: (a) look after, (b) in spite of, (c) safe and sound, (d) as good as gold, (e) a stitch in time saves nine.",
+                    "answer": "(a) Phrasal verb; (b) prepositional phrase (compound preposition); (c) binomial pair; (d) simile; (e) proverb."
+                  }
+                },
+                {
+                  "title": "Phrasal verbs of look, put, turn, break and give",
+                  "minutes": 3,
+                  "points": [
+                    "Look: look after = take care of; look for = search for; look into = investigate; look over = inspect or examine; look out = beware; look down upon = despise; look up to = respect; look forward to = await with pleasure and take a noun or gerund ('look forward to meeting you'); look up = search for information in a dictionary or reference.",
+                    "Put: put off = postpone; put out = extinguish (a fire or light); put on = wear or gain (weight); put up = offer accommodation, build or raise; put up with = tolerate; put down = write down, suppress or humiliate; put forward = propose; put by = save for later.",
+                    "Turn: turn down = reject or lower the volume; turn up = arrive, appear or raise the volume; turn out = prove to be or expel; turn over = hand over or overturn; turn into = convert into; turn against = become hostile towards; turn to = seek help from; turn a deaf ear to = refuse to listen.",
+                    "Break: break out = begin suddenly (war, disease, fire); break down = stop working, lose emotional control or fail; break into = enter by force; break up = end a relationship or meeting; break off = stop suddenly (talks, an engagement); break through = make a way past a barrier; break in = enter illegally or interrupt.",
+                    "Give: give up = quit or abandon; give in = surrender or yield; give away = distribute or betray a secret; give out = distribute or become exhausted; give off = emit (smell, light, heat); give rise to = cause or produce; give back = return; give way to = yield to or be replaced by."
+                  ],
+                  "check": {
+                    "prompt": "Fill in the particle: (a) The fire broke ___ at midnight. (b) She could not put ___ with the noise. (c) He turned ___ my offer of help.",
+                    "answer": "(a) out = began suddenly; (b) up = could not tolerate the noise; (c) down = rejected my offer."
+                  }
+                },
+                {
+                  "title": "Phrasal verbs of take, make, get, come, call, carry, set, bring and run",
+                  "minutes": 3,
+                  "points": [
+                    "Take and make: take after = resemble a parent; take over = assume control; take off = remove or leave the ground; take up = begin a hobby or occupy space or time; take to = develop a liking for; take in = deceive or understand; take on = undertake work or responsibility; take aback = surprise. Make up = invent, reconcile, compose or compensate ('make up for' = compensate); make out = understand or see clearly; make off with = steal and flee; make for = move towards.",
+                    "Get and come: get over = recover from illness or shock; get along or get on with = have a good relationship; get by = manage to survive; get through = pass an examination or finish; get rid of = eliminate; get at = reach or imply; get off = leave a vehicle; get on = board a vehicle. Come across = find or meet by chance; come by = obtain; come about = happen; come up with = think of or produce; come round = regain consciousness or visit; come in for = receive criticism or praise.",
+                    "Call and carry: call off = cancel; call on = visit a person or appeal to; call at = visit a place; call for = demand or require; call up = telephone or summon; call in = summon a doctor or withdraw from circulation; call out = shout. Carry on = continue; carry out = execute or fulfil orders or a plan; carry off = win or cause death; carry away = excite so that one loses self-control ('be carried away'); carry about = take with one.",
+                    "Set and bring: set off = start a journey or cause an explosion; set out = begin a journey or state clearly; set up = establish or erect; set aside = reserve or annul; set in = begin and seem likely to continue (rain, winter); set about = begin a task; set back = delay or hinder; set down = write down. Bring about = cause; bring up = rear a child or raise a topic; bring out = publish or reveal; bring down = lower or overthrow; bring forward = propose or move to an earlier time.",
+                    "Run and go: run out of = exhaust a supply; run over = knock down with a vehicle or overflow; run into = meet by chance or collide with; run after = chase; run through = read quickly or squander; run up = accumulate a bill; run down = lose strength or criticize. Go through = examine or endure; go over = review; go back on = break a promise; go without = manage without; go off = explode, go bad (food) or ring; go on = continue; go by = pass or be guided by."
+                  ],
+                  "check": {
+                    "prompt": "Fill in the missing words: (a) The meeting was called ___ at the last moment. (b) The car ran ___ the dog. (c) He promised to stand by me but went ___ on his word.",
+                    "answer": "(a) off = cancelled; (b) over = knocked down; (c) back = broke his promise."
+                  }
+                },
+                {
+                  "title": "Idiomatic expressions and the traps built into the options",
+                  "minutes": 3,
+                  "points": [
+                    "Animals and colours: a white elephant = a costly but useless possession; once in a blue moon = very rarely; a bolt from the blue = a sudden, unexpected shock; to show the white feather = to show cowardice; a dark horse = an unexpected winner; to let the cat out of the bag = reveal a secret; to bell the cat = undertake a risky task; to smell a rat = suspect something wrong; a fish out of water = someone uncomfortable and out of place; to rain cats and dogs = rain heavily.",
+                    "Body parts: to keep an eye on = watch carefully; the apple of one's eye = a dearest person; to turn a blind eye to = deliberately ignore; to see eye to eye = agree completely; to be all ears = listen eagerly; to have an axe to grind = have a selfish motive; to keep one's head = stay calm; to lose heart = become discouraged; to do something with a heavy heart = do it with sadness; at one's wit's end = completely puzzled and at a loss.",
+                    "Money, work and effort: to make both ends meet = live within one's income; to burn the midnight oil = work or study late into the night; to keep body and soul together = manage to stay alive; to be in hot water = be in trouble; to be in the same boat = be in the same difficulty; to pull one's weight = do one's fair share; to take a back seat = accept an inferior or less active role; to play second fiddle = take a subordinate role.",
+                    "Situations and actions: to add fuel to the fire = make matters worse; to pour oil on troubled waters = calm a dispute; to nip in the bud = stop something bad at an early stage; to make a mountain out of a molehill = exaggerate a small problem; to cry over spilt milk = regret what cannot be undone; to beat about the bush = avoid coming to the point; to hit the nail on the head = describe the situation exactly; to turn over a new leaf = begin a better way of life; to take to task = reprimand; to carry coals to Newcastle = do something unnecessary because it is already plentiful there.",
+                    "Order, confusion and secrecy: at daggers drawn = in bitter enmity; at loggerheads = in disagreement; at sixes and sevens = in disorder or confusion; at the eleventh hour = at the last possible moment; in the nick of time = just in time; in cold blood = deliberately and cruelly; in black and white = in writing or print; in a nutshell = in brief; under a cloud = under suspicion or in disgrace; in the wake of = following closely after; a storm in a tea-cup = great fuss about a trifle; a wet blanket = a person who spoils others' enjoyment."
+                  ],
+                  "check": {
+                    "prompt": "Give the meaning of: a bolt from the blue, to bell the cat, at loggerheads, a wet blanket, to nip in the bud.",
+                    "answer": "A sudden and unexpected shock; to undertake a risky task; in disagreement; a person who spoils others' enjoyment; to stop something bad at an early stage."
+                  }
+                }
               ],
-              "example": {
-                "q": "Choose the meaning of the idiom 'to turn a deaf ear'.",
-                "options": [
-                  "to listen carefully",
-                  "to refuse to listen",
-                  "to speak loudly",
-                  "to lose hearing"
-                ],
-                "answer": 1,
-                "explanation": "'To turn a deaf ear' is figurative: it means to refuse to listen or pay no attention. The literal wording about hearing is the trap, not the idiomatic meaning.",
-                "sourceType": "bcs-style",
-                "sourceYear": ""
-              },
-              "recall": {
-                "prompt": "Define idiom and phrase; name the kinds; give meanings of look after/into/for/forward to, put off/up with, break out/down, turn down/up and turn a deaf ear.",
-                "answer": "Idiom = fixed figurative expression, phrase = words acting as one unit; phrasal verbs, prepositional idioms, binomials, similes, proverbs; care/investigate/search/await; postpone/tolerate; begin suddenly/stop working; reject/arrive; refuse to listen."
-              }
+              "drill": [
+                {
+                  "q": "In the sentence 'He let the cat out of the bag at the party,' the idiom 'let the cat out of the bag' means that he:",
+                  "options": [
+                    "made a great noise",
+                    "started a quarrel",
+                    "revealed a secret",
+                    "broke his promise"
+                  ],
+                  "answer": 2,
+                  "explanation": "'To let the cat out of the bag' means to reveal a secret, often unintentionally, so option C is correct. Option A confuses it with 'rain cats and dogs' (to rain heavily); B confuses it with 'to fight like cats and dogs' (to quarrel fiercely); D matches no cat idiom.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "The new stadium turned out to be a white elephant because nobody could afford its upkeep. Here 'a white elephant' means:",
+                  "options": [
+                    "a valuable national asset",
+                    "a symbol of hard work",
+                    "a source of steady income",
+                    "a costly but useless possession"
+                  ],
+                  "answer": 3,
+                  "explanation": "'A white elephant' is a possession that is expensive to keep and gives little or no useful return; the clause 'nobody could afford its upkeep' confirms this. Options A and C reverse the meaning, and B takes the white colour as a symbol of purity or hard work, which the idiom does not carry.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "The two brothers are at daggers drawn over the family property. The idiom 'at daggers drawn' means:",
+                  "options": [
+                    "fighting with real weapons",
+                    "in bitter enmity",
+                    "in complete agreement",
+                    "in financial difficulty"
+                  ],
+                  "answer": 1,
+                  "explanation": "'At daggers drawn' means in bitter enmity, ready to quarrel or fight. Option A takes the image literally; C is the opposite ('to see eye to eye'); D confuses the expression with 'in hot water' or 'in the red', which concern trouble or money, not hostility.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "The meeting was ______ because the chairman was ill.",
+                  "options": [
+                    "called off",
+                    "called on",
+                    "called at",
+                    "called up"
+                  ],
+                  "answer": 0,
+                  "explanation": "'Call off' means cancel, which fits a meeting that does not take place. 'Call on' means visit a person or appeal to someone; 'call at' means visit a place; 'call up' means telephone or summon, so none of them expresses cancellation.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Choose the meaning of the idiom 'to pour oil on troubled waters'.",
+                  "options": [
+                    "to make a quarrel worse",
+                    "to take advantage of confusion",
+                    "to calm a dispute",
+                    "to do something unnecessary"
+                  ],
+                  "answer": 2,
+                  "explanation": "'To pour oil on troubled waters' means to calm a dispute or soothe angry feelings. Option A is 'to add fuel to the fire'; B is 'to fish in troubled waters'; D is 'to carry coals to Newcastle'. All three are common distractors because they share the imagery of fire, water or carrying.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Which of the following is an example of a binomial pair?",
+                  "options": [
+                    "look after",
+                    "in spite of",
+                    "as brave as a lion",
+                    "safe and sound"
+                  ],
+                  "answer": 3,
+                  "explanation": "'Safe and sound' is a binomial pair: two words of the same class joined by 'and' in a fixed order. 'Look after' is a phrasal verb, 'in spite of' is a prepositional phrase, and 'as brave as a lion' is a simile.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                }
+              ],
+              "recalls": [
+                {
+                  "prompt": "Give the meanings of: look after, look into, put off, put up with, break down, bring about, call off, carry out.",
+                  "answer": "Take care of; investigate; postpone; tolerate; stop working (or lose emotional control); cause; cancel; execute or fulfil."
+                },
+                {
+                  "prompt": "Give the meanings of these idioms: a bolt from the blue, a white elephant, to bell the cat, to nip in the bud, to burn the midnight oil, to make both ends meet, to cry over spilt milk, at one's wit's end.",
+                  "answer": "A sudden and unexpected shock; a costly but useless possession; to undertake a risky task; to stop something bad at an early stage; to work or study late into the night; to live within one's income; to regret what cannot be undone; completely puzzled and at a loss."
+                },
+                {
+                  "prompt": "Name the kind of each expression and give its meaning: give up, in spite of, safe and sound, as bold as brass, a stitch in time saves nine, to smell a rat.",
+                  "answer": "Phrasal verb = quit or abandon; prepositional phrase (compound preposition) = despite; binomial pair = unharmed and secure; simile = very bold; proverb = timely action prevents a bigger problem; idiom = suspect something wrong."
+                }
+              ]
             },
             {
               "id": "en-grammar-word-01",
@@ -669,31 +2928,163 @@
               ],
               "patternId": "en-pat-2",
               "ready": true,
-              "why": "Synonyms, antonyms, spelling rules and word formation appear in vocabulary and error-correction items; context and affixes narrow the choices.",
-              "learn": [
-                "Use context before choosing a synonym: words share a broad meaning but differ in tone and collocation. Replace the word in the sentence and test whether it sounds natural.",
-                "Common prefixes: un- (unfair), in- (invisible), im- before b/m/p (impossible), il- before l (illegal), ir- before r (irregular), dis- (disagree), mis- (misunderstand), re- (rewrite), anti- (anti-war).",
-                "Suffixes change word class: -ment/-tion/-ness/-ity form nouns; -ful/-less/-ous/-ive/-able form adjectives (careful, famous, active); -ly usually forms adverbs, but friendly and lonely are adjectives.",
-                "Spelling: i before e except after c for long e (receive, ceiling; seize, weird). Double a final consonant when the last syllable is stressed before a vowel suffix: begin → beginning, refer → referred; compare offer → offered.",
-                "Confusable pairs: affect (verb, influence) / effect (noun, result); principal (head, main) / principle (rule); stationary (still) / stationery (writing material); advice (noun) / advise (verb); complement (complete) / compliment (praise)."
+              "why": "Vocabulary and spelling items are decided by small details: a synonym that fits the sentence's tone, a confusable pair separated by function, a doubled consonant, or the right suffix for the required word class. This card groups those details into rules and families so that each item can be checked rather than guessed.",
+              "clusters": [
+                {
+                  "title": "Synonyms and antonyms: context first, then the fine difference",
+                  "minutes": 3,
+                  "points": [
+                    "Replace-and-test: put the candidate into the original sentence and check meaning, tone, grammar and collocation. 'He is a candid person' accepts frank or open, while 'a candid photograph' means an unposed one. Most synonym distractors sit in the same general meaning area but differ in strength, formality or part of speech.",
+                    "Standard synonym sets: candid = frank/open; diligent = industrious/hard-working; frugal = thrifty/economical; augment = increase; mitigate = alleviate/lessen; obsolete = out of date; lucid = clear; wary = cautious; docile = obedient; tenacious = persistent; meticulous = very careful; gregarious = sociable; reticent = reserved; eloquent = fluent/persuasive; erudite = learned; squander = waste; vigilant = watchful; zealous = enthusiastic.",
+                    "Antonyms are commonly formed with negative prefixes: un- (unfair, unhappy), dis- (dishonest, disagree), non- (non-violent), in- (inactive, invisible), im- before b, m, p (imbalance, immortal, impossible), il- before l (illegal, illiterate), ir- before r (irregular, irresponsible), anti- (anti-war), de- (devalue) and under- (underestimate). 'Mis-' (misunderstand) means wrongly, not the opposite.",
+                    "Prefix traps: 'invaluable' means priceless, not 'not valuable'; 'inflammable' means easily set on fire, not 'not flammable'; 'infamous' means well known for something bad, not 'not famous'; 'priceless' means extremely valuable. These items look like negatives but are not, and they are common wrong options in antonym questions.",
+                    "Antonym pairs to keep straight: frugal - extravagant/wasteful; augment - diminish/reduce; transparent - opaque; benign - harmful/malignant; hostile - friendly; permanent - temporary; voluntary - compulsory; optimist - pessimist; ancient - modern; expand - contract; scarcity - abundance; praise - criticize."
+                  ],
+                  "check": {
+                    "prompt": "Give one synonym and one antonym for each: candid, frugal, augment, obsolete, transparent.",
+                    "answer": "candid: frank / evasive (or secretive); frugal: thrifty / extravagant; augment: increase / diminish; obsolete: out of date / modern; transparent: clear / opaque."
+                  }
+                },
+                {
+                  "title": "Confusable words, homophones and parts of speech",
+                  "minutes": 3,
+                  "points": [
+                    "affect (verb: to influence) versus effect (noun: result; verb: to bring about); advice (noun) versus advise (verb); practice (noun in British English) versus practise (verb in British English); principal (adjective: main; noun: head of a school) versus principle (noun: rule or belief); stationary (not moving) versus stationery (writing materials).",
+                    "complement (that which completes) versus compliment (praise); desert (noun: arid land, stress on the first syllable; verb: to abandon, stress on the second) versus dessert (the sweet course of a meal); loose (not tight) versus lose (to misplace or fail to keep); personal (private) versus personnel (staff); quiet (silent) versus quite (fairly, completely); diary (journal) versus dairy (milk products).",
+                    "More pairs: beside (next to) versus besides (in addition to); eligible (qualified) versus illegible (unreadable); eminent (famous) versus imminent (about to happen); altar (place of worship) versus alter (change); canvas (cloth) versus canvass (seek votes); cite (quote) versus site (place) versus sight (vision); council (governing body) versus counsel (advice or a lawyer); dual (twofold) versus duel (a fight); born (given birth) versus borne (carried; past participle of bear).",
+                    "Stress separates many noun and verb pairs of two syllables: noun RE-cord, PRE-sent, CON-duct, OB-ject, PRO-duce, EX-port versus verb re-CORD, pre-SENT, con-DUCT, ob-JECT, pro-DUCE, ex-PORT. Some words keep one form across classes: 'fast' (adjective, adverb, verb), 'round' (adjective, noun, verb, preposition, adverb) and 'like' (verb, preposition, noun).",
+                    "In sentence-completion items decide the slot before choosing the word: after an article, possessive or adjective you need a noun ('a bad effect', 'his advice'); after 'to' or a modal you need a base verb ('will affect', 'to advise'); before a noun you need an adjective ('effective steps'). A word family such as care, careful, carefully, carefulness, careless, carelessly, carelessness is built by matching the suffix to the slot."
+                  ],
+                  "check": {
+                    "prompt": "Choose the correct word: (a) The medicine had no ___ on the patient. (b) The ___ of the school addressed us. (c) Please ___ me on my success. (d) The snake remained ___ in the grass.",
+                    "answer": "(a) effect (noun = result); (b) principal (head of a school); (c) compliment (praise); (d) stationary (not moving)."
+                  }
+                },
+                {
+                  "title": "Spelling rules and high-risk spellings",
+                  "minutes": 3,
+                  "points": [
+                    "i before e except after c when the sound is long e: believe, piece, achieve, field; after c: receive, deceive, ceiling, receipt. Exceptions to memorise: seize, weird, leisure, neither, either, foreign, height, forfeit, counterfeit, protein. When the letters do not represent a long e sound the rule does not apply: eight, weigh, neighbour, their, heir.",
+                    "A final silent e is dropped before a vowel suffix: make becomes making, write becomes writing, use becomes usable, arrive becomes arrival; it is kept before a consonant suffix (careful, hopeful) and after soft c or g before -able or -ous to preserve the soft sound: noticeable, manageable, courageous. A final y after a consonant becomes i before most suffixes: happy becomes happiness, carry becomes carried, try becomes tried; but carry becomes carrying, try becomes trying, and shy becomes shyness, dry becomes dryness.",
+                    "Double the final consonant when a single vowel precedes a final single consonant and the last syllable is stressed: begin becomes beginning, prefer becomes preferred, refer becomes referred, occur becomes occurred, admit becomes admitted, commit becomes committed, forbid becomes forbidden. Do not double when the stress falls earlier or a vowel pair precedes the last consonant: offer becomes offered, visit becomes visited, open becomes opened, suffer becomes suffered, rain becomes raining, show becomes showing, grow becomes growing.",
+                    "A final c adds k before -ing or -ed: panic becomes panicked, picnic becomes picnicking, traffic becomes trafficking. British English doubles l after a single vowel in unstressed syllables (travel becomes travelled, cancel becomes cancelled, fulfil becomes fulfilled), while American English usually keeps one l (traveled, canceled). Only 'supersede' ends in -sede; only 'exceed', 'proceed' and 'succeed' end in -ceed; most others (accede, concede, precede, recede, intercede) end in -cede.",
+                    "High-risk spellings: accommodation (double c, double m), occurrence (double r, double c), embarrassing (double r, double s), harassment (one r, double s), possession (double s, double s), committee (double m, double t, double e), necessary (one c, double s), separate (sep-a-rate), definitely (de-fin-ite-ly), maintenance (main-ten-ance), pronunciation (from pronounce but pro-nun-ci-a-tion), questionnaire (double n), conscience, rhythm, liaison, bureaucracy, millennium (double l, double n)."
+                  ],
+                  "check": {
+                    "prompt": "Correct these spellings and state the rule involved: recieve, begining, occured, accomodation, seperate.",
+                    "answer": "receive (i before e except after c); beginning (double the final n of begin before -ing); occurred (double the final r of occur before -ed); accommodation (double c and double m); separate (-par- not -per-)."
+                  }
+                },
+                {
+                  "title": "Word formation: prefixes, suffixes and word families",
+                  "minutes": 3,
+                  "points": [
+                    "Prefixes mostly change meaning and keep the word class: un-, dis-, in-/im-/il-/ir- (not), mis- (wrongly), non- (not), re- (again), pre- (before), post- (after), over- (too much), under- (too little), sub- (under), super- (above), anti- (against), auto- (self), tele- (far), bi- (two), mono- (one), multi- (many), semi- (half), hyper- (excessive), counter- (against).",
+                    "Noun suffixes: -ment (movement), -tion/-sion/-ation (decision, revision, education), -ness (kindness), -ity (ability), -ance/-ence (assistance, obedience), -ship (friendship), -hood (childhood), -dom (freedom), -ism (patriotism), -ist (artist), -er/-or/-ar (writer, actor, scholar), -ee (employee = one who receives; compare employer), -age (passage), -ure (failure), -th (growth, length; strength from strong).",
+                    "Adjective suffixes: -ful (careful), -less (careless), -ous (famous, dangerous), -ive (active), -able/-ible (comfortable, visible), -al (national), -ic/-ical (historic, historical), -y (rainy), -ary (necessary), -ish (childish), -like (lifelike), -ed/-ing (interested, interesting). Verb suffixes: -ify (simplify), -ize/-ise (modernize), -en (strengthen, widen), -ate (activate). Adverbs are mainly formed with -ly (quickly), with -ward/-wards (onward) and -wise (clockwise).",
+                    "-able or -ible: -able is the usual choice with full English words (comfort becomes comfortable, enjoy becomes enjoyable, suit becomes suitable, depend becomes dependable, remark becomes remarkable); -ible is usual with Latin roots that have no free base (visible, possible, sensible, credible, horrible, terrible, eligible). Drop a final silent e (value becomes valuable) and change y to i after a consonant (rely becomes reliable, vary becomes variable).",
+                    "Word-class traps: friendly, lonely, lovely, lively, costly, timely, orderly, cowardly and likely are adjectives, not adverbs, despite the -ly ending; form nouns with -ness (friendliness, loneliness) and express the adverb with 'in a ... way'. Also keep apart 'hardly' (scarcely) from 'hard' (the adverb of hard), 'lately' (recently) from 'late', 'highly' (very much) from 'high', and 'deadly' (fatal) from 'dead'."
+                  ],
+                  "check": {
+                    "prompt": "Build the word families: decide (noun and adjective), arrive (noun), care (adjective and adverb), strength (adjective and verb), rely (adjective and noun), friend (adjective and noun).",
+                    "answer": "decide: decision, decisive; arrive: arrival; care: careful/careless, carefully/carelessly; strength: strong, strengthen; rely: reliable, reliability; friend: friendly, friendliness."
+                  }
+                }
               ],
-              "example": {
-                "q": "The new policy will ____ the way we work.",
-                "options": [
-                  "effect",
-                  "affect",
-                  "affective",
-                  "effective"
-                ],
-                "answer": 1,
-                "explanation": "Affect is the verb meaning 'influence', so 'will affect the way we work' is correct. Effect is usually a noun meaning 'result'; affective is an adjective about emotion, and effective is an adjective meaning 'successful'.",
-                "sourceType": "bcs-style",
-                "sourceYear": ""
-              },
-              "recall": {
-                "prompt": "Choose the correct word: affect/effect, principal/principle, stationary/stationery; spell the -ing form of begin and refer; give the noun form of decide and the adjective form of care.",
-                "answer": "affect (verb), principal (head/main), stationery (writing material); beginning, referring; decision, careful/careless."
-              }
+              "drill": [
+                {
+                  "q": "Choose the synonym of 'meticulous'.",
+                  "options": [
+                    "careless",
+                    "very careful",
+                    "very wealthy",
+                    "quick-tempered"
+                  ],
+                  "answer": 1,
+                  "explanation": "'Meticulous' means showing great attention to detail, hence very careful. 'Careless' is its opposite; 'very wealthy' confuses it with 'opulent' or 'affluent'; 'quick-tempered' confuses it with 'irritable'.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Choose the word that is opposite in meaning to 'transparent'.",
+                  "options": [
+                    "clear",
+                    "obvious",
+                    "opaque",
+                    "fragile"
+                  ],
+                  "answer": 2,
+                  "explanation": "'Transparent' means allowing light through or easy to see; 'opaque' means not allowing light through, so it is the antonym. 'Clear' and 'obvious' are synonyms in the figurative sense, and 'fragile' is unrelated.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Which of the following spellings is correct?",
+                  "options": [
+                    "acomodation",
+                    "accomodation",
+                    "acommodation",
+                    "accommodation"
+                  ],
+                  "answer": 3,
+                  "explanation": "'Accommodation' has double c and double m. Each other option fails one of these doubles: A has single c and single m, B has single c, and C has single c (though double m).",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "The medicine had no ______ on the patient.",
+                  "options": [
+                    "affect",
+                    "effect",
+                    "effective",
+                    "affection"
+                  ],
+                  "answer": 1,
+                  "explanation": "'Effect' is the noun meaning result and fits after 'no'. 'Affect' is a verb meaning to influence, 'effective' is an adjective meaning successful, and 'affection' is a noun meaning fondness, which does not fit the medical context.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "The noun form of 'decide' is:",
+                  "options": [
+                    "deciding",
+                    "decisive",
+                    "decision",
+                    "decidedly"
+                  ],
+                  "answer": 2,
+                  "explanation": "'Decision' is the noun formed with -sion. 'Decisive' is the adjective meaning able to make decisions quickly, 'decidedly' is an adverb, and 'deciding' is the participle or gerund form, not the standard abstract noun.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "The ______ reason for his failure was lack of practice.",
+                  "options": [
+                    "principal",
+                    "principle",
+                    "principally",
+                    "principled"
+                  ],
+                  "answer": 0,
+                  "explanation": "'Principal' as an adjective means main or most important, so 'principal reason' is correct. 'Principle' is a noun meaning a rule or belief; 'principally' is an adverb; 'principled' is an adjective meaning having strong moral principles and does not mean 'main'.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                }
+              ],
+              "recalls": [
+                {
+                  "prompt": "Give one synonym for each: candid, diligent, frugal, augment, meticulous, obsolete, lucid, tenacious.",
+                  "answer": "Frank (or open); hard-working (or industrious); thrifty (or economical); increase; very careful; out of date; clear; persistent."
+                },
+                {
+                  "prompt": "Form opposites with the correct negative prefix: possible, legal, regular, responsible, honest, obedient, visible. Explain the choice of in-/im-/il-/ir-.",
+                  "answer": "Impossible, illegal, irregular, irresponsible, dishonest, disobedient, invisible. im- is used before b, m and p; il- before l; ir- before r; in- elsewhere; un- and dis- are native English prefixes used with many words."
+                },
+                {
+                  "prompt": "Correct these misspellings and state the rule involved: recieve, begining, occured, accomodation, seperate, definately.",
+                  "answer": "Receive (i before e except after c); beginning (double n); occurred (double r); accommodation (double c, double m); separate (-par-); definitely (de-fin-ite-ly, no a)."
+                }
+              ]
             },
             {
               "id": "en-grammar-comp-01",
@@ -706,31 +3097,163 @@
               ],
               "patternId": "en-pat-2",
               "ready": true,
-              "why": "Paragraph unity, formal letter and application format are fixed-mark composition items; a clear structure avoids the common errors that options test.",
-              "learn": [
-                "A good paragraph has one controlling idea: a topic sentence states it, supporting sentences give reasons or details, and a concluding sentence rounds it off.",
-                "Unity and coherence: remove an irrelevant sentence, arrange sentences logically, and link them with transitions such as however, moreover, therefore and for example instead of repeating the same idea.",
-                "A formal letter or job application uses: sender's address, date, receiver's designation and address, salutation (Dear Sir/Madam), subject line, short body paragraphs, closing (Yours faithfully/sincerely) and signature with name.",
-                "Use formal, impersonal language in official letters: state the purpose first, give relevant facts in the middle, and end with a polite request. Avoid slang, contractions and unnecessary complaints.",
-                "Composition traps: a sentence that merely repeats the topic, an abrupt jump between ideas, two unrelated topics in one paragraph, and informal expressions in a formal application. Check the required tone and format first."
+              "why": "Composition items ask you to recognise the named parts of a paragraph, letter or application, to spot the sentence that breaks unity, and to choose the transition or salutation-close pairing that fits the register. This card maps each part to its function and drills the errors that examiners build into the options.",
+              "clusters": [
+                {
+                  "title": "Paragraph: parts and the controlling idea",
+                  "minutes": 3,
+                  "points": [
+                    "A paragraph is a group of related sentences developing one main idea. Its three parts are the topic sentence, the supporting sentences and the concluding sentence; some descriptions add the transitional sentence, which links one paragraph to the next.",
+                    "The topic sentence states the controlling idea in a complete sentence with a limited focus: 'Morning exercise has several benefits for students' can be supported, whereas 'Exercise is good' is too broad. It usually opens the paragraph (deductive order) and occasionally closes it (inductive order).",
+                    "Supporting sentences develop the controlling idea with reasons, facts, examples, details or statistics, and every one of them must relate to that idea. In a 'which sentence does not belong' item, strike out the sentence that introduces a new subject, a personal anecdote or a detail the topic sentence does not promise.",
+                    "The concluding sentence rounds off the paragraph by restating the main idea in fresh words, summarising the points or drawing an inference; it is signposted by expressions such as 'In short', 'Thus', 'To sum up' or 'Therefore'. It should not introduce a new argument or merely repeat the topic sentence word for word.",
+                    "Recognise the named parts in a printed paragraph: the first general sentence is normally the topic sentence; middle sentences containing 'first', 'for example', 'moreover' or figures are supporting sentences; a final sentence beginning 'In conclusion' or 'Hence' is the concluding sentence. A one-sentence paragraph has only a topic sentence."
+                  ],
+                  "check": {
+                    "prompt": "Read: 'Morning exercise has several benefits for students. First, it makes the body flexible. Second, it improves blood circulation. Finally, it keeps the mind fresh. Many students, however, prefer to study at night. In short, morning exercise helps both body and mind.' Name the parts and the irrelevant sentence.",
+                    "answer": "Topic sentence: the first sentence. Supporting sentences: the 'First', 'Second' and 'Finally' sentences. Concluding sentence: the 'In short' sentence. Irrelevant sentence: 'Many students, however, prefer to study at night,' which shifts from benefits to study habits."
+                  }
+                },
+                {
+                  "title": "Unity, coherence and methods of development",
+                  "minutes": 3,
+                  "points": [
+                    "Unity means every sentence develops the one controlling idea; coherence means the sentences are arranged in a clear, logical order and tied together so the reader can follow the thought. Order may be chronological (time), spatial (place), climactic (order of importance) or logical (general to specific, cause to effect, problem to solution).",
+                    "Coherence is achieved by repeating key nouns or pronouns, using parallel grammatical structures and choosing transitions that show the exact relation between ideas. Repeating the same idea in different words ('padding') or jumping to a new point without a link weakens coherence.",
+                    "Transition groups to recognise: addition (moreover, furthermore, in addition, besides); contrast (however, nevertheless, on the other hand, whereas, in contrast); cause and effect (therefore, consequently, as a result, thus, hence); example (for example, for instance, such as); sequence (first, next, then, finally); conclusion (in short, to sum up, in conclusion); concession (although, though, of course); emphasis (indeed, in fact).",
+                    "Punctuation trap: 'however', 'therefore' and 'moreover' are conjunctive adverbs, not coordinating conjunctions, so 'He was tired, however he continued' is a comma splice. Write 'He was tired; however, he continued' or use 'but'. 'For example' introduces a clause or item, while 'such as' introduces examples inside a noun phrase without a comma: 'fruits such as mangoes and jackfruits'.",
+                    "Methods of paragraph development include illustration or example, comparison and contrast, cause and effect, classification, definition, process, narration, description and argument. Identify the method from the supporting sentences: 'first, next, then, finally' signals process; 'unlike, whereas, similarly' signals comparison or contrast; 'because, as a result' signals cause and effect."
+                  ],
+                  "check": {
+                    "prompt": "Choose the best transition: 'Heavy rain flooded the main road; ______, the school bus could not leave the depot.' (however / therefore / for example / in addition)",
+                    "answer": "'Therefore' (or 'consequently' / 'as a result'): the bus's failure to leave is the result of the flooded road. 'However' would signal a contrast, 'for example' would introduce an illustration, and 'in addition' would add a separate point."
+                  }
+                },
+                {
+                  "title": "The formal letter and job application: parts in order",
+                  "minutes": 3,
+                  "points": [
+                    "Standard formal-letter parts in order: (1) sender's address, (2) date, (3) receiver's designation and address, (4) salutation ('Dear Sir' or 'Dear Madam'; 'Dear Sir/Madam' when the name is unknown), (5) subject line, (6) body, (7) complimentary close ('Yours faithfully'), (8) signature, (9) name and (10) enclosures, if any. Follow the order used in your textbook or question; the fixed points are that address and date precede the salutation and that the close and name follow the body.",
+                    "The date is written in full under the sender's address ('10 January 2026' or 'January 10, 2026', not '10/1/26' in a formal letter). The receiver's block puts the designation first in official correspondence: 'The Principal, Dhaka College, Dhaka' or 'The Manager, Bata Shoe Company, Tongi'.",
+                    "The subject line is a short noun phrase naming the topic, not a full sentence: 'Subject: Application for the post of Assistant Teacher' or 'Subject: Complaint about the irregular supply of drinking water.' Current practice places it after the salutation, though some business formats place it before the salutation; in an examination, follow the convention of the question or textbook.",
+                    "The body has three movements: an opening paragraph stating the purpose or source of information, one or two middle paragraphs giving the relevant facts, qualifications or reasons, and a closing paragraph making the request, expressing thanks or promising action. Paragraphs are kept short and left-aligned in block style.",
+                    "A job application follows the formal-letter frame: sender's address and date, the advertiser's or company's designation and address, a subject line naming the exact post, salutation, body, 'Yours faithfully', signature and name, and a note such as 'Enclosure: CV, attested copies of certificates'. The body opens with the source of the advertisement ('In response to your advertisement published in The Daily Star on ...'), then states qualifications and experience, shows suitability for the post and closes by requesting an interview."
+                  ],
+                  "check": {
+                    "prompt": "List in order the parts of an application for the post of Office Assistant.",
+                    "answer": "Sender's address; date; receiver's designation and address; salutation (Dear Sir/Madam); subject line (Application for the post of Office Assistant); body (source of the advertisement, qualifications and experience, suitability, request for an interview); complimentary close (Yours faithfully); signature; name; enclosures (CV and certificates)."
+                  }
+                },
+                {
+                  "title": "Body paragraphs, register and the traps examiners build",
+                  "minutes": 3,
+                  "points": [
+                    "Job-application body: (i) opening - the post applied for, where and when the advertisement appeared, and a one-line statement of interest; (ii) qualifications - degrees, institutions, grades and relevant training; (iii) experience and suitability - past jobs, skills, extra-curricular strengths and why the writer fits the organisation; (iv) closing - a polite request for an interview, a statement of availability and thanks. Do not list every family detail or reproduce the whole CV.",
+                    "Formal register: use full forms (cannot, do not, I am), impersonal constructions where suitable ('It is requested that...', 'I would be grateful if...') and measured language. Avoid slang, contractions, exclamation marks, rhetorical questions, emojis and exaggerated claims such as 'I am the best candidate ever'.",
+                    "Salutation and close must match: 'Dear Sir/Madam' (name unknown) pairs with 'Yours faithfully'; 'Dear Mr Rahman' or 'Dear Ms Karim' (name known) pairs with 'Yours sincerely'. Personal letters to relatives use 'Dear Rahim' with 'Yours affectionately', 'Yours lovingly' or 'Yours ever' - never in an official letter.",
+                    "Common traps: omitting the subject line; writing the date only at the end; placing 'Yours faithfully' before the body or the signature above the close; writing 'Your's faithfully' (there is no apostrophe in 'Yours'); signing only a first name without the block name; adding a postscript (P.S.) to a formal letter; saying 'I saw your advertisement' without source and date; and mixing personal complaints into a job application.",
+                    "Related formats: a personal letter has the sender's address, date, a salutation with a name, a chatty body, a close such as 'Yours affectionately' and a signature. An email adds 'To', 'Cc', 'Bcc' and 'Subject', where 'Cc' sends a visible copy to other recipients and 'Bcc' sends a hidden copy. A letter to the editor ends with the sender's name, address and often a designation such as 'Reader, Dhaka'."
+                  ],
+                  "check": {
+                    "prompt": "Your school has no drinking-water supply. Write a suitable subject line and the opening sentence of a letter to the Mayor of your city.",
+                    "answer": "Subject line: 'Subject: Shortage of drinking water in our school.' Opening sentence: 'I would like to draw your kind attention to the acute shortage of drinking water in our school.'"
+                  }
+                }
               ],
-              "example": {
-                "q": "Which sentence is the best topic sentence for a paragraph about the benefits of morning exercise?",
-                "options": [
-                  "Some people prefer to exercise in the evening.",
-                  "Morning exercise has several benefits for students.",
-                  "Yesterday I bought a new pair of shoes.",
-                  "Exercise can be done in a park or indoors."
-                ],
-                "answer": 1,
-                "explanation": "A topic sentence states the paragraph's controlling idea; 'Morning exercise has several benefits for students' does so clearly and can be supported by reasons. The other sentences are a preference, a personal detail and a general fact that do not set up 'several benefits'.",
-                "sourceType": "bcs-style",
-                "sourceYear": ""
-              },
-              "recall": {
-                "prompt": "Name the three parts of a paragraph, list the parts of a formal application in order, and describe two common composition errors.",
-                "answer": "Topic sentence, supporting sentences, concluding sentence; sender's address, date, receiver's designation and address, salutation, subject, body, closing, signature with name; errors—irrelevant sentence breaking unity and informal tone or two unrelated topics in one paragraph."
-              }
+              "drill": [
+                {
+                  "q": "The sentence that states the main idea of a paragraph is called the:",
+                  "options": [
+                    "supporting sentence",
+                    "concluding sentence",
+                    "topic sentence",
+                    "transitional sentence"
+                  ],
+                  "answer": 2,
+                  "explanation": "The topic sentence announces the controlling idea that the rest of the paragraph develops. Supporting sentences explain or illustrate it, the concluding sentence rounds it off, and a transitional sentence links paragraphs rather than stating the main idea.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "'Morning exercise has several benefits. First, it makes the body flexible. Second, it improves blood circulation. ______, it keeps the mind fresh for the day's work.' Which transition best fills the blank?",
+                  "options": [
+                    "However",
+                    "On the contrary",
+                    "Therefore",
+                    "Finally"
+                  ],
+                  "answer": 3,
+                  "explanation": "The sentences list benefits in sequence, and the blank introduces the last item, so 'Finally' fits. 'However' and 'On the contrary' signal contrast, which contradicts the additive list; 'Therefore' signals a result, not the last point in a list.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Which sentence breaks the unity of a paragraph on 'The benefits of reading newspapers'?",
+                  "options": [
+                    "Newspapers keep us informed about current affairs.",
+                    "Many hawkers sell newspapers at busy street corners.",
+                    "They also help us form opinions on public issues.",
+                    "Reading newspapers can improve a student's vocabulary."
+                  ],
+                  "answer": 1,
+                  "explanation": "The paragraph is about benefits to the reader; the location and sellers of newspapers do not develop that idea, so option B breaks unity. Options A, C and D each state a distinct benefit (information, opinion, vocabulary) and belong in the paragraph.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "A formal letter begins 'Dear Sir/Madam,'. Which complimentary close is most appropriate?",
+                  "options": [
+                    "Yours faithfully",
+                    "Yours affectionately",
+                    "Yours lovingly",
+                    "Best wishes"
+                  ],
+                  "answer": 0,
+                  "explanation": "When the addressee's name is unknown and the salutation is 'Dear Sir/Madam', the standard formal close is 'Yours faithfully' ('Yours sincerely' is used when the name is known, as in 'Dear Mr Rahman'). 'Yours affectionately' and 'Yours lovingly' belong to personal letters, and 'Best wishes' is informal.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "In a job application, which part tells the employer where the writer learned about the vacancy?",
+                  "options": [
+                    "The subject line",
+                    "The complimentary close",
+                    "The list of enclosures",
+                    "The opening paragraph of the body"
+                  ],
+                  "answer": 3,
+                  "explanation": "The opening paragraph of the body names the source and date of the advertisement and states the post applied for. The subject line names the post but not the source; the complimentary close is the formal ending; the enclosure list mentions attached documents such as the CV and certificates.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                },
+                {
+                  "q": "Which of the following should be avoided in a formal letter of complaint?",
+                  "options": [
+                    "A clear statement of the problem",
+                    "Specific dates and facts",
+                    "Contractions and slang expressions",
+                    "A polite request for action"
+                  ],
+                  "answer": 2,
+                  "explanation": "Formal letters keep a restrained register, so contractions ('can't', 'won't') and slang are out of place; full forms and measured wording are expected. A clear statement of the problem, specific dates and facts, and a polite request for action are all appropriate features of a complaint letter.",
+                  "sourceType": "bcs-style",
+                  "sourceYear": ""
+                }
+              ],
+              "recalls": [
+                {
+                  "prompt": "Name the three main parts of a paragraph and three qualities of a good paragraph.",
+                  "answer": "Topic sentence, supporting sentences and concluding sentence; a good paragraph also has unity (one controlling idea), coherence (logical order and clear links) and adequate development (enough supporting detail), with correct grammar and mechanics."
+                },
+                {
+                  "prompt": "List the parts of a formal letter in order.",
+                  "answer": "Sender's address; date; receiver's designation and address; salutation; subject line; body (opening, middle and closing paragraphs); complimentary close; signature; name; enclosures (if any)."
+                },
+                {
+                  "prompt": "What are the four movements of a job application's body, and what does the closing paragraph do?",
+                  "answer": "Opening - post applied for and where the advertisement appeared; qualifications - degrees, institutions and training; experience and suitability - past work, skills and fitness for the post; closing - a polite request for an interview, availability and thanks, often with a reference to the enclosed CV and certificates."
+                }
+              ]
             }
           ]
         }

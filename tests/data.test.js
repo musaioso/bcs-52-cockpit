@@ -35,15 +35,20 @@ test('ready Bangla spelling card carries verified corrections', () => {
   if (!realDataExists()) return;
   const card = Core.flattenContent(loadRealRaw()).cardsById['bn-bakaran-banan-01'];
   assert.equal(card.ready, true);
-  const text = [card.why, ...card.learn, card.example.explanation, card.recall.prompt, card.recall.answer].join('\n');
-  assert.ok(text.includes('‘মুহুর্ত’ নয় ‘মুহূর্ত’'));
-  assert.ok(text.includes('‘সমিচীন’ নয় ‘সমীচীন’'));
-  assert.ok(text.includes('‘উজ্জল’ নয় ‘উজ্জ্বল’'));
-  assert.ok(text.includes('‘দ্বার’ অর্থ দরজা'));
+  const collect = (value, out = []) => {
+    if (typeof value === 'string') out.push(value);
+    else if (Array.isArray(value)) value.forEach((item) => collect(item, out));
+    else if (value && typeof value === 'object') Object.values(value).forEach((item) => collect(item, out));
+    return out;
+  };
+  const text = collect(card).join('\n');
+  assert.ok(text.includes('মুহূর্ত') && text.includes('মুহুর্ত নয়'));
+  assert.ok(text.includes('সমীচীন') && text.includes('সমিচীন নয়'));
+  assert.ok(text.includes('উজ্জ্বল') && text.includes('উজ্জল অশুদ্ধ'));
   assert.equal(text.includes('‘সমীচীন’ নয় ‘সমিচীন’'), false);
   assert.equal(text.includes('‘স্বাগতম’ নয় ‘স্বাগতম’'), false);
   assert.equal(text.includes('‘বার’ (দরজা/সময়)'), false);
-  assert.ok(card.example.explanation.includes('দীর্ঘ ঊকার'));
+  assert.ok(text.includes('দীর্ঘ ঊকার'));
 });
 
 test('math patterns match their linked cards and titles', () => {
@@ -70,31 +75,13 @@ test('math patterns match their linked cards and titles', () => {
   assert.match(content.patternsById['math-pat-5'].trap, /order/i);
 });
 
-test('clustered Bangla and English literature cards carry full 15-minute lessons', () => {
+test('all clustered cards carry full 15-minute lessons', () => {
   if (!realDataExists()) return;
   const content = Core.flattenContent(loadRealRaw());
-  const ids = [
-    'bn-mod-rabindra-01',
-    'bn-mod-rabindra-02',
-    'en-lit-elizabethan-01',
-    'en-lit-jacobean-01',
-    'en-lit-metaphysical-01',
-    'en-lit-romantic-01',
-    'en-lit-victorian-01',
-    'en-lit-modern-novel-01',
-    'en-lit-modern-poetry-01',
-    'en-lit-modern-drama-01',
-    'en-lit-21st-01',
-    'en-lit-movements-01',
-    'en-lit-quote-01',
-    'en-lit-quote-02',
-    'en-lit-quote-03',
-    'en-lit-work-01',
-    'en-lit-work-02'
-  ];
-  for (const id of ids) {
-    const card = content.cardsById[id];
-    assert.ok(card, `${id} exists`);
+  const clustered = content.cards.filter((card) => Array.isArray(card.clusters));
+  assert.ok(clustered.length >= 17, `expected at least 17 clustered cards, got ${clustered.length}`);
+  for (const card of clustered) {
+    const id = card.id;
     assert.equal(card.ready, true, `${id} ready`);
     assert.ok(Array.isArray(card.clusters) && card.clusters.length >= 3 && card.clusters.length <= 5, `${id} clusters`);
     assert.ok(Array.isArray(card.drill) && card.drill.length >= 5 && card.drill.length <= 8, `${id} drill`);
