@@ -44,7 +44,7 @@ In **Settings**, choose **Turn on automatic sync**, copy the sync link, and open
 - Delivery stage: **complete** (full-corpus delivery; all 237 cards and 36 patterns ready).
 - Full official matrix: **10 subjects, 237 planned cards, 103 official lines mapped**.
 - Ready now: **237 cards** (56 strength, 94 non-strength) and **36 of 36 patterns**. All 237 cards are expanded into clustered 15-minute lessons.
-- Bangla titles and headings use the bundled **Noto Serif Bengali** font, with **Noto Sans Bengali** for Bangla body text; both are stored under `assets/fonts/` so the cockpit stays fully offline.
+- All Bangla text across the site — titles, body, examples, controls and notices — uses the bundled **Noto Serif Bengali** variable font, stored under `assets/fonts/` with its OFL licence so the cockpit stays fully offline. The face is scoped to Bengali Unicode ranges; Latin text keeps the system UI/serif stacks.
 - In writing: **0 cards**; every planned card and pattern is ready. Full-corpus audit passed 2026-12-19.
 - Skeleton: placing a planned card at `ready:false` keeps it visible and unschedulable until its lesson, example, recall and pattern are written (tested with synthetic fixtures).
 

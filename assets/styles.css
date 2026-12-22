@@ -1,17 +1,10 @@
 @font-face {
-  font-family: "Noto Sans Bengali";
-  src: url("fonts/NotoSansBengali-Variable.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Noto Serif Bengali";
   src: url("fonts/NotoSerifBengali-Variable.ttf") format("truetype");
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
+  unicode-range: U+0980-09FF, U+0964-0965, U+200C-200D, U+25CC;
 }
 
 :root {
@@ -35,10 +28,10 @@
   --radius-lg: 22px;
   --radius-md: 14px;
   --radius-sm: 10px;
-  --sans: "Segoe UI", "Nirmala UI", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
-  --bangla: "Noto Sans Bengali", "Nirmala UI", "Segoe UI", "Shonar Bangla", sans-serif;
-  --bangla-title: "Noto Serif Bengali", "Noto Sans Bengali", "Nirmala UI", "Shonar Bangla", serif;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Serif Bengali", "Noto Sans Bengali", serif;
+  --sans: "Noto Serif Bengali", "Segoe UI", "Nirmala UI", system-ui, -apple-system, sans-serif;
+  --bangla: "Noto Serif Bengali", "Segoe UI", "Nirmala UI", "Shonar Bangla", sans-serif;
+  --bangla-title: "Noto Serif Bengali", "Segoe UI", "Nirmala UI", "Shonar Bangla", serif;
+  --serif: "Noto Serif Bengali", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 }
 
 *,

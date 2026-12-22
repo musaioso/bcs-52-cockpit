@@ -9,7 +9,7 @@ Upgrade the two Rabindranath Tagore cards and all 15 English Literature cards fr
 - Two Bangla cards: `bn-mod-rabindra-01`, `bn-mod-rabindra-02`.
 - All 15 `en-lit-*` cards.
 - New optional clustered card content shape; legacy cards keep the existing shape unchanged.
-- Bundle `Noto Serif Bengali` for Bangla titles and `Noto Sans Bengali` for Bangla body text under `assets/fonts/`, licensed under OFL.
+- Bundle `Noto Serif Bengali` under `assets/fonts/`, licensed under OFL. Updated 2026-12-22: `Noto Serif Bengali` applies to all Bangla text site-wide (titles and body); `Noto Sans Bengali` was removed.
 
 ## Card shape
 
@@ -19,4 +19,4 @@ A clustered ready card has `why`, 3–5 `clusters` (each with `title`, `minutes`
 
 ## UI
 
-Card view renders clusters with quick-check reveals, followed by Pattern guidance, a multi-question exam drill with per-question option selection and answer explanations, and a final recall list. Mobile keeps the single-column layout and no horizontal overflow. Bangla titles use `Noto Serif Bengali` via `lang="bn"` and `.card-sheet.bn` rules.
+Card view renders clusters with quick-check reveals, followed by Pattern guidance, a multi-question exam drill with per-question option selection and answer explanations, and a final recall list. Mobile keeps the single-column layout and no horizontal overflow. All Bangla text uses `Noto Serif Bengali` site-wide via the global font stacks and a Bengali-scoped local `@font-face`; Latin keeps the system UI/serif stacks.
