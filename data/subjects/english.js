@@ -1232,7 +1232,50 @@
                   "title": "Position and order of adjectives and adverbs",
                   "minutes": 3,
                   "points": [
-                    "Adjectives before a noun follow opinion, size, age, shape, colour, origin, material, purpose: “a lovely small old round brown French wooden dining table”; “a nice new red Italian sports car”; “a big old wooden box”. Opinion precedes fact: “an old grey building”, not “a grey old building”.",
+                    {
+                      "type": "strip",
+                      "title": "Adjectives before a noun follow a fixed order",
+                      "steps": [
+                        {
+                          "label": "Opinion",
+                          "example": "lovely"
+                        },
+                        {
+                          "label": "Size",
+                          "example": "small"
+                        },
+                        {
+                          "label": "Age",
+                          "example": "old"
+                        },
+                        {
+                          "label": "Shape",
+                          "example": "round"
+                        },
+                        {
+                          "label": "Colour",
+                          "example": "brown"
+                        },
+                        {
+                          "label": "Origin",
+                          "example": "French"
+                        },
+                        {
+                          "label": "Material",
+                          "example": "wooden"
+                        },
+                        {
+                          "label": "Purpose",
+                          "example": "dining"
+                        }
+                      ],
+                      "example": "“a lovely small old round brown French wooden dining table”; “a nice new red Italian sports car”; “a big old wooden box”",
+                      "contrast": {
+                        "good": "an old grey building",
+                        "bad": "a grey old building",
+                        "note": "Opinion precedes fact."
+                      }
+                    },
                     "Adjectives come after indefinite pronouns: “something cold”; “nothing new”; “anything interesting”; “somewhere quiet” (not “cold something”). They also follow be and other linking verbs: “The journey was long and tiring”; “She looks tired”.",
                     "Manner adverbs follow the verb, or follow the object of a transitive verb: “She spoke softly”; “He read the letter quickly”; “She speaks English fluently” (not “speaks fluently English”). Do not separate a verb from its direct object with a manner adverb.",
                     "Frequency adverbs go mid-position: before the main verb, after be, after the first auxiliary: “I always get up early”; “He is seldom late”; “She has just left”; “We will never forget”.",
@@ -2611,7 +2654,25 @@
                   "title": "Active to passive: tense-by-tense mechanics",
                   "minutes": 3,
                   "points": [
-                    "Three steps: the object of the active verb becomes the subject; the verb becomes the matching finite form of be + past participle (V3); the old subject becomes the agent after 'by' and is dropped when it is unknown, obvious or unimportant. 'They are building a new bridge' becomes 'A new bridge is being built (by them).'",
+                    {
+                      "type": "strip",
+                      "title": "Passive transformation in three steps",
+                      "steps": [
+                        {
+                          "label": "Object becomes subject",
+                          "example": "the object of the active verb"
+                        },
+                        {
+                          "label": "Verb becomes be + V3",
+                          "example": "matching finite form of be + past participle"
+                        },
+                        {
+                          "label": "Old subject becomes the “by” agent",
+                          "example": "dropped when unknown, obvious or unimportant"
+                        }
+                      ],
+                      "example": "'They are building a new bridge' becomes 'A new bridge is being built (by them).'"
+                    },
                     "Keep the tense exactly: simple present am/is/are + V3; present continuous am/is/are being + V3; present perfect has/have been + V3; simple past was/were + V3; past continuous was/were being + V3; past perfect had been + V3; simple future will be + V3; future perfect will have been + V3; modals (can, must, should) + be + V3. 'They must obey the rules' becomes 'The rules must be obeyed.'",
                     "Progressive tenses work in the present and past continuous ('is building' becomes 'is being built'), but the perfect progressive ('has been building') has no natural passive and must be rephrased. The 'going to' future keeps its shape: 'They are going to repair the road' becomes 'The road is going to be repaired.'",
                     "Verbs with two objects allow two passives: 'They gave me a book' becomes 'I was given a book' (the indirect object as subject is the preferred form) or 'A book was given to me.' With explain, describe, suggest and announce the thing, not the person, must be the passive subject: 'He explained the rule to us' becomes 'The rule was explained to us,' not 'We were explained the rule.'",

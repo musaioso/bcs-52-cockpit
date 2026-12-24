@@ -5,6 +5,18 @@ const assert = require('node:assert/strict');
 const Core = require('../src/core.js');
 const { loadRealRaw, realDataExists } = require('./helpers.js');
 
+function pointText(point) {
+  if (typeof point === 'string') return point;
+  return [
+    point.title,
+    ...point.steps.flatMap((step) => [step.label, step.example || '']),
+    point.example || '',
+    point.contrast?.good || '',
+    point.contrast?.bad || '',
+    point.contrast?.note || ''
+  ].join(' ');
+}
+
 test('real curriculum data exists and passes structural validation', () => {
   if (!realDataExists()) return; // inventory task may not have run yet
   const raw = loadRealRaw();
@@ -95,7 +107,7 @@ test('all clustered cards carry full 15-minute lessons', () => {
     const teachingText = [
       ...card.clusters.flatMap((cluster) => [
         cluster.title,
-        ...cluster.points,
+        ...cluster.points.map(pointText),
         cluster.check.prompt,
         cluster.check.answer
       ]),
@@ -107,10 +119,41 @@ test('all clustered cards carry full 15-minute lessons', () => {
       ...card.recalls.flatMap((recall) => [recall.prompt, recall.answer])
     ].join(' ');
     assert.ok(teachingText.length >= 3500, `${id} has ${teachingText.length} chars of teaching text; expected >= 3500`);
+    assert.equal(teachingText.includes('[object Object]'), false, `${id} has no stringified strip objects`);
     for (const question of card.drill) {
       assert.equal(question.sourceType, 'bcs-style', `${id} question is labelled bcs-style`);
     }
   }
+});
+
+test('corpus includes the adjective-order strip and valid strip blocks', () => {
+  if (!realDataExists()) return;
+  const content = Core.flattenContent(loadRealRaw());
+  const adjectiveCard = content.cardsById['en-grammar-adjadv-01'];
+  assert.ok(adjectiveCard, 'adjective card exists');
+  const strip = adjectiveCard.clusters[1].points[0];
+  assert.equal(strip.type, 'strip');
+  assert.deepEqual(
+    strip.steps.map((step) => step.label),
+    ['Opinion', 'Size', 'Age', 'Shape', 'Colour', 'Origin', 'Material', 'Purpose']
+  );
+  assert.ok(strip.steps.every((step) => typeof step.example === 'string' && step.example.trim().length > 0));
+  assert.ok(strip.example.includes('lovely') && strip.example.includes('French'));
+  assert.ok(strip.contrast.good.trim().length > 0 && strip.contrast.bad.trim().length > 0);
+
+  const strips = [];
+  for (const card of content.cards) {
+    for (const cluster of card.clusters || []) {
+      for (const point of cluster.points) {
+        if (typeof point !== 'string') strips.push({ cardId: card.id, point });
+      }
+    }
+  }
+  assert.ok(strips.length >= 1, `expected at least 1 strip, got ${strips.length}`);
+  for (const { cardId, point } of strips) {
+    assert.equal(point.type, 'strip', `${cardId} strip type`);
+  }
+  console.log(`strip points: ${strips.length}`);
 });
 
 test('ready card why lines avoid unsupported frequency and certainty claims', () => {

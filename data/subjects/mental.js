@@ -750,7 +750,28 @@
                     "The contrapositive 'if not Q then not P' is logically equivalent to P → Q. 'If it rains, the ground gets wet' is equivalent to 'If the ground is not wet, it did not rain'.",
                     "The converse Q → P and the inverse 'if not P then not Q' are not equivalent to P → Q. From the true statement 'If a number is divisible by 6, it is divisible by 3', the converse fails for 3 and the inverse fails for 9.",
                     "'P if Q' means Q → P (Q sufficient for P), while 'P only if Q' means P → Q (Q necessary for P). 'You can board only if you have a ticket' means board → ticket; a ticket does not prove you boarded. 'If and only if' asserts both directions.",
-                    "Valid forms: modus ponens (P, and P → Q, so Q), modus tollens (not Q, and P → Q, so not P) and hypothetical syllogism (P → Q and Q → R, so P → R). Affirming the consequent (Q, so P) and denying the antecedent (not P, so not Q) are invalid."
+                    {
+                      "type": "strip",
+                      "title": "Valid argument forms",
+                      "steps": [
+                        {
+                          "label": "Modus ponens",
+                          "example": "P, and P → Q, so Q"
+                        },
+                        {
+                          "label": "Modus tollens",
+                          "example": "not Q, and P → Q, so not P"
+                        },
+                        {
+                          "label": "Hypothetical syllogism",
+                          "example": "P → Q and Q → R, so P → R"
+                        }
+                      ],
+                      "contrast": {
+                        "good": "These three forms are valid",
+                        "bad": "Affirming the consequent (Q, so P) and denying the antecedent (not P, so not Q) are invalid"
+                      }
+                    }
                   ],
                   "check": {
                     "prompt": "Write the contrapositive of 'If a shape is a square, it has four equal sides', and say whether the converse follows.",
