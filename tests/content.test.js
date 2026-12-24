@@ -39,6 +39,24 @@ function clusteredCard(card) {
   };
 }
 
+function stripBlock(overrides) {
+  return {
+    type: 'strip',
+    title: 'Adjective order',
+    steps: [
+      { label: 'Opinion', example: 'lovely' },
+      { label: 'Size', example: 'small' }
+    ],
+    example: '“a lovely small bag”',
+    contrast: {
+      good: 'an old grey building',
+      bad: 'a grey old building',
+      note: 'Opinion precedes fact.'
+    },
+    ...overrides
+  };
+}
+
 test('valid fixture flattens and validates with zero errors', () => {
   const raw = makeRaw();
   const result = Core.validateContent(raw);
@@ -212,6 +230,76 @@ test('clustered ready card rejects missing or thin clusters, drill and recalls',
       result.errors.some((error) => error.includes(needle)),
       `expected error containing "${needle}", got: ${result.errors.join(' | ')}`
     );
+  }
+});
+
+test('clustered ready card accepts a valid strip point', () => {
+  const raw = makeRaw();
+  const bangla = raw.subjects[0].chapters[0].topics[0];
+  const card = clusteredCard(bangla.cards[0]);
+  card.clusters[0].points[0] = stripBlock();
+  bangla.cards[0] = card;
+
+  const result = Core.validateContent(raw);
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.errors, []);
+});
+
+test('clustered ready card accepts a minimal strip without optional fields', () => {
+  const raw = makeRaw();
+  const bangla = raw.subjects[0].chapters[0].topics[0];
+  const card = clusteredCard(bangla.cards[0]);
+  card.clusters[0].points[1] = {
+    type: 'strip',
+    title: 'Two steps',
+    steps: [{ label: 'First' }, { label: 'Second' }]
+  };
+  bangla.cards[0] = card;
+
+  const result = Core.validateContent(raw);
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.errors, []);
+});
+
+test('clustered ready card rejects malformed strip points', () => {
+  const cases = [
+    ['unknown type', (p) => { p.type = 'callout'; }, 'points[0]'],
+    ['blank title', (p) => { p.title = ' '; }, 'points[0].title'],
+    ['too few steps', (p) => { p.steps = [p.steps[0]]; }, 'points[0].steps'],
+    ['too many steps', (p) => { p.steps = Array.from({ length: 11 }, (_, i) => ({ label: `S${i}` })); }, 'points[0].steps'],
+    ['missing step label', (p) => { delete p.steps[0].label; }, 'points[0].steps[0].label'],
+    ['empty step example', (p) => { p.steps[0].example = ''; }, 'points[0].steps[0].example'],
+    ['empty example', (p) => { p.example = ''; }, 'points[0].example'],
+    ['contrast not object', (p) => { p.contrast = 'good'; }, 'points[0].contrast'],
+    ['missing contrast bad', (p) => { delete p.contrast.bad; }, 'points[0].contrast.bad'],
+    ['empty contrast note', (p) => { p.contrast.note = ' '; }, 'points[0].contrast.note'],
+    ['unknown object point', (p) => { delete p.type; }, 'points[0]']
+  ];
+  for (const [name, mutate, needle] of cases) {
+    const raw = makeRaw();
+    const bangla = raw.subjects[0].chapters[0].topics[0];
+    const card = clusteredCard(bangla.cards[0]);
+    const point = stripBlock();
+    mutate(point);
+    card.clusters[0].points[0] = point;
+    bangla.cards[0] = card;
+    const result = Core.validateContent(raw);
+    assert.equal(result.ok, false, `expected failure for ${name}`);
+    assert.ok(
+      result.errors.some((error) => error.includes('bangla-card-1') && error.includes(`cluster 1.${needle}`)),
+      `expected cluster-scoped error for ${name} containing "${needle}", got: ${result.errors.join(' | ')}`
+    );
+  }
+
+  for (const badPoint of [42, null]) {
+    const raw = makeRaw();
+    const bangla = raw.subjects[0].chapters[0].topics[0];
+    const card = clusteredCard(bangla.cards[0]);
+    card.clusters[0].points[0] = badPoint;
+    bangla.cards[0] = card;
+    const result = Core.validateContent(raw);
+    assert.equal(result.ok, false);
+    assert.ok(result.errors.some((error) => error.includes('bangla-card-1') && error.includes('cluster 1.points[0]')));
   }
 });
 

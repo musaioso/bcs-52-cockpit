@@ -67,6 +67,44 @@
     if (!isText(value.answer)) errors.push(`${prefix}.answer must be non-empty.`);
   }
 
+  function validateStripBlock(block, prefix, errors) {
+    if (!isObj(block)) {
+      errors.push(`${prefix} must be an object.`);
+      return;
+    }
+    if (block.type !== 'strip') errors.push(`${prefix}.type must be "strip".`);
+    if (!isText(block.title)) errors.push(`${prefix}.title must be non-empty.`);
+    if (!Array.isArray(block.steps) || block.steps.length < 2 || block.steps.length > 10) {
+      errors.push(`${prefix}.steps must contain 2 to 10 steps.`);
+    } else {
+      block.steps.forEach((step, index) => {
+        const stepPrefix = `${prefix}.steps[${index}]`;
+        if (!isObj(step)) {
+          errors.push(`${stepPrefix} must be an object.`);
+          return;
+        }
+        if (!isText(step.label)) errors.push(`${stepPrefix}.label must be non-empty.`);
+        if (Object.prototype.hasOwnProperty.call(step, 'example') && !isText(step.example)) {
+          errors.push(`${stepPrefix}.example must be non-empty.`);
+        }
+      });
+    }
+    if (Object.prototype.hasOwnProperty.call(block, 'example') && !isText(block.example)) {
+      errors.push(`${prefix}.example must be non-empty.`);
+    }
+    if (Object.prototype.hasOwnProperty.call(block, 'contrast')) {
+      if (!isObj(block.contrast)) {
+        errors.push(`${prefix}.contrast must be an object.`);
+      } else {
+        if (!isText(block.contrast.good)) errors.push(`${prefix}.contrast.good must be non-empty.`);
+        if (!isText(block.contrast.bad)) errors.push(`${prefix}.contrast.bad must be non-empty.`);
+        if (Object.prototype.hasOwnProperty.call(block.contrast, 'note') && !isText(block.contrast.note)) {
+          errors.push(`${prefix}.contrast.note must be non-empty.`);
+        }
+      }
+    }
+  }
+
   function getCardExample(card) {
     if (!isObj(card)) return null;
     if (isObj(card.example)) return card.example;
@@ -402,10 +440,19 @@
                       if (
                         !Array.isArray(cluster.points) ||
                         cluster.points.length < 4 ||
-                        cluster.points.length > 8 ||
-                        !isTextArray(cluster.points)
+                        cluster.points.length > 8
                       ) {
-                        errors.push(`${prefix}.points must contain 4 to 8 non-empty strings.`);
+                        errors.push(`${prefix}.points must contain 4 to 8 entries.`);
+                      } else {
+                        cluster.points.forEach((point, pointIndex) => {
+                          const pointPrefix = `${prefix}.points[${pointIndex}]`;
+                          if (isText(point)) return;
+                          if (isObj(point)) {
+                            validateStripBlock(point, pointPrefix, errors);
+                            return;
+                          }
+                          errors.push(`${pointPrefix} must be a non-empty string or strip block.`);
+                        });
                       }
                       validatePromptAnswer(cluster.check, `${prefix}.check`, errors);
                     });
