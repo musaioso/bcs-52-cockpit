@@ -23,7 +23,7 @@ In **Settings**, choose **Turn on automatic sync**, copy the sync link, and open
 ## What is in the cockpit
 
 - **Today** — one primary card, its time commitment, Done today / Last 7 days / Due reviews, and a hidden “more” list capped by your normal-day capacity. Completing capacity items finishes Today with a calm “Today is done” state; extra browsing is optional through the Full Map.
-- **Card view** — every one of the 237 cards uses the clustered 15-minute lesson format (Learning clusters with quick-check reveals, a multi-question Exam drill with selectable options and full explanations, and Final recall prompts); the legacy compact renderer remains only as a compatibility fallback.
+- **Card view** — every one of the 237 cards uses the clustered 15-minute lesson format (Learning clusters with quick-check reveals, a multi-question Exam drill with selectable options and full explanations, and Final recall prompts); the legacy compact renderer remains only as a compatibility fallback. Serial rules stand out as numbered rule strips with per-step example words, an optional full-example callout and correct/incorrect contrast chips; prose points emphasise short lead-ins and tint quoted examples.
 - **Full Map** — all 10 subjects and all 237 planned cards. Priority order is the default; official order is one tap away. Search works in English and Bangla. Cards marked **In writing** (none at completion) are not clickable.
 - **Coverage** — every official preliminary syllabus line, with the cards mapped to it. This is how “nothing left out” stays auditable.
 - **Pattern Lab** — question archetypes: how BCS asks it, the trap, worked examples, source labels and links back to the card. In-writing patterns are visible but do not open (none at completion).
