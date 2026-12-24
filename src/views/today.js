@@ -53,12 +53,17 @@
     if (colon > 0) {
       const prefix = raw.slice(0, colon);
       const letterCount = (prefix.match(/\p{L}/gu) || []).length;
+      const digitFlanked = /\p{Nd}/u.test(raw[colon - 1] || '') && /\p{Nd}/u.test(raw[colon + 1] || '');
+      const openParens = (prefix.match(/\(/g) || []).length;
+      const closeParens = (prefix.match(/\)/g) || []).length;
       if (
         prefix.length >= 2 &&
         prefix.length <= 64 &&
         !/[.।?!]/.test(prefix) &&
         !/^[‘“'"]/.test(prefix) &&
-        letterCount >= 2
+        letterCount >= 2 &&
+        !digitFlanked &&
+        openParens <= closeParens
       ) {
         lead = prefix;
         body = raw.slice(colon + 1);

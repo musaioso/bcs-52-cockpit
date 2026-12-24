@@ -127,6 +127,22 @@ test('card view renders a minimal strip without optional wrappers', () => {
   assert.doesNotMatch(html, /class="strip-step-example"/);
 });
 
+test('card view does not bold colons inside parentheses or times', () => {
+  const Views = loadTodayView();
+  const { content, state } = clusteredFixture((clustered) => {
+    clustered.clusters[0].points[0] = '১৬ ডিসেম্বর ১৯৭১ বিকেলে (ভারতীয় সময় ১৬:৩১) সশস্ত্র বাহিনীর কাছে আত্মসমর্পণ করেন।';
+    clustered.clusters[0].points[1] = 'Hang - hung - hung (suspend: “The picture hangs on the wall.”).';
+    clustered.clusters[0].points[2] = 'affect (verb: to influence) means to produce a change.';
+    clustered.clusters[0].points[3] = 'একটি সরল বাক্য।';
+  });
+  const html = Views.card({ content, state, params: { id: 'bangla-card-1' } });
+
+  assert.doesNotMatch(html, /class="point-lead"/);
+  assert.ok(html.includes('(ভারতীয় সময় ১৬:৩১)'));
+  assert.ok(html.includes('Hang - hung - hung (suspend: <span class="point-example">“The picture hangs on the wall.”</span>)'));
+  assert.ok(html.includes('affect (verb: to influence)'));
+});
+
 test('card view keeps legacy rendering for cards without clusters', () => {
   const Views = loadTodayView();
   const raw = makeRaw();
