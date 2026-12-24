@@ -41,6 +41,62 @@
     return 'BCS-style practice question';
   }
 
+  function quoteExamples(escapedText) {
+    return escapedText.replace(/‘[^‘’]{1,120}’|“[^“”]{1,160}”/g, '<span class="point-example">$&</span>');
+  }
+
+  function formatPointText(text) {
+    const raw = String(text == null ? '' : text);
+    const colon = raw.indexOf(':');
+    let lead = '';
+    let body = raw;
+    if (colon > 0) {
+      const prefix = raw.slice(0, colon);
+      const letterCount = (prefix.match(/\p{L}/gu) || []).length;
+      if (
+        prefix.length >= 2 &&
+        prefix.length <= 64 &&
+        !/[.।?!]/.test(prefix) &&
+        !/^[‘“'"]/.test(prefix) &&
+        letterCount >= 2
+      ) {
+        lead = prefix;
+        body = raw.slice(colon + 1);
+      }
+    }
+    if (lead) {
+      return `<strong class="point-lead">${esc(lead)}</strong>:${quoteExamples(esc(body))}`;
+    }
+    return quoteExamples(esc(raw));
+  }
+
+  function stripHtml(block) {
+    const steps = (block.steps || []).map((step) => `
+          <li class="strip-step">
+            <span class="strip-step-label">${esc(step.label)}</span>
+            ${step.example ? `<span class="strip-step-example">${esc(step.example)}</span>` : ''}
+          </li>`).join('');
+    const exampleHtml = block.example
+      ? `<p class="strip-example"><span class="strip-caption">Full example</span>${esc(block.example)}</p>`
+      : '';
+    let contrastHtml = '';
+    if (block.contrast) {
+      const contrast = block.contrast;
+      contrastHtml = `
+        <div class="strip-contrast">
+          <span class="strip-good"><span aria-hidden="true">✓</span><span class="sr-only">Correct: </span>${esc(contrast.good)}</span>
+          <span class="strip-bad"><span aria-hidden="true">✗</span><span class="sr-only">Incorrect: </span>${esc(contrast.bad)}</span>
+          ${contrast.note ? `<span class="strip-note">${esc(contrast.note)}</span>` : ''}
+        </div>`;
+    }
+    return `
+      <div class="rule-strip">
+        <h4 class="strip-title">${esc(block.title)}</h4>
+        <ol class="strip-steps">${steps}
+        </ol>${exampleHtml}${contrastHtml}
+      </div>`;
+  }
+
   function questionBlock(question, { kicker, keyPrefix, index }) {
     const options = optionList(question.options);
     const answerIndex = question.answer;
@@ -72,7 +128,11 @@
         <p class="cluster-kicker">Cluster ${index + 1} of ${clusters.length} <span aria-hidden="true">·</span> ~${esc(cluster.minutes)} min</p>
         <h3 id="cluster-${esc(card.id)}-${index}">${esc(cluster.title)}</h3>
         <ul class="cluster-points">
-          ${cluster.points.map((point) => `<li>${esc(point)}</li>`).join('')}
+          ${cluster.points.map((point) => (
+            typeof point === 'string'
+              ? `<li>${formatPointText(point)}</li>`
+              : `<li class="cluster-point-strip">${stripHtml(point)}</li>`
+          )).join('')}
         </ul>
         <div class="cluster-check">
           <p class="cluster-check-label">Quick check</p>
