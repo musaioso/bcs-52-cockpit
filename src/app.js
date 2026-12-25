@@ -1051,6 +1051,16 @@
       requestSubmitActiveExam();
       return;
     }
+    if (action === 'exam-scroll-review') {
+      const review = document.getElementById('review');
+      if (review) {
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        review.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        const heading = document.getElementById('review-heading');
+        if (heading) heading.focus({ preventScroll: true });
+      }
+      return;
+    }
     if (action === 'exam-reattempt-incorrect') {
       handleExamReattemptIncorrect(target.dataset.attemptId);
       return;

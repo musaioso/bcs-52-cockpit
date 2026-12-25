@@ -537,7 +537,7 @@
             <div><dt>Time used</dt><dd>${esc(formatClock(attempt.timeUsedSec))}</dd></div>
           </dl>
           <div class="exam-card-actions result-actions">
-            <a class="btn btn-primary" href="#review">Review answers</a>
+            <button type="button" class="btn btn-primary" data-action="exam-scroll-review">Review answers</button>
             ${reattemptIds.length > 0 ? `<button type="button" class="btn btn-secondary" data-action="exam-reattempt-incorrect" data-attempt-id="${esc(attempt.id)}">Reattempt incorrect</button>` : ''}
             <button type="button" class="btn btn-quiet" data-action="exam-retake" data-attempt-id="${esc(attempt.id)}">Retake exam</button>
             <a class="btn btn-quiet" href="#/exams">Back to Exams</a>
@@ -551,7 +551,7 @@
 
         <section class="exam-review" id="review" aria-labelledby="review-heading">
           <div class="lesson-head">
-            <h2 id="review-heading">Review answers</h2>
+            <h2 id="review-heading" tabindex="-1">Review answers</h2>
             <span class="lesson-time">${esc(attempt.answers.length)} questions</span>
           </div>
           ${reviewFilterBar(attempt, filter, subject)}

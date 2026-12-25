@@ -154,6 +154,8 @@ test('result view shows score, sections, retry actions and filtered review', () 
   assert.match(html, /data-action="exam-reattempt-incorrect"/);
   assert.match(html, /data-action="exam-retake"/);
   assert.match(html, /Review answers/);
+  assert.match(html, /data-action="exam-scroll-review"/);
+  assert.equal(html.includes('href="#review"'), false, 'review scroll must not change the hash route');
   assert.equal((html.match(/class="exam-review-item/g) || []).length, 7);
   assert.match(html, /Correct answer/);
   assert.match(html, /#\/card\/bangla-card-1/);
