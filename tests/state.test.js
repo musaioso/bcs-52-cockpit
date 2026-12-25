@@ -23,7 +23,7 @@ test('createInitialState uses defaults and copies profile tags', () => {
   const raw = makeRaw();
   const state = Core.createInitialState(raw.meta, '2026-12-19');
   assert.deepEqual(state, {
-    version: 2,
+    version: 3,
     settings: {
       examDate: '2027-03-01',
       normalCapacity: 3,
@@ -32,7 +32,10 @@ test('createInitialState uses defaults and copies profile tags', () => {
     },
     progress: {},
     history: [],
-    examAttempts: []
+    examAttempts: [],
+    recall: { items: {} },
+    bookmarks: { cards: {}, questions: {}, facts: {} },
+    notes: {}
   });
   state.settings.profileTags.push('ict');
   assert.deepEqual(raw.meta.defaultProfileTags, DEFAULT_PROFILE_TAGS);
@@ -306,11 +309,24 @@ test('sanitizeState clamps settings, drops junk, falls back on invalid date and 
   assert.deepEqual(Core.sanitizeState(raw.meta, null), fresh);
   assert.deepEqual(Core.sanitizeState(raw.meta, 'junk'), fresh);
   assert.deepEqual(Core.sanitizeState(raw.meta, []), fresh);
-  assert.deepEqual(Core.sanitizeState(raw.meta, { ...fresh, version: 3, progress: good.progress }), fresh);
+  assert.deepEqual(Core.sanitizeState(raw.meta, { ...fresh, version: 99, progress: good.progress }), fresh);
+  const fromV3 = Core.sanitizeState(raw.meta, { ...fresh, version: 3, progress: good.progress });
+  assert.equal(fromV3.version, 3);
+  assert.deepEqual(Object.keys(fromV3.progress), ['bangla-card-1']);
   const migrated = Core.sanitizeState(raw.meta, { ...good, version: 1, examAttempts: undefined });
-  assert.equal(migrated.version, 2);
+  assert.equal(migrated.version, 3);
   assert.deepEqual(migrated.examAttempts, []);
   assert.deepEqual(migrated.progress, good.progress);
+  assert.deepEqual(migrated.recall, { items: {} });
+  assert.deepEqual(migrated.bookmarks, { cards: {}, questions: {}, facts: {} });
+  assert.deepEqual(migrated.notes, {});
+  const v2State = { ...fresh, version: 2, progress: good.progress };
+  delete v2State.recall;
+  delete v2State.bookmarks;
+  delete v2State.notes;
+  const fromV2 = Core.sanitizeState(raw.meta, v2State);
+  assert.equal(fromV2.version, 3);
+  assert.deepEqual(fromV2.recall, { items: {} });
 });
 
 test('importState rejects structurally malformed backups', () => {
@@ -323,8 +339,20 @@ test('importState rejects structurally malformed backups', () => {
   const v1 = { version: 1, settings: valid.settings, progress: valid.progress, history: valid.history };
   const v1Imported = Core.importState(raw.meta, JSON.stringify(v1));
   assert.equal(v1Imported.ok, true);
-  assert.equal(v1Imported.state.version, 2);
+  assert.equal(v1Imported.state.version, 3);
   assert.deepEqual(v1Imported.state.examAttempts, []);
+  assert.deepEqual(v1Imported.state.recall, { items: {} });
+  assert.deepEqual(v1Imported.state.bookmarks, { cards: {}, questions: {}, facts: {} });
+  assert.deepEqual(v1Imported.state.notes, {});
+  const v2 = { ...valid, version: 2 };
+  delete v2.recall;
+  delete v2.bookmarks;
+  delete v2.notes;
+  const v2Imported = Core.importState(raw.meta, JSON.stringify(v2));
+  assert.equal(v2Imported.ok, true);
+  assert.equal(v2Imported.state.version, 3);
+  assert.deepEqual(v2Imported.state.examAttempts, []);
+  assert.deepEqual(v2Imported.state.progress, valid.progress);
 
   const malformed = [
     ['missing settings', { ...valid, settings: undefined }],

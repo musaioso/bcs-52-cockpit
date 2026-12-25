@@ -141,7 +141,7 @@
     const key = await importAesKey(config.encKey, ['encrypt']);
     const info = isObj(metaInfo) ? metaInfo : {};
     const payload = JSON.stringify({
-      v: 2,
+      v: 3,
       state,
       meta: {
         settingsUpdatedAt: toSafeTimestamp(info.settingsUpdatedAt),
@@ -154,7 +154,7 @@
     cryptoObj.getRandomValues(iv);
     const cipher = new Uint8Array(await cryptoObj.subtle.encrypt({ name: 'AES-GCM', iv }, key, compressed.bytes));
     return {
-      v: 2,
+      v: 3,
       alg: 'A256GCM',
       zip: compressed.zip,
       iv: bytesToBase64Url(iv),
@@ -163,7 +163,7 @@
   }
 
   async function decryptState(config, envelope) {
-    if (!isObj(envelope) || (envelope.v !== 1 && envelope.v !== 2) || envelope.alg !== 'A256GCM' || !isText(envelope.iv) || !isText(envelope.data)) {
+    if (!isObj(envelope) || (envelope.v !== 1 && envelope.v !== 2 && envelope.v !== 3) || envelope.alg !== 'A256GCM' || !isText(envelope.iv) || !isText(envelope.data)) {
       throw new Error('Synced data has an unsupported format.');
     }
     let key;
@@ -178,7 +178,7 @@
       const plain = new Uint8Array(await getCrypto().subtle.decrypt({ name: 'AES-GCM', iv }, key, cipher));
       const decompressed = await decompressBytes(plain, envelope.zip || 'none');
       const payload = JSON.parse(new TextDecoder().decode(decompressed));
-      if (!isObj(payload) || (payload.v !== 1 && payload.v !== 2) || !isObj(payload.state)) {
+      if (!isObj(payload) || (payload.v !== 1 && payload.v !== 2 && payload.v !== 3) || !isObj(payload.state)) {
         throw new Error('bad payload');
       }
       const meta = isObj(payload.meta) ? payload.meta : {};
@@ -261,8 +261,17 @@
     const attempts = ExamCore
       ? ExamCore.normalizeAttemptList(source.examAttempts, 0)
       : (Array.isArray(source.examAttempts) ? source.examAttempts.slice() : []);
+    const recall = isObj(source.recall) && isObj(source.recall.items) ? source.recall.items : {};
+    const recallEntries = Object.keys(recall).sort().map((itemId) => [itemId, recall[itemId]]);
+    const bookmarks = isObj(source.bookmarks) ? source.bookmarks : {};
+    const bookmarkEntries = ['cards', 'questions', 'facts'].map((kind) => {
+      const group = isObj(bookmarks[kind]) ? bookmarks[kind] : {};
+      return [kind, Object.keys(group).sort().map((id) => [id, group[id]])];
+    });
+    const notes = isObj(source.notes) ? source.notes : {};
+    const noteEntries = Object.keys(notes).sort().map((key) => [key, notes[key]]);
     return JSON.stringify({
-      version: 2,
+      version: 3,
       settings: {
         examDate: settings.examDate,
         normalCapacity: settings.normalCapacity,
@@ -271,7 +280,10 @@
       },
       progress: progressEntries,
       history: canonicalHistory(source.history),
-      examAttempts: attempts
+      examAttempts: attempts,
+      recall: recallEntries,
+      bookmarks: bookmarkEntries,
+      notes: noteEntries
     });
   }
 
@@ -302,6 +314,19 @@
     const remoteShaky = remoteEntry.status === 'done-needs-pass' ? 1 : 0;
     if (localShaky !== remoteShaky) return localShaky > remoteShaky ? { ...localEntry } : { ...remoteEntry };
     return JSON.stringify(localEntry) >= JSON.stringify(remoteEntry) ? { ...localEntry } : { ...remoteEntry };
+  }
+
+  function pickTimestamped(a, b, timeField) {
+    if (!a) return b ? { ...b } : null;
+    if (!b) return { ...a };
+    const ta = Date.parse(a[timeField]);
+    const tb = Date.parse(b[timeField]);
+    const va = Number.isFinite(ta) ? ta : 0;
+    const vb = Number.isFinite(tb) ? tb : 0;
+    if (va !== vb) return va > vb ? { ...a } : { ...b };
+    const ja = JSON.stringify(a);
+    const jb = JSON.stringify(b);
+    return ja >= jb ? { ...a } : { ...b };
   }
 
   function mergeStates(meta, localState, remoteState, localInfo, remoteInfo) {
@@ -348,7 +373,58 @@
       ? ExamCore.mergeAttemptLists(local.examAttempts, remote.examAttempts, resetAt)
       : [];
 
-    const state = Core.sanitizeState(meta, { version: 2, settings, progress, history, examAttempts });
+    const afterReset = (entry, timeField) => {
+      if (!isObj(entry)) return false;
+      if (resetAt <= 0) return true;
+      const at = Date.parse(entry[timeField]);
+      return Number.isFinite(at) && at > resetAt;
+    };
+
+    const recallItems = {};
+    const localRecall = isObj(local.recall) && isObj(local.recall.items) ? local.recall.items : {};
+    const remoteRecall = isObj(remote.recall) && isObj(remote.recall.items) ? remote.recall.items : {};
+    const recallIds = Array.from(new Set([...Object.keys(localRecall), ...Object.keys(remoteRecall)])).sort();
+    for (const itemId of recallIds) {
+      const localEntry = afterReset(localRecall[itemId], 'lastReviewedAt') ? localRecall[itemId] : null;
+      const remoteEntry = afterReset(remoteRecall[itemId], 'lastReviewedAt') ? remoteRecall[itemId] : null;
+      const chosen = pickTimestamped(localEntry, remoteEntry, 'lastReviewedAt');
+      if (chosen) recallItems[itemId] = chosen;
+    }
+
+    const bookmarks = { cards: {}, questions: {}, facts: {} };
+    for (const kind of ['cards', 'questions', 'facts']) {
+      const localGroup = isObj(local.bookmarks) && isObj(local.bookmarks[kind]) ? local.bookmarks[kind] : {};
+      const remoteGroup = isObj(remote.bookmarks) && isObj(remote.bookmarks[kind]) ? remote.bookmarks[kind] : {};
+      const ids = Array.from(new Set([...Object.keys(localGroup), ...Object.keys(remoteGroup)])).sort();
+      for (const id of ids) {
+        const localEntry = afterReset(localGroup[id], 'at') ? localGroup[id] : null;
+        const remoteEntry = afterReset(remoteGroup[id], 'at') ? remoteGroup[id] : null;
+        const chosen = pickTimestamped(localEntry, remoteEntry, 'at');
+        if (chosen) bookmarks[kind][id] = chosen;
+      }
+    }
+
+    const notes = {};
+    const localNotes = isObj(local.notes) ? local.notes : {};
+    const remoteNotes = isObj(remote.notes) ? remote.notes : {};
+    const noteKeys = Array.from(new Set([...Object.keys(localNotes), ...Object.keys(remoteNotes)])).sort();
+    for (const key of noteKeys) {
+      const localEntry = afterReset(localNotes[key], 'updatedAt') ? localNotes[key] : null;
+      const remoteEntry = afterReset(remoteNotes[key], 'updatedAt') ? remoteNotes[key] : null;
+      const chosen = pickTimestamped(localEntry, remoteEntry, 'updatedAt');
+      if (chosen) notes[key] = chosen;
+    }
+
+    const state = Core.sanitizeState(meta, {
+      version: 3,
+      settings,
+      progress,
+      history,
+      examAttempts,
+      recall: { items: recallItems },
+      bookmarks,
+      notes
+    });
     return { state, settingsUpdatedAt, resetAt };
   }
 

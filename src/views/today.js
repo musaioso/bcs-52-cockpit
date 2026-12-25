@@ -357,6 +357,27 @@
         <div class="stat-card"><span>Due reviews</span><strong>${esc(String(dueCount))}</strong></div>
       </section>`;
 
+    const bits = V.recallBits;
+    const recallApi = root.BCSRecall || (Core && Core.Recall);
+    let optionalRecall = '';
+    if (bits && recallApi && typeof recallApi.getRecallStats === 'function') {
+      const recallStats = recallApi.getRecallStats(content, state, todayKey);
+      const dueCopy = recallStats.due > 0
+        ? `${recallStats.due} flashcard${recallStats.due === 1 ? ' is' : 's are'} due for a quick recall.`
+        : 'Short flashcards from the quick checks and final recalls inside your cards.';
+      optionalRecall = `
+        <section class="panel today-recall-optional" aria-labelledby="today-recall-heading">
+          <div class="lesson-head">
+            <div>
+              <p class="kicker">Optional · not counted in Today</p>
+              <h2 id="today-recall-heading">Recall Gym</h2>
+            </div>
+            <a class="btn btn-quiet btn-small" href="#/recall">Open Recall Gym</a>
+          </div>
+          <p class="recall-optional-copy">${esc(dueCopy)} It never changes your daily capacity or adds items to Today’s queue.</p>
+        </section>`;
+    }
+
     return `
       <div class="today-view">
         <div class="view-heading">
@@ -368,6 +389,7 @@
         ${more}
         ${progress}
         ${stats}
+        ${optionalRecall}
       </div>`;
   };
 
@@ -414,6 +436,18 @@
     const action = started ? 'finish-review' : 'finish-new';
     const solidLabel = started ? 'Review done — solid' : 'Done — felt solid';
     const shakyLabel = started ? 'Still shaky' : 'Done — need another pass';
+    const bits = V.recallBits;
+    const bookmarked = typeof Core.isBookmarked === 'function' ? Core.isBookmarked(state, 'cards', card.id) : false;
+    const cardNote = typeof Core.getNote === 'function' ? Core.getNote(state, `card:${card.id}`) : null;
+    const cardTools = bits ? `
+      <div class="card-tools">
+        ${bits.bookmarkButton('cards', card.id, bookmarked, card.title)}
+        <a class="inline-link" href="#/recall">Recall Gym &amp; notes →</a>
+      </div>` : '';
+    const cardNoteHtml = bits ? `
+      <section class="card-note" aria-label="Personal note">
+        ${bits.noteEditor(`card:${card.id}`, cardNote)}
+      </section>` : '';
 
     const patternHtml = `
       <section class="pattern-box" aria-labelledby="pattern-heading">
@@ -474,7 +508,11 @@
 
           <p class="lede">${esc(card.why || '')}</p>
 
+          ${cardTools}
+
           ${clustered ? clusteredLesson(card, langAttr, patternHtml) : legacyLesson}
+
+          ${cardNoteHtml}
 
           <footer class="finish card-action-bar">
             <a class="btn btn-quiet action-back" href="#/today" aria-label="Back to Today">←</a>

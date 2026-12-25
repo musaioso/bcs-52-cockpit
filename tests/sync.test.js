@@ -88,8 +88,11 @@ test('mergeStates unions progress and history from two devices', () => {
   assert.equal(merged.state.history.length, 2);
   assert.deepEqual(merged.state.history.map((e) => e.at), ['2026-12-19T10:00:00.000Z', '2026-12-19T11:00:00.000Z']);
   assert.equal(merged.resetAt, 0);
-  assert.equal(merged.state.version, 2);
+  assert.equal(merged.state.version, 3);
   assert.deepEqual(merged.state.examAttempts, []);
+  assert.deepEqual(merged.state.recall, { items: {} });
+  assert.deepEqual(merged.state.bookmarks, { cards: {}, questions: {}, facts: {} });
+  assert.deepEqual(merged.state.notes, {});
 });
 
 test('mergeStates picks the newer review state for the same card and dedupes shared history', () => {
@@ -177,7 +180,7 @@ test('mergeStates unions exam attempts by id, picks newer duplicates and filters
   const merged = Sync.mergeStates(meta, local, remote, { settingsUpdatedAt: 0, resetAt: 0 }, { settingsUpdatedAt: 0, resetAt: 0 });
   assert.deepEqual(merged.state.examAttempts.map((a) => a.id), ['att-local-01', 'att-remote-01']);
   assert.equal(merged.state.examAttempts[1].answers.length, 5);
-  assert.equal(merged.state.version, 2);
+  assert.equal(merged.state.version, 3);
 
   const newer = JSON.parse(JSON.stringify(remote.examAttempts[0]));
   newer.submittedAt = '2026-12-26T10:04:00.000Z';
@@ -193,7 +196,7 @@ test('mergeStates unions exam attempts by id, picks newer duplicates and filters
   assert.deepEqual(afterReset.state.examAttempts.map((a) => a.id), ['att-remote-01']);
 });
 
-test('decryptState reads a legacy v1 encrypted payload and writes v2 envelopes', async () => {
+test('decryptState reads a legacy v1 encrypted payload and writes v3 envelopes', async () => {
   const raw = makeRaw();
   const meta = raw.meta;
   const stateV1 = completedState(meta, 'bangla-card-1', 'solid', '2026-12-19T10:00:00.000Z');
@@ -206,11 +209,11 @@ test('decryptState reads a legacy v1 encrypted payload and writes v2 envelopes',
   assert.equal(decrypted.state.progress['bangla-card-1'].status, 'done-solid');
   assert.deepEqual(decrypted.meta, { settingsUpdatedAt: 11, resetAt: 0, savedAt: 22 });
   const migrated = Sync.mergeStates(meta, Core.createInitialState(meta, '2026-12-19'), decrypted.state, { settingsUpdatedAt: 0, resetAt: 0 }, decrypted.meta);
-  assert.equal(migrated.state.version, 2);
+  assert.equal(migrated.state.version, 3);
   assert.deepEqual(migrated.state.examAttempts, []);
   assert.ok(migrated.state.progress['bangla-card-1']);
   const fresh = await Sync.encryptState(TOKEN_CONFIG, migrated.state, { settingsUpdatedAt: 11, resetAt: 0, savedAt: 33 });
-  assert.equal(fresh.v, 2);
+  assert.equal(fresh.v, 3);
 });
 
 test('encryptState/decryptState round-trip and fail on wrong key or tampering', async () => {
@@ -223,7 +226,7 @@ test('encryptState/decryptState round-trip and fail on wrong key or tampering', 
     state = Core.completeCard(state, content, id, i % 5 === 0 ? 'shaky' : 'solid', `2026-12-${String(1 + (i % 19)).padStart(2, '0')}T10:${String(i % 60).padStart(2, '0')}:00.000Z`);
   });
   const envelope = await Sync.encryptState(TOKEN_CONFIG, state, { settingsUpdatedAt: 1234, resetAt: 5678, savedAt: 9999 });
-  assert.equal(envelope.v, 2);
+  assert.equal(envelope.v, 3);
   assert.equal(envelope.alg, 'A256GCM');
   assert.ok(envelope.iv && envelope.data);
   assert.ok(JSON.stringify(envelope).length < 60000, 'large state compresses under the sync payload limit');
@@ -327,7 +330,7 @@ test('sync manager creates a private namespace, pushes, pairs and merges across 
   const configA = Sync.parseToken(token);
   assert.ok(fake.stored(configA.namespace), 'encrypted envelope uploaded');
   const uploaded = fake.stored(configA.namespace);
-  assert.equal(uploaded.v, 2);
+  assert.equal(uploaded.v, 3);
   assert.equal(uploaded.alg, 'A256GCM');
   assert.equal(JSON.stringify(uploaded).includes('bangla-card-1'), false, 'uploaded payload is encrypted');
   assert.equal(deviceA.manager.getUi().status, 'synced');

@@ -1,7 +1,7 @@
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./exam-core.js'), require('./readiness.js'));
-  else root.BCSCore = factory(root.BCSExamCore, root.BCSReadiness);
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (ExamCore, Readiness) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./exam-core.js'), require('./readiness.js'), require('./recall.js'));
+  else root.BCSCore = factory(root.BCSExamCore, root.BCSReadiness, root.BCSRecall);
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (ExamCore, Readiness, Recall) {
   'use strict';
 
   const BAND_ORDER = ['P0', 'P1', 'P2', 'P3'];
@@ -651,11 +651,21 @@
     return Math.min(max, Math.max(min, Math.round(number)));
   }
 
+  const STATE_VERSION = 3;
+  const BOOKMARK_KINDS = ['cards', 'questions', 'facts'];
+  const NOTE_TARGET_RE = /^(card|question|fact):.+$/;
+  const NOTE_MAX_LENGTH = 4000;
+  const BOOKMARK_MAX_ITEMS = 500;
+
+  function emptyBookmarks() {
+    return { cards: {}, questions: {}, facts: {} };
+  }
+
   function createInitialState(meta, _todayKey) {
     const source = isObj(meta) ? meta : {};
     const examDate = isValidDayKey(source.examDateDefault) ? source.examDateDefault : '2027-03-01';
     return {
-      version: 2,
+      version: STATE_VERSION,
       settings: {
         examDate,
         normalCapacity: clampNumber(source.normalCapacityDefault, 3, 1, 5),
@@ -666,8 +676,121 @@
       },
       progress: {},
       history: [],
-      examAttempts: []
+      examAttempts: [],
+      recall: { items: {} },
+      bookmarks: emptyBookmarks(),
+      notes: {}
     };
+  }
+
+  function isBookmarked(state, kind, id) {
+    if (!BOOKMARK_KINDS.includes(kind) || !isText(id)) return false;
+    const group = state && isObj(state.bookmarks) && isObj(state.bookmarks[kind]) ? state.bookmarks[kind] : null;
+    const entry = group ? group[id] : null;
+    return Boolean(isObj(entry) && entry.removed !== true);
+  }
+
+  function toggleBookmark(state, kind, id, nowIso) {
+    if (!BOOKMARK_KINDS.includes(kind)) throw new Error('Unknown bookmark kind.');
+    if (!isText(id)) throw new Error('Bookmark id must be non-empty.');
+    const date = new Date(nowIso);
+    if (typeof nowIso !== 'string' || Number.isNaN(date.getTime())) throw new Error('Invalid timestamp.');
+    const next = clone(isObj(state) ? state : {});
+    if (!isObj(next.bookmarks)) next.bookmarks = emptyBookmarks();
+    for (const key of BOOKMARK_KINDS) {
+      if (!isObj(next.bookmarks[key])) next.bookmarks[key] = {};
+    }
+    const active = isBookmarked(next, kind, id);
+    if (!active) {
+      const activeCount = Object.values(next.bookmarks[kind]).filter((entry) => isObj(entry) && entry.removed !== true).length;
+      if (activeCount >= BOOKMARK_MAX_ITEMS) throw new Error('Bookmark limit reached for this kind.');
+    }
+    next.bookmarks[kind][id] = { at: nowIso, removed: active };
+    return next;
+  }
+
+  function getNote(state, targetKey) {
+    if (!isText(targetKey) || !isObj(state) || !isObj(state.notes)) return null;
+    const entry = state.notes[targetKey];
+    if (!isObj(entry) || !isText(entry.text)) return null;
+    return { text: entry.text, updatedAt: entry.updatedAt || '' };
+  }
+
+  function setNote(state, targetKey, text, nowIso) {
+    if (typeof targetKey !== 'string' || !NOTE_TARGET_RE.test(targetKey) || targetKey.length > 200) {
+      throw new Error('Unknown note target.');
+    }
+    if (typeof text !== 'string') throw new Error('Note text must be a string.');
+    const clean = text.replace(/\r\n/g, '\n').trim();
+    if (clean.length > NOTE_MAX_LENGTH) throw new Error(`Notes can be at most ${NOTE_MAX_LENGTH} characters.`);
+    const date = new Date(nowIso);
+    if (typeof nowIso !== 'string' || Number.isNaN(date.getTime())) throw new Error('Invalid timestamp.');
+    const next = clone(isObj(state) ? state : {});
+    if (!isObj(next.notes)) next.notes = {};
+    if (!clean) {
+      const existing = next.notes[targetKey];
+      if (isObj(existing) && existing.text === '') return next;
+      next.notes[targetKey] = { text: '', updatedAt: nowIso };
+    } else {
+      next.notes[targetKey] = { text: clean, updatedAt: nowIso };
+    }
+    return next;
+  }
+
+  function sanitizeBookmarks(candidate) {
+    const result = emptyBookmarks();
+    if (!isObj(candidate)) return result;
+    for (const kind of BOOKMARK_KINDS) {
+      if (!isObj(candidate[kind])) continue;
+      const entries = Object.entries(candidate[kind])
+        .filter(([id, entry]) => isText(id) && id.length <= 400 && isObj(entry) && isText(entry.at) && typeof entry.removed === 'boolean')
+        .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+        .slice(0, BOOKMARK_MAX_ITEMS);
+      for (const [id, entry] of entries) {
+        result[kind][id] = { at: entry.at, removed: entry.removed };
+      }
+    }
+    return result;
+  }
+
+  function sanitizeNotes(candidate) {
+    const notes = {};
+    if (!isObj(candidate)) return notes;
+    for (const [key, entry] of Object.entries(candidate)) {
+      if (typeof key !== 'string' || !NOTE_TARGET_RE.test(key) || key.length > 200) continue;
+      if (!isObj(entry) || typeof entry.text !== 'string' || !isText(entry.updatedAt)) continue;
+      const text = entry.text.replace(/\r\n/g, '\n').trim().slice(0, NOTE_MAX_LENGTH);
+      notes[key] = { text, updatedAt: entry.updatedAt };
+    }
+    return notes;
+  }
+
+  function validateBookmarksShape(candidate) {
+    if (!isObj(candidate)) return 'Progress file has an invalid bookmarks block.';
+    for (const kind of BOOKMARK_KINDS) {
+      if (!isObj(candidate[kind])) return 'Progress file has an invalid bookmarks block.';
+      for (const [id, entry] of Object.entries(candidate[kind])) {
+        if (!isText(id) || id.length > 400) return 'Progress file has an invalid bookmark id.';
+        if (!isObj(entry) || !isText(entry.at) || typeof entry.removed !== 'boolean') {
+          return 'Progress file has an invalid bookmark entry.';
+        }
+      }
+    }
+    return '';
+  }
+
+  function validateNotesShape(candidate) {
+    if (!isObj(candidate)) return 'Progress file has an invalid notes block.';
+    for (const [key, entry] of Object.entries(candidate)) {
+      if (typeof key !== 'string' || !NOTE_TARGET_RE.test(key) || key.length > 200) {
+        return 'Progress file has an invalid note target.';
+      }
+      if (!isObj(entry) || typeof entry.text !== 'string' || !isText(entry.updatedAt)) {
+        return 'Progress file has an invalid note entry.';
+      }
+      if (entry.text.length > NOTE_MAX_LENGTH) return 'Progress file has a note that is too long.';
+    }
+    return '';
   }
 
   function getReadyCard(content, cardId) {
@@ -901,10 +1024,10 @@
   function sanitizeState(meta, candidate) {
     const fresh = createInitialState(meta);
     try {
-      if (!isObj(candidate) || (candidate.version !== 1 && candidate.version !== 2)) return fresh;
+      if (!isObj(candidate) || (candidate.version !== 1 && candidate.version !== 2 && candidate.version !== 3)) return fresh;
 
       const next = {
-        version: 2,
+        version: STATE_VERSION,
         settings: {
           examDate: fresh.settings.examDate,
           normalCapacity: fresh.settings.normalCapacity,
@@ -913,7 +1036,10 @@
         },
         progress: {},
         history: [],
-        examAttempts: []
+        examAttempts: [],
+        recall: { items: {} },
+        bookmarks: emptyBookmarks(),
+        notes: {}
       };
 
       const settings = isObj(candidate.settings) ? candidate.settings : {};
@@ -972,8 +1098,15 @@
           if (isValidHistoryEvent(event)) next.history.push(clone(event));
         }
       }
-      if (candidate.version === 2 && Array.isArray(candidate.examAttempts)) {
+      if (candidate.version >= 2 && Array.isArray(candidate.examAttempts)) {
         next.examAttempts = ExamCore.normalizeAttemptList(candidate.examAttempts, 0);
+      }
+      if (candidate.version === 3) {
+        next.recall = Recall && typeof Recall.sanitizeRecall === 'function'
+          ? Recall.sanitizeRecall(candidate.recall)
+          : { items: {} };
+        next.bookmarks = sanitizeBookmarks(candidate.bookmarks);
+        next.notes = sanitizeNotes(candidate.notes);
       }
       return next;
     } catch (_error) {
@@ -986,7 +1119,7 @@
   }
 
   function stateShapeError(meta, candidate) {
-    if (!isObj(candidate) || (candidate.version !== 1 && candidate.version !== 2)) {
+    if (!isObj(candidate) || (candidate.version !== 1 && candidate.version !== 2 && candidate.version !== 3)) {
       return 'Progress file is not a supported BCS 52 backup.';
     }
     if (!isObj(candidate.settings)) {
@@ -1037,12 +1170,22 @@
     for (const event of candidate.history) {
       if (!isValidHistoryEvent(event)) return 'Progress file has an invalid history entry.';
     }
-    if (candidate.version === 2) {
+    if (candidate.version === 2 || candidate.version === 3) {
       if (!Array.isArray(candidate.examAttempts)) return 'Progress file has an invalid exam history block.';
       for (const attempt of candidate.examAttempts) {
         const attemptError = ExamCore.attemptShapeError(attempt);
         if (attemptError) return `Progress file has an invalid exam attempt: ${attemptError}`;
       }
+    }
+    if (candidate.version === 3) {
+      const recallError = Recall && typeof Recall.validateRecallShape === 'function'
+        ? Recall.validateRecallShape(candidate.recall)
+        : 'Progress file has an invalid recall block.';
+      if (recallError) return recallError;
+      const bookmarksError = validateBookmarksShape(candidate.bookmarks);
+      if (bookmarksError) return bookmarksError;
+      const notesError = validateNotesShape(candidate.notes);
+      if (notesError) return notesError;
     }
     return '';
   }
@@ -1458,6 +1601,14 @@
     listNextUnready,
     searchCards,
     escapeHtml,
-    Readiness
+    Readiness,
+    Recall,
+    STATE_VERSION,
+    BOOKMARK_KINDS,
+    NOTE_MAX_LENGTH,
+    isBookmarked,
+    toggleBookmark,
+    getNote,
+    setNote
   };
 });

@@ -3,6 +3,7 @@
 
   const Core = window.BCSCore;
   const ExamCore = window.BCSExamCore;
+  const Recall = window.BCSRecall || (Core && Core.Recall) || null;
   const Storage = window.BCSStorage;
   const Sync = window.BCSSync;
   const Views = window.BCSViews || {};
@@ -24,6 +25,7 @@
   let firstRender = true;
   let renderedRouteName = 'today';
   let syncPollTimer = null;
+  let recallSession = null;
 
   const NAV = [
     { id: 'today', label: 'Today', href: '#/today', active: ['today', 'card', 'drill'] },
@@ -130,6 +132,10 @@
       return { name: 'patternList', params: { subject: query.subject || '' }, query, key: 'patterns' };
     }
     if (first === 'readiness') return { name: 'readiness', params: {}, query, key: 'plan' };
+    if (first === 'recall') {
+      if (segments[1]) return { name: 'recallDeck', params: { id: segments[1] }, query, key: 'recall' };
+      return { name: 'recall', params: {}, query, key: 'recall' };
+    }
     if (first === 'plan') return { name: 'plan', params: {}, query, key: 'plan' };
     if (first === 'settings') return { name: 'settings', params: {}, query, key: 'settings' };
     if (first === 'drill') return { name: 'drill', params: {}, query, key: 'today' };
@@ -162,7 +168,7 @@
       const active = item.active.includes(routeKey);
       return `<a class="nav-link tab-link${active ? ' is-active' : ''}" href="${item.href}"${active ? ' aria-current="page"' : ''}>${tabIcon(item.icon)}<span>${esc(item.label)}</span></a>`;
     });
-    const moreActive = routeKey === 'more' || routeKey === 'settings';
+    const moreActive = routeKey === 'more' || routeKey === 'settings' || routeKey === 'recall';
     tabs.push(`<button type="button" class="nav-link tab-link tab-more${moreActive ? ' is-active' : ''}" data-action="more-open" aria-haspopup="dialog" aria-controls="more-sheet"${moreActive ? ' aria-current="page"' : ''}>${tabIcon('more')}<span>More</span></button>`);
     return tabs.join('');
   }
@@ -176,6 +182,7 @@
         </div>
         <nav class="more-links" aria-label="More destinations">
           <a class="more-link" href="#/readiness"><strong>Readiness Dashboard</strong><span>Subject heatmap, accuracy, pace, trends and next best actions</span></a>
+          <a class="more-link" href="#/recall"><strong>Recall Gym · Bookmarks · Notes</strong><span>Flashcard decks with spaced repetition, saved cards/questions/facts and personal notes</span></a>
           <a class="more-link" href="#/subjects"><strong>Subject Command Centres</strong><span>Progress, tests, patterns and a rapid revision sheet for each subject</span></a>
           <a class="more-link" href="#/coverage"><strong>Coverage</strong><span>Every official syllabus line, mapped to your cards</span></a>
           <a class="more-link" href="#/settings"><strong>Settings</strong><span>Exam date, daily capacity, sync, export and reset</span></a>
@@ -259,7 +266,7 @@
     } catch (_error) {
       setNotice('Synced progress could not be saved to this browser. Use Export before closing if you want a backup.', 'warn');
     }
-    if (!['settings', 'card', 'drill', 'examTake'].includes(renderedRouteName)) {
+    if (!['settings', 'card', 'drill', 'examTake', 'recallDeck'].includes(renderedRouteName)) {
       render();
     }
   }
@@ -429,6 +436,7 @@
       notice,
       sync: getSyncUi(),
       activeExam,
+      recallSession,
       ui: { persistent: Boolean(store && store.persistent) }
     };
     let viewHtml;
@@ -735,6 +743,7 @@
   }
 
   function resetProgress() {
+    recallSession = null;
     if (!window.confirm('Reset all progress, exam history and settings? This cannot be undone.')) return;
     stopExamTimer();
     activeExam = null;
@@ -968,10 +977,147 @@
     if (!inside && typeof dialog.close === 'function') dialog.close();
   }
 
+  function updateBookmarkButtons(kind, id, active) {
+    const buttons = document.querySelectorAll(`[data-action="bookmark-toggle"][data-kind="${kind}"]`);
+    for (const button of buttons) {
+      if (button.dataset.id !== id) continue;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+      const label = (button.getAttribute('aria-label') || '').replace(/^Remove bookmark from /, '').replace(/^Bookmark /, '');
+      button.setAttribute('aria-label', `${active ? 'Remove bookmark from' : 'Bookmark'} ${label}`);
+      button.textContent = active ? '★ Bookmarked' : '☆ Bookmark';
+    }
+  }
+
+  function handleBookmarkToggle(target) {
+    const kind = target.dataset.kind;
+    const id = target.dataset.id;
+    try {
+      state = Core.toggleBookmark(state, kind, id, new Date().toISOString());
+    } catch (error) {
+      setNotice(error && error.message ? error.message : 'That bookmark could not be saved.', 'warn');
+      render();
+      return;
+    }
+    persist();
+    if (renderedRouteName === 'recall') {
+      render();
+      return;
+    }
+    updateBookmarkButtons(kind, id, Core.isBookmarked(state, kind, id));
+  }
+
+  function handleNoteSave(target, editor, remove) {
+    if (!editor) return;
+    const select = editor.querySelector('[data-role="note-target"]');
+    const targetKey = target.dataset.target || editor.dataset.target || (select ? select.value : '');
+    const textarea = editor.querySelector('[data-role="note-input"]');
+    const text = remove ? '' : (textarea ? textarea.value : '');
+    let next;
+    try {
+      next = Core.setNote(state, targetKey, text, new Date().toISOString());
+    } catch (error) {
+      setNotice(error && error.message ? error.message : 'That note could not be saved.', 'warn');
+      render();
+      return;
+    }
+    state = next;
+    persist();
+    const empty = remove || !text.trim();
+    if (renderedRouteName === 'recall') {
+      setNotice(empty ? 'Note removed.' : 'Note saved.', 'info');
+      render();
+      return;
+    }
+    if (empty && textarea) textarea.value = '';
+    let status = editor.querySelector('.note-status');
+    if (!status) {
+      status = document.createElement('span');
+      status.className = 'note-status';
+      status.setAttribute('role', 'status');
+      editor.appendChild(status);
+    }
+    status.textContent = empty ? 'Note removed.' : 'Note saved.';
+  }
+
+  function handleRecallStart(target) {
+    if (!Recall) return;
+    const deckId = target.dataset.deckId || '';
+    todayKey = Core.dayKey(new Date());
+    const session = Recall.buildSession(content, state, todayKey, deckId);
+    if (!session) {
+      setNotice('That recall deck is not available.', 'warn');
+      render();
+      return;
+    }
+    if (session.itemIds.length === 0) {
+      setNotice('Nothing is due in this deck right now. Try a subject deck or come back later.', 'info');
+      render();
+      return;
+    }
+    recallSession = {
+      deckId,
+      title: session.title,
+      itemIds: session.itemIds,
+      index: 0,
+      revealed: false,
+      complete: false,
+      stats: { again: 0, good: 0, easy: 0 }
+    };
+    go(`#/recall/${encodeURIComponent(deckId)}`);
+  }
+
+  function handleRecallGrade(grade) {
+    if (!Recall || !recallSession || recallSession.complete || !recallSession.revealed) return;
+    if (!Recall.GRADES.includes(grade)) return;
+    const itemId = recallSession.itemIds[recallSession.index];
+    if (!itemId) return;
+    try {
+      state = Recall.recordRecall(state, itemId, grade, new Date().toISOString());
+    } catch (error) {
+      setNotice(error && error.message ? error.message : 'That grade could not be saved.', 'warn');
+      render();
+      return;
+    }
+    persist();
+    recallSession.stats[grade] = (recallSession.stats[grade] || 0) + 1;
+    if (grade === 'again') recallSession.itemIds.push(itemId);
+    recallSession.index += 1;
+    recallSession.revealed = false;
+    if (recallSession.index >= recallSession.itemIds.length) {
+      recallSession.index = recallSession.itemIds.length;
+      recallSession.complete = true;
+    }
+    render();
+  }
+
   function handleClick(event) {
     const target = event.target && event.target.closest ? event.target.closest('[data-action]') : null;
     if (!target) return;
     const action = target.dataset.action;
+    if (action === 'bookmark-toggle') {
+      handleBookmarkToggle(target);
+      return;
+    }
+    if (action === 'note-save' || action === 'note-delete') {
+      handleNoteSave(target, target.closest('[data-role="note-editor"]'), action === 'note-delete');
+      return;
+    }
+    if (action === 'recall-start') {
+      handleRecallStart(target);
+      return;
+    }
+    if (action === 'recall-reveal') {
+      if (recallSession && !recallSession.complete) {
+        recallSession.revealed = true;
+        render();
+      }
+      return;
+    }
+    if (action === 'recall-grade') {
+      handleRecallGrade(target.dataset.grade);
+      return;
+    }
 
     if (action === 'choose-option') {
       const container = target.closest('[data-answer-index]');
@@ -1144,7 +1290,7 @@
 
   function init() {
     if (!appEl) return;
-    if (!raw || !Core || !ExamCore || !Storage || !Sync) {
+    if (!raw || !Core || !ExamCore || !Storage || !Sync || !Recall) {
       appEl.innerHTML = '<main class="site-main"><section class="panel empty-panel"><h1>The cockpit could not load.</h1><p class="lede">Check that the data and source files are beside index.html.</p></section></main>';
       return;
     }

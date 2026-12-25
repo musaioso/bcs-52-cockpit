@@ -206,11 +206,16 @@
     const focusHtml = guide ? `
       <ul class="subject-focus">${guide.examFocus.map((item) => `<li${langFor(item)}>${esc(item)}</li>`).join('')}</ul>` : '';
 
+    const recallBits = V.recallBits || null;
     const revisionHtml = guide ? guide.revision.map((group, index) => `
       <details class="revision-group"${index === 0 ? ' open' : ''}>
         <summary><span>${esc(group.title)}</span><small>${group.items.length} facts</small></summary>
         <ul class="revision-list">
-          ${group.items.map((item) => `<li${langFor(item)}>${esc(item)}</li>`).join('')}
+          ${group.items.map((item, itemIndex) => {
+            const key = `fact:${subjectId}:${index}:${itemIndex}`;
+            const active = recallBits && typeof Core.isBookmarked === 'function' ? Core.isBookmarked(state, 'facts', key) : false;
+            return `<li class="revision-item" data-fact-key="${esc(key)}"${langFor(item)}><span class="revision-text">${esc(item)}</span>${recallBits ? recallBits.bookmarkButton('facts', key, active, item.slice(0, 60)) : ''}</li>`;
+          }).join('')}
         </ul>
       </details>`).join('') : '<p class="empty-inline">Revision sheet for this subject is being prepared.</p>';
 

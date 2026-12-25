@@ -470,11 +470,11 @@ test('state v2 export/import keeps valid attempts and rejects malformed v2 witho
   const state = Exam.submitExam(active, fresh, {
     nowIso: '2026-12-26T10:02:00.000Z', autoSubmitted: false
   }).state;
-  assert.equal(state.version, 2);
+  assert.equal(state.version, 3);
   assert.equal(state.examAttempts.length, 1);
   const exported = Core.exportState(state);
   const parsed = JSON.parse(exported);
-  assert.equal(parsed.version, 2);
+  assert.equal(parsed.version, 3);
   const imported = Core.importState(content.meta, exported);
   assert.equal(imported.ok, true);
   assert.deepEqual(imported.state, state);
@@ -482,7 +482,7 @@ test('state v2 export/import keeps valid attempts and rejects malformed v2 witho
   const legacy = { version: 1, settings: state.settings, progress: state.progress, history: state.history };
   const migrated = Core.importState(content.meta, JSON.stringify(legacy));
   assert.equal(migrated.ok, true);
-  assert.equal(migrated.state.version, 2);
+  assert.equal(migrated.state.version, 3);
   assert.deepEqual(migrated.state.examAttempts, []);
 
   const tampered = JSON.parse(exported);

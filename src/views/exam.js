@@ -453,7 +453,19 @@
       </nav>`;
   }
 
-  function renderReviewItem(content, attempt, section, number, current, answer) {
+  function questionTools(state, questionId) {
+    const bits = V.recallBits;
+    if (!bits || typeof Core.isBookmarked !== 'function') return '';
+    const bookmarked = Core.isBookmarked(state, 'questions', questionId);
+    const note = typeof Core.getNote === 'function' ? Core.getNote(state, `question:${questionId}`) : null;
+    return `
+      <div class="review-tools" data-question-tools="${esc(questionId)}">
+        ${bits.bookmarkButton('questions', questionId, bookmarked, 'this question')}
+        ${bits.noteEditor(`question:${questionId}`, note)}
+      </div>`;
+  }
+
+  function renderReviewItem(content, state, attempt, section, number, current, answer) {
     const matches = Boolean(current) && Exam.questionHash(current) === answer.questionHash;
     const flags = [];
     if (answer.outcome === 'wrong') flags.push('Wrong');
@@ -476,6 +488,7 @@
             <div><dt>Correct answer</dt><dd>${esc(answer.correctText)}</dd></div>
           </dl>
           <p class="source">${esc(section.title)} · about ${esc(answer.timeSec)} sec</p>
+          ${current ? questionTools(state, answer.questionId) : ''}
         </article>`;
     }
     const answerIndex = current.answer;
@@ -515,6 +528,7 @@
           <p>${esc(current.explanation)}</p>
           <p class="source">${esc(sourceLabel(current))} · about ${esc(answer.timeSec)} sec${linkBits.length ? ` · ${linkBits.join(' · ')}` : ''}</p>
         </div>
+        ${questionTools(state, answer.questionId)}
       </article>`;
   }
 
@@ -546,7 +560,7 @@
         if (filter === 'skipped' && answer.outcome !== 'unanswered') continue;
         if (filter === 'flagged' && !answer.flagged) continue;
         const current = content.questionBank && content.questionBank.byId ? content.questionBank.byId.get(qid) : null;
-        reviewItems.push(renderReviewItem(content, attempt, currentSection, questionNumber, current, answer));
+        reviewItems.push(renderReviewItem(content, state, attempt, currentSection, questionNumber, current, answer));
       }
     }
 
@@ -604,10 +618,10 @@
     return `<p class="question">${esc(current.q)}</p>`;
   }
 
-  function mistakeItem(content, entry) {
+  function mistakeItem(content, state, entry) {
     const topic = entry.topicId ? (content.topics || []).find((item) => item.id === entry.topicId) : null;
     return `
-      <article class="mistake-item">
+      <article class="mistake-item" data-question-id="${esc(entry.questionId)}">
         <p class="kicker">${entry.occurrences} miss${entry.occurrences === 1 ? '' : 'es'}${topic && topic.title ? ` · ${esc(topic.title)}` : ''} · last ${esc(formatDateTime(entry.lastSubmittedAt))}</p>
         ${mistakeStem(content, entry)}
         <p class="mistake-meta">
@@ -621,6 +635,7 @@
             <div><dt>Correct answer</dt><dd>${esc(entry.correctText)}</dd></div>
           </dl>
         </details>
+        ${entry.available ? questionTools(state, entry.questionId) : ''}
       </article>`;
   }
 
@@ -637,7 +652,7 @@
       subjectGroups.push(`
         <section class="mistake-group" aria-labelledby="mistake-${esc(subjectId)}-heading">
           <h3 id="mistake-${esc(subjectId)}-heading">${esc(subjectTitle(content, subjectId))}</h3>
-          ${group.map((entry) => mistakeItem(content, entry)).join('')}
+          ${group.map((entry) => mistakeItem(content, state, entry)).join('')}
         </section>`);
     }
     const empty = open.length === 0;
@@ -648,7 +663,7 @@
     const resolvedHtml = resolved.length ? `
       <details class="mistake-resolved">
         <summary>Resolved mistakes (${esc(resolved.length)})</summary>
-        ${resolved.map((entry) => mistakeItem(content, entry)).join('')}
+        ${resolved.map((entry) => mistakeItem(content, state, entry)).join('')}
       </details>` : '';
     return `
       <div class="mistakes-view">

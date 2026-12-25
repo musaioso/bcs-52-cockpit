@@ -4364,3 +4364,373 @@ dialog.sheet::backdrop {
     display: none;
   }
 }
+
+/* Plan 10: Recall Gym, bookmarks and notes */
+.recall-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.recall-stats .plan-stat {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.recall-decks-section {
+  margin-bottom: 18px;
+}
+
+.recall-deck-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.recall-deck-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.recall-deck-card.is-empty {
+  background: var(--surface-alt);
+}
+
+.recall-deck-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.recall-deck-head h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.recall-deck-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.recall-deck-counts {
+  margin: 0 0 4px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent-dark);
+}
+
+.recall-subhead {
+  margin: 16px 0 8px;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+}
+
+.recall-bookmarks-section,
+.recall-notes-section {
+  margin-bottom: 18px;
+  min-width: 0;
+}
+
+.recall-bookmarks-section h2,
+.recall-notes-section h2 {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+}
+
+.bookmark-list,
+.note-list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.bookmark-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  min-width: 0;
+}
+
+.bookmark-body {
+  flex: 1 1 220px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+
+.bookmark-body small {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.bookmark-btn.is-active {
+  background: var(--warning-soft);
+  border-color: #e4c47c;
+  color: var(--warning);
+}
+
+.note-row {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  min-width: 0;
+}
+
+.note-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 0.86rem;
+  overflow-wrap: anywhere;
+}
+
+.note-row-head small {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.note-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.note-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.note-input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  resize: vertical;
+}
+
+.note-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.note-status {
+  font-size: 0.8rem;
+  color: var(--accent-dark);
+}
+
+.note-add {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  min-width: 0;
+}
+
+.note-add h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1rem;
+}
+
+.note-add select {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.88rem;
+}
+
+.card-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 4px 0 14px;
+}
+
+.card-note {
+  margin-top: 18px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+}
+
+.review-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.mistake-item .review-tools {
+  margin-top: 8px;
+}
+
+.revision-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.revision-text {
+  flex: 1 1 180px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.revision-item .bookmark-btn {
+  flex: 0 0 auto;
+}
+
+.recall-deck-view {
+  max-width: 820px;
+}
+
+.recall-deck-intro,
+.recall-summary {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.recall-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.recall-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.recall-card h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 1.1rem + 1vw, 1.7rem);
+  line-height: 1.4;
+}
+
+.recall-from {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.recall-answer {
+  padding: 12px 14px;
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--accent-tint);
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+.recall-grades {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.recall-grade {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 8px;
+  min-width: 0;
+}
+
+.recall-grade small {
+  font-size: 0.72rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.today-recall-optional {
+  margin-top: 18px;
+  background: var(--surface-alt);
+}
+
+.today-recall-optional h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+}
+
+.recall-optional-copy {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 760px) {
+  .recall-deck-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recall-stats {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+}
+
+@media (max-width: 360px) {
+  .recall-grades {
+    grid-template-columns: 1fr;
+  }
+}
