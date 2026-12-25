@@ -23,7 +23,7 @@ test('createInitialState uses defaults and copies profile tags', () => {
   const raw = makeRaw();
   const state = Core.createInitialState(raw.meta, '2026-12-19');
   assert.deepEqual(state, {
-    version: 1,
+    version: 2,
     settings: {
       examDate: '2027-03-01',
       normalCapacity: 3,
@@ -31,7 +31,8 @@ test('createInitialState uses defaults and copies profile tags', () => {
       profileTags: ['english-grammar', 'math', 'mental']
     },
     progress: {},
-    history: []
+    history: [],
+    examAttempts: []
   });
   state.settings.profileTags.push('ict');
   assert.deepEqual(raw.meta.defaultProfileTags, DEFAULT_PROFILE_TAGS);
@@ -305,18 +306,31 @@ test('sanitizeState clamps settings, drops junk, falls back on invalid date and 
   assert.deepEqual(Core.sanitizeState(raw.meta, null), fresh);
   assert.deepEqual(Core.sanitizeState(raw.meta, 'junk'), fresh);
   assert.deepEqual(Core.sanitizeState(raw.meta, []), fresh);
-  assert.deepEqual(Core.sanitizeState(raw.meta, { ...fresh, version: 2, progress: good.progress }), fresh);
+  assert.deepEqual(Core.sanitizeState(raw.meta, { ...fresh, version: 3, progress: good.progress }), fresh);
+  const migrated = Core.sanitizeState(raw.meta, { ...good, version: 1, examAttempts: undefined });
+  assert.equal(migrated.version, 2);
+  assert.deepEqual(migrated.examAttempts, []);
+  assert.deepEqual(migrated.progress, good.progress);
 });
 
-test('importState rejects structurally malformed version-1 backups', () => {
+test('importState rejects structurally malformed backups', () => {
   const { raw, content } = fixture();
   let s = Core.createInitialState(raw.meta, '2026-12-19');
   s = Core.completeCard(s, content, 'bangla-card-1', 'shaky', '2026-12-19T10:00:00');
   const valid = JSON.parse(Core.exportState(s));
   assert.equal(Core.importState(raw.meta, JSON.stringify(valid)).ok, true, 'valid export must still import');
 
+  const v1 = { version: 1, settings: valid.settings, progress: valid.progress, history: valid.history };
+  const v1Imported = Core.importState(raw.meta, JSON.stringify(v1));
+  assert.equal(v1Imported.ok, true);
+  assert.equal(v1Imported.state.version, 2);
+  assert.deepEqual(v1Imported.state.examAttempts, []);
+
   const malformed = [
     ['missing settings', { ...valid, settings: undefined }],
+    ['missing exam attempts in v2', { ...valid, examAttempts: undefined }],
+    ['bad exam attempts block', { ...valid, examAttempts: {} }],
+    ['malformed exam attempt', { ...valid, examAttempts: [{ id: 'x' }] }],
     ['null settings', { ...valid, settings: null }],
     ['bad exam date', { ...valid, settings: { ...valid.settings, examDate: 'garbage' } }],
     ['capacity out of range', { ...valid, settings: { ...valid.settings, normalCapacity: 99 } }],

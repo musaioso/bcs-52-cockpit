@@ -1,0 +1,423 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const Core = require('../src/core.js');
+const Exam = require('../src/exam-core.js');
+const { makeRaw, loadRealRaw, SUBJECT_IDS, SUBJECT_MARKS } = require('./helpers.js');
+
+function authoredQuestion(subjectId, n, { topicId, cardId, patternId }) {
+  return {
+    id: `bank-${subjectId}-${String(n).padStart(3, '0')}`,
+    subjectId,
+    topicId,
+    cardId,
+    patternId,
+    q: `${subjectId} authored question ${n}: choose the correct option.`,
+    options: [`${subjectId} A${n}`, `${subjectId} B${n}`, `${subjectId} C${n}`, `${subjectId} D${n}`],
+    answer: n % 4,
+    explanation: `Option ${'ABCD'[n % 4]} is the verified answer for authored question ${n}.`,
+    sourceType: 'bcs-style',
+    sourceYear: ''
+  };
+}
+
+function addAuthored(raw, subjectId, count, start = 1) {
+  raw.questions = Array.isArray(raw.questions) ? raw.questions : [];
+  const subject = raw.subjects.find((s) => s.id === subjectId);
+  const chapter = subject.chapters[0];
+  const topic = chapter.topics[0];
+  const card = topic.cards[0];
+  for (let i = 0; i < count; i++) {
+    raw.questions.push(authoredQuestion(subjectId, start + i, {
+      topicId: topic.id,
+      cardId: card.id,
+      patternId: card.patternId
+    }));
+  }
+  return raw;
+}
+
+function contentFor(raw) {
+  return Core.flattenContent(raw);
+}
+
+function clock(iso) {
+  return iso;
+}
+
+test('real corpus normalises every card drill into a unique tagged question', () => {
+  const raw = loadRealRaw();
+  const content = contentFor(raw);
+  const bank = content.questionBank;
+  assert.equal(bank.list.length, 1422);
+  assert.equal(new Set(bank.list.map((q) => q.id)).size, 1422);
+  assert.equal(bank.bySubject.bangla.length, 228);
+  assert.equal(bank.bySubject.english.length, 204);
+  assert.equal(bank.bySubject.ethics.length, 72);
+  for (const subjectId of SUBJECT_IDS) {
+    assert.ok(bank.bySubject[subjectId].length >= SUBJECT_MARKS[subjectId], subjectId);
+  }
+  assert.match(bank.list[0].id, /^card:[^:]+:drill:\d+$/);
+  assert.ok(bank.list.every((q) => q.origin === 'card-drill' && q.sourceType === 'bcs-style'));
+  assert.ok(bank.list.every((q) => q.cardId && q.patternId && q.topicId && q.subjectId));
+});
+
+test('legacy example cards and authored raw.questions are normalised', () => {
+  const raw = addAuthored(makeRaw(), 'bangla', 1);
+  const content = contentFor(raw);
+  const bank = content.questionBank;
+  assert.equal(bank.list.length, 11);
+  assert.ok(bank.byId.get('card:bangla-card-1:example'));
+  const authored = bank.byId.get('bank-bangla-001');
+  assert.ok(authored);
+  assert.equal(authored.origin, 'bank');
+  assert.equal(authored.subjectId, 'bangla');
+  assert.equal(authored.q, 'bangla authored question 1: choose the correct option.');
+  const result = Core.validateContent(raw);
+  assert.equal(result.stats.questionsAuthored, 1);
+  assert.equal(result.stats.questionsTotal, 11);
+  assert.deepEqual(result.errors, []);
+});
+
+test('bank validation rejects invalid authored questions', () => {
+  const raw = addAuthored(makeRaw(), 'bangla', 2);
+  raw.questions[0].id = 'not-prefixed';
+  raw.questions[1].cardId = 'unknown-card';
+  raw.questions[1].options = ['only', 'three', 'options'];
+  raw.questions.push({ ...raw.questions[0], id: 'bank-bangla-003', answer: 9 });
+  const result = Core.validateContent(raw);
+  assert.ok(result.errors.some((error) => /bank-bangla|authored|question/i.test(error)));
+  assert.ok(result.errors.some((error) => /unknown-card/.test(error)));
+  assert.ok(result.errors.some((error) => /options/.test(error)));
+});
+
+test('real blueprints derive from meta marks and format', () => {
+  const content = contentFor(loadRealRaw());
+  const blueprints = Exam.getExamBlueprints(content);
+  assert.equal(blueprints.length, 11);
+  const full = Exam.getExamBlueprint(content, 'full-01');
+  assert.equal(full.totalQuestions, 200);
+  assert.equal(full.durationSec, 7200);
+  assert.equal(full.maxScore, 200);
+  assert.equal(full.negativePerWrong, 0.5);
+  assert.equal(full.sections.length, 10);
+  assert.equal(full.sections.reduce((sum, section) => sum + section.count, 0), 200);
+  for (const section of full.sections) {
+    assert.equal(section.count, SUBJECT_MARKS[section.subjectId]);
+  }
+  for (const subjectId of SUBJECT_IDS) {
+    const subjectTest = Exam.getExamBlueprint(content, `subject-${subjectId}`);
+    assert.equal(subjectTest.kind, 'subject');
+    assert.equal(subjectTest.totalQuestions, SUBJECT_MARKS[subjectId]);
+    assert.equal(subjectTest.durationSec, Math.round(SUBJECT_MARKS[subjectId] * 36));
+    assert.equal(subjectTest.sections[0].subjectId, subjectId);
+  }
+  assert.equal(Exam.getExamBlueprint(content, 'missing'), null);
+});
+
+test('custom and mistake blueprints validate counts, duration and subject grouping', () => {
+  const content = contentFor(loadRealRaw());
+  const ok = Exam.buildCustomBlueprint(content, { bangla: 10, english: 15 });
+  assert.equal(ok.ok, true);
+  assert.equal(ok.blueprint.totalQuestions, 25);
+  assert.equal(ok.blueprint.durationSec, 15 * 60);
+  assert.deepEqual(ok.blueprint.sections.map((s) => [s.subjectId, s.count]), [['bangla', 10], ['english', 15]]);
+  const customTime = Exam.buildCustomBlueprint(content, { ethics: 5 }, 12);
+  assert.equal(customTime.ok, true);
+  assert.equal(customTime.blueprint.durationSec, 720);
+  assert.equal(Exam.buildCustomBlueprint(content, { bangla: 1 }).ok, false);
+  assert.equal(Exam.buildCustomBlueprint(content, { bangla: 999 }).ok, false);
+  assert.equal(Exam.buildCustomBlueprint(content, {}).ok, false);
+  assert.equal(Exam.buildCustomBlueprint(content, { bangla: 10 }, 0).ok, false);
+
+  const ids = ['bangla-x-1', 'ethics-x-1', 'bangla-x-2', 'english-x-1'].map((id) => {
+    const found = content.questionBank.list.find((q) => q.subjectId === id.split('-')[0] && !idsUsed.has(q.id));
+    idsUsed.add(found.id);
+    return found.id;
+  });
+  const mistake = Exam.buildMistakeBlueprint(content, ids);
+  assert.equal(mistake.ok, true);
+  assert.deepEqual(mistake.blueprint.sections.map((s) => s.subjectId), ['bangla', 'english', 'ethics']);
+  assert.deepEqual(mistake.blueprint.sections.map((s) => s.questionIds.length), [2, 1, 1]);
+  assert.equal(mistake.blueprint.totalQuestions, 4);
+  assert.equal(mistake.blueprint.durationSec, 3 * 60);
+});
+const idsUsed = new Set();
+
+test('selection fills Full Mock deterministically with no duplicate questions', () => {
+  const content = contentFor(loadRealRaw());
+  const state = Core.createInitialState(content.meta, '2026-12-26');
+  const full = Exam.getExamBlueprint(content, 'full-01');
+  const first = Exam.selectExamQuestions(content, full, state, 'seed-a');
+  assert.equal(first.ok, true);
+  assert.equal(first.questionIds.length, 200);
+  assert.equal(new Set(first.questionIds).size, 200);
+  for (const section of full.sections) {
+    const count = first.questionIds.filter((id) => content.questionBank.byId.get(id).subjectId === section.subjectId).length;
+    assert.equal(count, section.count);
+    assert.ok(first.questionIds.filter((id) => content.questionBank.byId.get(id).subjectId === section.subjectId)
+      .every((id) => content.questionBank.byId.get(id).answer >= 0));
+  }
+  const second = Exam.selectExamQuestions(content, full, state, 'seed-a');
+  assert.deepEqual(second.questionIds, first.questionIds);
+  const other = Exam.selectExamQuestions(content, full, state, 'seed-b');
+  assert.notDeepEqual(other.questionIds, first.questionIds);
+});
+
+test('selection prefers unseen questions and fails cleanly when the pool is short', () => {
+  const content = contentFor(loadRealRaw());
+  const subjectTest = Exam.getExamBlueprint(content, 'subject-english');
+  const state = Core.createInitialState(content.meta, '2026-12-26');
+  const fresh = Exam.selectExamQuestions(content, subjectTest, state, 'seen-test');
+  const first30 = fresh.questionIds.slice(0, 30);
+  const seenState = { examAttempts: [{ answers: first30.map((questionId) => ({ questionId })) }] };
+  const later = Exam.selectExamQuestions(content, subjectTest, seenState, 'seen-test');
+  assert.equal(later.ok, true);
+  assert.equal(later.questionIds.length, 30);
+  assert.equal(later.questionIds.some((id) => first30.includes(id)), false);
+
+  const tooBig = { id: 'custom', kind: 'custom', title: 'Too big', durationSec: 600, negativePerWrong: 0.5,
+    maxScore: 200, totalQuestions: 200, sections: [{ subjectId: 'ethics', title: 'Ethics', count: 200 }] };
+  const failed = Exam.selectExamQuestions(content, tooBig, state, 'x');
+  assert.equal(failed.ok, false);
+  assert.match(failed.error, /enough/i);
+});
+
+test('starting an exam freezes questions and handles answer, flag and time updates', () => {
+  const raw = addAuthored(makeRaw(), 'bangla', 5);
+  const content = contentFor(raw);
+  const state = Core.createInitialState(content.meta, '2026-12-26');
+  const blueprint = Exam.buildCustomBlueprint(content, { bangla: 5 }).blueprint;
+  const started = Exam.startExam(content, state, blueprint, {
+    nowIso: '2026-12-26T10:00:00.000Z', id: 'att-test-1', seed: 'seed-1'
+  });
+  assert.equal(started.ok, true);
+  const active = started.activeExam;
+  assert.equal(active.questions.length, 5);
+  assert.equal(active.deadlineAt, '2026-12-26T10:03:00.000Z');
+  assert.equal(Exam.remainingSeconds(active, Date.parse('2026-12-26T10:00:30.000Z')), 150);
+  assert.equal(Exam.isExamExpired(active, Date.parse('2026-12-26T10:03:00.000Z')), true);
+  assert.equal(Exam.updateActiveExam(active, 0, { selected: 2, flagged: true }), true);
+  assert.equal(Exam.updateActiveExam(active, 0, { selected: 4 }), false);
+  assert.equal(Exam.updateActiveExam(active, 0, { timeSec: 9 }), true);
+  Exam.updateActiveExam(active, 0, { timeSec: 12 });
+  assert.equal(active.answers[0].selected, 2);
+  assert.equal(active.answers[0].flagged, true);
+  assert.equal(active.answers[0].timeSec, 12);
+
+  const originalStem = active.questions[0].q;
+  content.questionBank.byId.get(active.questions[0].id).q = 'EDITED IN BANK';
+  assert.equal(active.questions[0].q, originalStem);
+
+  const roundTrip = Exam.sanitizeActiveExam(JSON.parse(JSON.stringify(active)));
+  assert.ok(roundTrip);
+  assert.equal(roundTrip.id, 'att-test-1');
+  const corrupt = JSON.parse(JSON.stringify(active));
+  corrupt.questions.pop();
+  assert.equal(Exam.sanitizeActiveExam(corrupt), null);
+  assert.equal(Exam.sanitizeActiveExam(null), null);
+});
+
+test('scoring applies negative marking, unanswered and section totals', () => {
+  const raw = addAuthored(makeRaw(), 'bangla', 5);
+  const content = contentFor(raw);
+  const state = Core.createInitialState(content.meta, '2026-12-26');
+  const blueprint = Exam.buildCustomBlueprint(content, { bangla: 5 }).blueprint;
+  const active = Exam.startExam(content, state, blueprint, {
+    nowIso: '2026-12-26T10:00:00.000Z', id: 'att-score-1', seed: 'score'
+  }).activeExam;
+  const correct = active.questions.map((question) => question.answer);
+  const wrong = correct.map((answer) => (answer + 1) % 4);
+  active.answers[0].selected = correct[0]; // correct
+  active.answers[1].selected = wrong[1]; // wrong
+  active.answers[2].selected = wrong[2]; // wrong
+  active.answers[3].selected = null; // unanswered
+  active.answers[4].selected = correct[4]; // correct
+  const submitted = Exam.submitExam(active, state, { nowIso: '2026-12-26T10:01:30.000Z', autoSubmitted: false });
+  assert.equal(submitted.error, undefined);
+  const attempt = submitted.attempt;
+  assert.equal(attempt.result.total, 5);
+  assert.equal(attempt.result.correct, 2);
+  assert.equal(attempt.result.wrong, 2);
+  assert.equal(attempt.result.unanswered, 1);
+  assert.equal(attempt.result.score, 1);
+  assert.equal(attempt.result.maxScore, 5);
+  assert.equal(attempt.result.accuracy, 0.5);
+  assert.equal(attempt.result.sections[0].score, 1);
+  assert.equal(attempt.timeUsedSec, 90);
+  assert.equal(attempt.answers[1].selectedText, active.questions[1].options[wrong[1]]);
+  assert.equal(attempt.answers[1].correctText, active.questions[1].options[correct[1]]);
+  assert.equal(attempt.answers[1].questionHash, Exam.questionHash(active.questions[1]));
+  assert.equal(attempt.answers[3].outcome, 'unanswered');
+  assert.equal(submitted.state.examAttempts.length, 1);
+
+  const again = Exam.submitExam(active, submitted.state, { nowIso: '2026-12-26T10:02:00.000Z', autoSubmitted: true });
+  assert.equal(again.state.examAttempts.length, 1, 'submit is idempotent by attempt id');
+  assert.equal(Exam.getExamAttempt(again.state, 'att-score-1').submittedAt, '2026-12-26T10:01:30.000Z');
+});
+
+test('all-wrong attempt scores negative and null accuracy when nothing was answered', () => {
+  const raw = addAuthored(makeRaw(), 'bangla', 5);
+  const content = contentFor(raw);
+  const state = Core.createInitialState(content.meta, '2026-12-26');
+  const blueprint = Exam.buildCustomBlueprint(content, { bangla: 5 }).blueprint;
+  const active = Exam.startExam(content, state, blueprint, {
+    nowIso: '2026-12-26T10:00:00.000Z', id: 'att-wrong-1', seed: 'wrong'
+  }).activeExam;
+  active.answers.forEach((answer, i) => { answer.selected = (active.questions[i].answer + 1) % 4; });
+  const attempt = Exam.submitExam(active, state, { nowIso: '2026-12-26T10:03:00.000Z', autoSubmitted: true }).attempt;
+  assert.equal(attempt.result.correct, 0);
+  assert.equal(attempt.result.wrong, 5);
+  assert.equal(attempt.result.score, -2.5);
+  assert.equal(attempt.result.accuracy, 0);
+  assert.equal(attempt.autoSubmitted, true);
+  assert.equal(attempt.timeUsedSec, 180);
+
+  const blank = Exam.startExam(content, state, blueprint, {
+    nowIso: '2026-12-26T11:00:00.000Z', id: 'att-blank-1', seed: 'blank'
+  }).activeExam;
+  const blankAttempt = Exam.submitExam(blank, state, { nowIso: '2026-12-26T11:00:10.000Z', autoSubmitted: false }).attempt;
+  assert.equal(blankAttempt.result.score, 0);
+  assert.equal(blankAttempt.result.accuracy, null);
+  assert.equal(blankAttempt.result.unanswered, 5);
+});
+
+test('attempt validation rejects tampered results and caps history at 20', () => {
+  const raw = addAuthored(makeRaw(), 'bangla', 5);
+  const content = contentFor(raw);
+  let state = Core.createInitialState(content.meta, '2026-12-26');
+  const blueprint = Exam.buildCustomBlueprint(content, { bangla: 5 }).blueprint;
+  for (let i = 0; i < 22; i++) {
+    const now = new Date(Date.UTC(2026, 11, 26, 10, i, 0)).toISOString();
+    const active = Exam.startExam(content, state, blueprint, {
+      nowIso: now, id: `att-loop-${String(i).padStart(2, '0')}`, seed: `loop-${i}`
+    }).activeExam;
+    state = Exam.submitExam(active, state, { nowIso: new Date(Date.UTC(2026, 11, 26, 10, i, 30)).toISOString(), autoSubmitted: false }).state;
+  }
+  assert.equal(state.examAttempts.length, 20);
+  assert.equal(state.examAttempts[0].id, 'att-loop-02');
+  assert.equal(state.examAttempts[19].id, 'att-loop-21');
+  const attempt = state.examAttempts[19];
+  assert.equal(Exam.attemptShapeError(attempt), '');
+  const tampered = JSON.parse(JSON.stringify(attempt));
+  tampered.result.score = 999;
+  assert.notEqual(Exam.attemptShapeError(tampered), '');
+  assert.equal(Exam.sanitizeAttempt(tampered), null);
+  const badAnswer = JSON.parse(JSON.stringify(attempt));
+  badAnswer.answers[0].selected = 9;
+  assert.notEqual(Exam.attemptShapeError(badAnswer), '');
+});
+
+test('mistake book derives open and resolved mistakes and groups reattempts', () => {
+  let raw = addAuthored(makeRaw(), 'bangla', 5);
+  raw = addAuthored(raw, 'english', 5);
+  const content = contentFor(raw);
+  let state = Core.createInitialState(content.meta, '2026-12-26');
+  const blueprint = Exam.buildCustomBlueprint(content, { bangla: 5, english: 5 }).blueprint;
+  const active = Exam.startExam(content, state, blueprint, {
+    nowIso: '2026-12-26T10:00:00.000Z', id: 'att-mist-1', seed: 'mist'
+  }).activeExam;
+  // All unanswered except first two wrong
+  active.answers.forEach((answer, i) => { answer.selected = (active.questions[i].answer + 1) % 4; });
+  active.answers.forEach((answer, i) => { answer.selected = i < 2 ? (active.questions[i].answer + 1) % 4 : null; });
+  state = Exam.submitExam(active, state, { nowIso: '2026-12-26T10:02:00.000Z', autoSubmitted: false }).state;
+  const attempt1 = state.examAttempts[0];
+  const entries = Exam.getMistakeEntries(content, state);
+  assert.equal(entries.length, 10);
+  assert.equal(entries.filter((entry) => entry.open).length, 10);
+  assert.equal(entries.filter((entry) => entry.open && entry.subjectId === 'bangla').length, 5);
+  assert.equal(Exam.getReattemptQuestionIds(content, attempt1).length, 10);
+  const openIds = Exam.getOpenMistakeQuestionIds(content, state);
+  assert.equal(openIds.length, 10);
+
+  const wrongOnly = Exam.getMistakeEntries(content, state).filter((e) => e.open).slice(0, 2).map((e) => e.questionId);
+  const mistakeBp = Exam.buildMistakeBlueprint(content, openIds).blueprint;
+  const retake = Exam.startExam(content, state, mistakeBp, {
+    nowIso: '2026-12-26T11:00:00.000Z', id: 'att-mist-2', seed: 'retry', retryOf: 'att-mist-1'
+  }).activeExam;
+  assert.equal(retake.questions.length, 10);
+  assert.equal(retake.retryOf, 'att-mist-1');
+  const retakeIds = retake.questions.map((q) => q.id);
+  // Make every question correct on retake except one
+  retake.answers.forEach((answer, i) => { answer.selected = retake.questions[i].answer; });
+  retake.answers[0].selected = (retake.questions[0].answer + 1) % 4;
+  state = Exam.submitExam(retake, state, { nowIso: '2026-12-26T11:05:00.000Z', autoSubmitted: false }).state;
+  const after = Exam.getMistakeEntries(content, state);
+  const stillOpen = after.filter((entry) => entry.open);
+  assert.equal(stillOpen.length, 1);
+  assert.equal(stillOpen[0].questionId, retakeIds[0]);
+  assert.ok(after.find((entry) => entry.questionId === wrongOnly[0]).occurrences >= 1);
+  assert.equal(after.some((entry) => entry.open && entry.questionId === retakeIds[1]), false);
+});
+
+test('reattempt of this attempt uses only that attempt wrong or unanswered and skips missing', () => {
+  const raw = addAuthored(makeRaw(), 'bangla', 5);
+  const content = contentFor(raw);
+  let state = Core.createInitialState(content.meta, '2026-12-26');
+  const blueprint = Exam.buildCustomBlueprint(content, { bangla: 5 }).blueprint;
+  const active = Exam.startExam(content, state, blueprint, {
+    nowIso: '2026-12-26T10:00:00.000Z', id: 'att-re-1', seed: 're'
+  }).activeExam;
+  // q0 wrong, q1 unanswered, rest correct
+  active.answers.forEach((answer, i) => { answer.selected = active.questions[i].answer; });
+  active.answers[0].selected = (active.questions[0].answer + 1) % 4;
+  active.answers[1].selected = null;
+  state = Exam.submitExam(active, state, {
+    nowIso: '2026-12-26T10:02:00.000Z', autoSubmitted: false
+  }).state;
+  const attempt = state.examAttempts[0];
+  const ids = Exam.getReattemptQuestionIds(content, attempt);
+  assert.equal(ids.length, 2);
+  const bp = Exam.buildMistakeBlueprint(content, ids, 'Reattempt incorrect').blueprint;
+  const retake = Exam.startExam(content, state, bp, {
+    nowIso: '2026-12-26T11:00:00.000Z', id: 'att-re-2', seed: 're2', retryOf: attempt.id
+  }).activeExam;
+  assert.equal(retake.kind, 'mistake');
+  assert.equal(retake.retryOf, attempt.id);
+  assert.equal(retake.questions.length, 2);
+});
+
+test('state v2 export/import keeps valid attempts and rejects malformed v2 without touching state', () => {
+  const raw = addAuthored(makeRaw(), 'bangla', 5);
+  const content = contentFor(raw);
+  const fresh = Core.createInitialState(content.meta, '2026-12-26');
+  const blueprint = Exam.buildCustomBlueprint(content, { bangla: 5 }).blueprint;
+  const active = Exam.startExam(content, fresh, blueprint, {
+    nowIso: '2026-12-26T10:00:00.000Z', id: 'att-import-1', seed: 'import'
+  }).activeExam;
+  const state = Exam.submitExam(active, fresh, {
+    nowIso: '2026-12-26T10:02:00.000Z', autoSubmitted: false
+  }).state;
+  assert.equal(state.version, 2);
+  assert.equal(state.examAttempts.length, 1);
+  const exported = Core.exportState(state);
+  const parsed = JSON.parse(exported);
+  assert.equal(parsed.version, 2);
+  const imported = Core.importState(content.meta, exported);
+  assert.equal(imported.ok, true);
+  assert.deepEqual(imported.state, state);
+
+  const legacy = { version: 1, settings: state.settings, progress: state.progress, history: state.history };
+  const migrated = Core.importState(content.meta, JSON.stringify(legacy));
+  assert.equal(migrated.ok, true);
+  assert.equal(migrated.state.version, 2);
+  assert.deepEqual(migrated.state.examAttempts, []);
+
+  const tampered = JSON.parse(exported);
+  tampered.examAttempts[0].result.score = 999;
+  const rejected = Core.importState(content.meta, JSON.stringify(tampered));
+  assert.equal(rejected.ok, false);
+  assert.match(rejected.error, /exam attempt/i);
+  assert.equal(state.examAttempts.length, 1);
+  assert.equal(Exam.attemptShapeError(state.examAttempts[0]), '');
+
+  const importedWithExtraAttempts = JSON.parse(exported);
+  const extra = JSON.parse(JSON.stringify(importedWithExtraAttempts.examAttempts[0]));
+  extra.id = 'att-import-2';
+  extra.submittedAt = '2026-12-26T10:03:00.000Z';
+  importedWithExtraAttempts.examAttempts.push(extra);
+  const two = Core.importState(content.meta, JSON.stringify(importedWithExtraAttempts));
+  assert.equal(two.ok, true);
+  assert.equal(two.state.examAttempts.length, 2);
+});

@@ -1,7 +1,7 @@
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./core.js'));
-  else root.BCSSync = factory(root.BCSCore);
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (Core) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./core.js'), require('./exam-core.js'));
+  else root.BCSSync = factory(root.BCSCore, root.BCSExamCore);
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (Core, ExamCore) {
   'use strict';
 
   const CONFIG_KEY = 'bcs52-sync-v1';
@@ -141,7 +141,7 @@
     const key = await importAesKey(config.encKey, ['encrypt']);
     const info = isObj(metaInfo) ? metaInfo : {};
     const payload = JSON.stringify({
-      v: 1,
+      v: 2,
       state,
       meta: {
         settingsUpdatedAt: toSafeTimestamp(info.settingsUpdatedAt),
@@ -154,7 +154,7 @@
     cryptoObj.getRandomValues(iv);
     const cipher = new Uint8Array(await cryptoObj.subtle.encrypt({ name: 'AES-GCM', iv }, key, compressed.bytes));
     return {
-      v: 1,
+      v: 2,
       alg: 'A256GCM',
       zip: compressed.zip,
       iv: bytesToBase64Url(iv),
@@ -163,7 +163,7 @@
   }
 
   async function decryptState(config, envelope) {
-    if (!isObj(envelope) || envelope.v !== 1 || envelope.alg !== 'A256GCM' || !isText(envelope.iv) || !isText(envelope.data)) {
+    if (!isObj(envelope) || (envelope.v !== 1 && envelope.v !== 2) || envelope.alg !== 'A256GCM' || !isText(envelope.iv) || !isText(envelope.data)) {
       throw new Error('Synced data has an unsupported format.');
     }
     let key;
@@ -178,7 +178,7 @@
       const plain = new Uint8Array(await getCrypto().subtle.decrypt({ name: 'AES-GCM', iv }, key, cipher));
       const decompressed = await decompressBytes(plain, envelope.zip || 'none');
       const payload = JSON.parse(new TextDecoder().decode(decompressed));
-      if (!isObj(payload) || payload.v !== 1 || !isObj(payload.state)) {
+      if (!isObj(payload) || (payload.v !== 1 && payload.v !== 2) || !isObj(payload.state)) {
         throw new Error('bad payload');
       }
       const meta = isObj(payload.meta) ? payload.meta : {};
@@ -258,8 +258,11 @@
     const settings = isObj(source.settings) ? source.settings : {};
     const progress = isObj(source.progress) ? source.progress : {};
     const progressEntries = Object.keys(progress).sort().map((cardId) => [cardId, progress[cardId]]);
+    const attempts = ExamCore
+      ? ExamCore.normalizeAttemptList(source.examAttempts, 0)
+      : (Array.isArray(source.examAttempts) ? source.examAttempts.slice() : []);
     return JSON.stringify({
-      version: 1,
+      version: 2,
       settings: {
         examDate: settings.examDate,
         normalCapacity: settings.normalCapacity,
@@ -267,7 +270,8 @@
         profileTags: Array.isArray(settings.profileTags) ? settings.profileTags.slice() : []
       },
       progress: progressEntries,
-      history: canonicalHistory(source.history)
+      history: canonicalHistory(source.history),
+      examAttempts: attempts
     });
   }
 
@@ -340,8 +344,11 @@
       }
     }
     const history = Array.from(historyMap.values()).sort(compareHistory);
+    const examAttempts = ExamCore
+      ? ExamCore.mergeAttemptLists(local.examAttempts, remote.examAttempts, resetAt)
+      : [];
 
-    const state = Core.sanitizeState(meta, { version: 1, settings, progress, history });
+    const state = Core.sanitizeState(meta, { version: 2, settings, progress, history, examAttempts });
     return { state, settingsUpdatedAt, resetAt };
   }
 

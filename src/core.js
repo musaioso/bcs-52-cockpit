@@ -1,7 +1,7 @@
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory();
-  else root.BCSCore = factory();
-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./exam-core.js'));
+  else root.BCSCore = factory(root.BCSExamCore);
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (ExamCore) {
   'use strict';
 
   const BAND_ORDER = ['P0', 'P1', 'P2', 'P3'];
@@ -165,7 +165,7 @@
       }
     }
 
-    return {
+    const flat = {
       meta: source.meta,
       subjects: rawSubjects,
       chapters,
@@ -177,6 +177,9 @@
       cardsById,
       subjectsById
     };
+    flat.questionBank = ExamCore.buildQuestionBank(flat, source.questions);
+    flat.questionsById = flat.questionBank.byId;
+    return flat;
   }
 
   function validateContent(raw) {
@@ -192,7 +195,10 @@
       patternsReady: 0,
       sourceLines: 0,
       readyStrengthByDefaultProfile: 0,
-      readyNonStrengthP0P1: 0
+      readyNonStrengthP0P1: 0,
+      questionsTotal: 0,
+      questionsAuthored: 0,
+      questionsBySubject: {}
     };
 
     try {
@@ -563,6 +569,11 @@
           errors.push(`subject "${subjectId}" must have at least one source line.`);
         }
       }
+
+      const bankStats = ExamCore.validateQuestionBank(raw, errors);
+      stats.questionsTotal = bankStats.total;
+      stats.questionsAuthored = bankStats.authored;
+      stats.questionsBySubject = bankStats.bySubject;
     } catch (error) {
       errors.push(`Validation could not complete: ${error && error.message ? error.message : String(error)}`);
     }
@@ -641,7 +652,7 @@
     const source = isObj(meta) ? meta : {};
     const examDate = isValidDayKey(source.examDateDefault) ? source.examDateDefault : '2027-03-01';
     return {
-      version: 1,
+      version: 2,
       settings: {
         examDate,
         normalCapacity: clampNumber(source.normalCapacityDefault, 3, 1, 5),
@@ -651,7 +662,8 @@
           : []
       },
       progress: {},
-      history: []
+      history: [],
+      examAttempts: []
     };
   }
 
@@ -886,10 +898,10 @@
   function sanitizeState(meta, candidate) {
     const fresh = createInitialState(meta);
     try {
-      if (!isObj(candidate) || candidate.version !== 1) return fresh;
+      if (!isObj(candidate) || (candidate.version !== 1 && candidate.version !== 2)) return fresh;
 
       const next = {
-        version: 1,
+        version: 2,
         settings: {
           examDate: fresh.settings.examDate,
           normalCapacity: fresh.settings.normalCapacity,
@@ -897,7 +909,8 @@
           profileTags: fresh.settings.profileTags.slice()
         },
         progress: {},
-        history: []
+        history: [],
+        examAttempts: []
       };
 
       const settings = isObj(candidate.settings) ? candidate.settings : {};
@@ -956,6 +969,9 @@
           if (isValidHistoryEvent(event)) next.history.push(clone(event));
         }
       }
+      if (candidate.version === 2 && Array.isArray(candidate.examAttempts)) {
+        next.examAttempts = ExamCore.normalizeAttemptList(candidate.examAttempts, 0);
+      }
       return next;
     } catch (_error) {
       return fresh;
@@ -967,7 +983,7 @@
   }
 
   function stateShapeError(meta, candidate) {
-    if (!isObj(candidate) || candidate.version !== 1) {
+    if (!isObj(candidate) || (candidate.version !== 1 && candidate.version !== 2)) {
       return 'Progress file is not a supported BCS 52 backup.';
     }
     if (!isObj(candidate.settings)) {
@@ -1017,6 +1033,13 @@
     if (!Array.isArray(candidate.history)) return 'Progress file has an invalid history block.';
     for (const event of candidate.history) {
       if (!isValidHistoryEvent(event)) return 'Progress file has an invalid history entry.';
+    }
+    if (candidate.version === 2) {
+      if (!Array.isArray(candidate.examAttempts)) return 'Progress file has an invalid exam history block.';
+      for (const attempt of candidate.examAttempts) {
+        const attemptError = ExamCore.attemptShapeError(attempt);
+        if (attemptError) return `Progress file has an invalid exam attempt: ${attemptError}`;
+      }
     }
     return '';
   }
@@ -1408,6 +1431,8 @@
     flattenContent,
     validateContent,
     getCardExample,
+    getQuestionBank: ExamCore.getQuestionBank,
+    getQuestion: ExamCore.getQuestion,
     dayKey,
     addDays,
     diffDays,

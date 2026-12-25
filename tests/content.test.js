@@ -74,7 +74,21 @@ test('valid fixture flattens and validates with zero errors', () => {
     patternsReady: 10,
     sourceLines: 10,
     readyStrengthByDefaultProfile: 3,
-    readyNonStrengthP0P1: 7
+    readyNonStrengthP0P1: 7,
+    questionsTotal: 10,
+    questionsAuthored: 0,
+    questionsBySubject: {
+      bangla: 1,
+      english: 1,
+      bangladesh: 1,
+      international: 1,
+      geography: 1,
+      science: 1,
+      ict: 1,
+      math: 1,
+      mental: 1,
+      ethics: 1
+    }
   });
 
   const content = Core.flattenContent(raw);

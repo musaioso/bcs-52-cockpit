@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const Core = require('../src/core.js');
 const Storage = require('../src/storage.js');
 const Sync = require('../src/sync.js');
+const ExamCore = require('../src/exam-core.js');
 const { makeRaw } = require('./helpers.js');
 
 const TOKEN_CONFIG = {
@@ -16,6 +17,51 @@ const TOKEN_CONFIG = {
 function completedState(meta, cardId, result, iso) {
   let state = Core.createInitialState(meta, '2026-12-19');
   return Core.completeCard(state, Core.flattenContent(makeRaw()), cardId, result, iso);
+}
+
+function examFixture() {
+  const raw = makeRaw();
+  const subject = raw.subjects.find((s) => s.id === 'bangla');
+  const topic = subject.chapters[0].topics[0];
+  const card = topic.cards[0];
+  raw.questions = [1, 2, 3, 4, 5].map((n) => ({
+    id: `bank-bangla-${String(n).padStart(3, '0')}`,
+    subjectId: 'bangla',
+    topicId: topic.id,
+    cardId: card.id,
+    patternId: card.patternId,
+    q: `Sync fixture authored question ${n}: pick the right option.`,
+    options: [`A${n}`, `B${n}`, `C${n}`, `D${n}`],
+    answer: n % 4,
+    explanation: `Option ${'ABCD'[n % 4]} is correct; the others are traps.`,
+    sourceType: 'bcs-style',
+    sourceYear: ''
+  }));
+  return { meta: raw.meta, content: Core.flattenContent(raw) };
+}
+
+function attemptState(fx, id, startIso, submitIso) {
+  const fresh = Core.createInitialState(fx.meta, '2026-12-26');
+  const blueprint = ExamCore.buildCustomBlueprint(fx.content, { bangla: 5 }).blueprint;
+  const active = ExamCore.startExam(fx.content, fresh, blueprint, { nowIso: startIso, id, seed: id }).activeExam;
+  return ExamCore.submitExam(active, fresh, { nowIso: submitIso, autoSubmitted: false }).state;
+}
+
+async function legacyEncryptV1(config, state, metaInfo) {
+  const keyBytes = Uint8Array.from(config.encKey.match(/../g).map((hex) => parseInt(hex, 16)));
+  const key = await crypto.subtle.importKey('raw', keyBytes, { name: 'AES-GCM' }, false, ['encrypt']);
+  const payload = new TextEncoder().encode(JSON.stringify({ v: 1, state, meta: metaInfo }));
+  const stream = new Blob([payload]).stream().pipeThrough(new CompressionStream('gzip'));
+  const compressed = new Uint8Array(await new Response(stream).arrayBuffer());
+  const iv = new Uint8Array(12);
+  crypto.getRandomValues(iv);
+  const cipher = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, compressed));
+  const toB64u = (bytes) => {
+    let binary = '';
+    for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  };
+  return { v: 1, alg: 'A256GCM', zip: 'gzip', iv: toB64u(iv), data: toB64u(cipher) };
 }
 
 test('sync token round-trips and rejects malformed values', () => {
@@ -42,6 +88,8 @@ test('mergeStates unions progress and history from two devices', () => {
   assert.equal(merged.state.history.length, 2);
   assert.deepEqual(merged.state.history.map((e) => e.at), ['2026-12-19T10:00:00.000Z', '2026-12-19T11:00:00.000Z']);
   assert.equal(merged.resetAt, 0);
+  assert.equal(merged.state.version, 2);
+  assert.deepEqual(merged.state.examAttempts, []);
 });
 
 test('mergeStates picks the newer review state for the same card and dedupes shared history', () => {
@@ -113,6 +161,56 @@ test('state signatures ignore ordering but detect real changes', () => {
   assert.equal(Sync.sameState(a, b), true);
   b.settings.normalCapacity = 4;
   assert.equal(Sync.sameState(a, b), false);
+  const c = JSON.parse(JSON.stringify(a));
+  const fx = examFixture();
+  const withAttempt = attemptState(fx, 'att-state-sig', '2026-12-26T10:00:00.000Z', '2026-12-26T10:01:00.000Z');
+  c.examAttempts = withAttempt.examAttempts;
+  assert.equal(Sync.sameState(a, c), false);
+  assert.equal(Sync.sameState(c, JSON.parse(JSON.stringify(c))), true);
+});
+
+test('mergeStates unions exam attempts by id, picks newer duplicates and filters pre-reset attempts', () => {
+  const fx = examFixture();
+  const meta = fx.meta;
+  const local = attemptState(fx, 'att-local-01', '2026-12-26T10:00:00.000Z', '2026-12-26T10:01:00.000Z');
+  const remote = attemptState(fx, 'att-remote-01', '2026-12-26T10:02:00.000Z', '2026-12-26T10:03:00.000Z');
+  const merged = Sync.mergeStates(meta, local, remote, { settingsUpdatedAt: 0, resetAt: 0 }, { settingsUpdatedAt: 0, resetAt: 0 });
+  assert.deepEqual(merged.state.examAttempts.map((a) => a.id), ['att-local-01', 'att-remote-01']);
+  assert.equal(merged.state.examAttempts[1].answers.length, 5);
+  assert.equal(merged.state.version, 2);
+
+  const newer = JSON.parse(JSON.stringify(remote.examAttempts[0]));
+  newer.submittedAt = '2026-12-26T10:04:00.000Z';
+  const remoteNew = { ...remote, examAttempts: [newer] };
+  const dupA = Sync.mergeStates(meta, remote, remoteNew, { settingsUpdatedAt: 0, resetAt: 0 }, { settingsUpdatedAt: 0, resetAt: 0 });
+  const dupB = Sync.mergeStates(meta, remoteNew, remote, { settingsUpdatedAt: 0, resetAt: 0 }, { settingsUpdatedAt: 0, resetAt: 0 });
+  assert.equal(dupA.state.examAttempts.length, 1);
+  assert.equal(dupA.state.examAttempts[0].submittedAt, '2026-12-26T10:04:00.000Z');
+  assert.deepEqual(dupA.state.examAttempts, dupB.state.examAttempts);
+
+  const resetAt = Date.parse('2026-12-26T10:02:30.000Z');
+  const afterReset = Sync.mergeStates(meta, local, remote, { settingsUpdatedAt: resetAt, resetAt }, { settingsUpdatedAt: 0, resetAt: 0 });
+  assert.deepEqual(afterReset.state.examAttempts.map((a) => a.id), ['att-remote-01']);
+});
+
+test('decryptState reads a legacy v1 encrypted payload and writes v2 envelopes', async () => {
+  const raw = makeRaw();
+  const meta = raw.meta;
+  const stateV1 = completedState(meta, 'bangla-card-1', 'solid', '2026-12-19T10:00:00.000Z');
+  delete stateV1.examAttempts;
+  stateV1.version = 1;
+  const legacy = await legacyEncryptV1(TOKEN_CONFIG, stateV1, { settingsUpdatedAt: 11, resetAt: 0, savedAt: 22 });
+  assert.equal(legacy.v, 1);
+  const decrypted = await Sync.decryptState(TOKEN_CONFIG, legacy);
+  assert.equal(decrypted.state.version, 1);
+  assert.equal(decrypted.state.progress['bangla-card-1'].status, 'done-solid');
+  assert.deepEqual(decrypted.meta, { settingsUpdatedAt: 11, resetAt: 0, savedAt: 22 });
+  const migrated = Sync.mergeStates(meta, Core.createInitialState(meta, '2026-12-19'), decrypted.state, { settingsUpdatedAt: 0, resetAt: 0 }, decrypted.meta);
+  assert.equal(migrated.state.version, 2);
+  assert.deepEqual(migrated.state.examAttempts, []);
+  assert.ok(migrated.state.progress['bangla-card-1']);
+  const fresh = await Sync.encryptState(TOKEN_CONFIG, migrated.state, { settingsUpdatedAt: 11, resetAt: 0, savedAt: 33 });
+  assert.equal(fresh.v, 2);
 });
 
 test('encryptState/decryptState round-trip and fail on wrong key or tampering', async () => {
@@ -125,7 +223,7 @@ test('encryptState/decryptState round-trip and fail on wrong key or tampering', 
     state = Core.completeCard(state, content, id, i % 5 === 0 ? 'shaky' : 'solid', `2026-12-${String(1 + (i % 19)).padStart(2, '0')}T10:${String(i % 60).padStart(2, '0')}:00.000Z`);
   });
   const envelope = await Sync.encryptState(TOKEN_CONFIG, state, { settingsUpdatedAt: 1234, resetAt: 5678, savedAt: 9999 });
-  assert.equal(envelope.v, 1);
+  assert.equal(envelope.v, 2);
   assert.equal(envelope.alg, 'A256GCM');
   assert.ok(envelope.iv && envelope.data);
   assert.ok(JSON.stringify(envelope).length < 60000, 'large state compresses under the sync payload limit');
@@ -229,7 +327,7 @@ test('sync manager creates a private namespace, pushes, pairs and merges across 
   const configA = Sync.parseToken(token);
   assert.ok(fake.stored(configA.namespace), 'encrypted envelope uploaded');
   const uploaded = fake.stored(configA.namespace);
-  assert.equal(uploaded.v, 1);
+  assert.equal(uploaded.v, 2);
   assert.equal(uploaded.alg, 'A256GCM');
   assert.equal(JSON.stringify(uploaded).includes('bangla-card-1'), false, 'uploaded payload is encrypted');
   assert.equal(deviceA.manager.getUi().status, 'synced');
