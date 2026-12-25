@@ -89,7 +89,13 @@ test('valid fixture flattens and validates with zero errors', () => {
       math: 20,
       mental: 15,
       ethics: 15
-    }
+    },
+    currentAffairsBriefingsPublished: 0,
+    currentAffairsBriefingsAwaiting: 0,
+    currentAffairsFacts: 0,
+    currentAffairsQuizQuestions: 0,
+    currentAffairsCircularFindings: 0,
+    currentAffairsSources: 0
   });
 
   const content = Core.flattenContent(raw);

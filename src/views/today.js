@@ -378,6 +378,19 @@
         </section>`;
     }
 
+    const meta = content.meta || {};
+    const currentAffairsPanel = content.currentAffairs ? `
+        <section class="panel today-current-affairs-optional" aria-labelledby="today-current-affairs-heading">
+          <div class="lesson-head">
+            <div>
+              <p class="kicker">Optional · not counted in Today</p>
+              <h2 id="today-current-affairs-heading">Current Affairs + 52nd Circular Watch</h2>
+            </div>
+            <a class="btn btn-quiet btn-small" href="#/current-affairs">Open Current Affairs</a>
+          </div>
+          <p class="recall-optional-copy">${esc(meta.circularStatus || '52nd BCS circular watch')} · verified monthly briefing with sources and quiz. It never changes your daily capacity or adds items to Today’s queue.</p>
+        </section>` : '';
+
     return `
       <div class="today-view">
         <div class="view-heading">
@@ -390,6 +403,7 @@
         ${progress}
         ${stats}
         ${optionalRecall}
+        ${currentAffairsPanel}
       </div>`;
   };
 

@@ -213,7 +213,7 @@ function loadRealRaw() {
   const dataDir = path.join(ROOT, 'data');
   delete globalThis.BCS_RAW;
   const files = dataFiles();
-  for (const extra of ['exam-bank.js', 'subject-guides.js']) {
+  for (const extra of ['exam-bank.js', 'subject-guides.js', 'current-affairs.js']) {
     if (fs.existsSync(path.join(dataDir, extra))) files.push(extra);
   }
   for (const rel of files) {

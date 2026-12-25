@@ -170,6 +170,7 @@
           <p class="kicker">Subject Command Centres</p>
           <h1 class="page-title">Ten subjects. One page each.</h1>
           <p class="lede">Progress, next card, subject test, question bank, patterns and a rapid revision sheet for every subject.</p>
+          <p><a class="btn btn-quiet btn-small" href="#/current-affairs">Open Current Affairs + 52nd Circular Watch</a></p>
         </div>
         <div class="subject-hub-grid">${cards}</div>
       </div>`;
@@ -278,6 +279,7 @@
           ${hasSubjectTest ? `<a class="btn btn-secondary" href="#/exams/brief/${encodeURIComponent(blueprintId)}">Subject test</a>` : ''}
           <a class="btn btn-quiet" href="#/exams/mistakes">Mistake Book</a>
           <a class="btn btn-quiet" href="#/coverage">Coverage map</a>
+          <a class="btn btn-quiet" href="#/current-affairs">Current affairs</a>
         </section>
 
         <section class="subject-stat-grid" aria-label="Subject at a glance">

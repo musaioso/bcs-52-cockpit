@@ -1,7 +1,7 @@
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./exam-core.js'), require('./readiness.js'), require('./recall.js'));
-  else root.BCSCore = factory(root.BCSExamCore, root.BCSReadiness, root.BCSRecall);
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (ExamCore, Readiness, Recall) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./exam-core.js'), require('./readiness.js'), require('./recall.js'), require('./current-affairs.js'));
+  else root.BCSCore = factory(root.BCSExamCore, root.BCSReadiness, root.BCSRecall, root.BCSCurrentAffairs);
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (ExamCore, Readiness, Recall, CurrentAffairs) {
   'use strict';
 
   const BAND_ORDER = ['P0', 'P1', 'P2', 'P3'];
@@ -168,6 +168,7 @@
     const flat = {
       meta: source.meta,
       subjectGuides: isObj(source.subjectGuides) ? source.subjectGuides : {},
+      currentAffairs: isObj(source.currentAffairs) ? source.currentAffairs : null,
       subjects: rawSubjects,
       chapters,
       topics,
@@ -200,7 +201,13 @@
       questionsTotal: 0,
       questionsAuthored: 0,
       questionsCompiled: 0,
-      questionsBySubject: {}
+      questionsBySubject: {},
+      currentAffairsBriefingsPublished: 0,
+      currentAffairsBriefingsAwaiting: 0,
+      currentAffairsFacts: 0,
+      currentAffairsQuizQuestions: 0,
+      currentAffairsCircularFindings: 0,
+      currentAffairsSources: 0
     };
 
     try {
@@ -577,6 +584,20 @@
       stats.questionsAuthored = bankStats.authored;
       stats.questionsCompiled = bankStats.compiled;
       stats.questionsBySubject = bankStats.bySubject;
+
+      if (CurrentAffairs && typeof CurrentAffairs.validateCurrentAffairs === 'function') {
+        const currentAffairsResult = CurrentAffairs.validateCurrentAffairs(raw.currentAffairs, {
+          cardIds: new Set(cardById.keys()),
+          subjectIds: new Set(subjectById.keys())
+        });
+        for (const error of currentAffairsResult.errors) errors.push(error);
+        stats.currentAffairsBriefingsPublished = currentAffairsResult.stats.briefingsPublished;
+        stats.currentAffairsBriefingsAwaiting = currentAffairsResult.stats.briefingsAwaiting;
+        stats.currentAffairsFacts = currentAffairsResult.stats.facts;
+        stats.currentAffairsQuizQuestions = currentAffairsResult.stats.quizQuestions;
+        stats.currentAffairsCircularFindings = currentAffairsResult.stats.circularFindings;
+        stats.currentAffairsSources = currentAffairsResult.stats.sources;
+      }
     } catch (error) {
       errors.push(`Validation could not complete: ${error && error.message ? error.message : String(error)}`);
     }
@@ -1603,6 +1624,7 @@
     escapeHtml,
     Readiness,
     Recall,
+    CurrentAffairs,
     STATE_VERSION,
     BOOKMARK_KINDS,
     NOTE_MAX_LENGTH,

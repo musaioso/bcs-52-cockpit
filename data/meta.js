@@ -64,8 +64,8 @@
   ],
   "syllabusBasis": "50th BCS Preliminary Syllabus (BPSC, 9 December 2025)",
   "syllabusUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bpsc/2024/12/be22c1ddda60414fad98b0a82080ef9a.pdf",
-  "circularStatus": "52nd BCS general circular not yet published as of 2026-12-19",
-  "contentCurrentThrough": "2026-12-19",
+  "circularStatus": "52nd BCS general circular not yet published as of 2026-12-26",
+  "contentCurrentThrough": "2026-12-26",
   "deliveryStage": "complete",
   "dataVersion": 1
 };

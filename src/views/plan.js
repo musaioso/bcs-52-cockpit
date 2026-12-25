@@ -47,7 +47,7 @@
   }
 
   V.plan = function (ctx) {
-    const { summary, state } = ctx;
+    const { content, summary, state } = ctx;
     const phase = phaseInfo(summary.phase);
     const finalSprint = summary.phase === 'final-sprint';
     const examNote = summary.daysToExam < 0
@@ -100,6 +100,19 @@
         </section>`;
     }
 
+    const meta = content.meta || {};
+    const currentAffairsPanel = ctx.content && ctx.content.currentAffairs ? `
+        <section class="panel plan-current-affairs-panel" aria-labelledby="plan-current-affairs-heading">
+          <div class="lesson-head">
+            <div>
+              <p class="kicker">Current affairs &amp; circular watch</p>
+              <h2 id="plan-current-affairs-heading">Verify before you rely on it</h2>
+            </div>
+            <a class="btn btn-quiet btn-small" href="#/current-affairs">Open Current Affairs</a>
+          </div>
+          <p class="plan-copy">${esc(meta.circularStatus || 'Check the latest BPSC circular status before relying on any exam date.')} Verified monthly briefings carry source links, current-through labels and volatile flags.</p>
+        </section>` : '';
+
     return `
       <div class="plan-view">
         <div class="view-heading">
@@ -137,9 +150,12 @@
           ${deferredChips && !finalSprint ? `<div class="meta-row plan-deferred">${deferredChips}</div>` : ''}
           <div class="plan-links">
             <a class="inline-link" href="#/map">Open the Full Map →</a>
+            <a class="inline-link" href="#/current-affairs">Current Affairs + 52nd Circular Watch →</a>
             <a class="inline-link" href="#/settings">Change exam date, capacity or buffer →</a>
           </div>
         </section>
+
+        ${currentAffairsPanel}
 
         <p class="plan-footnote">Study days are counted before the buffer, from today to the day before <strong>${esc(formatDay(summary.bufferStart))}</strong>. Capacity limits how much Today offers at once; you can always browse on the Full Map without turning it into a new backlog.</p>
       </div>`;

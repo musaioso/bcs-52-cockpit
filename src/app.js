@@ -136,6 +136,7 @@
       if (segments[1]) return { name: 'recallDeck', params: { id: segments[1] }, query, key: 'recall' };
       return { name: 'recall', params: {}, query, key: 'recall' };
     }
+    if (first === 'current-affairs') return { name: 'currentAffairs', params: {}, query, key: 'more' };
     if (first === 'plan') return { name: 'plan', params: {}, query, key: 'plan' };
     if (first === 'settings') return { name: 'settings', params: {}, query, key: 'settings' };
     if (first === 'drill') return { name: 'drill', params: {}, query, key: 'today' };
@@ -181,6 +182,7 @@
           <button type="button" class="btn btn-quiet btn-small" data-action="more-close">Close</button>
         </div>
         <nav class="more-links" aria-label="More destinations">
+          <a class="more-link" href="#/current-affairs"><strong>Current Affairs + 52nd Circular Watch</strong><span>Verified monthly briefings with sources and quiz, plus the official circular watch</span></a>
           <a class="more-link" href="#/readiness"><strong>Readiness Dashboard</strong><span>Subject heatmap, accuracy, pace, trends and next best actions</span></a>
           <a class="more-link" href="#/recall"><strong>Recall Gym · Bookmarks · Notes</strong><span>Flashcard decks with spaced repetition, saved cards/questions/facts and personal notes</span></a>
           <a class="more-link" href="#/subjects"><strong>Subject Command Centres</strong><span>Progress, tests, patterns and a rapid revision sheet for each subject</span></a>
