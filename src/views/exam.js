@@ -354,7 +354,7 @@
             <p class="kicker">Question ${index + 1} of ${active.questions.length} · ${esc(section.title)}</p>
             <span class="pill exam-flag-pill${flagged ? ' is-flagged' : ''}">${flagged ? 'Flagged' : 'Not flagged'}</span>
           </header>
-          <h1 class="question exam-stem" id="exam-question-heading">${esc(question.q)}</h1>
+          <h1 class="question exam-stem" id="exam-question-heading" tabindex="-1">${esc(question.q)}</h1>
           <ol class="options exam-options">${options}</ol>
           <div class="exam-question-tools">
             <button type="button" class="btn btn-quiet btn-small" data-action="exam-clear"${selected === null ? ' disabled' : ''}>Clear answer</button>

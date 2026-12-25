@@ -429,8 +429,14 @@
     }
     appEl.innerHTML = shell(route, viewHtml);
     if (!firstRender) {
-      const main = document.getElementById('main');
-      if (main) main.focus({ preventScroll: true });
+      if (route.name === 'examTake' && activeExam) {
+        const focusTarget = document.querySelector('.exam-options .option-choice.is-selected')
+          || document.getElementById('exam-question-heading');
+        if (focusTarget) focusTarget.focus({ preventScroll: true });
+      } else {
+        const main = document.getElementById('main');
+        if (main) main.focus({ preventScroll: true });
+      }
     }
     firstRender = false;
     startExamTimer();

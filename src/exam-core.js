@@ -542,11 +542,16 @@
       if (!cardMap.has(question.cardId || `none:${question.id}`)) cardMap.set(question.cardId || `none:${question.id}`, []);
       cardMap.get(question.cardId || `none:${question.id}`).push(question);
     }
+    const seededCompare = (left, right) => {
+      const a = hashString(left);
+      const b = hashString(right);
+      return a === b ? 0 : (a < b ? -1 : 1);
+    };
     const topics = Array.from(topicMap.entries())
-      .sort((a, b) => (hashString(`${seed}|t|${a[0]}`) < hashString(`${seed}|t|${b[0]}`) ? -1 : 1) || a[0].localeCompare(b[0]))
+      .sort((a, b) => seededCompare(`${seed}|t|${a[0]}`, `${seed}|t|${b[0]}`) || a[0].localeCompare(b[0]))
       .map(([topicId, cardMap]) => {
         const cards = Array.from(cardMap.entries())
-          .sort((a, b) => (hashString(`${seed}|c|${a[0]}`) < hashString(`${seed}|c|${b[0]}`) ? -1 : 1) || a[0].localeCompare(b[0]))
+          .sort((a, b) => seededCompare(`${seed}|c|${a[0]}`, `${seed}|c|${b[0]}`) || a[0].localeCompare(b[0]))
           .map(([, questions]) => ({
             questions: questions.slice().sort((a, b) => (
               (seen.get(a.id) || 0) - (seen.get(b.id) || 0) ||

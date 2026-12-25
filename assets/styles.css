@@ -2878,6 +2878,11 @@ dialog.sheet::backdrop {
   overflow-wrap: anywhere;
 }
 
+.exam-stem:focus,
+.exam-stem:focus-visible {
+  outline: none;
+}
+
 .exam-options {
   margin-bottom: 12px;
 }
