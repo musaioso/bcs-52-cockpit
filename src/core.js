@@ -33,6 +33,317 @@
   }
 
   const SOURCE_TYPES = ['actual-bcs', 'recalled-bcs', 'compiled-bcs', 'bcs-style'];
+  const BANGLA_MEDIUM_SUBJECTS = new Set(['bangla', 'bangladesh', 'international', 'geography', 'math']);
+  const ENRICHMENT_CLAIM_PATTERNS = [
+    /guaranteed/i,
+    /most frequent/i,
+    /recurring/i,
+    /\bfrequent(?:ly)?\b/i,
+    /always (?:appears|asked|comes)/i,
+    /every (?:year|exam)/i,
+    /100%/,
+    /সবচেয়ে নিয়মিত/,
+    /নিশ্চিত/,
+    /সবচেয়ে সম্ভাব্য/,
+    /প্রায়ই (?:আসে|পরীক্ষায়)/,
+    /প্রতিবার (?:আসে|থাকে)/,
+    /গ্যারান্টি/,
+    /শতভাগ/
+  ];
+  const ENRICHMENT_PLACEHOLDER_PATTERNS = [
+    /\b(?:TBD|TODO|FIXME|placeholder|lorem ipsum)\b/i,
+    /to be (?:written|added|determined)/i,
+    /\[(?:insert|add)[^\]]*\]/i,
+    /খালি রাখা/,
+    /এখনো লেখা হয়নি/,
+    /শীঘ্রই যোগ/
+  ];
+  const ENRICHMENT_ALL_NONE_RE = /all of (?:the )?above|none of (?:the )?above|all of these|none of these|সবগুলো|কোনোটিই নয়|কোনোটি নয়|উপরের সব/i;
+  const ENRICHMENT_FIGURE_RE = /চিত্র|\b(?:figure|diagram|graph)\b/i;
+
+  function normalizeEnrichmentText(value) {
+    return String(value == null ? '' : value).toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+
+  function normalizedLetters(value) {
+    return normalizeEnrichmentText(value).replace(/[^a-z0-9\u0980-\u09FF]+/g, ' ').trim();
+  }
+
+  function countScript(value) {
+    const text = String(value == null ? '' : value);
+    return {
+      bn: (text.match(/[\u0980-\u09FF]/g) || []).length,
+      latin: (text.match(/[A-Za-z]/g) || []).length
+    };
+  }
+
+  function checkEnrichmentText(value, label, expectedLanguage, errors) {
+    if (!isText(value)) return;
+    for (const pattern of ENRICHMENT_CLAIM_PATTERNS) {
+      if (pattern.test(value)) {
+        errors.push(`${label} contains an unsupported certainty/frequency claim.`);
+        break;
+      }
+    }
+    for (const pattern of ENRICHMENT_PLACEHOLDER_PATTERNS) {
+      if (pattern.test(value)) {
+        errors.push(`${label} contains placeholder text.`);
+        break;
+      }
+    }
+    if (expectedLanguage === 'bn' && !/[\u0980-\u09FF]/.test(value)) {
+      errors.push(`${label} must be written in Bangla.`);
+    }
+    if (expectedLanguage === 'en' && /[\u0980-\u09FF]/.test(value)) {
+      errors.push(`${label} must be written in English without Bengali script.`);
+    }
+  }
+
+  function validateEnrichmentExample(question, prefix, expectedLanguage, errors) {
+    if (!isObj(question)) {
+      errors.push(`${prefix} must be an object.`);
+      return;
+    }
+    if (!isText(question.q)) {
+      errors.push(`${prefix}.q must be non-empty.`);
+    } else {
+      const q = question.q.trim();
+      if (q.length < 8 || q.length > 320) errors.push(`${prefix}.q must be 8 to 320 characters.`);
+      checkEnrichmentText(q, `${prefix}.q`, expectedLanguage, errors);
+      if (ENRICHMENT_FIGURE_RE.test(q)) errors.push(`${prefix}.q must not depend on a figure.`);
+    }
+    if (!Array.isArray(question.options) || question.options.length !== 4 || !isTextArray(question.options)) {
+      errors.push(`${prefix}.options must contain exactly 4 non-empty strings.`);
+    } else {
+      const trimmed = question.options.map((option) => option.trim());
+      if (new Set(trimmed).size !== 4) errors.push(`${prefix}.options must be distinct.`);
+      trimmed.forEach((option, index) => {
+        const optionLabel = `${prefix}.options[${index}]`;
+        if (option.length > 180) errors.push(`${optionLabel} must be at most 180 characters.`);
+        if (ENRICHMENT_ALL_NONE_RE.test(option)) errors.push(`${optionLabel} must not use an all/none answer.`);
+        if (expectedLanguage === 'en' && /[\u0980-\u09FF]/.test(option)) {
+          errors.push(`${optionLabel} must be written in English without Bengali script.`);
+        }
+        for (const pattern of ENRICHMENT_PLACEHOLDER_PATTERNS) {
+          if (pattern.test(option)) errors.push(`${optionLabel} contains placeholder text.`);
+        }
+        for (const pattern of ENRICHMENT_CLAIM_PATTERNS) {
+          if (pattern.test(option)) errors.push(`${optionLabel} contains an unsupported certainty/frequency claim.`);
+        }
+      });
+      if (
+        Number.isInteger(question.answer) &&
+        question.answer >= 0 &&
+        question.answer < 4 &&
+        isText(question.q)
+      ) {
+        const answerText = trimmed[question.answer];
+        const stem = normalizedLetters(question.q);
+        const correct = normalizedLetters(answerText);
+        if (correct.length >= 4 && stem.includes(correct)) {
+          errors.push(`${prefix} leaks its answer text in the stem.`);
+        }
+        const lengths = trimmed.map((option) => option.length);
+        const answerLength = lengths[question.answer];
+        const longestOther = Math.max(...lengths.filter((_, index) => index !== question.answer));
+        if (answerLength > longestOther) {
+          errors.push(`${prefix} has the uniquely longest correct option.`);
+        }
+      }
+    }
+    if (!Number.isInteger(question.answer) || question.answer < 0 || question.answer > 3) {
+      errors.push(`${prefix}.answer must be an integer from 0 to 3.`);
+    }
+    if (!isText(question.explanation)) {
+      errors.push(`${prefix}.explanation must be non-empty.`);
+    } else {
+      const explanation = question.explanation.trim();
+      if (explanation.length < 12 || explanation.length > 420) {
+        errors.push(`${prefix}.explanation must be 12 to 420 characters.`);
+      }
+      checkEnrichmentText(explanation, `${prefix}.explanation`, expectedLanguage, errors);
+    }
+    if (question.sourceType !== 'bcs-style') {
+      errors.push(`${prefix}.sourceType must be bcs-style.`);
+    }
+  }
+
+  function validateEnrichmentEntry(entry, prefix, subjectId, errors) {
+    if (!isObj(entry)) {
+      errors.push(`${prefix} must be an object.`);
+      return;
+    }
+    const expectedLanguage = BANGLA_MEDIUM_SUBJECTS.has(subjectId) ? 'bn' : 'en';
+    if (!Array.isArray(entry.keyFacts) || entry.keyFacts.length < 2 || entry.keyFacts.length > 4 || !isTextArray(entry.keyFacts)) {
+      errors.push(`${prefix}.keyFacts must contain 2 to 4 non-empty strings.`);
+    } else {
+      const seen = new Set();
+      entry.keyFacts.forEach((fact, index) => {
+        const factLabel = `${prefix}.keyFacts[${index}]`;
+        const trimmed = fact.trim();
+        if (trimmed.length < 12 || trimmed.length > 320) {
+          errors.push(`${factLabel} must be 12 to 320 characters.`);
+        }
+        const key = normalizeEnrichmentText(trimmed);
+        if (seen.has(key)) errors.push(`${prefix}.keyFacts contains a duplicate fact.`);
+        else seen.add(key);
+        checkEnrichmentText(trimmed, factLabel, expectedLanguage, errors);
+      });
+    }
+    if (!isText(entry.trap)) {
+      errors.push(`${prefix}.trap must be non-empty.`);
+    } else {
+      const trap = entry.trap.trim();
+      if (trap.length < 12 || trap.length > 340) errors.push(`${prefix}.trap must be 12 to 340 characters.`);
+      checkEnrichmentText(trap, `${prefix}.trap`, expectedLanguage, errors);
+    }
+    if (Object.prototype.hasOwnProperty.call(entry, 'mnemonic')) {
+      if (!isText(entry.mnemonic)) {
+        errors.push(`${prefix}.mnemonic must be non-empty when present.`);
+      } else {
+        const mnemonic = entry.mnemonic.trim();
+        if (mnemonic.length < 6 || mnemonic.length > 200) {
+          errors.push(`${prefix}.mnemonic must be 6 to 200 characters.`);
+        }
+        checkEnrichmentText(mnemonic, `${prefix}.mnemonic`, expectedLanguage, errors);
+      }
+    }
+    if (!Array.isArray(entry.examples) || entry.examples.length < 1 || entry.examples.length > 2) {
+      errors.push(`${prefix}.examples must contain 1 to 2 entries.`);
+    } else {
+      entry.examples.forEach((example, index) => {
+        validateEnrichmentExample(example, `${prefix}.examples[${index}]`, expectedLanguage, errors);
+      });
+    }
+    const prose = [];
+    if (Array.isArray(entry.keyFacts)) prose.push(...entry.keyFacts.filter((item) => typeof item === 'string'));
+    if (typeof entry.trap === 'string') prose.push(entry.trap);
+    if (typeof entry.mnemonic === 'string') prose.push(entry.mnemonic);
+    if (Array.isArray(entry.examples)) {
+      for (const example of entry.examples) {
+        if (!isObj(example)) continue;
+        if (typeof example.q === 'string') prose.push(example.q);
+        if (typeof example.explanation === 'string') prose.push(example.explanation);
+      }
+    }
+    const counts = countScript(prose.join(' '));
+    if (expectedLanguage === 'bn') {
+      if (counts.bn < 25) errors.push(`${prefix} must contain substantial Bangla text.`);
+      else if (counts.bn < counts.latin) errors.push(`${prefix} must be predominantly Bangla.`);
+    } else if (counts.latin < 25) {
+      errors.push(`${prefix} must contain substantial English text.`);
+    }
+  }
+
+  function collectEnrichmentBaseline(raw) {
+    const texts = new Set();
+    const exampleSignatures = new Set();
+    const addText = (value) => {
+      if (typeof value !== 'string') return;
+      const normalized = normalizeEnrichmentText(value);
+      if (normalized.length >= 20) texts.add(normalized);
+    };
+    const addExample = (question) => {
+      if (!isObj(question) || !isText(question.q) || !Array.isArray(question.options)) return;
+      const sig = JSON.stringify([
+        normalizedLetters(question.q),
+        question.options.map((option) => normalizedLetters(option))
+      ]);
+      exampleSignatures.add(sig);
+    };
+    const addStrip = (block) => {
+      addText(block.title);
+      for (const step of Array.isArray(block.steps) ? block.steps : []) {
+        if (!isObj(step)) continue;
+        addText(step.label);
+        addText(step.example);
+      }
+      addText(block.example);
+      if (isObj(block.contrast)) {
+        addText(block.contrast.good);
+        addText(block.contrast.bad);
+        addText(block.contrast.note);
+      }
+    };
+    for (const subject of Array.isArray(raw.subjects) ? raw.subjects : []) {
+      if (!isObj(subject)) continue;
+      for (const chapter of Array.isArray(subject.chapters) ? subject.chapters : []) {
+        if (!isObj(chapter)) continue;
+        for (const topic of Array.isArray(chapter.topics) ? chapter.topics : []) {
+          if (!isObj(topic)) continue;
+          for (const card of Array.isArray(topic.cards) ? topic.cards : []) {
+            if (!isObj(card)) continue;
+            for (const bullet of Array.isArray(card.learn) ? card.learn : []) addText(bullet);
+            for (const cluster of Array.isArray(card.clusters) ? card.clusters : []) {
+              if (!isObj(cluster)) continue;
+              addText(cluster.title);
+              for (const point of Array.isArray(cluster.points) ? cluster.points : []) {
+                if (typeof point === 'string') addText(point);
+                else if (isObj(point)) addStrip(point);
+              }
+              if (isObj(cluster.check)) {
+                addText(cluster.check.prompt);
+                addText(cluster.check.answer);
+              }
+            }
+            if (isObj(card.example)) {
+              addText(card.example.q);
+              addText(card.example.explanation);
+              addExample(card.example);
+            }
+            for (const question of Array.isArray(card.drill) ? card.drill : []) {
+              if (!isObj(question)) continue;
+              addText(question.q);
+              addText(question.explanation);
+              addExample(question);
+            }
+            for (const recall of Array.isArray(card.recalls) ? card.recalls : []) {
+              if (!isObj(recall)) continue;
+              addText(recall.prompt);
+              addText(recall.answer);
+            }
+            if (isObj(card.recall)) {
+              addText(card.recall.prompt);
+              addText(card.recall.answer);
+            }
+          }
+        }
+      }
+    }
+    for (const pattern of Array.isArray(raw.patterns) ? raw.patterns : []) {
+      if (!isObj(pattern)) continue;
+      addText(pattern.howAsked);
+      addText(pattern.trap);
+    }
+    return { texts, exampleSignatures };
+  }
+
+  function enrichmentEntryStrings(entry) {
+    const strings = [];
+    if (Array.isArray(entry.keyFacts)) strings.push(...entry.keyFacts.filter((item) => typeof item === 'string'));
+    if (typeof entry.trap === 'string') strings.push(entry.trap);
+    if (typeof entry.mnemonic === 'string') strings.push(entry.mnemonic);
+    if (Array.isArray(entry.examples)) {
+      for (const example of entry.examples) {
+        if (!isObj(example)) continue;
+        if (typeof example.q === 'string') strings.push(example.q);
+        if (typeof example.explanation === 'string') strings.push(example.explanation);
+      }
+    }
+    return strings;
+  }
+
+  function enrichmentEntryExamples(entry) {
+    if (!Array.isArray(entry.examples)) return [];
+    return entry.examples.filter((example) => isObj(example) && isText(example.q) && Array.isArray(example.options));
+  }
+
+  function exampleSignature(example) {
+    return JSON.stringify([
+      normalizedLetters(example.q),
+      example.options.map((option) => normalizedLetters(option))
+    ]);
+  }
 
   function validateQuestion(question, prefix, errors) {
     if (!isObj(question)) {
@@ -120,7 +431,13 @@
     const rawPatterns = Array.isArray(source.patterns) ? source.patterns : [];
     const rawSourceLines = Array.isArray(source.sourceLines) ? source.sourceLines : [];
 
-    const patterns = rawPatterns.filter(isObj).map((p) => ({ ...p, exampleCardIds: [] }));
+    const cardEnrichment = isObj(source.cardEnrichment) ? source.cardEnrichment : {};
+    const patternEnrichment = isObj(source.patternEnrichment) ? source.patternEnrichment : {};
+    const patterns = rawPatterns.filter(isObj).map((p) => ({
+      ...p,
+      exampleCardIds: [],
+      enrichment: isText(p.id) && isObj(patternEnrichment[p.id]) ? patternEnrichment[p.id] : null
+    }));
     const patternsById = {};
     for (const pattern of patterns) {
       if (isText(pattern.id)) patternsById[pattern.id] = pattern;
@@ -152,7 +469,8 @@
               ...card,
               subjectId: subject.id,
               chapterId: chapter.id,
-              topicId: topic.id
+              topicId: topic.id,
+              enrichment: isText(card.id) && isObj(cardEnrichment[card.id]) ? cardEnrichment[card.id] : null
             };
             cards.push(flatCard);
             if (isText(flatCard.id)) cardsById[flatCard.id] = flatCard;
@@ -192,8 +510,14 @@
       cardsPlanned: 0,
       cardsReady: 0,
       cardsInWriting: 0,
+      cardsEnriched: 0,
+      cardEnrichmentExamples: 0,
       patternsPlanned: 0,
       patternsReady: 0,
+      patternsEnriched: 0,
+      patternEnrichmentExamples: 0,
+      enrichmentExamples: 0,
+      enrichmentKeyFacts: 0,
       sourceLines: 0,
       readyStrengthByDefaultProfile: 0,
       readyNonStrengthP0P1: 0,
@@ -276,6 +600,7 @@
       const rawPatterns = Array.isArray(raw.patterns) ? raw.patterns : null;
       if (!rawPatterns) errors.push('patterns must be an array.');
       const patternById = new Map();
+      const patternOrder = [];
       for (const pattern of rawPatterns || []) {
         if (!isObj(pattern)) {
           errors.push('pattern entry is invalid.');
@@ -290,6 +615,7 @@
           continue;
         }
         patternById.set(pattern.id, pattern);
+        patternOrder.push(pattern);
         stats.patternsPlanned++;
         if (!isText(pattern.title)) errors.push(`pattern "${pattern.id}" title must be non-empty.`);
         if (!subjectById.has(pattern.subjectId)) {
@@ -314,6 +640,7 @@
       const seenCardIds = new Set();
       const seenRanks = new Set();
       const cardById = new Map();
+      const readyEnrichmentTargets = [];
       const patternReadyUse = new Map();
 
       function claimUnique(seen, id, kind) {
@@ -506,6 +833,7 @@
                 if (pattern) {
                   patternReadyUse.set(pattern.id, (patternReadyUse.get(pattern.id) || 0) + 1);
                 }
+                readyEnrichmentTargets.push({ id: card.id, subjectId: subject.id, label });
 
                 stats.cardsReady++;
                 const tags = Array.isArray(card.strengthTags) ? card.strengthTags : [];
@@ -524,6 +852,61 @@
         if (pattern.ready === true && !patternReadyUse.get(patternId)) {
           errors.push(`ready pattern "${patternId}" must have at least one ready card using it.`);
         }
+      }
+
+      const cardEnrichment = isObj(raw.cardEnrichment) ? raw.cardEnrichment : null;
+      const patternEnrichment = isObj(raw.patternEnrichment) ? raw.patternEnrichment : null;
+      if (!cardEnrichment) errors.push('cardEnrichment must be an object keyed by card id.');
+      if (!patternEnrichment) errors.push('patternEnrichment must be an object keyed by pattern id.');
+      const cardEnrichmentMap = cardEnrichment || {};
+      const patternEnrichmentMap = patternEnrichment || {};
+      for (const id of Object.keys(cardEnrichmentMap)) {
+        if (!cardById.has(id)) errors.push(`cardEnrichment references unknown card "${id}".`);
+      }
+      for (const id of Object.keys(patternEnrichmentMap)) {
+        if (!patternById.has(id)) errors.push(`patternEnrichment references unknown pattern "${id}".`);
+      }
+      const baseline = collectEnrichmentBaseline(raw);
+      const seenEnrichmentExamples = new Set();
+      const validateTarget = (kind, target) => {
+        const map = kind === 'card' ? cardEnrichmentMap : patternEnrichmentMap;
+        const prefix = `${kind} "${target.id}" enrichment`;
+        if (!Object.prototype.hasOwnProperty.call(map, target.id)) {
+          errors.push(`${kind} "${target.id}" requires an enrichment entry.`);
+          return;
+        }
+        const entry = map[target.id];
+        validateEnrichmentEntry(entry, prefix, target.subjectId, errors);
+        if (!isObj(entry)) return;
+        if (kind === 'card') stats.cardsEnriched++;
+        else stats.patternsEnriched++;
+        const exampleCount = Array.isArray(entry.examples) ? entry.examples.length : 0;
+        if (kind === 'card') stats.cardEnrichmentExamples += exampleCount;
+        else stats.patternEnrichmentExamples += exampleCount;
+        stats.enrichmentExamples += exampleCount;
+        if (Array.isArray(entry.keyFacts)) stats.enrichmentKeyFacts += entry.keyFacts.length;
+        for (const text of enrichmentEntryStrings(entry)) {
+          const normalized = normalizeEnrichmentText(text);
+          if (normalized.length >= 20 && baseline.texts.has(normalized)) {
+            errors.push(`${prefix} duplicates existing lesson content verbatim.`);
+          }
+        }
+        for (const example of enrichmentEntryExamples(entry)) {
+          if (example.options.some((option) => typeof option !== 'string')) continue;
+          const sig = exampleSignature(example);
+          if (baseline.exampleSignatures.has(sig)) {
+            errors.push(`${prefix} example duplicates an existing question.`);
+          }
+          if (seenEnrichmentExamples.has(sig)) {
+            errors.push(`${prefix} example duplicates another enrichment example.`);
+          } else {
+            seenEnrichmentExamples.add(sig);
+          }
+        }
+      };
+      for (const target of readyEnrichmentTargets) validateTarget('card', target);
+      for (const pattern of patternOrder) {
+        validateTarget('pattern', { id: pattern.id, subjectId: pattern.subjectId });
       }
 
       const rawSourceLines = Array.isArray(raw.sourceLines) ? raw.sourceLines : null;

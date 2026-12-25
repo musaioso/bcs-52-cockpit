@@ -9,6 +9,7 @@
     'bangla', 'english', 'bangladesh', 'international', 'geography',
     'science', 'ict', 'math', 'mental', 'ethics'
   ];
+  const BANGLA_MEDIUM_SUBJECTS = new Set(['bangla', 'bangladesh', 'international', 'geography', 'math']);
 
   function subjectFor(content, card) {
     return (content.subjectsById && content.subjectsById[card.subjectId]) || {};
@@ -428,6 +429,14 @@
         </article>`;
     }).join('');
 
+    const goDeeperHtml = V.renderEnrichment
+      ? V.renderEnrichment(pattern.enrichment, {
+        kind: 'pattern',
+        id: pattern.id,
+        langAttr: BANGLA_MEDIUM_SUBJECTS.has(pattern.subjectId) ? ' lang="bn"' : ''
+      })
+      : '';
+
     return `
       <div class="pattern-view">
         <a class="back-link" href="${esc(backHref)}">← Pattern Lab</a>
@@ -453,6 +462,8 @@
           <h2 class="section-label">Worked examples</h2>
           ${examples || '<p class="lede">No worked examples are attached to this pattern yet.</p>'}
         </section>
+
+        ${goDeeperHtml}
       </div>`;
   };
 })(window);

@@ -131,18 +131,63 @@ function makeCard(subjectId, rank, overrides = {}) {
   return { ...card, ...overrides };
 }
 
+const BANGLA_MEDIUM_SUBJECTS = new Set(['bangla', 'bangladesh', 'international', 'geography', 'math']);
+
+function makeEnrichment(subjectId, id) {
+  if (BANGLA_MEDIUM_SUBJECTS.has(subjectId)) {
+    return {
+      keyFacts: [
+        `পরীক্ষামূলক তথ্য: ${id} কার্ডের মূল ধারণাটি এখানে সংক্ষেপে ব্যাখ্যা করা হয়েছে।`,
+        `দ্বিতীয় তথ্যে ${id} বিষয়ের একটি অতিরিক্ত দিক স্পষ্ট করা হয়েছে।`
+      ],
+      trap: `সাধারণ ভুল হলো ${id} বিষয়ের শর্ত না পড়ে উত্তর বেছে নেওয়া।`,
+      mnemonic: `মনে রাখুন: ${id} এর মূল সূত্রটি ধাপে ধাপে প্রয়োগ করুন।`,
+      examples: [
+        {
+          q: `পরীক্ষামূলক প্রশ্ন ${id}: নিচের কোন বিকল্পটি সঠিক?`,
+          options: [`সঠিক উত্তর ${id}`, `ভুল উত্তর ক ${id}`, `ভুল উত্তর খ ${id}`, `ভুল উত্তর গ ${id}`],
+          answer: 0,
+          explanation: `সঠিক উত্তরটি ${id} এর মূল ধারণার সঙ্গে মেলে; অন্য বিকল্পগুলো ভুল।`,
+          sourceType: 'bcs-style'
+        }
+      ]
+    };
+  }
+  return {
+    keyFacts: [
+      `Fixture enrichment fact for ${id}: the core idea is explained in a fresh way.`,
+      `A second fixture fact for ${id} adds a distinct point beyond the lesson.`
+    ],
+    trap: `A common fixture trap for ${id} is choosing an option before checking the condition.`,
+    mnemonic: `Remember ${id} by testing each condition in order.`,
+    examples: [
+      {
+        q: `Fixture practice question for ${id}: which choice is correct?`,
+        options: [`Correct choice ${id}`, `Incorrect distracting choice A ${id}`, `Incorrect distracting choice B ${id}`, `Incorrect distracting choice C ${id}`],
+        answer: 0,
+        explanation: `The first choice fits the fixture rule for ${id}; the other choices reverse or confuse it.`,
+        sourceType: 'bcs-style'
+      }
+    ]
+  };
+}
+
 function makeRaw() {
   const meta = makeMeta();
   const subjects = [];
   const patterns = [];
   const sourceLines = [];
   const questions = [];
+  const cardEnrichment = {};
+  const patternEnrichment = {};
 
   SUBJECT_IDS.forEach((subjectId, index) => {
     const title = SUBJECT_TITLES[subjectId];
     const chapterId = `${subjectId}-ch-1`;
     const topicId = `${subjectId}-topic-1`;
     const card = makeCard(subjectId, index + 1);
+    cardEnrichment[card.id] = makeEnrichment(subjectId, card.id);
+    patternEnrichment[`${subjectId}-pat-1`] = makeEnrichment(subjectId, `${subjectId}-pat-1`);
 
     subjects.push({
       id: subjectId,
@@ -199,7 +244,7 @@ function makeRaw() {
     }
   });
 
-  return { meta, subjects, patterns, sourceLines, questions };
+  return { meta, subjects, patterns, sourceLines, questions, cardEnrichment, patternEnrichment };
 }
 
 function dataFiles() {
@@ -213,7 +258,7 @@ function loadRealRaw() {
   const dataDir = path.join(ROOT, 'data');
   delete globalThis.BCS_RAW;
   const files = dataFiles();
-  for (const extra of ['exam-bank.js', 'subject-guides.js']) {
+  for (const extra of ['exam-bank.js', 'subject-guides.js', 'card-enrichment.js', 'pattern-enrichment.js']) {
     if (fs.existsSync(path.join(dataDir, extra))) files.push(extra);
   }
   for (const rel of files) {

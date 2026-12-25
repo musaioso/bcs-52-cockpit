@@ -192,6 +192,77 @@
       </section>`;
   }
 
+  function renderEnrichment(enrichment, { kind = 'card', id = '', langAttr = '' } = {}) {
+    if (!enrichment || typeof enrichment !== 'object') return '';
+    const facts = Array.isArray(enrichment.keyFacts)
+      ? enrichment.keyFacts.filter((fact) => typeof fact === 'string' && fact.trim())
+      : [];
+    const examples = Array.isArray(enrichment.examples)
+      ? enrichment.examples.filter((example) => example && Array.isArray(example.options))
+      : [];
+    if (!facts.length && !enrichment.trap && !enrichment.mnemonic && !examples.length) return '';
+    const kindLabel = kind === 'pattern' ? 'pattern' : 'card';
+    const subCopy = kind === 'pattern'
+      ? 'Extra traps, takeaways and practice · optional, adds no study time'
+      : 'Extra facts, traps and practice · not required for the 15-minute card';
+    const factsHtml = facts.length
+      ? `<ul class="enrichment-facts">${facts.map((fact) => `<li>${esc(fact)}</li>`).join('')}</ul>`
+      : '';
+    const trapHtml = typeof enrichment.trap === 'string' && enrichment.trap.trim()
+      ? `<section class="enrichment-section enrichment-trap" aria-label="Common trap">
+            <h3>Common trap</h3>
+            <p>${esc(enrichment.trap)}</p>
+          </section>`
+      : '';
+    const mnemonicHtml = typeof enrichment.mnemonic === 'string' && enrichment.mnemonic.trim()
+      ? `<section class="enrichment-section enrichment-mnemonic" aria-label="Mnemonic">
+            <h3>Mnemonic</h3>
+            <p>${esc(enrichment.mnemonic)}</p>
+          </section>`
+      : '';
+    const examplesHtml = examples.map((example, index) => {
+      const answerIndex = Number.isInteger(example.answer) ? example.answer : -1;
+      const answerLetter = 'ABCD'[answerIndex] || '?';
+      const answerText = example.options[answerIndex] || '';
+      return `
+        <article class="enrichment-example" data-question-key="enrichment:${esc(kind)}:${esc(id)}:${index}" data-answer-index="${answerIndex}">
+          <p class="enrichment-example-kicker">Extra practice ${index + 1}</p>
+          <p class="question">${esc(example.q || '')}</p>
+          <ol class="options">${optionList(example.options)}</ol>
+          <p class="choice-hint" data-role="choice-hint" aria-live="polite">Pick an option you think is right, then reveal the answer.</p>
+          <details class="reveal">
+            <summary>Show answer and explanation</summary>
+            <div class="answer">
+              <p><strong>Answer: ${esc(answerLetter)}. ${esc(answerText)}</strong></p>
+              <p>${esc(example.explanation || '')}</p>
+              <p class="source">BCS-style practice question</p>
+            </div>
+          </details>
+        </article>`;
+    }).join('');
+    return `
+      <details class="go-deeper" data-role="go-deeper" data-enrichment-kind="${esc(kindLabel)}" data-enrichment-id="${esc(id)}"${langAttr}>
+        <summary>
+          <span class="go-deeper-title">Go deeper <span class="go-deeper-optional">optional</span></span>
+          <span class="go-deeper-sub">${esc(subCopy)}</span>
+        </summary>
+        <div class="go-deeper-body">
+          ${factsHtml ? `<section class="enrichment-section" aria-label="Key facts">
+            <h3>Key facts</h3>
+            ${factsHtml}
+          </section>` : ''}
+          ${trapHtml}
+          ${mnemonicHtml}
+          ${examplesHtml ? `<section class="enrichment-section enrichment-practice" aria-label="Extra practice">
+            <h3>Extra practice</h3>
+            ${examplesHtml}
+          </section>` : ''}
+        </div>
+      </details>`;
+  }
+
+  V.renderEnrichment = renderEnrichment;
+
   function itemHref(item) {
     if (item.kind === 'drill') return '#/drill';
     return `#/card/${encodeURIComponent(item.cardId)}`;
@@ -456,6 +527,8 @@
         ${pattern.trap ? `<p class="trap"><strong>Trap:</strong> ${esc(pattern.trap)}</p>` : ''}
       </section>`;
 
+    const goDeeperHtml = renderEnrichment(card.enrichment, { kind: 'card', id: card.id, langAttr });
+
     const legacyLesson = `
       <section class="lesson-section" aria-labelledby="learn-heading">
         <h2 id="learn-heading">Learn</h2>
@@ -511,6 +584,8 @@
           ${cardTools}
 
           ${clustered ? clusteredLesson(card, langAttr, patternHtml) : legacyLesson}
+
+          ${goDeeperHtml}
 
           ${cardNoteHtml}
 

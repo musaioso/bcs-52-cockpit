@@ -21,7 +21,7 @@ function loadRealRaw() {
   const root = path.resolve(__dirname, '..');
   const dataDir = path.join(root, 'data');
   delete globalThis.BCS_RAW;
-  const files = ['meta.js', ...SUBJECT_IDS.map((id) => `subjects/${id}.js`), 'exam-bank.js', 'subject-guides.js'];
+  const files = ['meta.js', ...SUBJECT_IDS.map((id) => `subjects/${id}.js`), 'exam-bank.js', 'subject-guides.js', 'card-enrichment.js', 'pattern-enrichment.js'];
   for (const rel of files) {
     const file = path.join(dataDir, rel);
     if (!fs.existsSync(file)) throw new Error(`Missing data file: data/${rel}`);
@@ -53,8 +53,14 @@ function main() {
       `cardsPlanned=${s.cardsPlanned}`,
       `cardsReady=${s.cardsReady}`,
       `cardsInWriting=${s.cardsInWriting}`,
+      `cardsEnriched=${s.cardsEnriched}`,
+      `cardEnrichmentExamples=${s.cardEnrichmentExamples}`,
       `patternsPlanned=${s.patternsPlanned}`,
       `patternsReady=${s.patternsReady}`,
+      `patternsEnriched=${s.patternsEnriched}`,
+      `patternEnrichmentExamples=${s.patternEnrichmentExamples}`,
+      `enrichmentExamples=${s.enrichmentExamples}`,
+      `enrichmentKeyFacts=${s.enrichmentKeyFacts}`,
       `sourceLines=${s.sourceLines}`,
       `readyStrengthByDefaultProfile=${s.readyStrengthByDefaultProfile}`,
       `readyNonStrengthP0P1=${s.readyNonStrengthP0P1}`,
