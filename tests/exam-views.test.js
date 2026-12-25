@@ -7,7 +7,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const Core = require('../src/core.js');
 const Exam = require('../src/exam-core.js');
-const { makeRaw } = require('./helpers.js');
+const { makeRaw, loadRealRaw } = require('./helpers.js');
 
 function loadExamView() {
   const win = { BCSCore: Core, BCSExamCore: Exam, BCSViews: {} };
@@ -61,6 +61,21 @@ function withAttempt(fx) {
   return { active, state: submitted.state, attempt: submitted.attempt };
 }
 
+test('real Exam Hall lists Full Mock 01, Full Mock 02 and curated topic tests', () => {
+  const Views = loadExamView();
+  const content = Core.flattenContent(loadRealRaw());
+  const state = Core.createInitialState(content.meta, '2026-12-26');
+  const html = Views.examList({ content, state, query: {}, params: {} });
+  assert.match(html, /Full Mock 01/);
+  assert.match(html, /Full Mock 02/);
+  assert.match(html, /#\/exams\/brief\/full-02/);
+  assert.match(html, /Topic tests/);
+  assert.match(html, /#\/exams\/brief\/topic-bangla-grammar/);
+  assert.match(html, /#\/exams\/brief\/topic-geography/);
+  assert.match(html, /data-full-mock="full-02"/);
+  assert.match(html, /Compiled past-paper items/);
+});
+
 test('exam list shows Full Mock, subject tests, custom, resume banner and mistakes', () => {
   const Views = loadExamView();
   const fx = examFixture();
@@ -68,6 +83,9 @@ test('exam list shows Full Mock, subject tests, custom, resume banner and mistak
   assert.match(html, /Exam Hall/);
   assert.match(html, /Full Mock 01/);
   assert.match(html, /#\/exams\/brief\/full-01/);
+  assert.match(html, /not an official BPSC paper/);
+  assert.equal(html.includes('Full Mock 02'), false, 'synthetic authored fixtures only get one full mock');
+  assert.equal(html.includes('Topic tests'), false, 'synthetic fixtures have no topic tests');
   assert.match(html, /Subject tests/);
   assert.match(html, /#\/exams\/brief\/subject-bangla/);
   assert.match(html, /Custom exam/);

@@ -89,7 +89,8 @@ test('valid fixture flattens and validates with zero errors', () => {
       math: 20,
       mental: 15,
       ethics: 15
-    }
+    },
+    topicTests: 0
   });
 
   const content = Core.flattenContent(raw);

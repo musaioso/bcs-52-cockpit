@@ -48,16 +48,25 @@ function clock(iso) {
   return iso;
 }
 
-test('real exam bank contains only 200 compiled past-paper questions at exam quality', () => {
+test('real exam bank contains only 400 compiled past-paper questions at exam quality', () => {
   const raw = loadRealRaw();
   const content = contentFor(raw);
   const bank = content.questionBank;
-  assert.equal(bank.list.length, 200);
-  assert.equal(new Set(bank.list.map((q) => q.id)).size, 200);
+  assert.equal(bank.list.length, 400);
+  assert.equal(new Set(bank.list.map((q) => q.id)).size, 400);
   for (const subjectId of SUBJECT_IDS) {
-    assert.equal(bank.bySubject[subjectId].length, SUBJECT_MARKS[subjectId], subjectId);
+    assert.equal(bank.bySubject[subjectId].length, SUBJECT_MARKS[subjectId] * 2, subjectId);
   }
-  assert.ok(bank.list.every((q) => /^exam-(50|47)-\d{3}$/.test(q.id)));
+  assert.ok(bank.list.every((q) => /^exam-(50|47|46|45)-\d{3}$/.test(q.id)));
+  assert.equal(bank.list.filter((q) => q.id.startsWith('exam-46-')).length, 147, '46th items selected');
+  assert.equal(bank.list.filter((q) => q.id.startsWith('exam-45-')).length, 53, '45th items selected');
+  for (const prefix of ['exam-46-', 'exam-45-']) {
+    const item = bank.list.find((q) => q.id.startsWith(prefix));
+    assert.equal(item.sourceType, 'compiled-bcs');
+    assert.match(item.sourceRef, /^BD3-(46|45) #\d+$/);
+    assert.ok(item.sourceYear.includes(prefix === 'exam-46-' ? '46th' : '45th'));
+    assert.equal(item.currentThrough, '2026-12-26');
+  }
   assert.ok(bank.list.every((q) => q.origin === 'compiled-bank' && q.sourceType === 'compiled-bcs'));
   assert.ok(bank.list.every((q) => q.sourceUrl && q.sourceRef && q.sourceYear && q.explanation));
   assert.equal(bank.list.some((q) => q.id.startsWith('card:')), false, 'lesson drills are never in the exam bank');
@@ -71,8 +80,36 @@ test('real exam bank contains only 200 compiled past-paper questions at exam qua
     assert.equal(q.options.some((option) => /all of (the )?above|none of (the )?above/i.test(option)), false, `${q.id} uses all/none above`);
     assert.equal(new RegExp('\u099A\u09BF\u09A4\u09CD\u09B0|\\b(figure|diagram|graph)\\b', 'i').test(q.q), false, `${q.id} depends on a figure`);
   }
-  assert.equal(content.questionBank.bySubject.bangla.length, 30);
-  assert.equal(content.questionBank.bySubject.math.length, 20);
+  assert.equal(content.questionBank.bySubject.bangla.length, 60);
+  assert.equal(content.questionBank.bySubject.math.length, 40);
+  assert.equal(content.topicTests.length, 16, 'curated topic tests load');
+});
+
+test('topic tests are valid, explicit and reject malformed definitions', () => {
+  const raw = loadRealRaw();
+  const content = contentFor(raw);
+  assert.equal(content.topicTests.length, 16);
+  for (const test of content.topicTests) {
+    assert.match(test.id, /^topic-[a-z0-9-]+$/);
+    assert.ok(Array.isArray(test.questionIds) && test.questionIds.length >= 5);
+    for (const qid of test.questionIds) {
+      const question = content.questionBank.byId.get(qid);
+      assert.ok(question, `${test.id} question exists`);
+      assert.equal(question.subjectId, test.subjectId, `${test.id} subject match`);
+    }
+  }
+  const badRaw = loadRealRaw();
+  badRaw.topicTests = [
+    { ...badRaw.topicTests[0], id: 'bad-id' },
+    { ...badRaw.topicTests[0], questionIds: ['missing-question', ...badRaw.topicTests[0].questionIds.slice(1)] },
+    { ...badRaw.topicTests[0], id: 'topic-wrong-subject', subjectId: 'english' }
+  ];
+  const result = Core.validateContent(badRaw);
+  assert.equal(result.ok, false);
+  const errors = result.errors.join('\n');
+  assert.match(errors, /topic-<slug>/);
+  assert.match(errors, /unknown question "missing-question"/);
+  assert.match(errors, /question from another subject|subjectId/);
 });
 
 test('legacy example cards and authored raw.questions are normalised', () => {
@@ -109,8 +146,18 @@ test('bank validation rejects invalid authored questions', () => {
 test('real blueprints derive from meta marks and format', () => {
   const content = contentFor(loadRealRaw());
   const blueprints = Exam.getExamBlueprints(content);
-  assert.equal(blueprints.length, 11);
+  assert.equal(blueprints.length, 28, '2 full mocks + 10 subject tests + 16 topic tests');
+  assert.equal(blueprints.filter((b) => b.kind === 'full').length, 2);
+  assert.equal(blueprints.filter((b) => b.kind === 'subject').length, 10);
+  assert.equal(blueprints.filter((b) => b.kind === 'topic').length, 16);
+  const full02 = Exam.getExamBlueprint(content, 'full-02');
+  assert.equal(full02.kind, 'full');
+  assert.equal(full02.totalQuestions, 200);
+  assert.equal(full02.durationSec, 7200);
+  assert.deepEqual(full02.paperPrefixes, ['BD3-46', 'BD3-45']);
+  assert.equal(full02.sections.reduce((sum, section) => sum + section.count, 0), 200);
   const full = Exam.getExamBlueprint(content, 'full-01');
+  assert.deepEqual(full.paperPrefixes, ['BD3-50', 'BD3-47']);
   assert.equal(full.totalQuestions, 200);
   assert.equal(full.durationSec, 7200);
   assert.equal(full.maxScore, 200);
@@ -177,6 +224,25 @@ test('selection fills Full Mock deterministically with no duplicate questions', 
   assert.deepEqual(second.questionIds, first.questionIds);
   const other = Exam.selectExamQuestions(content, full, state, 'seed-b');
   assert.notDeepEqual(other.questionIds, first.questionIds);
+
+  const full02 = Exam.getExamBlueprint(content, 'full-02');
+  const secondForm = Exam.selectExamQuestions(content, full02, state, 'seed-a');
+  assert.equal(secondForm.ok, true);
+  assert.equal(secondForm.questionIds.length, 200);
+  assert.equal(new Set(secondForm.questionIds).size, 200);
+  assert.equal(secondForm.questionIds.some((id) => first.questionIds.includes(id)), false, 'Full Mock 02 shares no questions with Full Mock 01');
+  for (const id of secondForm.questionIds) {
+    assert.match(content.questionBank.byId.get(id).sourceRef, /^BD3-(46|45) /);
+  }
+  const topicBp = Exam.getExamBlueprint(content, 'topic-bangla-grammar');
+  const topicPick = Exam.selectExamQuestions(content, topicBp, state, 'seed-a');
+  assert.equal(topicPick.ok, true);
+  assert.deepEqual(topicPick.questionIds, content.topicTests.find((t) => t.id === 'topic-bangla-grammar').questionIds);
+  assert.equal(topicBp.kind, 'topic');
+  assert.equal(topicBp.sections[0].questionIds.length, 8);
+  const topicActive = Exam.startExam(content, state, topicBp, { nowIso: '2026-12-26T10:00:00.000Z', id: 'att-topic-1' });
+  assert.equal(topicActive.ok, true);
+  assert.equal(topicActive.activeExam.kind, 'topic');
 });
 
 test('selection prefers unseen questions and fails cleanly when the pool is short', () => {

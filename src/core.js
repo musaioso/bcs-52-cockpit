@@ -174,6 +174,7 @@
       cards,
       patterns,
       patternsById,
+      topicTests: Array.isArray(source.topicTests) ? source.topicTests.filter(isObj).map((test) => ({ ...test, questionIds: Array.isArray(test.questionIds) ? test.questionIds.slice() : [] })) : [],
       sourceLines: rawSourceLines.filter(isObj).map((line) => ({ ...line })),
       cardsById,
       subjectsById
@@ -200,7 +201,8 @@
       questionsTotal: 0,
       questionsAuthored: 0,
       questionsCompiled: 0,
-      questionsBySubject: {}
+      questionsBySubject: {},
+      topicTests: 0
     };
 
     try {
@@ -577,6 +579,47 @@
       stats.questionsAuthored = bankStats.authored;
       stats.questionsCompiled = bankStats.compiled;
       stats.questionsBySubject = bankStats.bySubject;
+
+      if (raw.topicTests !== undefined) {
+        if (!Array.isArray(raw.topicTests)) {
+          errors.push('topicTests must be an array when present.');
+        } else {
+          const subjectOfQuestion = new Map();
+          for (const question of [...(Array.isArray(raw.examQuestions) ? raw.examQuestions : []), ...(Array.isArray(raw.questions) ? raw.questions : [])]) {
+            if (isObj(question) && isText(question.id)) subjectOfQuestion.set(question.id, question.subjectId);
+          }
+          const seenTopics = new Set();
+          for (const test of raw.topicTests) {
+            if (!isObj(test)) {
+              errors.push('Every topic test must be an object.');
+              continue;
+            }
+            const label = isText(test.id) ? `topic test "${test.id}"` : 'a topic test';
+            if (!isText(test.id) || !/^topic-[a-z0-9-]+$/.test(test.id) || seenTopics.has(test.id)) {
+              errors.push(`${label} needs a unique id matching topic-<slug>.`);
+            } else {
+              seenTopics.add(test.id);
+            }
+            if (!isText(test.title)) errors.push(`${label} title must be non-empty.`);
+            if (!FIXED_MARKS[test.subjectId]) errors.push(`${label} has an invalid subjectId.`);
+            if (!Array.isArray(test.questionIds) || test.questionIds.length < 5 || test.questionIds.length > 50) {
+              errors.push(`${label} needs 5 to 50 questionIds.`);
+            } else {
+              const seenIds = new Set();
+              for (const qid of test.questionIds) {
+                if (!isText(qid) || !subjectOfQuestion.has(qid)) {
+                  errors.push(`${label} references unknown question "${qid}".`);
+                } else if (subjectOfQuestion.get(qid) !== test.subjectId) {
+                  errors.push(`${label} uses a question from another subject.`);
+                }
+                if (seenIds.has(qid)) errors.push(`${label} repeats a question.`);
+                seenIds.add(qid);
+              }
+            }
+            stats.topicTests++;
+          }
+        }
+      }
     } catch (error) {
       errors.push(`Validation could not complete: ${error && error.message ? error.message : String(error)}`);
     }

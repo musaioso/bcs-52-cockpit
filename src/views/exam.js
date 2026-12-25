@@ -111,14 +111,14 @@
     const { content, state } = ctx;
     const activeExam = ctx.activeExam || null;
     const blueprints = Exam.getExamBlueprints(content);
-    const full = blueprints.find((blueprint) => blueprint.kind === 'full');
+    const fullMocks = blueprints.filter((blueprint) => blueprint.kind === 'full');
     const subjectTests = blueprints.filter((blueprint) => blueprint.kind === 'subject');
+    const topicTests = blueprints.filter((blueprint) => blueprint.kind === 'topic');
     const attempts = state && Array.isArray(state.examAttempts) ? state.examAttempts : [];
     const recent = attempts.slice().reverse();
     const entries = Exam.getMistakeEntries(content, state);
     const openMistakes = entries.filter((entry) => entry.open).length;
     const bankCount = content.questionBank ? content.questionBank.list.length : 0;
-    const fullLast = full ? latestForBlueprint(state, full.id) : null;
 
     const resume = activeExam ? `
       <section class="panel exam-resume" aria-labelledby="exam-resume-title">
@@ -131,20 +131,27 @@
         </div>
       </section>` : '';
 
-    const fullCard = full ? `
-      <article class="panel exam-card exam-card-featured">
+    const fullCards = fullMocks.map((full) => {
+      const fullLast = latestForBlueprint(state, full.id);
+      const prefixNote = Array.isArray(full.paperPrefixes) && full.paperPrefixes.length
+        ? ` · drawn from ${full.paperPrefixes.map((prefix) => `BD3-${prefix.replace(/^BD3-/, '')}`).join(' + ')} compiled questions`
+        : '';
+      return `
+      <article class="panel exam-card exam-card-featured" data-full-mock="${esc(full.id)}">
         <div class="exam-card-body">
-          <p class="kicker">Full length</p>
+          <p class="kicker">Full length${esc(prefixNote)}</p>
           <h3>${esc(full.title)}</h3>
           <p>${esc(full.description)}</p>
           <p class="exam-meta">${esc(full.totalQuestions)} questions · ${esc(durationMinutes(full.durationSec))} minutes · ${esc(full.maxScore)} marks · −${esc(full.negativePerWrong)} per wrong</p>
+          <p class="exam-meta">Compiled past-paper items — independent bd3schools compilation, not an official BPSC paper.</p>
           ${fullLast ? `<p class="exam-last">Last: <a class="inline-link" href="${attemptLink(fullLast)}">${esc(formatScore(fullLast.result.score))} / ${esc(fullLast.result.maxScore)}</a> · ${esc(formatDateTime(fullLast.submittedAt))}</p>` : ''}
         </div>
         <div class="exam-card-actions">
           <a class="btn btn-primary" href="#/exams/brief/${encodeURIComponent(full.id)}">Start exam</a>
           ${fullLast ? `<a class="btn btn-quiet" href="${attemptLink(fullLast)}">Review last</a>` : ''}
         </div>
-      </article>` : '';
+      </article>`;
+    }).join('');
 
     const subjectCards = subjectTests.map((blueprint) => {
       const last = latestForBlueprint(state, blueprint.id);
@@ -154,6 +161,24 @@
           <div class="exam-card-body">
             <p class="kicker">Subject test</p>
             <h3>${esc(title)}</h3>
+            <p class="exam-meta">${esc(blueprint.totalQuestions)} questions · ${esc(durationMinutes(blueprint.durationSec))} minutes</p>
+            ${last ? `<p class="exam-last">Last: <a class="inline-link" href="${attemptLink(last)}">${esc(formatScore(last.result.score))} / ${esc(last.result.maxScore)}</a></p>` : ''}
+          </div>
+          <div class="exam-card-actions">
+            <a class="btn btn-secondary" href="#/exams/brief/${encodeURIComponent(blueprint.id)}">Open paper</a>
+          </div>
+        </article>`;
+    }).join('');
+
+    const topicCards = topicTests.map((blueprint) => {
+      const last = latestForBlueprint(state, blueprint.id);
+      const subject = content.subjectsById && content.subjectsById[blueprint.subjectId];
+      return `
+        <article class="exam-card exam-card-topic">
+          <div class="exam-card-body">
+            <p class="kicker">Topic test · ${esc(subject ? subject.title : blueprint.subjectId)}</p>
+            <h3>${esc(blueprint.title)}</h3>
+            <p>${esc(blueprint.description || '')}</p>
             <p class="exam-meta">${esc(blueprint.totalQuestions)} questions · ${esc(durationMinutes(blueprint.durationSec))} minutes</p>
             ${last ? `<p class="exam-last">Last: <a class="inline-link" href="${attemptLink(last)}">${esc(formatScore(last.result.score))} / ${esc(last.result.maxScore)}</a></p>` : ''}
           </div>
@@ -205,12 +230,18 @@
         ${readinessPanel}
         <section class="exam-section" aria-labelledby="full-mock-heading">
           <h2 id="full-mock-heading" class="section-label">Full mock</h2>
-          ${fullCard}
+          ${fullCards}
         </section>
         <section class="exam-section" aria-labelledby="subject-tests-heading">
           <h2 id="subject-tests-heading" class="section-label">Subject tests</h2>
           <div class="exam-grid">${subjectCards}</div>
         </section>
+        ${topicTests.length ? `
+        <section class="exam-section" aria-labelledby="topic-tests-heading">
+          <h2 id="topic-tests-heading" class="section-label">Topic tests</h2>
+          <p class="section-note">Focused papers from curated exam-bank questions, timed at the same exam pace.</p>
+          <div class="exam-grid">${topicCards}</div>
+        </section>` : ''}
         <section class="exam-section" aria-labelledby="custom-exam-heading">
           <h2 id="custom-exam-heading" class="section-label">Custom exam</h2>
           <article class="exam-card">

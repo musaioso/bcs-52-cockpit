@@ -9,7 +9,7 @@
     'science', 'ict', 'math', 'mental', 'ethics'
   ];
   const EXAM_ATTEMPT_CAP = 20;
-  const ATTEMPT_KINDS = ['full', 'subject', 'custom', 'mistake'];
+  const ATTEMPT_KINDS = ['full', 'subject', 'custom', 'mistake', 'topic'];
   const OUTCOMES = ['correct', 'wrong', 'unanswered'];
   const SOURCE_TYPES = ['actual-bcs', 'recalled-bcs', 'compiled-bcs', 'bcs-style'];
   const BANK_ID_RE = /^bank-([a-z]+)-(\d{3,})$/;
@@ -248,7 +248,7 @@
         errors.push('Every compiled exam question needs a non-empty id.');
         continue;
       }
-      if (!/^exam-(50|47)-\d{3}$/.test(question.id)) {
+      if (!/^exam-(50|47|46|45)-\d{3}$/.test(question.id)) {
         errors.push(`${label} id must match exam-<paper>-NNN.`);
       }
       if (!validSubject) {
@@ -395,6 +395,19 @@
       : 0.5;
   }
 
+  function poolSupportsSections(content, prefixes, sections) {
+    const bank = getQuestionBank(content);
+    for (const section of sections) {
+      const pool = (bank.bySubject && bank.bySubject[section.subjectId]) || [];
+      const count = pool.filter((question) => (
+        question.origin === 'compiled-bank' &&
+        prefixes.some((prefix) => String(question.sourceRef || '').startsWith(`${prefix} `))
+      )).length;
+      if (count < section.count) return false;
+    }
+    return true;
+  }
+
   function getExamBlueprints(content) {
     const meta = isObj(content && content.meta) ? content.meta : {};
     const marks = isObj(meta.marks) ? meta.marks : {};
@@ -408,17 +421,47 @@
     })).filter((section) => section.count > 0);
     const fullTotal = fullSections.reduce((sum, section) => sum + section.count, 0);
     const format = isObj(meta.format) ? meta.format : {};
+    const fullDurationSec = Math.max(1, Math.round((Number(format.minutes) || 120) * 60));
     const full = {
       id: 'full-01',
       kind: 'full',
       title: 'Full Mock 01',
       description: 'The complete 200-question preliminary paper, with official marks and negative marking.',
       totalQuestions: fullTotal,
-      durationSec: Math.max(1, Math.round((Number(format.minutes) || 120) * 60)),
+      durationSec: fullDurationSec,
       maxScore: fullTotal,
       negativePerWrong: penalty,
       sections: fullSections
     };
+    const bank = getQuestionBank(content);
+    const hasCompiled = Array.isArray(bank.list) && bank.list.some((q) => q.origin === 'compiled-bank');
+    const fullMocks = [];
+    if (!hasCompiled) {
+      fullMocks.push(full);
+    } else {
+      const primaryPrefixes = ['BD3-50', 'BD3-47'];
+      if (poolSupportsSections(content, primaryPrefixes, fullSections)) {
+        fullMocks.push({
+          ...full,
+          description: 'The complete 200-question preliminary paper from the 50th and 47th BCS compilations, with official marks and negative marking.',
+          paperPrefixes: primaryPrefixes
+        });
+      } else if (!poolSupportsSections(content, ['BD3-46', 'BD3-45'], fullSections)) {
+        fullMocks.push(full);
+      } else {
+        fullMocks.push(full);
+      }
+      const extraPrefixes = ['BD3-46', 'BD3-45'];
+      if (poolSupportsSections(content, extraPrefixes, fullSections)) {
+        fullMocks.push({
+          ...full,
+          id: 'full-02',
+          title: 'Full Mock 02',
+          description: 'A second complete 200-question paper drawn from the 46th and 45th BCS compilations, mapped to the 50th blueprint with official marks and negative marking.',
+          paperPrefixes: extraPrefixes
+        });
+      }
+    }
     const subjectTests = order.map((subjectId) => {
       const count = Number.isInteger(marks[subjectId]) ? marks[subjectId] : 0;
       return {
@@ -434,7 +477,35 @@
         sections: [{ subjectId, title: subjectTitle(content, subjectId), count }]
       };
     });
-    return [full, ...subjectTests];
+    const topicTests = [];
+    const rawTopics = Array.isArray(content && content.topicTests) ? content.topicTests : [];
+    for (const def of rawTopics) {
+      if (!isObj(def) || !isText(def.id) || !isText(def.title) || !SUBJECT_ORDER.includes(def.subjectId)) continue;
+      if (!Array.isArray(def.questionIds) || def.questionIds.length < 5) continue;
+      const ids = [];
+      let valid = true;
+      for (const qid of def.questionIds) {
+        const question = bank.byId ? bank.byId.get(qid) : null;
+        if (!question || question.subjectId !== def.subjectId || ids.includes(qid)) { valid = false; break; }
+        ids.push(qid);
+      }
+      if (!valid) continue;
+      const total = ids.length;
+      topicTests.push({
+        id: def.id,
+        kind: 'topic',
+        title: def.title,
+        subjectId: def.subjectId,
+        topicLabel: def.topicLabel || '',
+        description: def.description || `${total} exam-bank questions focused on ${def.topicLabel || def.title}, at exam pace.`,
+        totalQuestions: total,
+        durationSec: Math.max(60, Math.ceil((total * spq) / 60) * 60),
+        maxScore: total,
+        negativePerWrong: penalty,
+        sections: [{ subjectId: def.subjectId, title: def.topicLabel || def.title, count: total, questionIds: ids }]
+      });
+    }
+    return [...fullMocks, ...subjectTests, ...topicTests];
   }
 
   function getExamBlueprint(content, id) {
@@ -675,8 +746,12 @@
     }
     const seen = state && Array.isArray(state.examAttempts) ? seenCountsFromState(state) : new Map();
     const all = [];
+    const prefixes = Array.isArray(blueprint.paperPrefixes) ? blueprint.paperPrefixes : null;
     for (const section of blueprint.sections) {
-      const pool = (bank.bySubject && bank.bySubject[section.subjectId]) || [];
+      const fullPool = (bank.bySubject && bank.bySubject[section.subjectId]) || [];
+      const pool = prefixes
+        ? fullPool.filter((question) => question.origin === 'compiled-bank' && prefixes.some((prefix) => String(question.sourceRef || '').startsWith(`${prefix} `)))
+        : fullPool;
       const count = section.count;
       if (pool.length < count) {
         return {
