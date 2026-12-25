@@ -1139,6 +1139,7 @@
     }
     const result = [];
     for (const entry of entries.values()) {
+      if (entry.occurrences <= 0) continue;
       const current = bank.byId.get(entry.questionId) || null;
       if (current) {
         entry.subjectId = current.subjectId;

@@ -16,9 +16,11 @@ In **Settings**, choose **Turn on automatic sync**, copy the sync link, and open
 
 - Progress is encrypted on the device with AES-GCM before upload and stored in a private claimed sync namespace; no plaintext progress or card names are sent.
 - The sync link contains your private key. Keep it to yourself; anyone with it can read or change the synced progress. You can copy it again from any paired device.
-- If the same card was studied on two devices while offline, the newer review state is kept and history is merged without duplicates. Resetting progress applies to synced devices.
+- If the same card was studied on two devices while offline, the newer review state is kept and history is merged without duplicates. Submitted exam attempts merge by attempt ID (the 20 most recent are kept); resetting progress applies to synced devices.
+- An exam in progress is saved only on this device so it can resume after a reload. Submitted results and the derived Mistake Book sync; the Mistake Book also appears on your other devices.
+- Sync now writes encrypted payload version 2. An old tab still running the previous version pauses syncing instead of overwriting exam history; reload that tab to update the app.
 - **Turn off on this device** clears only that device's sync key; local progress stays and other devices keep syncing.
-- Export/Import remains available as a manual backup. If the sync service is temporarily unavailable, local progress stays safe and the app retries automatically.
+- Export/Import remains available as a manual backup and now includes submitted exam attempts. State version 2 imports old version 1 backups cleanly. If the sync service is temporarily unavailable, local progress stays safe and the app retries automatically.
 
 ## What is in the cockpit
 
@@ -27,8 +29,17 @@ In **Settings**, choose **Turn on automatic sync**, copy the sync link, and open
 - **Full Map** — all 10 subjects and all 237 planned cards. Priority order is the default; official order is one tap away. Search works in English and Bangla. Cards marked **In writing** (none at completion) are not clickable.
 - **Coverage** — every official preliminary syllabus line, with the cards mapped to it. This is how “nothing left out” stays auditable.
 - **Pattern Lab** — question archetypes: how BCS asks it, the trap, worked examples, source labels and links back to the card. In-writing patterns are visible but do not open (none at completion).
+- **Exams (Exam Hall)** — a timed, offline exam engine built from the **1,422 exam-drill questions** already in the 237 cards. Includes **Full Mock 01** (200 questions, 120 minutes, official subject marks, 0.5 negative marking per wrong answer), **10 subject tests** at the official marks and exam pace, a **custom exam builder** (subjects and counts, 5–200 questions), a question palette, flagging, autosave and reload resume. Active exams live only on the current device under `localStorage` key `bcs52-cockpit-active-exam-v1`; the timer keeps running if you leave, and an expired exam auto-submits on the next check/reload.
+- **Exam debrief & Mistake Book** — every submitted attempt gets a score, section breakdown, accuracy, time used, and a filterable review (all/wrong/skipped/flagged) with explanations and links back to source cards and Pattern Lab. A question shows its full review only when its content hash still matches the attempt; otherwise a frozen historical answer is shown. Wrong or skipped exam questions enter the **Mistake Book** and can be reattempted until a later attempt answers them correctly. Attempts are capped at the 20 most recent.
 - **Plan** — exam countdown, phase, capacity, active cards, pace, deferrals, and the Final Sprint explanation. It never raises today’s load to catch up.
 - **Settings** — exam date, normal-day capacity, buffer days, strength profile, automatic encrypted progress sync across devices, export/import/reset, source and storage status.
+
+### Mobile and typography
+
+- On screens up to **760px** wide, primary navigation is a fixed **bottom tab bar** (Today, Exams, Map, Lab, Plan, More; More opens a bottom sheet with Coverage and Settings). It has inline SVG icons, safe-area padding and no horizontal overflow down to 320px.
+- Card/review screens replace the tab bar with a fixed bottom action bar (Back, Done — felt solid, Done — need another pass). The exam runner replaces it with a bottom exam bar (timer, progress, Flag, Previous, Palette, Next/Submit). Sheets use native `<dialog>` elements.
+- Desktop keeps the six-link header navigation: Today, Exams, Full Map, Pattern Lab, Plan, Settings.
+- English text uses bundled **Inter** (UI/body) and **Source Serif 4** (headings, question stems, lesson prose) as Latin-subset WOFF2 files under `assets/fonts/` with their SIL OFL licence files. Latin faces are Unicode-range-scoped so Bangla keeps the bundled Noto Serif Bengali. No font CDN or external request is used.
 
 ## The rules that make it feel small
 
@@ -44,7 +55,8 @@ In **Settings**, choose **Turn on automatic sync**, copy the sync link, and open
 - Delivery stage: **complete** (full-corpus delivery; all 237 cards and 36 patterns ready).
 - Full official matrix: **10 subjects, 237 planned cards, 103 official lines mapped**.
 - Ready now: **237 cards** (56 strength, 94 non-strength) and **36 of 36 patterns**. All 237 cards are expanded into clustered 15-minute lessons.
-- All Bangla text across the site — titles, body, examples, controls and notices — uses the bundled **Noto Serif Bengali** variable font, stored under `assets/fonts/` with its OFL licence so the cockpit stays fully offline. The face is scoped to Bengali Unicode ranges; Latin text keeps the system UI/serif stacks.
+- All Bangla text across the site — titles, body, examples, controls and notices — uses the bundled **Noto Serif Bengali** variable font, stored under `assets/fonts/` with its OFL licence so the cockpit stays fully offline. The face is scoped to Bengali Unicode ranges; Latin text uses the bundled **Inter** and **Source Serif 4** faces (also OFL, local).
+- Question bank: **1,422** card drill questions normalise into exam questions (Bangla 228, English 204, Bangladesh 192, International 132, Geography 90, Science 162, ICT 120, Math 144, Mental 78, Ethics 72). Every subject pool exceeds its official marks quota; the bank has an authored-question hook for later waves but Wave 1 adds no new questions.
 - In writing: **0 cards**; every planned card and pattern is ready. Full-corpus audit passed 2026-12-19.
 - Skeleton: placing a planned card at `ready:false` keeps it visible and unschedulable until its lesson, example, recall and pattern are written (tested with synthetic fixtures).
 
@@ -83,11 +95,13 @@ npm run validate:complete   # passes only when every planned card and pattern is
 node scripts/next-batch.js --count 21
 ```
 
-Requires Node 24 (no npm dependencies). Tests cover date/review arithmetic, priority and queue selection, plan deferral, hard content validation, storage fallbacks, encrypted sync merge/transport and first/complete gates.
+Requires Node 24 (no npm dependencies). Tests cover date/review arithmetic, priority and queue selection, plan deferral, hard content validation, storage fallbacks, encrypted sync merge/transport, first/complete gates, the exam question bank, blueprints, deterministic unseen-first selection, scoring, active-exam lifecycle, state v2 export/import, sync v2 and Mistake Book derivation. Expected: **103 tests passing**.
 
 ## Known limits
 
-- No full-length timed mock-test engine and no large scored question bank; Pattern Lab and mixed drills use the worked examples attached to cards.
+- Wave 1 exams draw from the **1,422 card drill questions**. Authored standalone questions and a verified past-question archive are Wave 2; named topic/chapter test papers and topic filters in the custom builder also wait for Wave 2. Results show raw scores only — no percentile, rank or predicted score.
+- The Mistake Book covers **exam** misses only. Card-example and mixed-drill misses are not captured as question-level events yet.
+- An active exam is device-local and not synced; only submitted attempts sync. An old open tab on the previous app version pauses sync until reloaded (it will not overwrite v2 exam history).
 - Current affairs and other dated facts are bounded by the stated content-through/cutoff date (2026-12-19). Volatile cards are flagged for a pre-exam refresh in `docs/content-progress.md`; recheck them before the exam.
 - The 52nd circular may change dates, marks or syllabus details; update the source and content map when it is published.
 - Automatic sync is optional and uses a free third-party JSON store (MantleDB) only when turned on; offline use and default startup make no network requests. Keep the sync link private, and keep an exported backup before clearing browser data. If the sync service is unavailable, local progress remains safe and retries later.

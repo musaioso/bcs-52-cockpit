@@ -367,6 +367,7 @@ test('reattempt of this attempt uses only that attempt wrong or unanswered and s
     nowIso: '2026-12-26T10:02:00.000Z', autoSubmitted: false
   }).state;
   const attempt = state.examAttempts[0];
+  assert.equal(Exam.getMistakeEntries(content, state).length, 2, 'never-missed questions stay out of the Mistake Book');
   const ids = Exam.getReattemptQuestionIds(content, attempt);
   assert.equal(ids.length, 2);
   const bp = Exam.buildMistakeBlueprint(content, ids, 'Reattempt incorrect').blueprint;

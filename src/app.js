@@ -2,14 +2,19 @@
   'use strict';
 
   const Core = window.BCSCore;
+  const ExamCore = window.BCSExamCore;
   const Storage = window.BCSStorage;
   const Sync = window.BCSSync;
   const Views = window.BCSViews || {};
   const raw = window.BCS_RAW;
   const appEl = document.getElementById('app');
+  const ACTIVE_EXAM_KEY = 'bcs52-cockpit-active-exam-v1';
 
   let content = null;
   let store = null;
+  let activeStore = null;
+  let activeExam = null;
+  let examTimer = null;
   let syncStore = null;
   let sync = null;
   let state = null;
@@ -22,11 +27,29 @@
 
   const NAV = [
     { id: 'today', label: 'Today', href: '#/today', active: ['today', 'card', 'drill'] },
+    { id: 'exams', label: 'Exams', href: '#/exams', active: ['exams'] },
     { id: 'map', label: 'Full Map', href: '#/map', active: ['map', 'coverage'] },
     { id: 'patterns', label: 'Pattern Lab', href: '#/patterns', active: ['patterns'] },
     { id: 'plan', label: 'Plan', href: '#/plan', active: ['plan'] },
     { id: 'settings', label: 'Settings', href: '#/settings', active: ['settings'] }
   ];
+
+  const MOBILE_TABS = [
+    { id: 'today', label: 'Today', href: '#/today', active: ['today', 'card', 'drill'], icon: 'today' },
+    { id: 'exams', label: 'Exams', href: '#/exams', active: ['exams'], icon: 'exams' },
+    { id: 'map', label: 'Map', href: '#/map', active: ['map', 'coverage'], icon: 'map' },
+    { id: 'patterns', label: 'Lab', href: '#/patterns', active: ['patterns'], icon: 'patterns' },
+    { id: 'plan', label: 'Plan', href: '#/plan', active: ['plan'], icon: 'plan' }
+  ];
+
+  const TAB_ICONS = {
+    today: '<rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 10h8M8 14h5"/>',
+    exams: '<path d="M8 4h8v3H8z"/><path d="M6 6h12v13H6z"/><path d="m9 13 2 2 4-4"/>',
+    map: '<path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2z"/><path d="M9 4v14M15 6v14"/>',
+    patterns: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+    plan: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>',
+    more: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'
+  };
 
   function esc(value) {
     return Core && Core.escapeHtml ? Core.escapeHtml(value) : String(value == null ? '' : value);
@@ -76,6 +99,19 @@
     if (first === 'card' && segments[1]) {
       return { name: 'card', params: { id: segments[1] }, query, key: 'today' };
     }
+    if (first === 'exams') {
+      if (!segments[1]) return { name: 'examList', params: {}, query, key: 'exams' };
+      if (segments[1] === 'brief' && segments[2]) {
+        return { name: 'examBrief', params: { id: segments[2] }, query, key: 'exams' };
+      }
+      if (segments[1] === 'custom') return { name: 'examCustom', params: {}, query, key: 'exams' };
+      if (segments[1] === 'take') return { name: 'examTake', params: {}, query, key: 'exams' };
+      if (segments[1] === 'result' && segments[2]) {
+        return { name: 'examResult', params: { id: segments[2] }, query, key: 'exams' };
+      }
+      if (segments[1] === 'mistakes') return { name: 'mistakes', params: {}, query, key: 'exams' };
+      return { name: 'notFound', params: { segments }, query, key: 'notFound' };
+    }
     if (first === 'map') return { name: 'map', params: {}, query, key: 'map' };
     if (first === 'coverage') return { name: 'coverage', params: {}, query, key: 'map' };
     if (first === 'patterns') {
@@ -112,6 +148,34 @@
     }).join('');
   }
 
+  function tabIcon(name) {
+    return `<svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${TAB_ICONS[name] || ''}</svg>`;
+  }
+
+  function mobileNavigation(routeKey) {
+    const tabs = MOBILE_TABS.map((item) => {
+      const active = item.active.includes(routeKey);
+      return `<a class="nav-link tab-link${active ? ' is-active' : ''}" href="${item.href}"${active ? ' aria-current="page"' : ''}>${tabIcon(item.icon)}<span>${esc(item.label)}</span></a>`;
+    });
+    const moreActive = routeKey === 'settings';
+    tabs.push(`<button type="button" class="nav-link tab-link tab-more${moreActive ? ' is-active' : ''}" data-action="more-open" aria-haspopup="dialog" aria-controls="more-sheet"${moreActive ? ' aria-current="page"' : ''}>${tabIcon('more')}<span>More</span></button>`);
+    return tabs.join('');
+  }
+
+  function moreSheet() {
+    return `
+      <dialog class="sheet more-sheet" id="more-sheet" aria-labelledby="more-sheet-title">
+        <div class="sheet-head">
+          <h2 id="more-sheet-title">More</h2>
+          <button type="button" class="btn btn-quiet btn-small" data-action="more-close">Close</button>
+        </div>
+        <nav class="more-links" aria-label="More destinations">
+          <a class="more-link" href="#/coverage"><strong>Coverage</strong><span>Every official syllabus line, mapped to your cards</span></a>
+          <a class="more-link" href="#/settings"><strong>Settings</strong><span>Exam date, daily capacity, sync, export and reset</span></a>
+        </nav>
+      </dialog>`;
+  }
+
   function shell(route, viewHtml) {
     const meta = (content && content.meta) || {};
     const noticeHtml = notice ? `
@@ -124,16 +188,17 @@
       meta.circularStatus ? `${meta.circularStatus}.` : '',
       meta.contentCurrentThrough ? `Content current through ${meta.contentCurrentThrough}.` : ''
     ].filter(Boolean).join(' ');
+    const focusFlow = route.name === 'card' || route.name === 'examTake';
 
     return `
-      <div class="app-shell">
+      <div class="app-shell${focusFlow ? ' is-focus-flow' : ''}">
         <header class="site-header">
           <div class="header-inner">
             <a class="brand" href="#/today" aria-label="BCS 52 Cockpit home">
               <span class="brand-mark" aria-hidden="true">52</span>
               <span class="brand-text"><strong>BCS 52 Cockpit</strong><small>one card at a time</small></span>
             </a>
-            <nav class="site-nav" aria-label="Main navigation">${navigation(route.key)}</nav>
+            <nav class="site-nav site-nav-desktop" aria-label="Main navigation">${navigation(route.key)}</nav>
           </div>
         </header>
         <main id="main" class="site-main" tabindex="-1">
@@ -144,6 +209,8 @@
           ${sourceLine ? `<p>${esc(sourceLine)}</p>` : ''}
           <p>Personal study cockpit. Not an official BPSC publication.</p>
         </footer>
+        <nav class="site-nav site-nav-mobile" aria-label="Mobile navigation">${mobileNavigation(route.key)}</nav>
+        ${moreSheet()}
       </div>`;
   }
 
@@ -185,7 +252,7 @@
     } catch (_error) {
       setNotice('Synced progress could not be saved to this browser. Use Export before closing if you want a backup.', 'warn');
     }
-    if (renderedRouteName !== 'settings' && renderedRouteName !== 'card' && renderedRouteName !== 'drill') {
+    if (!['settings', 'card', 'drill', 'examTake'].includes(renderedRouteName)) {
       render();
     }
   }
@@ -232,9 +299,107 @@
     return { token };
   }
 
+  function formatTimer(sec) {
+    const total = Math.max(0, Math.floor(Number(sec) || 0));
+    const hours = Math.floor(total / 3600);
+    const minutes = Math.floor((total % 3600) / 60);
+    const seconds = total % 60;
+    return hours > 0
+      ? `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
+      : `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+  }
+
+  function persistActiveExam() {
+    if (!activeStore) return false;
+    if (!activeExam) return activeStore.clear();
+    return activeStore.save(JSON.stringify(activeExam));
+  }
+
+  function stopExamTimer() {
+    if (examTimer) {
+      window.clearInterval(examTimer);
+      examTimer = null;
+    }
+  }
+
+  function settleExpiredActiveExam() {
+    if (!activeExam || !ExamCore.isExamExpired(activeExam, Date.now())) return null;
+    const submitted = ExamCore.submitExam(activeExam, state, {
+      nowIso: new Date().toISOString(),
+      autoSubmitted: true
+    });
+    activeExam = null;
+    if (activeStore) activeStore.clear();
+    if (submitted.error) {
+      setNotice(`An exam in progress could not be submitted: ${submitted.error}`, 'warn');
+      return null;
+    }
+    state = submitted.state;
+    persist();
+    setNotice('Time ran out. Your answers were submitted.', 'info');
+    return submitted.attempt.id;
+  }
+
+  function expireActiveExamInRunner() {
+    stopExamTimer();
+    if (!activeExam) return;
+    const submitted = ExamCore.submitExam(activeExam, state, {
+      nowIso: new Date().toISOString(),
+      autoSubmitted: true
+    });
+    activeExam = null;
+    if (activeStore) activeStore.clear();
+    if (submitted.error) {
+      setNotice(`The exam could not be submitted: ${submitted.error}`, 'warn');
+      render();
+      return;
+    }
+    state = submitted.state;
+    persist();
+    setNotice('Time ran out. Your answers were submitted.', 'info');
+    go(`#/exams/result/${encodeURIComponent(submitted.attempt.id)}`);
+  }
+
+  function startExamTimer() {
+    stopExamTimer();
+    if (renderedRouteName !== 'examTake' || !activeExam) return;
+    let ticks = 0;
+    examTimer = window.setInterval(() => {
+      if (!activeExam || renderedRouteName !== 'examTake') return;
+      const now = Date.now();
+      if (ExamCore.isExamExpired(activeExam, now)) {
+        expireActiveExamInRunner();
+        return;
+      }
+      if (document.visibilityState !== 'hidden') {
+        const answer = activeExam.answers[activeExam.currentIndex];
+        if (answer) answer.timeSec = (answer.timeSec || 0) + 1;
+        activeExam.updatedAt = new Date(now).toISOString();
+        ticks++;
+        if (ticks % 5 === 0) persistActiveExam();
+      }
+      const timerEl = document.querySelector('[data-exam-timer]');
+      if (timerEl) timerEl.textContent = formatTimer(ExamCore.remainingSeconds(activeExam, now));
+    }, 1000);
+  }
+
+  function checkExpiredOutsideRunner() {
+    if (!activeExam || renderedRouteName === 'examTake') return;
+    if (document.visibilityState === 'hidden') return;
+    if (!ExamCore.isExamExpired(activeExam, Date.now())) return;
+    const attemptId = settleExpiredActiveExam();
+    if (attemptId) render();
+  }
+
   function render() {
     todayKey = Core.dayKey(new Date());
+    stopExamTimer();
     const route = parseRoute();
+    const expiredAttemptId = settleExpiredActiveExam();
+    if (expiredAttemptId && route.name === 'examTake') {
+      window.location.hash = `#/exams/result/${encodeURIComponent(expiredAttemptId)}`;
+      return;
+    }
     renderedRouteName = route.name;
     const summary = Core.getPlanSummary(content, state, todayKey);
     const ctx = {
@@ -246,6 +411,7 @@
       params: route.params,
       notice,
       sync: getSyncUi(),
+      activeExam,
       ui: { persistent: Boolean(store && store.persistent) }
     };
     let viewHtml;
@@ -267,11 +433,195 @@
       if (main) main.focus({ preventScroll: true });
     }
     firstRender = false;
+    startExamTimer();
   }
 
   function go(hash) {
     if (window.location.hash === hash) render();
     else window.location.hash = hash;
+  }
+
+  function startExamFromBlueprint(blueprint, retryOf) {
+    if (!blueprint) {
+      setNotice('That exam is not available.', 'warn');
+      render();
+      return;
+    }
+    if (activeExam) {
+      const ok = window.confirm('An exam is already in progress. Discard it and start this exam?');
+      if (!ok) return;
+      activeExam = null;
+      stopExamTimer();
+      if (activeStore) activeStore.clear();
+    }
+    const nowIso = new Date().toISOString();
+    const id = ExamCore.createAttemptId(nowIso);
+    const started = ExamCore.startExam(content, state, blueprint, {
+      nowIso,
+      id,
+      seed: id,
+      retryOf: retryOf || null
+    });
+    if (!started.ok) {
+      setNotice(started.error || 'Could not start that exam.', 'warn');
+      render();
+      return;
+    }
+    activeExam = started.activeExam;
+    if (!persistActiveExam()) {
+      setNotice('This browser could not save the exam in progress. Answers will last only for this session.', 'warn');
+    }
+    go('#/exams/take');
+  }
+
+  function handleExamStart(blueprintId) {
+    startExamFromBlueprint(ExamCore.getExamBlueprint(content, blueprintId), null);
+  }
+
+  function handleCustomExamSubmit(form) {
+    const data = new FormData(form);
+    const counts = {};
+    for (const subjectId of ExamCore.SUBJECT_ORDER) {
+      const rawCount = data.get(`count-${subjectId}`);
+      if (rawCount === null || String(rawCount).trim() === '') continue;
+      counts[subjectId] = Number(rawCount);
+    }
+    const rawDuration = data.get('durationMinutes');
+    const duration = rawDuration === null || String(rawDuration).trim() === '' ? undefined : Number(rawDuration);
+    const built = ExamCore.buildCustomBlueprint(content, counts, duration);
+    if (!built.ok) {
+      setNotice(built.error, 'warn');
+      render();
+      return;
+    }
+    startExamFromBlueprint(built.blueprint, null);
+  }
+
+  function submitActiveExam(autoSubmitted) {
+    if (!activeExam) return;
+    stopExamTimer();
+    const submitted = ExamCore.submitExam(activeExam, state, {
+      nowIso: new Date().toISOString(),
+      autoSubmitted: Boolean(autoSubmitted)
+    });
+    activeExam = null;
+    if (activeStore) activeStore.clear();
+    if (submitted.error) {
+      setNotice(submitted.error, 'warn');
+      render();
+      return;
+    }
+    state = submitted.state;
+    const saved = persist();
+    setNotice(
+      autoSubmitted
+        ? 'Time ran out. Your answers were submitted.'
+        : (saved ? 'Exam submitted. Your result is ready.' : 'Exam scored, but it could not be saved to this browser. Use Export in Settings.'),
+      saved ? 'info' : 'warn'
+    );
+    go(`#/exams/result/${encodeURIComponent(submitted.attempt.id)}`);
+  }
+
+  function requestSubmitActiveExam() {
+    if (!activeExam) return;
+    const answered = activeExam.answers.filter((answer) => answer.selected !== null).length;
+    const unanswered = activeExam.answers.length - answered;
+    const flagged = activeExam.answers.filter((answer) => answer.flagged).length;
+    const ok = window.confirm(`Submit exam? ${unanswered} unanswered and ${flagged} flagged of ${activeExam.answers.length} questions. You cannot change answers after submitting.`);
+    if (!ok) return;
+    submitActiveExam(false);
+  }
+
+  function handleExamReattemptIncorrect(attemptId) {
+    const attempt = ExamCore.getExamAttempt(state, attemptId);
+    if (!attempt) {
+      setNotice('That attempt is no longer saved.', 'warn');
+      render();
+      return;
+    }
+    const ids = ExamCore.getReattemptQuestionIds(content, attempt);
+    if (ids.length === 0) {
+      setNotice('There are no missed questions from this attempt left to reattempt.', 'info');
+      render();
+      return;
+    }
+    const built = ExamCore.buildMistakeBlueprint(content, ids, 'Reattempt incorrect');
+    if (!built.ok) {
+      setNotice(built.error, 'warn');
+      render();
+      return;
+    }
+    startExamFromBlueprint(built.blueprint, attempt.id);
+  }
+
+  function handleMistakesReattempt() {
+    const ids = ExamCore.getOpenMistakeQuestionIds(content, state);
+    if (ids.length === 0) {
+      setNotice('There are no open mistakes available to reattempt.', 'info');
+      render();
+      return;
+    }
+    const built = ExamCore.buildMistakeBlueprint(content, ids, 'Mistake reattempt');
+    if (!built.ok) {
+      setNotice(built.error, 'warn');
+      render();
+      return;
+    }
+    startExamFromBlueprint(built.blueprint, null);
+  }
+
+  function handleExamRetake(attemptId) {
+    const attempt = ExamCore.getExamAttempt(state, attemptId);
+    if (!attempt) {
+      setNotice('That attempt is no longer saved.', 'warn');
+      render();
+      return;
+    }
+    if (attempt.kind === 'mistake') {
+      handleMistakesReattempt();
+      return;
+    }
+    if (attempt.kind === 'custom') {
+      const counts = {};
+      for (const section of attempt.sections) counts[section.subjectId] = section.questionIds.length;
+      const built = ExamCore.buildCustomBlueprint(content, counts, Math.round(attempt.durationSec / 60));
+      if (!built.ok) {
+        setNotice(built.error, 'warn');
+        render();
+        return;
+      }
+      startExamFromBlueprint(built.blueprint, null);
+      return;
+    }
+    const blueprint = ExamCore.getExamBlueprint(content, attempt.blueprintId);
+    if (!blueprint) {
+      setNotice('That paper is no longer in the Exam Hall. Choose another from Exams.', 'warn');
+      render();
+      return;
+    }
+    startExamFromBlueprint(blueprint, null);
+  }
+
+  function moveExamTo(index) {
+    if (!activeExam) return;
+    const next = Number(index);
+    if (!Number.isInteger(next) || next < 0 || next >= activeExam.questions.length) return;
+    if (!ExamCore.updateActiveExam(activeExam, 0, { currentIndex: next })) return;
+    persistActiveExam();
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function updateCustomSummary() {
+    const form = document.querySelector('[data-role="exam-custom-form"]');
+    if (!form) return;
+    let total = 0;
+    for (const input of form.querySelectorAll('input[name^="count-"]')) {
+      const value = Number(input.value);
+      if (Number.isFinite(value) && value > 0) total += value;
+    }
+    const el = document.getElementById('custom-total');
+    if (el) el.textContent = `${total} question${total === 1 ? '' : 's'}`;
   }
 
   function finishCard(target, isReview) {
@@ -362,7 +712,10 @@
   }
 
   function resetProgress() {
-    if (!window.confirm('Reset all progress and settings? This cannot be undone.')) return;
+    if (!window.confirm('Reset all progress, exam history and settings? This cannot be undone.')) return;
+    stopExamTimer();
+    activeExam = null;
+    if (activeStore) activeStore.clear();
     const cleared = store.clear();
     state = Core.createInitialState(content.meta, todayKey);
     if (sync && sync.isConfigured()) {
@@ -426,6 +779,11 @@
     if (role === 'drill-form') {
       event.preventDefault();
       handleDrillSubmit(form);
+      return;
+    }
+    if (role === 'exam-custom-form') {
+      event.preventDefault();
+      handleCustomExamSubmit(form);
     }
   }
 
@@ -609,6 +967,96 @@
       render();
       return;
     }
+    if (action === 'more-open') {
+      const dialog = document.getElementById('more-sheet');
+      if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
+      return;
+    }
+    if (action === 'more-close' || action === 'exam-palette-close') {
+      const dialog = target.closest('dialog');
+      if (dialog && typeof dialog.close === 'function') dialog.close();
+      return;
+    }
+    if (action === 'exam-palette-open') {
+      const dialog = document.getElementById('exam-palette');
+      if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
+      return;
+    }
+    if (action === 'exam-start') {
+      handleExamStart(target.dataset.blueprintId);
+      return;
+    }
+    if (action === 'exam-discard') {
+      if (!activeExam) return;
+      if (!window.confirm('Discard the exam in progress? Nothing will be recorded.')) return;
+      stopExamTimer();
+      activeExam = null;
+      if (activeStore) activeStore.clear();
+      setNotice('Exam discarded. Nothing was recorded.', 'info');
+      render();
+      return;
+    }
+    if (action === 'exam-select') {
+      if (!activeExam) return;
+      const index = Number(target.dataset.examIndex);
+      const option = Number(target.dataset.optionIndex);
+      if (!Number.isInteger(index) || index !== activeExam.currentIndex) return;
+      if (!ExamCore.updateActiveExam(activeExam, index, { selected: option })) return;
+      persistActiveExam();
+      render();
+      return;
+    }
+    if (action === 'exam-clear') {
+      if (!activeExam) return;
+      if (!ExamCore.updateActiveExam(activeExam, activeExam.currentIndex, { selected: null })) return;
+      persistActiveExam();
+      render();
+      return;
+    }
+    if (action === 'exam-flag') {
+      if (!activeExam) return;
+      const index = activeExam.currentIndex;
+      const current = activeExam.answers[index];
+      if (!current) return;
+      if (!ExamCore.updateActiveExam(activeExam, index, { flagged: !current.flagged })) return;
+      persistActiveExam();
+      render();
+      return;
+    }
+    if (action === 'exam-prev') {
+      if (!activeExam || activeExam.currentIndex <= 0) return;
+      moveExamTo(activeExam.currentIndex - 1);
+      return;
+    }
+    if (action === 'exam-next') {
+      if (!activeExam) return;
+      if (activeExam.currentIndex >= activeExam.questions.length - 1) {
+        requestSubmitActiveExam();
+      } else {
+        moveExamTo(activeExam.currentIndex + 1);
+      }
+      return;
+    }
+    if (action === 'exam-jump') {
+      moveExamTo(Number(target.dataset.index));
+      return;
+    }
+    if (action === 'exam-submit') {
+      requestSubmitActiveExam();
+      return;
+    }
+    if (action === 'exam-reattempt-incorrect') {
+      handleExamReattemptIncorrect(target.dataset.attemptId);
+      return;
+    }
+    if (action === 'mistakes-reattempt') {
+      handleMistakesReattempt();
+      return;
+    }
+    if (action === 'exam-retake') {
+      handleExamRetake(target.dataset.attemptId);
+      return;
+    }
     if (action === 'finish-new') {
       finishCard(target, false);
       return;
@@ -648,7 +1096,7 @@
 
   function init() {
     if (!appEl) return;
-    if (!raw || !Core || !Storage || !Sync) {
+    if (!raw || !Core || !ExamCore || !Storage || !Sync) {
       appEl.innerHTML = '<main class="site-main"><section class="panel empty-panel"><h1>The cockpit could not load.</h1><p class="lede">Check that the data and source files are beside index.html.</p></section></main>';
       return;
     }
@@ -673,6 +1121,23 @@
       state = Core.createInitialState(content.meta, todayKey);
     }
     state = Core.sanitizeState(content.meta, state);
+
+    activeStore = Storage.createStore(backend, ACTIVE_EXAM_KEY);
+    let activeWarning = '';
+    const savedActive = activeStore.load();
+    if (savedActive) {
+      try {
+        activeExam = ExamCore.sanitizeActiveExam(JSON.parse(savedActive));
+        if (!activeExam) {
+          activeStore.clear();
+          activeWarning = 'That saved exam could not be resumed. Nothing was recorded.';
+        }
+      } catch (_error) {
+        activeExam = null;
+        activeStore.clear();
+        activeWarning = 'That saved exam could not be resumed. Nothing was recorded.';
+      }
+    }
 
     syncStore = Storage.createStore(backend, Sync.CONFIG_KEY);
     const apiBaseOverride = typeof window.BCS_SYNC_API_BASE === 'string' && window.BCS_SYNC_API_BASE
@@ -702,6 +1167,8 @@
 
     if (bootWarning) {
       setNotice(bootWarning + (tokenNoticeKind === 'warn' && tokenNotice ? ` ${tokenNotice}` : ''), 'warn');
+    } else if (activeWarning) {
+      setNotice(activeWarning, 'warn');
     } else if (!store.persistent) {
       setNotice('Progress here lasts only for this browser session. Use Export in Settings before closing if you want to keep it.', 'warn');
     } else if (tokenNotice) {
@@ -711,6 +1178,10 @@
     document.addEventListener('click', handleClick);
     document.addEventListener('submit', handleSubmit);
     document.addEventListener('change', handleFileChange);
+    document.addEventListener('input', (event) => {
+      const target = event.target;
+      if (target && target.closest && target.closest('[data-role="exam-custom-form"]')) updateCustomSummary();
+    });
     document.addEventListener('toggle', (event) => {
       const details = event.target;
       if (!details || typeof details.matches !== 'function' || !details.matches('details.reveal')) return;
@@ -728,7 +1199,10 @@
     window.addEventListener('online', maybeSync);
     window.addEventListener('focus', maybeSync);
     document.addEventListener('visibilitychange', maybeSync);
+    document.addEventListener('visibilitychange', checkExpiredOutsideRunner);
+    window.addEventListener('focus', checkExpiredOutsideRunner);
     syncPollTimer = window.setInterval(maybeSync, 120000);
+    window.setInterval(checkExpiredOutsideRunner, 15000);
 
     render();
     if (sync.isConfigured()) sync.requestSync(120);

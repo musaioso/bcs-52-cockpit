@@ -31,12 +31,36 @@ test('bundled Noto Serif Bengali is declared for Bengali script and exists local
   assert.equal(sansFace, undefined, 'Noto Sans Bengali is no longer registered as a site font');
 });
 
-test('every site typography stack puts Noto Serif Bengali first for Bangla', () => {
+test('English fonts are bundled locally and declared before the Bangla fallback', () => {
+  const faces = Array.from(css.matchAll(/@font-face\s*\{([\s\S]*?)\}/g)).map((m) => m[1]);
+  for (const [family, file, licence] of [
+    ['Inter', 'Inter-Variable-latin.woff2', 'Inter-OFL.txt'],
+    ['Source Serif 4', 'SourceSerif4-Variable-latin.woff2', 'SourceSerif4-OFL.txt']
+  ]) {
+    assert.equal(fs.existsSync(path.join(ROOT, 'assets', 'fonts', file)), true, `${file} is bundled`);
+    assert.equal(fs.existsSync(path.join(ROOT, 'assets', 'fonts', licence)), true, `${licence} is bundled`);
+    const face = faces.find((entry) => new RegExp(`font-family\\s*:\\s*["']${family}["']`).test(entry));
+    assert.ok(face, `${family} @font-face is declared`);
+    assert.ok(face.includes(`fonts/${file}`), `${family} loads the local file`);
+    assert.match(face, /font-display\s*:\s*swap/);
+    assert.match(face, /unicode-range\s*:[^;]*U\+0000-00FF/i, `${family} is a Latin face`);
+  }
+  const allCssAndHtml = css;
+  assert.equal(/fonts\.(googleapis|gstatic)\.com/i.test(allCssAndHtml), false, 'no CDN font references');
+});
+
+test('English stacks lead with Inter and Source Serif 4, Bangla stacks lead with Noto Serif Bengali', () => {
   const vars = rootVariables();
   for (const name of ['--sans', '--serif', '--bangla', '--bangla-title']) {
     assert.ok(vars[name], `${name} is defined`);
-    assert.match(vars[name], /^["']?Noto Serif Bengali["']?(\s*,|$)/, `${name} starts with Noto Serif Bengali: ${vars[name]}`);
     assert.equal(/Noto Sans Bengali/i.test(vars[name]), false, `${name} does not reference Noto Sans Bengali`);
+  }
+  assert.match(vars['--sans'], /^["']?Inter["']?(\s*,|$)/, `--sans starts with Inter: ${vars['--sans']}`);
+  assert.match(vars['--sans'], /Noto Serif Bengali/, '--sans keeps a Bangla fallback');
+  assert.match(vars['--serif'], /^["']?Source Serif 4["']?(\s*,|$)/, `--serif starts with Source Serif 4: ${vars['--serif']}`);
+  assert.match(vars['--serif'], /Noto Serif Bengali/, '--serif keeps a Bangla fallback');
+  for (const name of ['--bangla', '--bangla-title']) {
+    assert.match(vars[name], /^["']?Noto Serif Bengali["']?(\s*,|$)/, `${name} starts with Noto Serif Bengali: ${vars[name]}`);
   }
 });
 
@@ -54,5 +78,5 @@ test('no CSS font stack falls back to Noto Sans Bengali or puts Nirmala before N
   }
   const bodyRule = css.match(/(?:^|\n)body\s*\{([\s\S]*?)\}/);
   assert.ok(bodyRule, 'body rule exists');
-  assert.match(css, /--sans:\s*["']?Noto Serif Bengali/, 'body/UI sans stack starts with Noto Serif Bengali');
+  assert.match(css, /--sans:\s*["']?Inter["']?/, 'body/UI sans stack starts with Inter');
 });

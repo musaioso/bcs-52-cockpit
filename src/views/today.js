@@ -476,9 +476,12 @@
 
           ${clustered ? clusteredLesson(card, langAttr, patternHtml) : legacyLesson}
 
-          <footer class="finish">
-            <button type="button" class="btn btn-primary" data-action="${action}" data-card-id="${esc(card.id)}" data-result="solid">${esc(solidLabel)}</button>
-            <button type="button" class="btn btn-quiet" data-action="${action}" data-card-id="${esc(card.id)}" data-result="shaky">${esc(shakyLabel)}</button>
+          <footer class="finish card-action-bar">
+            <a class="btn btn-quiet action-back" href="#/today" aria-label="Back to Today">←</a>
+            <div class="card-action-buttons">
+              <button type="button" class="btn btn-primary" data-action="${action}" data-card-id="${esc(card.id)}" data-result="solid">${esc(solidLabel)}</button>
+              <button type="button" class="btn btn-quiet" data-action="${action}" data-card-id="${esc(card.id)}" data-result="shaky">${esc(shakyLabel)}</button>
+            </div>
           </footer>
         </article>
       </div>`;
