@@ -95,7 +95,7 @@ npm run validate:complete   # passes only when every planned card and pattern is
 node scripts/next-batch.js --count 21
 ```
 
-Requires Node 24 (no npm dependencies). Tests cover date/review arithmetic, priority and queue selection, plan deferral, hard content validation, storage fallbacks, encrypted sync merge/transport, first/complete gates, the exam question bank, blueprints, deterministic unseen-first selection, scoring, active-exam lifecycle, state v2 export/import, sync v2 and Mistake Book derivation. Expected: **103 tests passing**.
+Requires Node 24 (no npm dependencies). Tests cover date/review arithmetic, priority and queue selection, plan deferral, hard content validation, storage fallbacks, encrypted sync merge/transport, first/complete gates, the exam question bank, blueprints, deterministic unseen-first selection, scoring, active-exam lifecycle, state v2 export/import, sync v2 and Mistake Book derivation. Expected: **106 tests passing**. The content validator also fails if any subject's exam-question pool drops below its official marks quota.
 
 ## Known limits
 

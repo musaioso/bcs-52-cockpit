@@ -136,6 +136,7 @@ function makeRaw() {
   const subjects = [];
   const patterns = [];
   const sourceLines = [];
+  const questions = [];
 
   SUBJECT_IDS.forEach((subjectId, index) => {
     const title = SUBJECT_TITLES[subjectId];
@@ -180,9 +181,25 @@ function makeRaw() {
       text: `Official fixture line for ${title}.`,
       cardIds: [card.id]
     });
+
+    for (let n = 1; n <= SUBJECT_MARKS[subjectId]; n++) {
+      questions.push({
+        id: `bank-${subjectId}-${String(n).padStart(3, '0')}`,
+        subjectId,
+        topicId,
+        cardId: card.id,
+        patternId: card.patternId,
+        q: `${title} fixture exam question ${n}: choose the correct option.`,
+        options: [`${subjectId} fixture A${n}`, `${subjectId} fixture B${n}`, `${subjectId} fixture C${n}`, `${subjectId} fixture D${n}`],
+        answer: n % 4,
+        explanation: `Option ${'ABCD'[n % 4]} is correct for ${title} fixture exam question ${n}; the others are traps.`,
+        sourceType: 'bcs-style',
+        sourceYear: ''
+      });
+    }
   });
 
-  return { meta, subjects, patterns, sourceLines };
+  return { meta, subjects, patterns, sourceLines, questions };
 }
 
 function dataFiles() {

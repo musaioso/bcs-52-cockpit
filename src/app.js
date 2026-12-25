@@ -28,7 +28,7 @@
   const NAV = [
     { id: 'today', label: 'Today', href: '#/today', active: ['today', 'card', 'drill'] },
     { id: 'exams', label: 'Exams', href: '#/exams', active: ['exams'] },
-    { id: 'map', label: 'Full Map', href: '#/map', active: ['map', 'coverage'] },
+    { id: 'map', label: 'Full Map', href: '#/map', active: ['map', 'coverage', 'more'] },
     { id: 'patterns', label: 'Pattern Lab', href: '#/patterns', active: ['patterns'] },
     { id: 'plan', label: 'Plan', href: '#/plan', active: ['plan'] },
     { id: 'settings', label: 'Settings', href: '#/settings', active: ['settings'] }
@@ -37,7 +37,7 @@
   const MOBILE_TABS = [
     { id: 'today', label: 'Today', href: '#/today', active: ['today', 'card', 'drill'], icon: 'today' },
     { id: 'exams', label: 'Exams', href: '#/exams', active: ['exams'], icon: 'exams' },
-    { id: 'map', label: 'Map', href: '#/map', active: ['map', 'coverage'], icon: 'map' },
+    { id: 'map', label: 'Map', href: '#/map', active: ['map'], icon: 'map' },
     { id: 'patterns', label: 'Lab', href: '#/patterns', active: ['patterns'], icon: 'patterns' },
     { id: 'plan', label: 'Plan', href: '#/plan', active: ['plan'], icon: 'plan' }
   ];
@@ -113,7 +113,7 @@
       return { name: 'notFound', params: { segments }, query, key: 'notFound' };
     }
     if (first === 'map') return { name: 'map', params: {}, query, key: 'map' };
-    if (first === 'coverage') return { name: 'coverage', params: {}, query, key: 'map' };
+    if (first === 'coverage') return { name: 'coverage', params: {}, query, key: 'more' };
     if (first === 'patterns') {
       if (segments[1]) {
         return {
@@ -157,7 +157,7 @@
       const active = item.active.includes(routeKey);
       return `<a class="nav-link tab-link${active ? ' is-active' : ''}" href="${item.href}"${active ? ' aria-current="page"' : ''}>${tabIcon(item.icon)}<span>${esc(item.label)}</span></a>`;
     });
-    const moreActive = routeKey === 'settings';
+    const moreActive = routeKey === 'more' || routeKey === 'settings';
     tabs.push(`<button type="button" class="nav-link tab-link tab-more${moreActive ? ' is-active' : ''}" data-action="more-open" aria-haspopup="dialog" aria-controls="more-sheet"${moreActive ? ' aria-current="page"' : ''}>${tabIcon('more')}<span>More</span></button>`);
     return tabs.join('');
   }
@@ -335,8 +335,13 @@
       return null;
     }
     state = submitted.state;
-    persist();
-    setNotice('Time ran out. Your answers were submitted.', 'info');
+    const saved = persist();
+    setNotice(
+      saved
+        ? 'Time ran out. Your answers were submitted.'
+        : 'Time ran out and the exam was scored, but it could not be saved to this browser. Keep this tab open and export your progress from Settings.',
+      saved ? 'info' : 'warn'
+    );
     return submitted.attempt.id;
   }
 
@@ -355,8 +360,13 @@
       return;
     }
     state = submitted.state;
-    persist();
-    setNotice('Time ran out. Your answers were submitted.', 'info');
+    const saved = persist();
+    setNotice(
+      saved
+        ? 'Time ran out. Your answers were submitted.'
+        : 'Time ran out and the exam was scored, but it could not be saved to this browser. Keep this tab open and export your progress from Settings.',
+      saved ? 'info' : 'warn'
+    );
     go(`#/exams/result/${encodeURIComponent(submitted.attempt.id)}`);
   }
 
@@ -465,7 +475,7 @@
     const started = ExamCore.startExam(content, state, blueprint, {
       nowIso,
       id,
-      seed: id,
+      seed: ExamCore.selectionSeed(blueprint, state),
       retryOf: retryOf || null
     });
     if (!started.ok) {
@@ -942,6 +952,15 @@
     render();
   }
 
+  function handleSheetBackdrop(event) {
+    const dialog = event.target;
+    if (!dialog || dialog.tagName !== 'DIALOG' || !dialog.classList || !dialog.classList.contains('sheet')) return;
+    const rect = dialog.getBoundingClientRect();
+    const inside = event.clientX >= rect.left && event.clientX <= rect.right
+      && event.clientY >= rect.top && event.clientY <= rect.bottom;
+    if (!inside && typeof dialog.close === 'function') dialog.close();
+  }
+
   function handleClick(event) {
     const target = event.target && event.target.closest ? event.target.closest('[data-action]') : null;
     if (!target) return;
@@ -1192,6 +1211,7 @@
     }
 
     document.addEventListener('click', handleClick);
+    document.addEventListener('click', handleSheetBackdrop);
     document.addEventListener('submit', handleSubmit);
     document.addEventListener('change', handleFileChange);
     document.addEventListener('input', (event) => {

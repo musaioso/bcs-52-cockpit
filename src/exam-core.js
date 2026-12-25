@@ -311,6 +311,13 @@
         claimContent(question, label, true);
       }
     }
+    const marks = isObj(raw.meta) && isObj(raw.meta.marks) ? raw.meta.marks : {};
+    for (const subjectId of SUBJECT_ORDER) {
+      const needed = marks[subjectId];
+      if (Number.isInteger(needed) && needed > 0 && stats.bySubject[subjectId] < needed) {
+        errors.push(`question bank for ${subjectId} has ${stats.bySubject[subjectId]} questions; at least ${needed} are needed for the full mock and subject test.`);
+      }
+    }
     return stats;
   }
 
@@ -534,7 +541,7 @@
     return counts;
   }
 
-  function selectForSection(pool, count, seen, seed) {
+  function spreadSelect(pool, count, seen, seed) {
     const topicMap = new Map();
     for (const question of pool) {
       if (!topicMap.has(question.topicId)) topicMap.set(question.topicId, new Map());
@@ -580,6 +587,34 @@
         if (out.length >= count) break;
       }
       if (!picked) break;
+    }
+    return out;
+  }
+
+  function selectionSeed(blueprint, state) {
+    const blueprintId = isObj(blueprint) && isText(blueprint.id) ? blueprint.id : 'exam';
+    const attempts = state && Array.isArray(state.examAttempts) ? state.examAttempts : [];
+    const signature = attempts.map((attempt) => [
+      isObj(attempt) && isText(attempt.id) ? attempt.id : '',
+      isObj(attempt) && Array.isArray(attempt.answers)
+        ? attempt.answers.map((answer) => (isObj(answer) && isText(answer.questionId) ? answer.questionId : ''))
+        : []
+    ]);
+    return `${blueprintId}:${hashString(JSON.stringify(signature))}`;
+  }
+
+  function selectForSection(pool, count, seen, seed) {
+    const tiers = new Map();
+    for (const question of pool) {
+      const used = seen.get(question.id) || 0;
+      if (!tiers.has(used)) tiers.set(used, []);
+      tiers.get(used).push(question);
+    }
+    const out = [];
+    for (const used of Array.from(tiers.keys()).sort((a, b) => a - b)) {
+      if (out.length >= count) break;
+      const picked = spreadSelect(tiers.get(used), count - out.length, seen, `${seed}|use${used}`);
+      for (const question of picked) out.push(question);
     }
     return out;
   }
@@ -1205,6 +1240,7 @@
     getExamPoolCounts,
     buildCustomBlueprint,
     buildMistakeBlueprint,
+    selectionSeed,
     selectExamQuestions,
     createAttemptId,
     startExam,

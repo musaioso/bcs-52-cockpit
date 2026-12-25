@@ -3130,15 +3130,44 @@ dialog.sheet::backdrop {
 }
 
 .result-filters {
+  display: grid;
+  gap: 8px;
   margin-bottom: 14px;
 }
 
-.filter-subject {
-  display: inline-flex;
+.filter-group,
+.subject-filter {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 6px 8px;
+}
+
+.filter-label {
   color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.subject-filter .toggle-group {
+  flex-wrap: wrap;
+}
+
+.mistake-answer {
+  margin-top: 8px;
+}
+
+.mistake-answer summary {
+  cursor: pointer;
+  color: var(--accent-dark);
   font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.mistake-answer .frozen-answers {
+  margin-top: 8px;
 }
 
 .review-list {

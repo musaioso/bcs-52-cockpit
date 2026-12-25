@@ -75,19 +75,19 @@ test('valid fixture flattens and validates with zero errors', () => {
     sourceLines: 10,
     readyStrengthByDefaultProfile: 3,
     readyNonStrengthP0P1: 7,
-    questionsTotal: 10,
-    questionsAuthored: 0,
+    questionsTotal: 210,
+    questionsAuthored: 200,
     questionsBySubject: {
-      bangla: 1,
-      english: 1,
-      bangladesh: 1,
-      international: 1,
-      geography: 1,
-      science: 1,
-      ict: 1,
-      math: 1,
-      mental: 1,
-      ethics: 1
+      bangla: 31,
+      english: 31,
+      bangladesh: 26,
+      international: 26,
+      geography: 11,
+      science: 16,
+      ict: 16,
+      math: 21,
+      mental: 16,
+      ethics: 16
     }
   });
 

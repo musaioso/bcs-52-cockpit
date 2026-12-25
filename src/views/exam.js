@@ -58,10 +58,12 @@
 
   function latestForBlueprint(state, blueprintId) {
     const attempts = state && Array.isArray(state.examAttempts) ? state.examAttempts : [];
-    for (let i = attempts.length - 1; i >= 0; i--) {
-      if (attempts[i].blueprintId === blueprintId) return attempts[i];
+    let latest = null;
+    for (const attempt of attempts) {
+      if (!attempt || attempt.blueprintId !== blueprintId) continue;
+      if (!latest || Date.parse(attempt.submittedAt) >= Date.parse(latest.submittedAt)) latest = attempt;
     }
-    return null;
+    return latest;
   }
 
   function attemptLink(attempt) {
@@ -81,6 +83,8 @@
   function sectionResultTable(attempt) {
     const rows = attempt.sections.map((section, index) => {
       const result = attempt.result.sections[index] || {};
+      const answered = (result.correct || 0) + (result.wrong || 0);
+      const accuracy = answered > 0 ? `${Math.round(((result.correct || 0) / answered) * 100)}%` : '—';
       return `
         <tr>
           <td>${esc(section.title)}</td>
@@ -88,12 +92,13 @@
           <td>${esc(result.correct)}</td>
           <td>${esc(result.wrong)}</td>
           <td>${esc(result.unanswered)}</td>
+          <td>${esc(accuracy)}</td>
         </tr>`;
     }).join('');
     return `
       <div class="table-scroll">
         <table class="exam-table result-table">
-          <thead><tr><th scope="col">Subject</th><th scope="col">Score</th><th scope="col">Correct</th><th scope="col">Wrong</th><th scope="col">Skipped</th></tr></thead>
+          <thead><tr><th scope="col">Subject</th><th scope="col">Score</th><th scope="col">Correct</th><th scope="col">Wrong</th><th scope="col">Skipped</th><th scope="col">Accuracy</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>`;
@@ -230,7 +235,7 @@
         <td>${esc(section.count)}</td>
       </tr>`).join('');
     const activeNote = ctx.activeExam
-      ? '<p class="notice notice-info">Another exam is in progress. Starting this one will ask before discarding it.</p>'
+      ? '<p class="notice notice-info">Another exam is in progress. <a class="inline-link" href="#/exams/take">Resume exam</a> — or start this one and confirm discarding it.</p>'
       : '';
     return `
       <div class="exam-brief">
@@ -407,14 +412,21 @@
       const active = filter === value;
       return `<a class="toggle-link${active ? ' is-active' : ''}" href="${reviewUrl(attempt.id, value, subject)}"${active ? ' aria-current="true"' : ''}>${label}</a>`;
     }).join('');
-    const hasSections = attempt.sections.length > 1;
-    const subjectLink = subject
-      ? `<a class="btn btn-quiet btn-small" href="${reviewUrl(attempt.id, filter, '')}">All subjects</a>`
-      : '';
+    const filterGroup = `<div class="filter-group"><span class="filter-label">Show</span><div class="toggle-group">${links}</div></div>`;
+    let subjectGroup = '';
+    if (attempt.sections.length > 1) {
+      const allActive = !subject;
+      const allLink = `<a class="toggle-link${allActive ? ' is-active' : ''}" href="${reviewUrl(attempt.id, filter, '')}"${allActive ? ' aria-current="true"' : ''}>All</a>`;
+      const subjectLinks = attempt.sections.map((section) => {
+        const active = subject === section.subjectId;
+        return `<a class="toggle-link${active ? ' is-active' : ''}" href="${reviewUrl(attempt.id, filter, section.subjectId)}"${active ? ' aria-current="true"' : ''}>${esc(section.title)}</a>`;
+      }).join('');
+      subjectGroup = `<div class="subject-filter"><span class="filter-label">Subject</span><div class="toggle-group">${allLink}${subjectLinks}</div></div>`;
+    }
     return `
       <nav class="filter-row result-filters" aria-label="Filter answers">
-        <div class="toggle-group">${links}</div>
-        ${hasSections && subject ? `<span class="filter-subject">${esc(subjectTitle({ subjectsById: Object.fromEntries(attempt.sections.map((s) => [s.subjectId, { title: s.title }])) }, subject))} ${subjectLink}</span>` : ''}
+        ${filterGroup}
+        ${subjectGroup}
       </nav>`;
   }
 
@@ -435,12 +447,12 @@
       return `
         <article class="exam-review-item is-frozen outcome-${esc(answer.outcome)}" data-question-id="${esc(answer.questionId)}">
           ${header}
-          <p class="frozen-note">This question ${esc(same)} — showing your historical answer. Open the source card for the current version.</p>
+          <p class="frozen-note">This question ${esc(same)} — showing your historical answer.</p>
           <dl class="frozen-answers">
             <div><dt>Your answer</dt><dd>${answer.selected === null ? 'Not answered' : esc(answer.selectedText)}</dd></div>
             <div><dt>Correct answer</dt><dd>${esc(answer.correctText)}</dd></div>
           </dl>
-          <p class="source">${esc(section.title)} · about ${esc(answer.timeSec)} sec · ${esc(sourceLabel({ sourceType: 'bcs-style' }))}</p>
+          <p class="source">${esc(section.title)} · about ${esc(answer.timeSec)} sec</p>
         </article>`;
     }
     const answerIndex = current.answer;
@@ -540,6 +552,7 @@
             <button type="button" class="btn btn-primary" data-action="exam-scroll-review">Review answers</button>
             ${reattemptIds.length > 0 ? `<button type="button" class="btn btn-secondary" data-action="exam-reattempt-incorrect" data-attempt-id="${esc(attempt.id)}">Reattempt incorrect</button>` : ''}
             <button type="button" class="btn btn-quiet" data-action="exam-retake" data-attempt-id="${esc(attempt.id)}">Retake exam</button>
+            <a class="btn btn-quiet" href="#/exams/mistakes">Mistake Book</a>
             <a class="btn btn-quiet" href="#/exams">Back to Exams</a>
           </div>
         </section>
@@ -569,14 +582,22 @@
   }
 
   function mistakeItem(content, entry) {
+    const topic = entry.topicId ? (content.topics || []).find((item) => item.id === entry.topicId) : null;
     return `
       <article class="mistake-item">
-        <p class="kicker">${entry.occurrences} miss${entry.occurrences === 1 ? '' : 'es'} · last ${esc(formatDateTime(entry.lastSubmittedAt))}</p>
+        <p class="kicker">${entry.occurrences} miss${entry.occurrences === 1 ? '' : 'es'}${topic && topic.title ? ` · ${esc(topic.title)}` : ''} · last ${esc(formatDateTime(entry.lastSubmittedAt))}</p>
         ${mistakeStem(content, entry)}
         <p class="mistake-meta">
           ${entry.lastOutcome === 'unanswered' ? 'Last time: skipped' : 'Last time: wrong'}.
           <a class="inline-link" href="${attemptLink({ id: entry.lastAttemptId })}">Open result</a>
         </p>
+        <details class="mistake-answer">
+          <summary>Last answer</summary>
+          <dl class="frozen-answers">
+            <div><dt>Your answer</dt><dd>${entry.selectedText ? esc(entry.selectedText) : 'Not answered'}</dd></div>
+            <div><dt>Correct answer</dt><dd>${esc(entry.correctText)}</dd></div>
+          </dl>
+        </details>
       </article>`;
   }
 

@@ -6,9 +6,9 @@ const Core = require('../src/core.js');
 const Exam = require('../src/exam-core.js');
 const { makeRaw, loadRealRaw, SUBJECT_IDS, SUBJECT_MARKS } = require('./helpers.js');
 
-function authoredQuestion(subjectId, n, { topicId, cardId, patternId }) {
+function authoredQuestion(subjectId, n, { topicId, cardId, patternId, id }) {
   return {
-    id: `bank-${subjectId}-${String(n).padStart(3, '0')}`,
+    id: id || `bank-${subjectId}-${String(n).padStart(3, '0')}`,
     subjectId,
     topicId,
     cardId,
@@ -28,8 +28,10 @@ function addAuthored(raw, subjectId, count, start = 1) {
   const chapter = subject.chapters[0];
   const topic = chapter.topics[0];
   const card = topic.cards[0];
+  const existing = raw.questions.filter((q) => q.subjectId === subjectId).length;
   for (let i = 0; i < count; i++) {
     raw.questions.push(authoredQuestion(subjectId, start + i, {
+      id: `bank-${subjectId}-${String(existing + i + 1).padStart(3, '0')}`,
       topicId: topic.id,
       cardId: card.id,
       patternId: card.patternId
@@ -67,16 +69,17 @@ test('legacy example cards and authored raw.questions are normalised', () => {
   const raw = addAuthored(makeRaw(), 'bangla', 1);
   const content = contentFor(raw);
   const bank = content.questionBank;
-  assert.equal(bank.list.length, 11);
+  assert.equal(bank.list.length, 211);
   assert.ok(bank.byId.get('card:bangla-card-1:example'));
-  const authored = bank.byId.get('bank-bangla-001');
+  const newest = raw.questions[raw.questions.length - 1];
+  const authored = bank.byId.get(newest.id);
   assert.ok(authored);
   assert.equal(authored.origin, 'bank');
   assert.equal(authored.subjectId, 'bangla');
   assert.equal(authored.q, 'bangla authored question 1: choose the correct option.');
   const result = Core.validateContent(raw);
-  assert.equal(result.stats.questionsAuthored, 1);
-  assert.equal(result.stats.questionsTotal, 11);
+  assert.equal(result.stats.questionsAuthored, 201);
+  assert.equal(result.stats.questionsTotal, 211);
   assert.deepEqual(result.errors, []);
 });
 
@@ -182,6 +185,54 @@ test('selection prefers unseen questions and fails cleanly when the pool is shor
   const failed = Exam.selectExamQuestions(content, tooBig, state, 'x');
   assert.equal(failed.ok, false);
   assert.match(failed.error, /enough/i);
+});
+
+test('selection exhausts every unseen question before reusing any seen one', () => {
+  const content = contentFor(loadRealRaw());
+  const subjectTest = Exam.getExamBlueprint(content, 'subject-english');
+  let state = { examAttempts: [] };
+  const seen = new Set();
+  for (let round = 0; round < 5; round++) {
+    const picked = Exam.selectExamQuestions(content, subjectTest, state, `unseen-round-${round}`);
+    assert.equal(picked.ok, true);
+    assert.equal(picked.questionIds.length, 30);
+    assert.equal(picked.questionIds.some((id) => seen.has(id)), false, `round ${round + 1} reuses an unseen-or-seen rule violation`);
+    picked.questionIds.forEach((id) => seen.add(id));
+    state.examAttempts.push({ answers: picked.questionIds.map((questionId) => ({ questionId })) });
+  }
+  assert.equal(seen.size, 150);
+  const sixth = Exam.selectExamQuestions(content, subjectTest, state, 'unseen-round-5');
+  assert.equal(sixth.ok, true);
+  assert.equal(sixth.questionIds.length, 30);
+  assert.equal(sixth.questionIds.some((id) => seen.has(id)), false, 'sixth round must use 30 of the 54 unseen English questions');
+  assert.equal(Exam.getExamPoolCounts(content).english - seen.size >= 30, true);
+});
+
+test('selection seed is deterministic for a blueprint and attempt history', () => {
+  const content = contentFor(loadRealRaw());
+  const full = Exam.getExamBlueprint(content, 'full-01');
+  const empty = { examAttempts: [] };
+  const seedA = Exam.selectionSeed(full, empty);
+  const seedB = Exam.selectionSeed(full, { examAttempts: [] });
+  assert.equal(seedA, seedB);
+  const first = Exam.selectExamQuestions(content, full, empty, seedA);
+  const second = Exam.selectExamQuestions(content, full, empty, seedB);
+  assert.deepEqual(second.questionIds, first.questionIds, 'same bank/history/blueprint yields the same paper');
+  const after = { examAttempts: [{ id: 'att-1', answers: first.questionIds.slice(0, 20).map((questionId) => ({ questionId })) }] };
+  assert.notEqual(Exam.selectionSeed(full, after), seedA, 'new attempt history changes the seed');
+});
+
+test('content validation fails when a subject pool is below its exam marks quota', () => {
+  const raw = makeRaw();
+  const ethicsAuthored = raw.questions.filter((q) => q.subjectId === 'ethics');
+  const keepAuthored = raw.meta.marks.ethics - 2; // plus 1 card example leaves pool = marks - 1
+  for (const remove of ethicsAuthored.slice(keepAuthored)) {
+    raw.questions.splice(raw.questions.indexOf(remove), 1);
+  }
+  const result = Core.validateContent(raw);
+  assert.equal(result.ok, false);
+  assert.equal(result.stats.questionsBySubject.ethics, raw.meta.marks.ethics - 1);
+  assert.ok(result.errors.some((error) => /ethics/i.test(error) && /at least 15|quota|needed/i.test(error)), result.errors.join('\n'));
 });
 
 test('starting an exam freezes questions and handles answer, flag and time updates', () => {
