@@ -205,6 +205,7 @@
           <span class="subject-summary-meta">${esc(row.marks)} marks · ${row.done}/${row.readyTotal} ready done${row.inWriting > 0 ? ` · ${row.inWriting} in writing` : ''}</span>
         </summary>
         <div class="subject-body">
+          <p class="subject-centre-link"><a class="inline-link" href="#/subjects/${encodeURIComponent(row.subjectId)}">Open subject command centre →</a></p>
           ${progressBar(row.done, row.readyTotal)}
           ${!chapters ? '<p class="lede">No cards are mapped yet.</p>' : chapters}
         </div>

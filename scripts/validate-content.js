@@ -21,7 +21,7 @@ function loadRealRaw() {
   const root = path.resolve(__dirname, '..');
   const dataDir = path.join(root, 'data');
   delete globalThis.BCS_RAW;
-  const files = ['meta.js', ...SUBJECT_IDS.map((id) => `subjects/${id}.js`), 'exam-bank.js'];
+  const files = ['meta.js', ...SUBJECT_IDS.map((id) => `subjects/${id}.js`), 'exam-bank.js', 'subject-guides.js'];
   for (const rel of files) {
     const file = path.join(dataDir, rel);
     if (!fs.existsSync(file)) throw new Error(`Missing data file: data/${rel}`);

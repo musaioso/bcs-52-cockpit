@@ -3618,6 +3618,320 @@ dialog.sheet::backdrop {
   }
 }
 
+/* Subject Command Centres and Rapid Revision Shelf */
+
+.subject-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.subject-hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: 0 6px 18px rgba(47, 38, 24, 0.035);
+}
+
+.subject-hub-card h2 {
+  margin-bottom: 2px;
+  font-size: 1.18rem;
+  line-height: 1.3;
+}
+
+.subject-hub-card .kicker {
+  margin-bottom: 4px;
+}
+
+.subject-hub-bn,
+.subject-centre-bn {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.subject-hub-tagline {
+  flex: 1 1 auto;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.subject-hub-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.subject-hub-card .exam-card-actions .btn {
+  flex: 1 1 auto;
+}
+
+.subject-centre-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 12px;
+}
+
+.subject-centre-head .page-title {
+  margin-bottom: 4px;
+}
+
+.subject-centre-head .lede {
+  max-width: 66ch;
+  margin-top: 8px;
+}
+
+.subject-centre-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 4px;
+}
+
+.subject-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 16px;
+}
+
+.subject-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.subject-stat {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.subject-stat .kicker {
+  margin-bottom: 6px;
+}
+
+.subject-stat strong {
+  display: block;
+  margin-bottom: 5px;
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  line-height: 1.3;
+}
+
+.subject-stat p:not(.kicker) {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.subject-stat .progress {
+  margin: 8px 0 2px;
+}
+
+.subject-focus-panel {
+  margin-bottom: 22px;
+}
+
+.subject-focus {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+  line-height: 1.58;
+}
+
+.subject-revision {
+  margin-bottom: 24px;
+}
+
+.revision-note {
+  margin: -6px 0 10px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.revision-groups {
+  display: grid;
+  gap: 10px;
+}
+
+.revision-group {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.revision-group summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  color: var(--accent-dark);
+  font-family: var(--serif);
+  font-size: 1.04rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.revision-group summary small {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.revision-list {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 2px 18px 16px 36px;
+  line-height: 1.58;
+}
+
+.revision-list li::marker {
+  color: var(--accent);
+}
+
+.subject-patterns {
+  margin-bottom: 20px;
+}
+
+.subject-pattern-list {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.55;
+}
+
+.subject-map .subject-chapter {
+  margin-bottom: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.subject-map .subject-chapter > h3 {
+  margin-bottom: 10px;
+  font-size: 1.08rem;
+}
+
+.subject-topic + .subject-topic {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.subject-topic h4 {
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.subject-centre-link {
+  margin: 0 0 8px;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 760px) {
+  .subject-hub-grid,
+  .subject-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .subject-actions .btn {
+    flex: 1 1 46%;
+    min-height: 46px;
+  }
+
+  .subject-actions .btn-primary {
+    flex-basis: 100%;
+  }
+
+  .subject-hub-card .exam-card-actions .btn {
+    min-height: 46px;
+  }
+
+  .subject-revision .lesson-head {
+    align-items: center;
+  }
+
+  .revision-group summary {
+    padding: 12px 14px;
+    font-size: 0.98rem;
+  }
+
+  .revision-list {
+    padding: 2px 14px 14px 30px;
+    font-size: 0.92rem;
+  }
+
+  .subject-map .subject-chapter {
+    padding: 14px;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .site-header,
+  .site-nav,
+  .site-footer,
+  .subject-actions,
+  .no-print,
+  .back-link,
+  .subject-centre-link,
+  .subject-patterns,
+  .subject-map,
+  .subject-focus-panel,
+  .subject-stat-grid {
+    display: none !important;
+  }
+
+  .site-main {
+    max-width: none;
+    padding: 0;
+  }
+
+  .subject-revision {
+    margin: 0;
+  }
+
+  .revision-group {
+    break-inside: avoid;
+    border-color: #999;
+  }
+
+  .revision-group summary {
+    cursor: default;
+    color: #000;
+  }
+}
+
 @media (max-width: 360px) {
   .site-nav-mobile .nav-link.tab-link {
     font-size: 0.62rem;

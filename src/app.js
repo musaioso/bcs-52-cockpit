@@ -28,7 +28,7 @@
   const NAV = [
     { id: 'today', label: 'Today', href: '#/today', active: ['today', 'card', 'drill'] },
     { id: 'exams', label: 'Exams', href: '#/exams', active: ['exams'] },
-    { id: 'map', label: 'Full Map', href: '#/map', active: ['map', 'coverage', 'more'] },
+    { id: 'map', label: 'Full Map', href: '#/map', active: ['map', 'coverage', 'more', 'subjects'] },
     { id: 'patterns', label: 'Pattern Lab', href: '#/patterns', active: ['patterns'] },
     { id: 'plan', label: 'Plan', href: '#/plan', active: ['plan'] },
     { id: 'settings', label: 'Settings', href: '#/settings', active: ['settings'] }
@@ -37,7 +37,7 @@
   const MOBILE_TABS = [
     { id: 'today', label: 'Today', href: '#/today', active: ['today', 'card', 'drill'], icon: 'today' },
     { id: 'exams', label: 'Exams', href: '#/exams', active: ['exams'], icon: 'exams' },
-    { id: 'map', label: 'Map', href: '#/map', active: ['map'], icon: 'map' },
+    { id: 'map', label: 'Map', href: '#/map', active: ['map', 'subjects'], icon: 'map' },
     { id: 'patterns', label: 'Lab', href: '#/patterns', active: ['patterns'], icon: 'patterns' },
     { id: 'plan', label: 'Plan', href: '#/plan', active: ['plan'], icon: 'plan' }
   ];
@@ -112,6 +112,10 @@
       if (segments[1] === 'mistakes') return { name: 'mistakes', params: {}, query, key: 'exams' };
       return { name: 'notFound', params: { segments }, query, key: 'notFound' };
     }
+    if (first === 'subjects') {
+      if (segments[1]) return { name: 'subjectCentre', params: { id: segments[1] }, query, key: 'subjects' };
+      return { name: 'subjectList', params: {}, query, key: 'subjects' };
+    }
     if (first === 'map') return { name: 'map', params: {}, query, key: 'map' };
     if (first === 'coverage') return { name: 'coverage', params: {}, query, key: 'more' };
     if (first === 'patterns') {
@@ -170,6 +174,7 @@
           <button type="button" class="btn btn-quiet btn-small" data-action="more-close">Close</button>
         </div>
         <nav class="more-links" aria-label="More destinations">
+          <a class="more-link" href="#/subjects"><strong>Subject Command Centres</strong><span>Progress, tests, patterns and a rapid revision sheet for each subject</span></a>
           <a class="more-link" href="#/coverage"><strong>Coverage</strong><span>Every official syllabus line, mapped to your cards</span></a>
           <a class="more-link" href="#/settings"><strong>Settings</strong><span>Exam date, daily capacity, sync, export and reset</span></a>
         </nav>
@@ -1068,6 +1073,12 @@
     }
     if (action === 'exam-submit') {
       requestSubmitActiveExam();
+      return;
+    }
+    if (action === 'print-sheet') {
+      const groups = document.querySelectorAll('.subject-revision details.revision-group');
+      groups.forEach((group) => { group.open = true; });
+      window.print();
       return;
     }
     if (action === 'exam-scroll-review') {

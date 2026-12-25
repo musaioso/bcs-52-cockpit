@@ -167,6 +167,7 @@
 
     const flat = {
       meta: source.meta,
+      subjectGuides: isObj(source.subjectGuides) ? source.subjectGuides : {},
       subjects: rawSubjects,
       chapters,
       topics,
