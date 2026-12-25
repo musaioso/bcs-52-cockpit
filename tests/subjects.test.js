@@ -11,8 +11,10 @@ const { loadRealRaw, SUBJECT_IDS, SUBJECT_MARKS } = require('./helpers.js');
 
 function loadSubjectViews() {
   const win = { BCSCore: Core, BCSExamCore: Exam, BCSViews: {} };
-  const file = path.join(__dirname, '..', 'src', 'views', 'subjects.js');
-  vm.runInNewContext(fs.readFileSync(file, 'utf8'), { window: win }, { filename: file });
+  for (const name of ['readiness', 'subjects']) {
+    const file = path.join(__dirname, '..', 'src', 'views', `${name}.js`);
+    vm.runInNewContext(fs.readFileSync(file, 'utf8'), { window: win }, { filename: file });
+  }
   return win.BCSViews;
 }
 

@@ -11,8 +11,10 @@ const { makeRaw } = require('./helpers.js');
 
 function loadExamView() {
   const win = { BCSCore: Core, BCSExamCore: Exam, BCSViews: {} };
-  const file = path.join(__dirname, '..', 'src', 'views', 'exam.js');
-  vm.runInNewContext(fs.readFileSync(file, 'utf8'), { window: win }, { filename: file });
+  for (const name of ['readiness', 'exam']) {
+    const file = path.join(__dirname, '..', 'src', 'views', `${name}.js`);
+    vm.runInNewContext(fs.readFileSync(file, 'utf8'), { window: win }, { filename: file });
+  }
   return win.BCSViews;
 }
 

@@ -79,6 +79,27 @@
       deferralCopy = 'Nothing is on hold right now; every active card fits before the buffer.';
     }
 
+    const bits = V.readinessBits;
+    const readinessApi = root.BCSReadiness || (Core && Core.Readiness);
+    let readinessPanel = '';
+    if (bits && readinessApi && typeof readinessApi.buildReadiness === 'function') {
+      const readiness = readinessApi.buildReadiness(ctx.content || {}, state || {}, ctx.todayKey || '');
+      readinessPanel = `
+        <section class="panel plan-readiness-panel" aria-labelledby="plan-readiness-heading">
+          <div class="lesson-head">
+            <div>
+              <p class="kicker">Readiness</p>
+              <h2 id="plan-readiness-heading">Where your own work stands</h2>
+            </div>
+            <a class="btn btn-quiet btn-small" href="#/readiness">Open Readiness Dashboard</a>
+          </div>
+          <p class="readiness-line">${bits.confidenceBadge(readiness.overall.confidence)}</p>
+          ${bits.heatmapHtml(readiness, { compact: true })}
+          <h3 id="plan-next-actions-heading" class="section-label">Next best actions</h3>
+          ${bits.actionsHtml(readiness.actions, 'plan-next-actions-heading')}
+        </section>`;
+    }
+
     return `
       <div class="plan-view">
         <div class="view-heading">
@@ -97,6 +118,8 @@
           </div>
           <p class="plan-copy">${esc(phase.copy)}</p>
         </section>
+
+        ${readinessPanel}
 
         <section class="plan-stats" aria-label="Plan at a glance">
           ${stat('Days to exam', summary.daysToExam <= 0 ? '0' : String(summary.daysToExam), examNote)}

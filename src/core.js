@@ -1,7 +1,7 @@
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./exam-core.js'));
-  else root.BCSCore = factory(root.BCSExamCore);
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (ExamCore) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./exam-core.js'), require('./readiness.js'));
+  else root.BCSCore = factory(root.BCSExamCore, root.BCSReadiness);
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (ExamCore, Readiness) {
   'use strict';
 
   const BAND_ORDER = ['P0', 'P1', 'P2', 'P3'];
@@ -1457,6 +1457,7 @@
     getSubjectRows,
     listNextUnready,
     searchCards,
-    escapeHtml
+    escapeHtml,
+    Readiness
   };
 });

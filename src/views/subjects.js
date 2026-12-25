@@ -20,6 +20,38 @@
     return (content.subjectGuides && content.subjectGuides[subjectId]) || null;
   }
 
+  function readinessApi() {
+    return root.BCSReadiness || (Core && Core.Readiness) || null;
+  }
+
+  function readinessBits() {
+    return V.readinessBits || null;
+  }
+
+  function readinessFor(content, state, todayKey) {
+    const R = readinessApi();
+    if (!R || typeof R.buildReadiness !== 'function') return null;
+    return R.buildReadiness(content, state || {}, todayKey || '');
+  }
+
+  function subjectReadinessFor(content, state, todayKey, subjectId) {
+    const R = readinessApi();
+    if (!R || typeof R.getSubjectReadiness !== 'function') return null;
+    return R.getSubjectReadiness(content, state || {}, todayKey || '', subjectId);
+  }
+
+  function tierPill(stats) {
+    if (!stats || !stats.tierMeta) return '';
+    return `<span class="tier-pill tier-${esc(stats.tierMeta.tone)}">${esc(stats.tierMeta.label)}</span>`;
+  }
+
+  function accuracyShort(stats) {
+    if (!stats) return '';
+    const exam = stats.exam;
+    if (exam.accuracyPct === null) return 'No exam answers yet';
+    return `${exam.accuracyPct}% exam accuracy from ${exam.answered} answer${exam.answered === 1 ? '' : 's'}`;
+  }
+
   function cardsFor(content, subjectId) {
     return (content.cards || []).filter((card) => card.subjectId === subjectId);
   }
@@ -100,6 +132,11 @@
 
   V.subjectList = function (ctx) {
     const { content, state } = ctx;
+    const readiness = readinessFor(content, state, ctx.todayKey || '');
+    const readinessById = {};
+    if (readiness) {
+      for (const stat of readiness.subjects) readinessById[stat.subjectId] = stat;
+    }
     const cards = ORDER.filter((id) => content.subjectsById && content.subjectsById[id]).map((id) => {
       const subject = content.subjectsById[id];
       const guide = guideFor(content, id);
@@ -108,8 +145,9 @@
       const done = ready.filter((card) => state.progress && Object.prototype.hasOwnProperty.call(state.progress, card.id)).length;
       const factCount = guide ? guide.revision.reduce((sum, group) => sum + group.items.length, 0) : 0;
       const test = subjectTestStats(content, state, id);
+      const stat = readinessById[id] || null;
       return `
-        <article class="subject-hub-card">
+        <article class="subject-hub-card" data-tier="${esc(stat ? stat.tier : '')}">
           <div class="subject-hub-head">
             <p class="kicker">${esc(subject.marks)} marks · ${esc(ready.length)} cards · ${esc(factCount)} revision facts</p>
             <h2${langFor(subject.title)}>${esc(subject.title)}</h2>
@@ -118,6 +156,7 @@
           <p class="subject-hub-tagline">${esc(guide ? guide.tagline : subject.intro)}</p>
           ${progressBar(done, ready.length, `${done} of ${ready.length} cards done in ${subject.title}`)}
           <p class="subject-hub-meta">${done} / ${ready.length} cards done${test.last ? ` · Subject test last: ${formatScore(test.last.result.score)} / ${test.last.result.maxScore}` : ' · Subject test not taken yet'}</p>
+          ${stat ? `<p class="subject-hub-readiness">${tierPill(stat)} <span>${esc(accuracyShort(stat))}${stat.cards.due > 0 ? ` · ${esc(stat.cards.due)} due` : ''}</span></p>` : ''}
           <div class="exam-card-actions">
             <a class="btn btn-primary" href="#/subjects/${encodeURIComponent(id)}">Open command centre</a>
             <a class="btn btn-quiet" href="#/exams/brief/${encodeURIComponent('subject-' + id)}">Subject test</a>
@@ -160,6 +199,9 @@
     const test = subjectTestStats(content, state, subjectId);
     const blueprintId = `subject-${subjectId}`;
     const hasSubjectTest = Boolean(Exam.getExamBlueprint(content, blueprintId));
+    const stat = subjectReadinessFor(content, state, ctx.todayKey || '', subjectId);
+    const bits = readinessBits();
+    const nextAction = stat && stat.nextAction ? stat.nextAction : null;
 
     const focusHtml = guide ? `
       <ul class="subject-focus">${guide.examFocus.map((item) => `<li${langFor(item)}>${esc(item)}</li>`).join('')}</ul>` : '';
@@ -247,6 +289,7 @@
               : '<strong>No test yet</strong><p>Take the subject test to see your score and accuracy here.</p>'}
             <p>Question accuracy in exams: ${test.accuracy === null ? '—' : `${test.accuracy}%`} · ${test.correct} correct, ${test.wrong} wrong, ${test.unanswered} skipped</p>
             ${test.last ? `<a class="inline-link" href="#/exams/result/${encodeURIComponent(test.last.id)}">Open last result</a>` : ''}
+            ${stat && bits ? bits.subjectReadinessHtml(stat, { showAction: false }) : ''}
           </div>
           <div class="subject-stat">
             <p class="kicker">Coverage</p>
@@ -255,6 +298,15 @@
             <p><a class="inline-link" href="#/map">Open Full Map</a></p>
           </div>
         </section>
+
+        ${nextAction ? `
+        <section class="panel subject-next-action" aria-labelledby="subject-next-heading">
+          <p class="kicker">Readiness · next best action</p>
+          <h2 id="subject-next-heading">${esc(nextAction.title)}</h2>
+          <p class="plan-copy">${esc(nextAction.reason)}</p>
+          <a class="btn btn-secondary btn-small" href="${esc(nextAction.href)}">${esc(nextAction.cta)}</a>
+          <a class="inline-link subject-next-link" href="#/readiness">Open Readiness Dashboard →</a>
+        </section>` : ''}
 
         ${guide ? `
         <section class="subject-focus-panel panel" aria-labelledby="subject-focus-heading">

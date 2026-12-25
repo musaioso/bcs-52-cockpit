@@ -175,14 +175,34 @@
           </li>`).join('')}
       </ul>` : '<p class="empty-inline">No exam attempts yet. Your first result will appear here.</p>';
 
+    const bits = V.readinessBits;
+    const readinessApi = root.BCSReadiness || (Core && Core.Readiness);
+    let readinessPanel = '';
+    if (bits && readinessApi && typeof readinessApi.buildReadiness === 'function') {
+      const readiness = readinessApi.buildReadiness(content, state || {}, ctx.todayKey || '');
+      readinessPanel = `
+        <section class="panel exam-readiness-panel" aria-labelledby="exam-next-heading">
+          <div class="lesson-head">
+            <div>
+              <p class="kicker">Readiness</p>
+              <h2 id="exam-next-heading">Next best step from your practice</h2>
+            </div>
+            <a class="btn btn-quiet btn-small" href="#/readiness">Readiness Dashboard</a>
+          </div>
+          <p class="readiness-line">${bits.confidenceBadge(readiness.overall.confidence)}</p>
+          ${bits.actionsHtml(readiness.actions, 'exam-next-heading')}
+        </section>`;
+    }
+
     return `
       <div class="exams-view">
         <div class="view-heading">
           <p class="kicker">Exams</p>
           <h1 class="page-title">Exam Hall</h1>
-          <p class="lede">Sit a full preliminary mock, a subject paper, or build a custom paper from the ${esc(Number(bankCount).toLocaleString('en-US'))} questions already in your cards. Every exam is timed, scored with negative marking and saved offline.</p>
+          <p class="lede">Sit a full preliminary mock, a subject paper, or build a custom paper from the ${esc(Number(bankCount).toLocaleString('en-US'))} compiled past-paper questions in the exam bank. Every exam is timed, scored with negative marking and saved offline.</p>
         </div>
         ${resume}
+        ${readinessPanel}
         <section class="exam-section" aria-labelledby="full-mock-heading">
           <h2 id="full-mock-heading" class="section-label">Full mock</h2>
           ${fullCard}

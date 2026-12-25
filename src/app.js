@@ -129,6 +129,7 @@
       }
       return { name: 'patternList', params: { subject: query.subject || '' }, query, key: 'patterns' };
     }
+    if (first === 'readiness') return { name: 'readiness', params: {}, query, key: 'plan' };
     if (first === 'plan') return { name: 'plan', params: {}, query, key: 'plan' };
     if (first === 'settings') return { name: 'settings', params: {}, query, key: 'settings' };
     if (first === 'drill') return { name: 'drill', params: {}, query, key: 'today' };
@@ -174,6 +175,7 @@
           <button type="button" class="btn btn-quiet btn-small" data-action="more-close">Close</button>
         </div>
         <nav class="more-links" aria-label="More destinations">
+          <a class="more-link" href="#/readiness"><strong>Readiness Dashboard</strong><span>Subject heatmap, accuracy, pace, trends and next best actions</span></a>
           <a class="more-link" href="#/subjects"><strong>Subject Command Centres</strong><span>Progress, tests, patterns and a rapid revision sheet for each subject</span></a>
           <a class="more-link" href="#/coverage"><strong>Coverage</strong><span>Every official syllabus line, mapped to your cards</span></a>
           <a class="more-link" href="#/settings"><strong>Settings</strong><span>Exam date, daily capacity, sync, export and reset</span></a>
