@@ -212,7 +212,9 @@ function dataFiles() {
 function loadRealRaw() {
   const dataDir = path.join(ROOT, 'data');
   delete globalThis.BCS_RAW;
-  for (const rel of dataFiles()) {
+  const files = dataFiles();
+  if (fs.existsSync(path.join(dataDir, 'exam-bank.js'))) files.push('exam-bank.js');
+  for (const rel of files) {
     const file = path.join(dataDir, rel);
     if (!fs.existsSync(file)) {
       throw new Error(`Missing data file: ${file}`);

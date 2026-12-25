@@ -38,3 +38,17 @@ These are observations from questions read in S1/S2, not statistical estimates.
 `bn-pat-1`, `en-pat-1`, `en-pat-2`, `bd-pat-1`, `bd-pat-2`, `intl-pat-2`, `intl-pat-3`, `math-pat-1`, `math-pat-2`, `math-pat-3`, `math-pat-4`, `mental-pat-1`.
 
 Each of these has `howAsked`, `trap`, and at least one source-labelled worked example linked from a ready card. All first-handoff examples are `bcs-style`; this is stated per card and in the Pattern Lab label.
+
+## Exam bank source addition (2026-12-26)
+
+The Exam Hall no longer uses lesson drills. Its 200-question bank (`data/exam-bank.js`) is compiled from the independent bd3schools pages already listed in `docs/research/past-prelims-analysis.md`:
+
+| ID | Source | Exam | Type | URL | Used for |
+|---|---|---|---|---|---|
+| BD3-50 | bd3schools 50th BCS question solution | 50th BCS Preliminary (30 Jan 2026) | Independent compilation, not an official BPSC paper | https://bd3schools.com/bcs/50th-bcs-question-solution | 142 selected items mapped by the 50th blueprint: Bangla 1-30, English 31-60, Math 61-80, Mental 81-95, ICT 96-110, Science 111-125, Bangladesh 126-150, International 151-175, Geography 176-185, Ethics 186-200 |
+| BD3-47 | bd3schools 47th BCS question solution | 47th BCS Preliminary (19 Sep 2025) | Independent compilation, not an official BPSC paper | https://bd3schools.com/bcs/47th-bcs-question-solution | 58 fill items for the cleaned pool: Bangla 1-35, English 36-70, Bangladesh 71-100 (plus misplaced #161), International 101-120, Geography 121-130, Science 131-145, ICT 146-160, Math 162-175, Mental 176-190, Ethics 191-200 |
+
+- Labels: these items use `sourceType: compiled-bcs` (shown as "Compiled past paper — 50th/47th BCS ... independent bd3schools compilation, not official BPSC"). They are not labelled `actual-bcs`.
+- Selection: all 200 are mapped to the 50th blueprint (30/30/25/25/10/15/15/20/15/15). Questions were excluded when the correct option was uniquely the longest, the correct text appeared verbatim in the stem, options included all/none-of-the-above, the item depended on a missing figure, or the compiled key was known to be flawed/ambiguous. The screening is enforced by `tests/exam-core.test.js`; excluded examples remain documented in `.superpowers` scratch only.
+- Explanations in `data/exam-bank.js` are short hand-written notes, not copies of the source site's long explanations. Answer indices come from the compiled key and were reviewed against the question/options; known flawed keys (e.g. 50th #159, 47th #146/#147/#164) were excluded. Dated items (NATO accession, Operation Midnight Hammer, 2022 census, etc.) carry `currentThrough: 2026-12-22` and must be refreshed before the 52nd exam.
+- The 1,422 card drill questions remain lesson practice only and are not part of the exam bank.

@@ -11,7 +11,7 @@
   const EXAM_ATTEMPT_CAP = 20;
   const ATTEMPT_KINDS = ['full', 'subject', 'custom', 'mistake'];
   const OUTCOMES = ['correct', 'wrong', 'unanswered'];
-  const SOURCE_TYPES = ['actual-bcs', 'recalled-bcs', 'bcs-style'];
+  const SOURCE_TYPES = ['actual-bcs', 'recalled-bcs', 'compiled-bcs', 'bcs-style'];
   const BANK_ID_RE = /^bank-([a-z]+)-(\d{3,})$/;
 
   function isObj(value) {
@@ -53,22 +53,26 @@
     return hashString(JSON.stringify([question.q, question.options, question.answer]));
   }
 
-  function normalizeCardQuestion(question, card, id, origin) {
+  function normalizeCompiledQuestion(question, maps) {
+    const topic = isText(question.topicId) ? maps.topicsById.get(question.topicId) : null;
+    const card = isText(question.cardId) ? maps.cardsById.get(question.cardId) : null;
     return {
-      id,
-      subjectId: card.subjectId,
-      topicId: card.topicId,
-      chapterId: card.chapterId,
-      cardId: card.id,
-      patternId: card.patternId || null,
+      id: question.id,
+      subjectId: question.subjectId,
+      topicId: topic ? topic.id : '',
+      chapterId: topic ? topic.chapterId : (card ? card.chapterId : ''),
+      cardId: card ? card.id : null,
+      patternId: isText(question.patternId) ? question.patternId : null,
       q: question.q,
       options: Array.isArray(question.options) ? question.options.slice() : [],
       answer: question.answer,
       explanation: question.explanation,
       sourceType: question.sourceType,
       sourceYear: question.sourceYear || '',
-      currentThrough: question.currentThrough || card.currentThrough || '',
-      origin
+      sourceUrl: question.sourceUrl || '',
+      sourceRef: question.sourceRef || '',
+      currentThrough: question.currentThrough || '',
+      origin: 'compiled-bank'
     };
   }
 
@@ -91,8 +95,10 @@
       explanation: question.explanation,
       sourceType: question.sourceType,
       sourceYear: question.sourceYear || '',
+      sourceUrl: question.sourceUrl || '',
+      sourceRef: question.sourceRef || '',
       currentThrough: question.currentThrough || '',
-      origin: 'bank'
+      origin: 'authored-bank'
     };
   }
 
@@ -106,7 +112,7 @@
     return { topicsById, cardsById };
   }
 
-  function buildQuestionBank(content, rawQuestions) {
+  function buildQuestionBank(content, rawQuestions, rawExamQuestions) {
     const maps = mapContext(content || {});
     const list = [];
     const byId = new Map();
@@ -114,19 +120,24 @@
     const byTopic = {};
     for (const subjectId of SUBJECT_ORDER) bySubject[subjectId] = [];
 
-    for (const card of (content && content.cards) || []) {
-      if (!card || !isText(card.id)) continue;
-      if (Array.isArray(card.drill) && card.drill.length > 0) {
-        card.drill.forEach((question, index) => {
-          if (!isObj(question)) return;
-          const normalized = normalizeCardQuestion(question, card, `card:${card.id}:drill:${index + 1}`, 'card-drill');
-          list.push(normalized);
-        });
-      } else if (isObj(card.example)) {
-        list.push(normalizeCardQuestion(card.example, card, `card:${card.id}:example`, 'card-example'));
+    const add = (question) => {
+      if (!question || byId.has(question.id)) return;
+      byId.set(question.id, question);
+      list.push(question);
+      if (bySubject[question.subjectId]) bySubject[question.subjectId].push(question);
+      if (!byTopic[question.topicId]) byTopic[question.topicId] = [];
+      byTopic[question.topicId].push(question);
+    };
+
+    // Only exam-grade questions enter the exam bank. Lesson drills/examples in
+    // data/subjects/*.js stay in their cards and are never used for exams.
+    if (Array.isArray(rawExamQuestions)) {
+      for (const question of rawExamQuestions) {
+        if (!isObj(question) || !isText(question.id)) continue;
+        if (!SUBJECT_ORDER.includes(question.subjectId)) continue;
+        add(normalizeCompiledQuestion(question, maps));
       }
     }
-
     if (Array.isArray(rawQuestions)) {
       for (const question of rawQuestions) {
         if (!isObj(question) || !isText(question.id)) continue;
@@ -138,35 +149,25 @@
           const card = maps.cardsById.get(question.cardId);
           if (!card || card.subjectId !== subjectId) continue;
         }
-        list.push(normalizeAuthoredQuestion(question, maps));
+        add(normalizeAuthoredQuestion(question, maps));
       }
-    }
-
-    for (const question of list) {
-      if (byId.has(question.id)) continue;
-      byId.set(question.id, question);
-      if (bySubject[question.subjectId]) bySubject[question.subjectId].push(question);
-      if (!byTopic[question.topicId]) byTopic[question.topicId] = [];
-      byTopic[question.topicId].push(question);
     }
 
     const counts = {};
     for (const subjectId of SUBJECT_ORDER) counts[subjectId] = bySubject[subjectId].length;
-    return { list: Array.from(byId.values()), byId, bySubject, byTopic, counts };
+    return { list, byId, bySubject, byTopic, counts };
   }
 
   function validateQuestionBank(raw, errors) {
-    const stats = { total: 0, authored: 0, bySubject: {} };
+    const stats = { total: 0, authored: 0, compiled: 0, bySubject: {} };
     for (const subjectId of SUBJECT_ORDER) stats.bySubject[subjectId] = 0;
     if (!isObj(raw)) return stats;
 
-    const subjectsById = new Map();
     const topicsById = new Map();
     const cardsById = new Map();
     const patternsById = new Map();
     for (const subject of Array.isArray(raw.subjects) ? raw.subjects : []) {
       if (!isObj(subject) || !isText(subject.id)) continue;
-      subjectsById.set(subject.id, subject);
       for (const chapter of Array.isArray(subject.chapters) ? subject.chapters : []) {
         if (!isObj(chapter)) continue;
         for (const topic of Array.isArray(chapter.topics) ? chapter.topics : []) {
@@ -186,7 +187,7 @@
     const seenIds = new Set();
     const seenContent = new Set();
 
-    function claimDerived(id, subjectId) {
+    function claimId(id, subjectId) {
       if (seenIds.has(id)) {
         errors.push(`question bank has duplicate question id "${id}".`);
         return false;
@@ -197,36 +198,91 @@
       return true;
     }
 
-    function claimContent(question, label, reportDuplicate) {
+    function claimContent(question, label) {
       if (!isObj(question) || !isText(question.q) || !Array.isArray(question.options)) return;
       const key = JSON.stringify([question.q.trim(), question.options.map((o) => String(o).trim())]);
       if (seenContent.has(key)) {
-        if (reportDuplicate) errors.push(`${label} duplicates another question's stem and options.`);
+        errors.push(`${label} duplicates another question's stem and options.`);
       } else {
         seenContent.add(key);
       }
     }
 
-    // Count card-derived questions and reserve their IDs/content.
-    for (const subject of Array.isArray(raw.subjects) ? raw.subjects : []) {
-      if (!isObj(subject) || !isText(subject.id)) continue;
-      for (const chapter of Array.isArray(subject.chapters) ? subject.chapters : []) {
-        if (!isObj(chapter)) continue;
-        for (const topic of Array.isArray(chapter.topics) ? chapter.topics : []) {
-          if (!isObj(topic)) continue;
-          for (const card of Array.isArray(topic.cards) ? topic.cards : []) {
-            if (!isObj(card) || !isText(card.id)) continue;
-            if (Array.isArray(card.drill)) {
-              card.drill.forEach((question, index) => {
-                const id = `card:${card.id}:drill:${index + 1}`;
-                if (claimDerived(id, subject.id)) claimContent(question, `card question "${id}"`, false);
-              });
-            } else if (isObj(card.example)) {
-              const id = `card:${card.id}:example`;
-              if (claimDerived(id, subject.id)) claimContent(card.example, `card question "${id}"`, false);
-            }
-          }
+    function validateCommon(question, label) {
+      if (!isText(question.q)) errors.push(`${label}.q must be non-empty.`);
+      if (!Array.isArray(question.options) || question.options.length !== 4 || !isTextArray(question.options)) {
+        errors.push(`${label} options must contain exactly 4 non-empty strings.`);
+      } else if (new Set(question.options.map((option) => option.trim())).size !== 4) {
+        errors.push(`${label} options must be distinct.`);
+      }
+      if (!Number.isInteger(question.answer) || question.answer < 0 || question.answer > 3) {
+        errors.push(`${label}.answer must be an integer from 0 to 3.`);
+      }
+      if (!isText(question.explanation)) errors.push(`${label}.explanation must be non-empty.`);
+      if (!SOURCE_TYPES.includes(question.sourceType)) {
+        errors.push(`${label}.sourceType is invalid.`);
+      } else if (question.sourceType !== 'bcs-style' && !isText(question.sourceYear)) {
+        errors.push(`${label}.sourceYear must be non-empty for ${question.sourceType}.`);
+      } else if (question.sourceType === 'bcs-style' && isText(question.sourceYear)) {
+        errors.push(`${label}.sourceYear must be empty for bcs-style.`);
+      }
+      if (Object.prototype.hasOwnProperty.call(question, 'currentThrough') && question.currentThrough !== undefined && question.currentThrough !== '' && !isText(question.currentThrough)) {
+        errors.push(`${label}.currentThrough must be text when present.`);
+      }
+    }
+
+    const rawExamQuestions = raw.examQuestions;
+    if (rawExamQuestions !== undefined && !Array.isArray(rawExamQuestions)) {
+      errors.push('examQuestions must be an array when present.');
+    }
+    const compiledIds = new Set();
+    for (const question of Array.isArray(rawExamQuestions) ? rawExamQuestions : []) {
+      if (!isObj(question)) {
+        errors.push('Every compiled exam question must be an object.');
+        continue;
+      }
+      const label = isText(question.id) ? `compiled exam question "${question.id}"` : 'a compiled exam question';
+      const validSubject = SUBJECT_ORDER.includes(question.subjectId);
+      if (validSubject) stats.compiled++;
+      if (!isText(question.id)) {
+        errors.push('Every compiled exam question needs a non-empty id.');
+        continue;
+      }
+      if (!/^exam-(50|47)-\d{3}$/.test(question.id)) {
+        errors.push(`${label} id must match exam-<paper>-NNN.`);
+      }
+      if (!validSubject) {
+        errors.push(`${label} has invalid subjectId "${question.subjectId}".`);
+      }
+      if (question.topicId !== undefined && question.topicId !== null && question.topicId !== '') {
+        const topic = topicsById.get(question.topicId);
+        if (!topic) errors.push(`${label} references unknown topic "${question.topicId}".`);
+        else if (topic.subjectId !== question.subjectId) errors.push(`${label} uses a topic from another subject.`);
+      }
+      if (question.cardId !== undefined && question.cardId !== null) {
+        const card = isText(question.cardId) ? cardsById.get(question.cardId) : null;
+        if (!card) errors.push(`${label} references unknown card "${question.cardId}".`);
+        else if (card.subjectId !== question.subjectId) errors.push(`${label} uses a card from another subject.`);
+      }
+      if (question.patternId !== undefined && question.patternId !== null) {
+        if (!isText(question.patternId) || !patternsById.has(question.patternId)) {
+          errors.push(`${label} references unknown pattern "${question.patternId}".`);
+        } else if (patternsById.get(question.patternId) !== question.subjectId) {
+          errors.push(`${label} uses a pattern from another subject.`);
         }
+      }
+      validateCommon(question, label);
+      if (question.sourceType !== 'compiled-bcs') {
+        errors.push(`${label}.sourceType must be compiled-bcs.`);
+      }
+      if (!isText(question.sourceUrl)) errors.push(`${label}.sourceUrl must be non-empty.`);
+      if (!isText(question.sourceRef)) errors.push(`${label}.sourceRef must be non-empty.`);
+      if (!Number.isInteger(question.sourceQuestionNo) || question.sourceQuestionNo < 1) {
+        errors.push(`${label}.sourceQuestionNo must be a positive integer.`);
+      }
+      if (validSubject && !compiledIds.has(question.id) && claimId(question.id, question.subjectId)) {
+        compiledIds.add(question.id);
+        claimContent(question, label);
       }
     }
 
@@ -280,37 +336,16 @@
           if (card && card.patternId !== question.patternId) errors.push(`${label} pattern does not match its card pattern.`);
         }
       }
-      if (!isText(question.q)) errors.push(`${label}.q must be non-empty.`);
-      if (!Array.isArray(question.options) || question.options.length !== 4 || !isTextArray(question.options)) {
-        errors.push(`${label} options must contain exactly 4 non-empty strings.`);
-      } else if (new Set(question.options.map((option) => option.trim())).size !== 4) {
-        errors.push(`${label} options must be distinct.`);
+      validateCommon(question, label);
+      if (question.sourceType === 'compiled-bcs') {
+        if (!isText(question.sourceUrl)) errors.push(`${label}.sourceUrl must be non-empty.`);
+        if (!isText(question.sourceRef)) errors.push(`${label}.sourceRef must be non-empty.`);
       }
-      if (!Number.isInteger(question.answer) || question.answer < 0 || question.answer > 3) {
-        errors.push(`${label}.answer must be an integer from 0 to 3.`);
-      }
-      if (!isText(question.explanation)) errors.push(`${label}.explanation must be non-empty.`);
-      if (!SOURCE_TYPES.includes(question.sourceType)) {
-        errors.push(`${label}.sourceType is invalid.`);
-      } else if (question.sourceType !== 'bcs-style' && !isText(question.sourceYear)) {
-        errors.push(`${label}.sourceYear must be non-empty for ${question.sourceType}.`);
-      } else if (question.sourceType === 'bcs-style' && isText(question.sourceYear)) {
-        errors.push(`${label}.sourceYear must be empty for bcs-style.`);
-      }
-      if (Object.prototype.hasOwnProperty.call(question, 'currentThrough') && question.currentThrough !== undefined && question.currentThrough !== '' && !isText(question.currentThrough)) {
-        errors.push(`${label}.currentThrough must be text when present.`);
-      }
-      if (SUBJECT_ORDER.includes(subjectId)) {
-        if (seenIds.has(question.id)) {
-          errors.push(`question bank has duplicate question id "${question.id}".`);
-        } else {
-          seenIds.add(question.id);
-          stats.total++;
-          stats.bySubject[subjectId]++;
-        }
-        claimContent(question, label, true);
+      if (SUBJECT_ORDER.includes(subjectId) && !seenIds.has(question.id) && claimId(question.id, subjectId)) {
+        claimContent(question, label);
       }
     }
+
     const marks = isObj(raw.meta) && isObj(raw.meta.marks) ? raw.meta.marks : {};
     for (const subjectId of SUBJECT_ORDER) {
       const needed = marks[subjectId];
@@ -680,8 +715,10 @@
       explanation: question.explanation,
       sourceType: question.sourceType,
       sourceYear: question.sourceYear || '',
+      sourceUrl: question.sourceUrl || '',
+      sourceRef: question.sourceRef || '',
       currentThrough: question.currentThrough || '',
-      origin: question.origin || 'card-drill'
+      origin: question.origin || 'exam-bank'
     };
   }
 
@@ -748,7 +785,7 @@
     if (!isObj(question)) return `${label} is invalid.`;
     if (!isText(question.id)) return `${label} has no id.`;
     if (!SUBJECT_ORDER.includes(question.subjectId)) return `${label} has an invalid subject.`;
-    if (!isText(question.topicId)) return `${label} has no topic.`;
+    if (question.topicId !== undefined && typeof question.topicId !== 'string') return `${label} has an invalid topic.`;
     if (!isText(question.q)) return `${label} has no stem.`;
     if (!Array.isArray(question.options) || question.options.length !== 4 || !isTextArray(question.options)) {
       return `${label} must have four options.`;
@@ -809,7 +846,8 @@
       id: q.id, subjectId: q.subjectId, topicId: q.topicId, chapterId: q.chapterId || '',
       cardId: q.cardId || null, patternId: q.patternId || null, q: q.q, options: q.options.slice(),
       answer: q.answer, explanation: q.explanation, sourceType: q.sourceType,
-      sourceYear: q.sourceYear || '', currentThrough: q.currentThrough || '', origin: q.origin || 'card-drill'
+      sourceYear: q.sourceYear || '', sourceUrl: q.sourceUrl || '', sourceRef: q.sourceRef || '',
+      currentThrough: q.currentThrough || '', origin: q.origin || 'exam-bank'
     }));
     return clean;
   }

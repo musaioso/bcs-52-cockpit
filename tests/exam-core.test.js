@@ -48,38 +48,49 @@ function clock(iso) {
   return iso;
 }
 
-test('real corpus normalises every card drill into a unique tagged question', () => {
+test('real exam bank contains only 200 compiled past-paper questions at exam quality', () => {
   const raw = loadRealRaw();
   const content = contentFor(raw);
   const bank = content.questionBank;
-  assert.equal(bank.list.length, 1422);
-  assert.equal(new Set(bank.list.map((q) => q.id)).size, 1422);
-  assert.equal(bank.bySubject.bangla.length, 228);
-  assert.equal(bank.bySubject.english.length, 204);
-  assert.equal(bank.bySubject.ethics.length, 72);
+  assert.equal(bank.list.length, 200);
+  assert.equal(new Set(bank.list.map((q) => q.id)).size, 200);
   for (const subjectId of SUBJECT_IDS) {
-    assert.ok(bank.bySubject[subjectId].length >= SUBJECT_MARKS[subjectId], subjectId);
+    assert.equal(bank.bySubject[subjectId].length, SUBJECT_MARKS[subjectId], subjectId);
   }
-  assert.match(bank.list[0].id, /^card:[^:]+:drill:\d+$/);
-  assert.ok(bank.list.every((q) => q.origin === 'card-drill' && q.sourceType === 'bcs-style'));
-  assert.ok(bank.list.every((q) => q.cardId && q.patternId && q.topicId && q.subjectId));
+  assert.ok(bank.list.every((q) => /^exam-(50|47)-\d{3}$/.test(q.id)));
+  assert.ok(bank.list.every((q) => q.origin === 'compiled-bank' && q.sourceType === 'compiled-bcs'));
+  assert.ok(bank.list.every((q) => q.sourceUrl && q.sourceRef && q.sourceYear && q.explanation));
+  assert.equal(bank.list.some((q) => q.id.startsWith('card:')), false, 'lesson drills are never in the exam bank');
+  for (const q of bank.list) {
+    const n = String(q.q).toLowerCase().replace(/[^a-z0-9\u0980-\u09FF]+/g, ' ').trim();
+    const correct = String(q.options[q.answer]).toLowerCase().replace(/[^a-z0-9\u0980-\u09FF]+/g, ' ').trim();
+    assert.equal(correct.length >= 4 && n.includes(correct), false, `${q.id} leaks its answer text in the stem`);
+    const lens = q.options.map((option) => option.length);
+    const maxOther = Math.max(...lens.filter((_, i) => i !== q.answer));
+    assert.equal(lens[q.answer] > maxOther, false, `${q.id} has the uniquely longest correct option`);
+    assert.equal(q.options.some((option) => /all of (the )?above|none of (the )?above/i.test(option)), false, `${q.id} uses all/none above`);
+    assert.equal(new RegExp('\u099A\u09BF\u09A4\u09CD\u09B0|\\b(figure|diagram|graph)\\b', 'i').test(q.q), false, `${q.id} depends on a figure`);
+  }
+  assert.equal(content.questionBank.bySubject.bangla.length, 30);
+  assert.equal(content.questionBank.bySubject.math.length, 20);
 });
 
 test('legacy example cards and authored raw.questions are normalised', () => {
   const raw = addAuthored(makeRaw(), 'bangla', 1);
   const content = contentFor(raw);
   const bank = content.questionBank;
-  assert.equal(bank.list.length, 211);
-  assert.ok(bank.byId.get('card:bangla-card-1:example'));
+  assert.equal(bank.list.length, 201);
+  assert.equal(bank.byId.has('card:bangla-card-1:example'), false, 'legacy card examples are not exam questions');
   const newest = raw.questions[raw.questions.length - 1];
   const authored = bank.byId.get(newest.id);
   assert.ok(authored);
-  assert.equal(authored.origin, 'bank');
+  assert.equal(authored.origin, 'authored-bank');
   assert.equal(authored.subjectId, 'bangla');
   assert.equal(authored.q, 'bangla authored question 1: choose the correct option.');
   const result = Core.validateContent(raw);
   assert.equal(result.stats.questionsAuthored, 201);
-  assert.equal(result.stats.questionsTotal, 211);
+  assert.equal(result.stats.questionsTotal, 201);
+  assert.equal(result.stats.questionsCompiled, 0);
   assert.deepEqual(result.errors, []);
 });
 
@@ -169,7 +180,9 @@ test('selection fills Full Mock deterministically with no duplicate questions', 
 });
 
 test('selection prefers unseen questions and fails cleanly when the pool is short', () => {
-  const content = contentFor(loadRealRaw());
+  const raw = addAuthored(makeRaw(), 'english', 90);
+  const content = contentFor(raw);
+  assert.equal(Exam.getExamPoolCounts(content).english, 120);
   const subjectTest = Exam.getExamBlueprint(content, 'subject-english');
   const state = Core.createInitialState(content.meta, '2026-12-26');
   const fresh = Exam.selectExamQuestions(content, subjectTest, state, 'seen-test');
@@ -188,7 +201,9 @@ test('selection prefers unseen questions and fails cleanly when the pool is shor
 });
 
 test('selection exhausts every unseen question before reusing any seen one', () => {
-  const content = contentFor(loadRealRaw());
+  const raw = addAuthored(makeRaw(), 'english', 150);
+  const content = contentFor(raw);
+  assert.equal(Exam.getExamPoolCounts(content).english, 180);
   const subjectTest = Exam.getExamBlueprint(content, 'subject-english');
   let state = { examAttempts: [] };
   const seen = new Set();
@@ -196,7 +211,7 @@ test('selection exhausts every unseen question before reusing any seen one', () 
     const picked = Exam.selectExamQuestions(content, subjectTest, state, `unseen-round-${round}`);
     assert.equal(picked.ok, true);
     assert.equal(picked.questionIds.length, 30);
-    assert.equal(picked.questionIds.some((id) => seen.has(id)), false, `round ${round + 1} reuses an unseen-or-seen rule violation`);
+    assert.equal(picked.questionIds.some((id) => seen.has(id)), false, `round ${round + 1} reuses a seen question while unseen ones remain`);
     picked.questionIds.forEach((id) => seen.add(id));
     state.examAttempts.push({ answers: picked.questionIds.map((questionId) => ({ questionId })) });
   }
@@ -204,8 +219,7 @@ test('selection exhausts every unseen question before reusing any seen one', () 
   const sixth = Exam.selectExamQuestions(content, subjectTest, state, 'unseen-round-5');
   assert.equal(sixth.ok, true);
   assert.equal(sixth.questionIds.length, 30);
-  assert.equal(sixth.questionIds.some((id) => seen.has(id)), false, 'sixth round must use 30 of the 54 unseen English questions');
-  assert.equal(Exam.getExamPoolCounts(content).english - seen.size >= 30, true);
+  assert.equal(sixth.questionIds.some((id) => seen.has(id)), false, 'sixth round must use the 30 remaining unseen English questions');
 });
 
 test('selection seed is deterministic for a blueprint and attempt history', () => {
@@ -225,7 +239,7 @@ test('selection seed is deterministic for a blueprint and attempt history', () =
 test('content validation fails when a subject pool is below its exam marks quota', () => {
   const raw = makeRaw();
   const ethicsAuthored = raw.questions.filter((q) => q.subjectId === 'ethics');
-  const keepAuthored = raw.meta.marks.ethics - 2; // plus 1 card example leaves pool = marks - 1
+  const keepAuthored = raw.meta.marks.ethics - 1;
   for (const remove of ethicsAuthored.slice(keepAuthored)) {
     raw.questions.splice(raw.questions.indexOf(remove), 1);
   }
@@ -233,6 +247,21 @@ test('content validation fails when a subject pool is below its exam marks quota
   assert.equal(result.ok, false);
   assert.equal(result.stats.questionsBySubject.ethics, raw.meta.marks.ethics - 1);
   assert.ok(result.errors.some((error) => /ethics/i.test(error) && /at least 15|quota|needed/i.test(error)), result.errors.join('\n'));
+});
+
+test('a full mock from the compiled bank can be sanitised and resumed after reload', () => {
+  const content = contentFor(loadRealRaw());
+  const state = Core.createInitialState(content.meta, '2026-12-26');
+  const full = Exam.getExamBlueprint(content, 'full-01');
+  const started = Exam.startExam(content, state, full, {
+    nowIso: '2026-12-26T10:00:00.000Z', id: 'att-real-resume', seed: 'real'
+  });
+  assert.equal(started.ok, true);
+  assert.equal(started.activeExam.questions.length, 200);
+  assert.ok(started.activeExam.questions.every((q) => q.sourceType === 'compiled-bcs' && q.sourceRef));
+  const resumed = Exam.sanitizeActiveExam(JSON.parse(JSON.stringify(started.activeExam)));
+  assert.ok(resumed, 'compiled questions with no card/topic link stay resumable');
+  assert.equal(resumed.id, 'att-real-resume');
 });
 
 test('starting an exam freezes questions and handles answer, flag and time updates', () => {

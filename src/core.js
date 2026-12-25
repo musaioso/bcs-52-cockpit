@@ -32,7 +32,7 @@
     return Array.isArray(value) && value.every(isText);
   }
 
-  const SOURCE_TYPES = ['actual-bcs', 'recalled-bcs', 'bcs-style'];
+  const SOURCE_TYPES = ['actual-bcs', 'recalled-bcs', 'compiled-bcs', 'bcs-style'];
 
   function validateQuestion(question, prefix, errors) {
     if (!isObj(question)) {
@@ -177,7 +177,7 @@
       cardsById,
       subjectsById
     };
-    flat.questionBank = ExamCore.buildQuestionBank(flat, source.questions);
+    flat.questionBank = ExamCore.buildQuestionBank(flat, source.questions, source.examQuestions);
     flat.questionsById = flat.questionBank.byId;
     return flat;
   }
@@ -198,6 +198,7 @@
       readyNonStrengthP0P1: 0,
       questionsTotal: 0,
       questionsAuthored: 0,
+      questionsCompiled: 0,
       questionsBySubject: {}
     };
 
@@ -573,6 +574,7 @@
       const bankStats = ExamCore.validateQuestionBank(raw, errors);
       stats.questionsTotal = bankStats.total;
       stats.questionsAuthored = bankStats.authored;
+      stats.questionsCompiled = bankStats.compiled;
       stats.questionsBySubject = bankStats.bySubject;
     } catch (error) {
       errors.push(`Validation could not complete: ${error && error.message ? error.message : String(error)}`);

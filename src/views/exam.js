@@ -47,6 +47,9 @@
   function sourceLabel(question) {
     if (question.sourceType === 'actual-bcs') return `Actual BCS (${question.sourceYear})`;
     if (question.sourceType === 'recalled-bcs') return `Recalled BCS (${question.sourceYear})`;
+    if (question.sourceType === 'compiled-bcs') {
+      return `Compiled past paper — ${question.sourceYear}${question.sourceRef ? ` · ${question.sourceRef}` : ''} (independent bd3schools compilation, not official BPSC)`;
+    }
     return 'BCS-style practice question';
   }
 

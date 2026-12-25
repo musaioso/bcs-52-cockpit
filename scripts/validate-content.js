@@ -21,7 +21,7 @@ function loadRealRaw() {
   const root = path.resolve(__dirname, '..');
   const dataDir = path.join(root, 'data');
   delete globalThis.BCS_RAW;
-  const files = ['meta.js', ...SUBJECT_IDS.map((id) => `subjects/${id}.js`)];
+  const files = ['meta.js', ...SUBJECT_IDS.map((id) => `subjects/${id}.js`), 'exam-bank.js'];
   for (const rel of files) {
     const file = path.join(dataDir, rel);
     if (!fs.existsSync(file)) throw new Error(`Missing data file: data/${rel}`);
@@ -57,7 +57,10 @@ function main() {
       `patternsReady=${s.patternsReady}`,
       `sourceLines=${s.sourceLines}`,
       `readyStrengthByDefaultProfile=${s.readyStrengthByDefaultProfile}`,
-      `readyNonStrengthP0P1=${s.readyNonStrengthP0P1}`
+      `readyNonStrengthP0P1=${s.readyNonStrengthP0P1}`,
+      `examQuestions=${s.questionsTotal}`,
+      `compiledQuestions=${s.questionsCompiled}`,
+      `authoredQuestions=${s.questionsAuthored}`
     ].join(' ')
   );
 
