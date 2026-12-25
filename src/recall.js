@@ -160,6 +160,7 @@
   }
 
   function deckMeta(content, state, todayKey, deckId, items) {
+    const langBn = Boolean(state && isObj(state.settings) && state.settings.displayLanguage === 'bn-first');
     const entries = recallEntries(state);
     let fresh = 0;
     let due = 0;
@@ -173,20 +174,37 @@
     const subject = deckId.startsWith('subject-')
       ? content.subjectsById && content.subjectsById[deckId.slice('subject-'.length)]
       : null;
-    const titles = {
+    const subjectTitle = subject ? (langBn ? (subject.titleBn || subject.title) : subject.title) : '';
+    const titlesEn = {
       weak: 'Weak items',
       due: 'Due now',
       bookmarked: 'Bookmarked cards'
     };
-    const descriptions = {
+    const titlesBn = {
+      weak: 'দুর্বল আইটেম',
+      due: 'এখন বাকি',
+      bookmarked: 'বুকমার্ক করা কার্ড'
+    };
+    const descriptionsEn = {
       weak: 'Flashcards from cards marked “needs another pass”, plus any item you graded Again before.',
       due: 'Seen cards whose spaced-repetition date has arrived.',
       bookmarked: 'Checks and recalls from the cards you bookmarked.'
     };
+    const descriptionsBn = {
+      weak: '“আরেকবার দেখা দরকার” চিহ্নিত কার্ডের ফ্ল্যাশকার্ড, সঙ্গে আগে Again দেওয়া যেকোনো আইটেম।',
+      due: 'যেসব দেখে নেওয়া কার্ডের ব্যবধানভিত্তিক পুনরালোচনার তারিখ এসেছে।',
+      bookmarked: 'আপনি বুকমার্ক করা কার্ডের দ্রুত যাচাই ও চূড়ান্ত রিকল।'
+    };
+    const titles = langBn ? titlesBn : titlesEn;
+    const descriptions = langBn ? descriptionsBn : descriptionsEn;
     return {
       id: deckId,
-      title: titles[deckId] || (subject ? subject.title : deckId),
-      description: descriptions[deckId] || (subject ? `All quick checks and final recalls in ${subject.title}.` : ''),
+      title: titles[deckId] || (subject ? subjectTitle : deckId),
+      description: descriptions[deckId] || (subject
+        ? (langBn
+          ? `${subjectTitle}-এর সব দ্রুত যাচাই ও চূড়ান্ত রিকল।`
+          : `All quick checks and final recalls in ${subjectTitle}.`)
+        : ''),
       subjectId: subject ? subject.id : null,
       itemCount: items.length,
       newCount: fresh,

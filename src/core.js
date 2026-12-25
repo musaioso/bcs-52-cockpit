@@ -114,6 +114,93 @@
     return null;
   }
 
+  function validateBilingualContent(bilingual, errors) {
+    const stats = { terms: 0, subjects: 0 };
+    if (!isObj(bilingual)) {
+      errors.push('bilingual content is missing or invalid.');
+      return stats;
+    }
+    if (!isText(bilingual.reviewed)) errors.push('bilingual.reviewed must be a non-empty date or note.');
+    const glossary = Array.isArray(bilingual.glossary) ? bilingual.glossary : null;
+    if (!glossary || glossary.length === 0) {
+      errors.push('bilingual.glossary must be a non-empty array.');
+    } else {
+      const seenIds = new Set();
+      const coveredSubjects = new Set();
+      const hasBengali = (value) => /[\u0980-\u09FF]/.test(String(value || ''));
+      const hasPlaceholder = (value) => /TBD|TODO|placeholder|lorem ipsum|\?\?\?|\uFFFD/i.test(String(value || ''));
+      glossary.forEach((entry, index) => {
+        const label = `bilingual.glossary[${index}]`;
+        if (!isObj(entry)) {
+          errors.push(`${label} must be an object.`);
+          return;
+        }
+        if (!isText(entry.id)) {
+          errors.push(`${label}.id must be non-empty.`);
+        } else if (seenIds.has(entry.id)) {
+          errors.push(`duplicate bilingual glossary id "${entry.id}".`);
+        } else {
+          seenIds.add(entry.id);
+        }
+        if (!isText(entry.subjectId) || !(entry.subjectId in FIXED_MARKS || entry.subjectId === 'general')) {
+          errors.push(`${label}.subjectId must be a known subject or "general".`);
+        } else if (entry.subjectId in FIXED_MARKS) {
+          coveredSubjects.add(entry.subjectId);
+        }
+        for (const field of ['en', 'bn', 'noteEn', 'noteBn']) {
+          if (!isText(entry[field])) errors.push(`${label}.${field} must be non-empty.`);
+          else if (hasPlaceholder(entry[field])) errors.push(`${label}.${field} contains placeholder text.`);
+        }
+        if (isText(entry.bn) && !hasBengali(entry.bn)) errors.push(`${label}.bn must contain Bangla text.`);
+        if (isText(entry.noteBn) && !hasBengali(entry.noteBn)) errors.push(`${label}.noteBn must contain Bangla text.`);
+        stats.terms++;
+      });
+      for (const subjectId of Object.keys(FIXED_MARKS)) {
+        if (!coveredSubjects.has(subjectId)) {
+          errors.push(`bilingual glossary must include at least one term for subject "${subjectId}".`);
+        }
+      }
+    }
+    const subjects = isObj(bilingual.subjects) ? bilingual.subjects : null;
+    if (!subjects) {
+      errors.push('bilingual.subjects must be an object covering all 10 subjects.');
+    } else {
+      const hasBengali = (value) => /[\u0980-\u09FF]/.test(String(value || ''));
+      const hasPlaceholder = (value) => /TBD|TODO|placeholder|lorem ipsum|\?\?\?|\uFFFD/i.test(String(value || ''));
+      for (const key of Object.keys(subjects)) {
+        if (!(key in FIXED_MARKS)) errors.push(`bilingual.subjects contains unknown subject "${key}".`);
+      }
+      for (const subjectId of Object.keys(FIXED_MARKS)) {
+        const note = subjects[subjectId];
+        const label = `bilingual.subjects.${subjectId}`;
+        if (!isObj(note)) {
+          errors.push(`${label} is missing.`);
+          continue;
+        }
+        let ok = true;
+        for (const field of ['keyEn', 'keyBn', 'noteEn', 'noteBn']) {
+          if (!isText(note[field])) {
+            errors.push(`${label}.${field} must be non-empty.`);
+            ok = false;
+          } else if (hasPlaceholder(note[field])) {
+            errors.push(`${label}.${field} contains placeholder text.`);
+            ok = false;
+          }
+        }
+        if (isText(note.keyBn) && !hasBengali(note.keyBn)) {
+          errors.push(`${label}.keyBn must contain Bangla text.`);
+          ok = false;
+        }
+        if (isText(note.noteBn) && !hasBengali(note.noteBn)) {
+          errors.push(`${label}.noteBn must contain Bangla text.`);
+          ok = false;
+        }
+        if (ok) stats.subjects++;
+      }
+    }
+    return stats;
+  }
+
   function flattenContent(raw) {
     const source = isObj(raw) ? raw : {};
     const rawSubjects = Array.isArray(source.subjects) ? source.subjects : [];
@@ -168,6 +255,9 @@
     const flat = {
       meta: source.meta,
       subjectGuides: isObj(source.subjectGuides) ? source.subjectGuides : {},
+      bilingual: isObj(source.bilingual)
+        ? source.bilingual
+        : { reviewed: '', glossary: [], subjects: {} },
       subjects: rawSubjects,
       chapters,
       topics,
@@ -200,7 +290,9 @@
       questionsTotal: 0,
       questionsAuthored: 0,
       questionsCompiled: 0,
-      questionsBySubject: {}
+      questionsBySubject: {},
+      bilingualTerms: 0,
+      bilingualSubjects: 0
     };
 
     try {
@@ -577,6 +669,10 @@
       stats.questionsAuthored = bankStats.authored;
       stats.questionsCompiled = bankStats.compiled;
       stats.questionsBySubject = bankStats.bySubject;
+
+      const bilingualStats = validateBilingualContent(raw.bilingual, errors);
+      stats.bilingualTerms = bilingualStats.terms;
+      stats.bilingualSubjects = bilingualStats.subjects;
     } catch (error) {
       errors.push(`Validation could not complete: ${error && error.message ? error.message : String(error)}`);
     }
@@ -656,6 +752,15 @@
   const NOTE_TARGET_RE = /^(card|question|fact):.+$/;
   const NOTE_MAX_LENGTH = 4000;
   const BOOKMARK_MAX_ITEMS = 500;
+  const DISPLAY_LANGUAGES = ['en', 'bn-first'];
+
+  function normalizeDisplayLanguage(value) {
+    return value === 'bn-first' ? 'bn-first' : 'en';
+  }
+
+  function isBanglaFirst(state) {
+    return Boolean(state && isObj(state.settings) && state.settings.displayLanguage === 'bn-first');
+  }
 
   function emptyBookmarks() {
     return { cards: {}, questions: {}, facts: {} };
@@ -672,7 +777,8 @@
         bufferDays: clampNumber(source.bufferDaysDefault, 12, 0, 30),
         profileTags: Array.isArray(source.defaultProfileTags)
           ? source.defaultProfileTags.filter(isText).slice()
-          : []
+          : [],
+        displayLanguage: 'en'
       },
       progress: {},
       history: [],
@@ -1032,7 +1138,8 @@
           examDate: fresh.settings.examDate,
           normalCapacity: fresh.settings.normalCapacity,
           bufferDays: fresh.settings.bufferDays,
-          profileTags: fresh.settings.profileTags.slice()
+          profileTags: fresh.settings.profileTags.slice(),
+          displayLanguage: fresh.settings.displayLanguage
         },
         progress: {},
         history: [],
@@ -1066,6 +1173,7 @@
         }
         if (tags.length > 0) next.settings.profileTags = tags;
       }
+      next.settings.displayLanguage = normalizeDisplayLanguage(settings.displayLanguage);
 
       if (isObj(candidate.progress)) {
         for (const [cardId, entry] of Object.entries(candidate.progress)) {
@@ -1148,6 +1256,12 @@
     }
     if (new Set(settings.profileTags).size !== settings.profileTags.length) {
       return 'Progress file has duplicate strength profile tags.';
+    }
+    if (
+      Object.prototype.hasOwnProperty.call(settings, 'displayLanguage') &&
+      !DISPLAY_LANGUAGES.includes(settings.displayLanguage)
+    ) {
+      return 'Progress file has an invalid display language.';
     }
     if (!isObj(candidate.progress)) return 'Progress file has an invalid progress block.';
     for (const [cardId, entry] of Object.entries(candidate.progress)) {
@@ -1604,6 +1718,9 @@
     Readiness,
     Recall,
     STATE_VERSION,
+    DISPLAY_LANGUAGES,
+    normalizeDisplayLanguage,
+    isBanglaFirst,
     BOOKMARK_KINDS,
     NOTE_MAX_LENGTH,
     isBookmarked,

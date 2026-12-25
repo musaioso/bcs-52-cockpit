@@ -28,7 +28,8 @@ test('createInitialState uses defaults and copies profile tags', () => {
       examDate: '2027-03-01',
       normalCapacity: 3,
       bufferDays: 12,
-      profileTags: ['english-grammar', 'math', 'mental']
+      profileTags: ['english-grammar', 'math', 'mental'],
+      displayLanguage: 'en'
     },
     progress: {},
     history: [],

@@ -27,21 +27,29 @@
   let syncPollTimer = null;
   let recallSession = null;
 
+  function isBnUi() {
+    return Boolean(state && state.settings && state.settings.displayLanguage === 'bn-first');
+  }
+
+  function T(en, bnText) {
+    return isBnUi() ? bnText : en;
+  }
+
   const NAV = [
-    { id: 'today', label: 'Today', href: '#/today', active: ['today', 'card', 'drill'] },
-    { id: 'exams', label: 'Exams', href: '#/exams', active: ['exams'] },
-    { id: 'map', label: 'Full Map', href: '#/map', active: ['map', 'coverage', 'more', 'subjects'] },
-    { id: 'patterns', label: 'Pattern Lab', href: '#/patterns', active: ['patterns'] },
-    { id: 'plan', label: 'Plan', href: '#/plan', active: ['plan'] },
-    { id: 'settings', label: 'Settings', href: '#/settings', active: ['settings'] }
+    { id: 'today', label: 'Today', labelBn: 'আজ', href: '#/today', active: ['today', 'card', 'drill'] },
+    { id: 'exams', label: 'Exams', labelBn: 'পরীক্ষা', href: '#/exams', active: ['exams'] },
+    { id: 'map', label: 'Full Map', labelBn: 'পূর্ণ মানচিত্র', href: '#/map', active: ['map', 'coverage', 'more', 'subjects', 'glossary'] },
+    { id: 'patterns', label: 'Pattern Lab', labelBn: 'প্যাটার্ন ল্যাব', href: '#/patterns', active: ['patterns'] },
+    { id: 'plan', label: 'Plan', labelBn: 'পরিকল্পনা', href: '#/plan', active: ['plan'] },
+    { id: 'settings', label: 'Settings', labelBn: 'সেটিংস', href: '#/settings', active: ['settings'] }
   ];
 
   const MOBILE_TABS = [
-    { id: 'today', label: 'Today', href: '#/today', active: ['today', 'card', 'drill'], icon: 'today' },
-    { id: 'exams', label: 'Exams', href: '#/exams', active: ['exams'], icon: 'exams' },
-    { id: 'map', label: 'Map', href: '#/map', active: ['map', 'subjects'], icon: 'map' },
-    { id: 'patterns', label: 'Lab', href: '#/patterns', active: ['patterns'], icon: 'patterns' },
-    { id: 'plan', label: 'Plan', href: '#/plan', active: ['plan'], icon: 'plan' }
+    { id: 'today', label: 'Today', labelBn: 'আজ', href: '#/today', active: ['today', 'card', 'drill'], icon: 'today' },
+    { id: 'exams', label: 'Exams', labelBn: 'পরীক্ষা', href: '#/exams', active: ['exams'], icon: 'exams' },
+    { id: 'map', label: 'Map', labelBn: 'মানচিত্র', href: '#/map', active: ['map', 'subjects'], icon: 'map' },
+    { id: 'patterns', label: 'Lab', labelBn: 'ল্যাব', href: '#/patterns', active: ['patterns'], icon: 'patterns' },
+    { id: 'plan', label: 'Plan', labelBn: 'পরিকল্পনা', href: '#/plan', active: ['plan'], icon: 'plan' }
   ];
 
   const TAB_ICONS = {
@@ -132,6 +140,7 @@
       return { name: 'patternList', params: { subject: query.subject || '' }, query, key: 'patterns' };
     }
     if (first === 'readiness') return { name: 'readiness', params: {}, query, key: 'plan' };
+    if (first === 'glossary') return { name: 'glossary', params: {}, query, key: 'more' };
     if (first === 'recall') {
       if (segments[1]) return { name: 'recallDeck', params: { id: segments[1] }, query, key: 'recall' };
       return { name: 'recall', params: {}, query, key: 'recall' };
@@ -144,18 +153,18 @@
 
   function notFoundView() {
     return `
-      <section class="panel empty-panel">
-        <p class="kicker">Page not found</p>
-        <h1>That page is not here.</h1>
-        <p class="lede">The link may be old or mistyped. Today is always one tap away.</p>
-        <a class="btn btn-secondary" href="#/today">Back to Today</a>
+      <section class="panel empty-panel"${isBnUi() ? ' lang="bn"' : ''}>
+        <p class="kicker">${esc(T('Page not found', 'পাতা পাওয়া যায়নি'))}</p>
+        <h1>${esc(T('That page is not here.', 'এই পাতাটি এখানে নেই।'))}</h1>
+        <p class="lede">${esc(T('The link may be old or mistyped. Today is always one tap away.', 'লিংকটি পুরোনো বা ভুল হতে পারে। আজ সবসময় এক ট্যাপ দূরে।'))}</p>
+        <a class="btn btn-secondary" href="#/today">${esc(T('Back to Today', 'আজ-এ ফিরুন'))}</a>
       </section>`;
   }
 
   function navigation(routeKey) {
     return NAV.map((item) => {
       const active = item.active.includes(routeKey);
-      return `<a class="nav-link${active ? ' is-active' : ''}" href="${item.href}"${active ? ' aria-current="page"' : ''}>${esc(item.label)}</a>`;
+      return `<a class="nav-link${active ? ' is-active' : ''}" href="${item.href}"${active ? ' aria-current="page"' : ''}>${esc(T(item.label, item.labelBn))}</a>`;
     }).join('');
   }
 
@@ -166,53 +175,67 @@
   function mobileNavigation(routeKey) {
     const tabs = MOBILE_TABS.map((item) => {
       const active = item.active.includes(routeKey);
-      return `<a class="nav-link tab-link${active ? ' is-active' : ''}" href="${item.href}"${active ? ' aria-current="page"' : ''}>${tabIcon(item.icon)}<span>${esc(item.label)}</span></a>`;
+      return `<a class="nav-link tab-link${active ? ' is-active' : ''}" href="${item.href}"${active ? ' aria-current="page"' : ''}>${tabIcon(item.icon)}<span>${esc(T(item.label, item.labelBn))}</span></a>`;
     });
-    const moreActive = routeKey === 'more' || routeKey === 'settings' || routeKey === 'recall';
-    tabs.push(`<button type="button" class="nav-link tab-link tab-more${moreActive ? ' is-active' : ''}" data-action="more-open" aria-haspopup="dialog" aria-controls="more-sheet"${moreActive ? ' aria-current="page"' : ''}>${tabIcon('more')}<span>More</span></button>`);
+    const moreActive = routeKey === 'more' || routeKey === 'settings' || routeKey === 'recall' || routeKey === 'glossary';
+    tabs.push(`<button type="button" class="nav-link tab-link tab-more${moreActive ? ' is-active' : ''}" data-action="more-open" aria-haspopup="dialog" aria-controls="more-sheet"${moreActive ? ' aria-current="page"' : ''}>${tabIcon('more')}<span>${esc(T('More', 'আরও'))}</span></button>`);
     return tabs.join('');
   }
 
   function moreSheet() {
     return `
-      <dialog class="sheet more-sheet" id="more-sheet" aria-labelledby="more-sheet-title">
+      <dialog class="sheet more-sheet" id="more-sheet" aria-labelledby="more-sheet-title"${isBnUi() ? ' lang="bn"' : ''}>
         <div class="sheet-head">
-          <h2 id="more-sheet-title">More</h2>
-          <button type="button" class="btn btn-quiet btn-small" data-action="more-close">Close</button>
+          <h2 id="more-sheet-title">${esc(T('More', 'আরও'))}</h2>
+          <button type="button" class="btn btn-quiet btn-small" data-action="more-close">${esc(T('Close', 'বন্ধ করুন'))}</button>
         </div>
-        <nav class="more-links" aria-label="More destinations">
-          <a class="more-link" href="#/readiness"><strong>Readiness Dashboard</strong><span>Subject heatmap, accuracy, pace, trends and next best actions</span></a>
-          <a class="more-link" href="#/recall"><strong>Recall Gym · Bookmarks · Notes</strong><span>Flashcard decks with spaced repetition, saved cards/questions/facts and personal notes</span></a>
-          <a class="more-link" href="#/subjects"><strong>Subject Command Centres</strong><span>Progress, tests, patterns and a rapid revision sheet for each subject</span></a>
-          <a class="more-link" href="#/coverage"><strong>Coverage</strong><span>Every official syllabus line, mapped to your cards</span></a>
-          <a class="more-link" href="#/settings"><strong>Settings</strong><span>Exam date, daily capacity, sync, export and reset</span></a>
+        <nav class="more-links" aria-label="${esc(T('More destinations', 'আরও গন্তব্য'))}">
+          <a class="more-link" href="#/readiness"><strong>${esc(T('Readiness Dashboard', 'প্রস্তুতি ড্যাশবোর্ড'))}</strong><span>${esc(T('Subject heatmap, accuracy, pace, trends and next best actions', 'বিষয়ভিত্তিক হিটম্যাপ, নির্ভুলতা, গতি, প্রবণতা ও পরের সেরা কাজ'))}</span></a>
+          <a class="more-link" href="#/recall"><strong>${esc(T('Recall Gym · Bookmarks · Notes', 'রিকল জিম · বুকমার্ক · নোট'))}</strong><span>${esc(T('Flashcard decks with spaced repetition, saved cards/questions/facts and personal notes', 'ব্যবধানভিত্তিক পুনরালোচনার ফ্ল্যাশকার্ড ডেক, সংরক্ষিত কার্ড/প্রশ্ন/তথ্য ও ব্যক্তিগত নোট'))}</span></a>
+          <a class="more-link" href="#/subjects"><strong>${esc(T('Subject Command Centres', 'বিষয় কমান্ড সেন্টার'))}</strong><span>${esc(T('Progress, tests, patterns and a rapid revision sheet for each subject', 'প্রতিটি বিষয়ের অগ্রগতি, পরীক্ষা, ধরন ও দ্রুত পুনরালোচনার শিট'))}</span></a>
+          <a class="more-link" href="#/glossary"><strong>${esc(T('Bilingual Glossary', 'দ্বিভাষিক শব্দকোষ'))}</strong><span>${esc(T('Key exam terms and per-subject notes in English and Bangla', 'পরীক্ষার গুরুত্বপূর্ণ পরিভাষা ও বিষয়ভিত্তিক নোট ইংরেজি ও বাংলায়'))}</span></a>
+          <a class="more-link" href="#/coverage"><strong>${esc(T('Coverage', 'কভারেজ'))}</strong><span>${esc(T('Every official syllabus line, mapped to your cards', 'সরকারি সিলেবাসের প্রতিটি লাইন, আপনার কার্ডের সঙ্গে যুক্ত'))}</span></a>
+          <a class="more-link" href="#/settings"><strong>${esc(T('Settings', 'সেটিংস'))}</strong><span>${esc(T('Exam date, daily capacity, sync, export and reset', 'পরীক্ষার তারিখ, দৈনিক সীমা, সিঙ্ক, এক্সপোর্ট ও রিসেট'))}</span></a>
         </nav>
       </dialog>`;
   }
 
+  function languageToggle() {
+    const bn = isBnUi();
+    const label = bn ? 'English' : 'বাংলা';
+    const desc = bn
+      ? 'Switch interface language to English'
+      : 'Switch interface language to Bangla-first bilingual mode';
+    return `<button type="button" class="btn btn-quiet btn-small lang-toggle" data-action="language-toggle" aria-label="${esc(desc)}" title="${esc(desc)}"><span lang="${bn ? 'en' : 'bn'}" aria-hidden="true">${esc(label)}</span></button>`;
+  }
+
   function shell(route, viewHtml) {
     const meta = (content && content.meta) || {};
+    const bn = isBnUi();
     const noticeHtml = notice ? `
       <div class="notice notice-${esc(noticeKind)}" role="status">
         <span>${esc(notice)}</span>
-        <button type="button" class="notice-close" data-action="dismiss-notice" aria-label="Dismiss notice">×</button>
+        <button type="button" class="notice-close" data-action="dismiss-notice" aria-label="${esc(T('Dismiss notice', 'বার্তা সরান'))}">×</button>
       </div>` : '';
     const sourceLine = [
-      meta.syllabusBasis ? `Syllabus basis: ${meta.syllabusBasis}.` : '',
-      meta.circularStatus ? `${meta.circularStatus}.` : '',
-      meta.contentCurrentThrough ? `Content current through ${meta.contentCurrentThrough}.` : ''
+      meta.syllabusBasis ? `${T('Syllabus basis:', 'সিলেবাসের ভিত্তি:')} ${meta.syllabusBasis}.` : '',
+      meta.circularStatus ? (bn ? `৫২তম বিজ্ঞপ্তি: ${meta.circularStatus}.` : `${meta.circularStatus}.`) : '',
+      meta.contentCurrentThrough ? `${T('Content current through', 'কনটেন্ট হালনাগাদ')} ${meta.contentCurrentThrough}.` : ''
     ].filter(Boolean).join(' ');
     const focusFlow = route.name === 'card' || route.name === 'examTake';
 
     return `
-      <div class="app-shell${focusFlow ? ' is-focus-flow' : ''}">
+      <div class="app-shell${focusFlow ? ' is-focus-flow' : ''}"${bn ? ' lang="bn"' : ' lang="en"'}>
         <header class="site-header">
           <div class="header-inner">
-            <a class="brand" href="#/today" aria-label="BCS 52 Cockpit home">
+            <a class="brand" href="#/today" aria-label="${esc(T('BCS 52 Cockpit home', 'বিসিএস ৫২ ককপিট হোম'))}">
               <span class="brand-mark" aria-hidden="true">52</span>
-              <span class="brand-text"><strong>BCS 52 Cockpit</strong><small>one card at a time</small></span>
+              <span class="brand-text"><strong>${esc(T('BCS 52 Cockpit', 'বিসিএস ৫২ ককপিট'))}</strong><small>${esc(T('one card at a time', 'একবারে একটি কার্ড'))}</small></span>
             </a>
-            <nav class="site-nav site-nav-desktop" aria-label="Main navigation">${navigation(route.key)}</nav>
+            <div class="header-tools">
+              <nav class="site-nav site-nav-desktop" aria-label="${esc(T('Main navigation', 'প্রধান নেভিগেশন'))}">${navigation(route.key)}</nav>
+              ${languageToggle()}
+            </div>
           </div>
         </header>
         <main id="main" class="site-main" tabindex="-1">
@@ -221,9 +244,10 @@
         </main>
         <footer class="site-footer">
           ${sourceLine ? `<p>${esc(sourceLine)}</p>` : ''}
-          <p>Personal study cockpit. Not an official BPSC publication.</p>
+          <p>${esc(T('Personal study cockpit. Not an official BPSC publication.', 'ব্যক্তিগত স্টাডি ককপিট। এটি বিসিএস পিএসসি-র সরকারি প্রকাশনা নয়।'))}</p>
+          <p><a class="inline-link" href="#/glossary">${esc(T('Bilingual glossary · শব্দকোষ', 'দ্বিভাষিক শব্দকোষ · Glossary'))}</a></p>
         </footer>
-        <nav class="site-nav site-nav-mobile" aria-label="Mobile navigation">${mobileNavigation(route.key)}</nav>
+        <nav class="site-nav site-nav-mobile" aria-label="${esc(T('Mobile navigation', 'মোবাইল নেভিগেশন'))}">${mobileNavigation(route.key)}</nav>
         ${moreSheet()}
       </div>`;
   }
@@ -231,10 +255,31 @@
   function persist() {
     const saved = store.save(Core.exportState(state));
     if (!saved) {
-      setNotice('Could not save progress to this browser. Use Export in Settings before closing if you want a backup.', 'warn');
+      setNotice(T('Could not save progress to this browser. Use Export in Settings before closing if you want a backup.', 'এই ব্রাউজারে অগ্রগতি সংরক্ষণ করা যায়নি। বন্ধ করার আগে ব্যাকআপ নিতে সেটিংসে এক্সপোর্ট করুন।'), 'warn');
     }
     if (sync && sync.isConfigured()) sync.requestSync(600);
     return saved;
+  }
+
+  function localizeSyncUi(ui) {
+    if (!isBnUi()) return ui;
+    let statusText = ui.statusText;
+    if (ui.status === 'off') statusText = 'বন্ধ — অগ্রগতি শুধু এই ব্রাউজারে সংরক্ষিত।';
+    else if (ui.status === 'syncing') statusText = 'চালু — এই মুহূর্তে সিঙ্ক হচ্ছে…';
+    else if (ui.status === 'offline') statusText = 'চালু — এখন অফলাইন। পরিবর্তন এই ডিভাইসে থাকবে এবং সংযোগ ফিরলে সিঙ্ক হবে।';
+    else if (ui.status === 'error') statusText = 'চালু — সিঙ্ক শেষ করা যায়নি। স্থানীয় অগ্রগতি নিরাপদ; আবার চেষ্টা হবে।';
+    else if (ui.status === 'synced' || ui.status === 'idle') {
+      if (ui.lastSyncedAt) {
+        let time = '';
+        try { time = new Date(ui.lastSyncedAt).toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' }); } catch (_error) { time = ''; }
+        statusText = time
+          ? `চালু — স্বয়ংক্রিয় সিঙ্ক সক্রিয়। শেষ সিঙ্ক ${time}।`
+          : 'চালু — স্বয়ংক্রিয় সিঙ্ক সক্রিয়।';
+      } else {
+        statusText = 'চালু — স্বয়ংক্রিয় সিঙ্ক সক্রিয়। প্রথম সিঙ্কের অপেক্ষায়।';
+      }
+    }
+    return { ...ui, statusText };
   }
 
   function getSyncUi() {
@@ -242,11 +287,11 @@
       return {
         configured: false,
         status: 'off',
-        statusText: 'Off — progress is saved in this browser only.',
+        statusText: T('Off — progress is saved in this browser only.', 'বন্ধ — অগ্রগতি শুধু এই ব্রাউজারে সংরক্ষিত।'),
         link: ''
       };
     }
-    const ui = sync.getUi();
+    const ui = localizeSyncUi(sync.getUi());
     const token = ui.token || '';
     return {
       configured: ui.configured,
@@ -261,10 +306,10 @@
     try {
       const saved = store.save(Core.exportState(state));
       if (!saved) {
-        setNotice('Synced progress could not be saved to this browser. Use Export before closing if you want a backup.', 'warn');
+        setNotice(T('Synced progress could not be saved to this browser. Use Export before closing if you want a backup.', 'সিঙ্ক করা অগ্রগতি এই ব্রাউজারে সংরক্ষণ করা যায়নি। বন্ধ করার আগে ব্যাকআপ নিতে এক্সপোর্ট করুন।'), 'warn');
       }
     } catch (_error) {
-      setNotice('Synced progress could not be saved to this browser. Use Export before closing if you want a backup.', 'warn');
+      setNotice(T('Synced progress could not be saved to this browser. Use Export before closing if you want a backup.', 'সিঙ্ক করা অগ্রগতি এই ব্রাউজারে সংরক্ষণ করা যায়নি। বন্ধ করার আগে ব্যাকআপ নিতে এক্সপোর্ট করুন।'), 'warn');
     }
     if (!['settings', 'card', 'drill', 'examTake', 'recallDeck'].includes(renderedRouteName)) {
       render();
@@ -345,15 +390,18 @@
     activeExam = null;
     if (activeStore) activeStore.clear();
     if (submitted.error) {
-      setNotice(`An exam in progress could not be submitted: ${submitted.error}`, 'warn');
+      setNotice(T(`An exam in progress could not be submitted: ${submitted.error}`, `চলমান পরীক্ষাটি জমা দেওয়া যায়নি: ${submitted.error}`), 'warn');
       return null;
     }
     state = submitted.state;
     const saved = persist();
     setNotice(
       saved
-        ? 'Time ran out. Your answers were submitted.'
-        : 'Time ran out and the exam was scored, but it could not be saved to this browser. Keep this tab open and export your progress from Settings.',
+        ? T('Time ran out. Your answers were submitted.', 'সময় শেষ হয়েছে। আপনার উত্তর জমা দেওয়া হয়েছে।')
+        : T(
+          'Time ran out and the exam was scored, but it could not be saved to this browser. Keep this tab open and export your progress from Settings.',
+          'সময় শেষ হয়েছে এবং পরীক্ষার নম্বর দেওয়া হয়েছে, তবে এই ব্রাউজারে তা সংরক্ষণ করা যায়নি। ট্যাবটি খোলা রাখুন এবং সেটিংস থেকে অগ্রগতি এক্সপোর্ট করুন।'
+        ),
       saved ? 'info' : 'warn'
     );
     return submitted.attempt.id;
@@ -369,7 +417,7 @@
     activeExam = null;
     if (activeStore) activeStore.clear();
     if (submitted.error) {
-      setNotice(`The exam could not be submitted: ${submitted.error}`, 'warn');
+      setNotice(T(`The exam could not be submitted: ${submitted.error}`, `পরীক্ষাটি জমা দেওয়া যায়নি: ${submitted.error}`), 'warn');
       render();
       return;
     }
@@ -377,8 +425,11 @@
     const saved = persist();
     setNotice(
       saved
-        ? 'Time ran out. Your answers were submitted.'
-        : 'Time ran out and the exam was scored, but it could not be saved to this browser. Keep this tab open and export your progress from Settings.',
+        ? T('Time ran out. Your answers were submitted.', 'সময় শেষ হয়েছে। আপনার উত্তর জমা দেওয়া হয়েছে।')
+        : T(
+          'Time ran out and the exam was scored, but it could not be saved to this browser. Keep this tab open and export your progress from Settings.',
+          'সময় শেষ হয়েছে এবং পরীক্ষার নম্বর দেওয়া হয়েছে, তবে এই ব্রাউজারে তা সংরক্ষণ করা যায়নি। ট্যাবটি খোলা রাখুন এবং সেটিংস থেকে অগ্রগতি এক্সপোর্ট করুন।'
+        ),
       saved ? 'info' : 'warn'
     );
     go(`#/exams/result/${encodeURIComponent(submitted.attempt.id)}`);
@@ -418,6 +469,13 @@
   function render() {
     todayKey = Core.dayKey(new Date());
     stopExamTimer();
+    const bn = isBnUi();
+    try {
+      document.documentElement.lang = bn ? 'bn' : 'en';
+      document.title = bn ? 'বিসিএস ৫২ ককপিট — একবারে একটি কার্ড' : 'BCS 52 Cockpit — one card at a time';
+      const skip = document.querySelector('.skip-link');
+      if (skip) skip.textContent = bn ? 'মূল বিষয়বস্তুতে যান' : 'Skip to content';
+    } catch (_error) {}
     const route = parseRoute();
     const expiredAttemptId = settleExpiredActiveExam();
     if (expiredAttemptId && route.name === 'examTake') {
@@ -446,10 +504,10 @@
     } catch (error) {
       viewHtml = `
         <section class="panel empty-panel">
-          <p class="kicker">Something went wrong</p>
-          <h1>This view could not be drawn.</h1>
+          <p class="kicker">${esc(T('Something went wrong', 'কিছু একটা ভুল হয়েছে'))}</p>
+          <h1>${esc(T('This view could not be drawn.', 'এই দৃশ্যটি আঁকা যায়নি।'))}</h1>
           <p class="lede">${esc(error && error.message ? error.message : String(error))}</p>
-          <a class="btn btn-secondary" href="#/today">Back to Today</a>
+          <a class="btn btn-secondary" href="#/today">${esc(T('Back to Today', 'আজ-এ ফিরুন'))}</a>
         </section>`;
     }
     appEl.innerHTML = shell(route, viewHtml);
@@ -474,12 +532,12 @@
 
   function startExamFromBlueprint(blueprint, retryOf) {
     if (!blueprint) {
-      setNotice('That exam is not available.', 'warn');
+      setNotice(T('That exam is not available.', 'এই পরীক্ষাটি পাওয়া যাচ্ছে না।'), 'warn');
       render();
       return;
     }
     if (activeExam) {
-      const ok = window.confirm('An exam is already in progress. Discard it and start this exam?');
+      const ok = window.confirm(T('An exam is already in progress. Discard it and start this exam?', 'আরেকটি পরীক্ষা চলছে। সেটি বাতিল করে এই পরীক্ষা শুরু করবেন?'));
       if (!ok) return;
       activeExam = null;
       stopExamTimer();
@@ -494,13 +552,13 @@
       retryOf: retryOf || null
     });
     if (!started.ok) {
-      setNotice(started.error || 'Could not start that exam.', 'warn');
+      setNotice(started.error || T('Could not start that exam.', 'এই পরীক্ষা শুরু করা যায়নি।'), 'warn');
       render();
       return;
     }
     activeExam = started.activeExam;
     if (!persistActiveExam()) {
-      setNotice('This browser could not save the exam in progress. Answers will last only for this session.', 'warn');
+      setNotice(T('This browser could not save the exam in progress. Answers will last only for this session.', 'এই ব্রাউজারে চলমান পরীক্ষা সংরক্ষণ করা যায়নি। উত্তর শুধু এই সেশনে থাকবে।'), 'warn');
     }
     go('#/exams/take');
   }
@@ -546,8 +604,10 @@
     const saved = persist();
     setNotice(
       autoSubmitted
-        ? 'Time ran out. Your answers were submitted.'
-        : (saved ? 'Exam submitted. Your result is ready.' : 'Exam scored, but it could not be saved to this browser. Use Export in Settings.'),
+        ? T('Time ran out. Your answers were submitted.', 'সময় শেষ হয়েছে। আপনার উত্তর জমা দেওয়া হয়েছে।')
+        : (saved
+          ? T('Exam submitted. Your result is ready.', 'পরীক্ষা জমা হয়েছে। আপনার ফলাফল তৈরি।')
+          : T('Exam scored, but it could not be saved to this browser. Use Export in Settings.', 'পরীক্ষার নম্বর হয়েছে, তবে এই ব্রাউজারে সংরক্ষণ করা যায়নি। সেটিংসে এক্সপোর্ট করুন।')),
       saved ? 'info' : 'warn'
     );
     go(`#/exams/result/${encodeURIComponent(submitted.attempt.id)}`);
@@ -558,7 +618,10 @@
     const answered = activeExam.answers.filter((answer) => answer.selected !== null).length;
     const unanswered = activeExam.answers.length - answered;
     const flagged = activeExam.answers.filter((answer) => answer.flagged).length;
-    const ok = window.confirm(`Submit exam? ${unanswered} unanswered and ${flagged} flagged of ${activeExam.answers.length} questions. You cannot change answers after submitting.`);
+    const ok = window.confirm(T(
+      `Submit exam? ${unanswered} unanswered and ${flagged} flagged of ${activeExam.answers.length} questions. You cannot change answers after submitting.`,
+      `পরীক্ষা জমা দেবেন? ${activeExam.answers.length}টি প্রশ্নের মধ্যে ${unanswered}টি উত্তরহীন ও ${flagged}টি চিহ্নিত। জমা দেওয়ার পর উত্তর বদলানো যাবে না।`
+    ));
     if (!ok) return;
     submitActiveExam(false);
   }
@@ -566,13 +629,13 @@
   function handleExamReattemptIncorrect(attemptId) {
     const attempt = ExamCore.getExamAttempt(state, attemptId);
     if (!attempt) {
-      setNotice('That attempt is no longer saved.', 'warn');
+      setNotice(T('That attempt is no longer saved.', 'এই প্রচেষ্টাটি আর সংরক্ষিত নেই।'), 'warn');
       render();
       return;
     }
     const ids = ExamCore.getReattemptQuestionIds(content, attempt);
     if (ids.length === 0) {
-      setNotice('There are no missed questions from this attempt left to reattempt.', 'info');
+      setNotice(T('There are no missed questions from this attempt left to reattempt.', 'এই প্রচেষ্টায় আর আবার করার মতো ভুল প্রশ্ন নেই।'), 'info');
       render();
       return;
     }
@@ -588,7 +651,7 @@
   function handleMistakesReattempt() {
     const ids = ExamCore.getOpenMistakeQuestionIds(content, state);
     if (ids.length === 0) {
-      setNotice('There are no open mistakes available to reattempt.', 'info');
+      setNotice(T('There are no open mistakes available to reattempt.', 'আবার করার মতো খোলা ভুল নেই।'), 'info');
       render();
       return;
     }
@@ -604,7 +667,7 @@
   function handleExamRetake(attemptId) {
     const attempt = ExamCore.getExamAttempt(state, attemptId);
     if (!attempt) {
-      setNotice('That attempt is no longer saved.', 'warn');
+      setNotice(T('That attempt is no longer saved.', 'এই প্রচেষ্টাটি আর সংরক্ষিত নেই।'), 'warn');
       render();
       return;
     }
@@ -626,7 +689,7 @@
     }
     const blueprint = ExamCore.getExamBlueprint(content, attempt.blueprintId);
     if (!blueprint) {
-      setNotice('That paper is no longer in the Exam Hall. Choose another from Exams.', 'warn');
+      setNotice(T('That paper is no longer in the Exam Hall. Choose another from Exams.', 'এই পত্রটি আর পরীক্ষা হলে নেই। পরীক্ষা থেকে অন্যটি বাছুন।'), 'warn');
       render();
       return;
     }
@@ -652,7 +715,7 @@
       if (Number.isFinite(value) && value > 0) total += value;
     }
     const el = document.getElementById('custom-total');
-    if (el) el.textContent = `${total} question${total === 1 ? '' : 's'}`;
+    if (el) el.textContent = isBnUi() ? `${total}টি প্রশ্ন` : `${total} question${total === 1 ? '' : 's'}`;
   }
 
   function finishCard(target, isReview) {
@@ -666,18 +729,22 @@
         ? Core.recordReview(state, content, cardId, result, nowIso)
         : Core.completeCard(state, content, cardId, result, nowIso);
     } catch (error) {
-      setNotice(`Could not record that card: ${error && error.message ? error.message : String(error)}`, 'warn');
+      setNotice(T(`Could not record that card: ${error && error.message ? error.message : String(error)}`, `কার্ডটি সংরক্ষণ করা যায়নি: ${error && error.message ? error.message : String(error)}`), 'warn');
       render();
       return;
     }
 
     const saved = persist();
     const success = isReview
-      ? (result === 'solid' ? 'Review done — solid.' : 'Still shaky. This card will return in 2 days.')
+      ? (result === 'solid'
+        ? T('Review done — solid.', 'পুনরালোচনা শেষ — স্থির।')
+        : T('Still shaky. This card will return in 2 days.', 'এখনো অনিশ্চিত। কার্ডটি ২ দিন পর ফিরে আসবে।'))
       : (result === 'solid'
-        ? 'Card done. That is enough for today unless you choose more.'
-        : 'Card done. It will come back for a quick review in 2 days.');
-    setNotice(saved ? success : 'Card done in this session, but progress could not be saved. Use Export in Settings before closing.', saved ? 'info' : 'warn');
+        ? T('Card done. That is enough for today unless you choose more.', 'কার্ড শেষ। আরও না চাইলে আজকের জন্য এটুকুই যথেষ্ট।')
+        : T('Card done. It will come back for a quick review in 2 days.', 'কার্ড শেষ। দ্রুত পুনরালোচনার জন্য ২ দিন পর ফিরে আসবে।'));
+    setNotice(saved
+      ? success
+      : T('Card done in this session, but progress could not be saved. Use Export in Settings before closing.', 'এই সেশনে কার্ড শেষ হয়েছে, তবে অগ্রগতি সংরক্ষণ করা যায়নি। বন্ধ করার আগে সেটিংসে এক্সপোর্ট করুন।'), saved ? 'info' : 'warn');
     go('#/today');
   }
 
@@ -690,9 +757,31 @@
     const bufferDays = Number(data.get('bufferDays'));
     if (Number.isFinite(bufferDays)) candidate.settings.bufferDays = bufferDays;
     candidate.settings.profileTags = data.getAll('profileTags').map(String);
+    const displayLanguage = data.get('displayLanguage');
+    if (displayLanguage === 'en' || displayLanguage === 'bn-first') {
+      candidate.settings.displayLanguage = displayLanguage;
+    }
     state = Core.sanitizeState(content.meta, candidate);
     if (sync) sync.noteSettingsChanged();
-    if (persist()) setNotice('Settings saved.', 'info');
+    if (persist()) setNotice(T('Settings saved.', 'সেটিংস সংরক্ষিত হয়েছে।'), 'info');
+    render();
+  }
+
+  function toggleDisplayLanguage() {
+    if (!state || !state.settings) return;
+    const nextLanguage = isBnUi() ? 'en' : 'bn-first';
+    const candidate = JSON.parse(JSON.stringify(state));
+    candidate.settings.displayLanguage = nextLanguage;
+    state = Core.sanitizeState(content.meta, candidate);
+    if (sync) sync.noteSettingsChanged();
+    if (persist()) {
+      setNotice(
+        nextLanguage === 'bn-first'
+          ? 'ইন্টারফেস ভাষা বাংলা-প্রথম (দ্বিভাষিক) করা হয়েছে। কার্ড ও পাঠের বিষয়বস্তু নিজের ভাষাতেই থাকবে।'
+          : 'Interface language switched to English.',
+        'info'
+      );
+    }
     render();
   }
 
@@ -710,18 +799,18 @@
       results.push({ cardId, correct: checked.value === 'correct' });
     }
     if (missing || results.length < 2) {
-      setNotice('Mark each question Got it or Missed before finishing.', 'warn');
+      setNotice(T('Mark each question Got it or Missed before finishing.', 'শেষ করার আগে প্রতিটি প্রশ্নে পেরেছি বা মিস চিহ্নিত করুন।'), 'warn');
       go('#/drill');
       return;
     }
     try {
       state = Core.recordDrill(state, content, results, new Date().toISOString());
     } catch (error) {
-      setNotice(`Could not record the drill: ${error && error.message ? error.message : String(error)}`, 'warn');
+      setNotice(T(`Could not record the drill: ${error && error.message ? error.message : String(error)}`, `ড্রিল সংরক্ষণ করা যায়নি: ${error && error.message ? error.message : String(error)}`), 'warn');
       render();
       return;
     }
-    if (persist()) setNotice('Mixed drill done. That counts for today.', 'info');
+    if (persist()) setNotice(T('Mixed drill done. That counts for today.', 'মিশ্র ড্রিল শেষ। এটি আজকের কাজ হিসেবে গণ্য হলো।'), 'info');
     go('#/today');
   }
 
@@ -738,13 +827,13 @@
     anchor.click();
     anchor.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 4000);
-    setNotice('Export started. Keep the JSON file somewhere safe.', 'info');
+    setNotice(T('Export started. Keep the JSON file somewhere safe.', 'এক্সপোর্ট শুরু হয়েছে। JSON ফাইলটি নিরাপদ কোথাও রাখুন।'), 'info');
     render();
   }
 
   function resetProgress() {
     recallSession = null;
-    if (!window.confirm('Reset all progress, exam history and settings? This cannot be undone.')) return;
+    if (!window.confirm(T('Reset all progress, exam history and settings? This cannot be undone.', 'সব অগ্রগতি, পরীক্ষার ইতিহাস ও সেটিংস রিসেট করবেন? এটি ফেরানো যাবে না।'))) return;
     stopExamTimer();
     activeExam = null;
     if (activeStore) activeStore.clear();
@@ -755,9 +844,9 @@
       sync.requestSync(0);
     }
     if (cleared) {
-      setNotice('Progress reset. A fresh start is loaded.', 'info');
+      setNotice(T('Progress reset. A fresh start is loaded.', 'অগ্রগতি রিসেট হয়েছে। নতুন শুরু লোড হয়েছে।'), 'info');
     } else {
-      setNotice('Progress reset for this session, but the browser copy could not be cleared.', 'warn');
+      setNotice(T('Progress reset for this session, but the browser copy could not be cleared.', 'এই সেশনে অগ্রগতি রিসেট হয়েছে, তবে ব্রাউজারের কপি মোছা যায়নি।'), 'warn');
     }
     render();
   }
@@ -771,17 +860,17 @@
     reader.onload = () => {
       const imported = Core.importState(content.meta, String(reader.result || ''));
       if (!imported.ok) {
-        setNotice(`Import failed: ${imported.error}`, 'warn');
+        setNotice(T(`Import failed: ${imported.error}`, `ইমপোর্ট ব্যর্থ: ${imported.error}`), 'warn');
         render();
         return;
       }
       state = imported.state;
       if (sync) sync.noteSettingsChanged();
-      if (persist()) setNotice('Progress imported.', 'info');
+      if (persist()) setNotice(T('Progress imported.', 'অগ্রগতি ইমপোর্ট হয়েছে।'), 'info');
       render();
     };
     reader.onerror = () => {
-      setNotice('Import failed: the file could not be read.', 'warn');
+      setNotice(T('Import failed: the file could not be read.', 'ইমপোর্ট ব্যর্থ: ফাইলটি পড়া যায়নি।'), 'warn');
       render();
     };
     reader.readAsText(file);
@@ -811,6 +900,18 @@
     if (role === 'drill-form') {
       event.preventDefault();
       handleDrillSubmit(form);
+      return;
+    }
+    if (role === 'glossary-search') {
+      event.preventDefault();
+      const data = new FormData(form);
+      const query = String(data.get('q') || '').trim();
+      const subject = String(data.get('subject') || '').trim();
+      const params = new URLSearchParams();
+      if (query) params.set('q', query);
+      if (subject) params.set('subject', subject);
+      const qs = params.toString();
+      go(qs ? `#/glossary?${qs}` : '#/glossary');
       return;
     }
     if (role === 'exam-custom-form') {
@@ -843,8 +944,8 @@
       btn.classList.toggle('is-wrong', isWrong);
       const flag = btn.querySelector('.option-flag');
       if (flag) {
-        if (isCorrect) flag.textContent = selectedNow ? 'Your choice · correct' : 'Correct answer';
-        else if (isWrong) flag.textContent = 'Your choice';
+        if (isCorrect) flag.textContent = selectedNow ? T('Your choice · correct', 'আপনার পছন্দ · সঠিক') : T('Correct answer', 'সঠিক উত্তর');
+        else if (isWrong) flag.textContent = T('Your choice', 'আপনার পছন্দ');
         else flag.textContent = '';
       }
     }
@@ -854,44 +955,44 @@
       const answerLetter = Number.isInteger(answerIndex) && answerIndex >= 0 && answerIndex <= 3 ? 'ABCD'[answerIndex] : '?';
       if (!revealed) {
         hint.textContent = selected >= 0
-          ? `You picked ${selectedLetter}. Open "Show answer and explanation" to check.`
-          : 'Pick an option you think is right, then reveal the answer.';
+          ? T(`You picked ${selectedLetter}. Open "Show answer and explanation" to check.`, `আপনি ${selectedLetter} বেছেছেন। যাচাই করতে “উত্তর ও ব্যাখ্যা দেখুন” খুলুন।`)
+          : T('Pick an option you think is right, then reveal the answer.', 'সঠিক মনে হয় এমন একটি বিকল্প বাছুন, তারপর উত্তর দেখুন।');
       } else if (selected < 0) {
-        hint.textContent = `The answer is ${answerLetter}. You can pick an option to test yourself next time.`;
+        hint.textContent = T(`The answer is ${answerLetter}. You can pick an option to test yourself next time.`, `উত্তর ${answerLetter}। পরেরবার নিজেকে যাচাই করতে একটি বিকল্প বাছুন।`);
       } else if (selected === answerIndex) {
-        hint.textContent = `You picked ${selectedLetter} — correct.`;
+        hint.textContent = T(`You picked ${selectedLetter} — correct.`, `আপনি ${selectedLetter} বেছেছেন — সঠিক।`);
       } else {
-        hint.textContent = `You picked ${selectedLetter} — not quite. The answer is ${answerLetter}.`;
+        hint.textContent = T(`You picked ${selectedLetter} — not quite. The answer is ${answerLetter}.`, `আপনি ${selectedLetter} বেছেছেন — ঠিক হয়নি। উত্তর ${answerLetter}।`);
       }
     }
   }
 
   async function handleSyncEnable() {
     if (!sync) return;
-    setNotice('Creating automatic sync…', 'info');
+    setNotice(T('Creating automatic sync…', 'স্বয়ংক্রিয় সিঙ্ক তৈরি হচ্ছে…'), 'info');
     render();
     try {
       await sync.enable();
       const result = await sync.syncNow();
       if (result && result.ok) {
-        setNotice('Automatic sync is on for this device. Use the sync link in Settings to connect your other devices.', 'info');
+        setNotice(T('Automatic sync is on for this device. Use the sync link in Settings to connect your other devices.', 'এই ডিভাইসে স্বয়ংক্রিয় সিঙ্ক চালু হয়েছে। অন্য ডিভাইস যুক্ত করতে সেটিংসের সিঙ্ক লিংক ব্যবহার করুন।'), 'info');
       } else {
-        setNotice('Automatic sync is on for this device. It will sync when the connection is available.', 'warn');
+        setNotice(T('Automatic sync is on for this device. It will sync when the connection is available.', 'এই ডিভাইসে স্বয়ংক্রিয় সিঙ্ক চালু হয়েছে। সংযোগ থাকলে সিঙ্ক হবে।'), 'warn');
       }
     } catch (error) {
-      setNotice(`Could not turn on automatic sync: ${error && error.message ? error.message : 'check your connection and try again.'}`, 'warn');
+      setNotice(T(`Could not turn on automatic sync: ${error && error.message ? error.message : 'check your connection and try again.'}`, `স্বয়ংক্রিয় সিঙ্ক চালু করা যায়নি: ${error && error.message ? error.message : 'সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।'}`), 'warn');
     }
     render();
   }
 
   async function handleSyncNow() {
     if (!sync) return;
-    setNotice('Syncing…', 'info');
+    setNotice(T('Syncing…', 'সিঙ্ক হচ্ছে…'), 'info');
     render();
     const result = await sync.syncNow();
-    if (result && result.ok) setNotice('Sync complete. Progress is up to date.', 'info');
-    else if (result && result.reason === 'off') setNotice('Automatic sync is off on this device.', 'warn');
-    else setNotice('Sync could not finish right now. Local progress is safe and will retry automatically.', 'warn');
+    if (result && result.ok) setNotice(T('Sync complete. Progress is up to date.', 'সিঙ্ক সম্পন্ন। অগ্রগতি হালনাগাদ আছে।'), 'info');
+    else if (result && result.reason === 'off') setNotice(T('Automatic sync is off on this device.', 'এই ডিভাইসে স্বয়ংক্রিয় সিঙ্ক বন্ধ।'), 'warn');
+    else setNotice(T('Sync could not finish right now. Local progress is safe and will retry automatically.', 'এই মুহূর্তে সিঙ্ক শেষ করা যায়নি। স্থানীয় অগ্রগতি নিরাপদ এবং আবার স্বয়ংক্রিয়ভাবে চেষ্টা হবে।'), 'warn');
     render();
   }
 
@@ -914,19 +1015,19 @@
     const input = document.getElementById('sync-connect-input');
     const token = extractSyncToken(input ? input.value : '');
     if (!token || !Sync.parseToken(token)) {
-      setNotice('That sync link is not valid. Paste the full link or token from your other device.', 'warn');
+      setNotice(T('That sync link is not valid. Paste the full link or token from your other device.', 'সিঙ্ক লিংকটি বৈধ নয়। অন্য ডিভাইসের পূর্ণ লিংক বা টোকেন পেস্ট করুন।'), 'warn');
       render();
       return;
     }
     try {
       sync.adoptToken(token);
-      setNotice('Automatic sync is on for this device. Progress will merge automatically when online.', 'info');
+      setNotice(T('Automatic sync is on for this device. Progress will merge automatically when online.', 'এই ডিভাইসে স্বয়ংক্রিয় সিঙ্ক চালু হয়েছে। অনলাইনে থাকলে অগ্রগতি স্বয়ংক্রিয়ভাবে মিলবে।'), 'info');
       render();
       const result = await sync.syncNow();
-      if (result && result.ok) setNotice('Sync complete. Progress is up to date.', 'info');
-      else setNotice('Automatic sync is on for this device. It will sync when the connection is available.', 'warn');
+      if (result && result.ok) setNotice(T('Sync complete. Progress is up to date.', 'সিঙ্ক সম্পন্ন। অগ্রগতি হালনাগাদ আছে।'), 'info');
+      else setNotice(T('Automatic sync is on for this device. It will sync when the connection is available.', 'এই ডিভাইসে স্বয়ংক্রিয় সিঙ্ক চালু হয়েছে। সংযোগ থাকলে সিঙ্ক হবে।'), 'warn');
     } catch (error) {
-      setNotice(`Could not connect sync: ${error && error.message ? error.message : 'check the link and try again.'}`, 'warn');
+      setNotice(T(`Could not connect sync: ${error && error.message ? error.message : 'check the link and try again.'}`, `সিঙ্ক যুক্ত করা যায়নি: ${error && error.message ? error.message : 'লিংক পরীক্ষা করে আবার চেষ্টা করুন।'}`), 'warn');
     }
     render();
   }
@@ -956,15 +1057,17 @@
         }
       }
     }
-    setNotice(copied ? 'Sync link copied. Open it on your other device once.' : 'Select the sync link and copy it to your other device once.', copied ? 'info' : 'warn');
+    setNotice(copied
+      ? T('Sync link copied. Open it on your other device once.', 'সিঙ্ক লিংক কপি হয়েছে। অন্য ডিভাইসে এটি একবার খুলুন।')
+      : T('Select the sync link and copy it to your other device once.', 'সিঙ্ক লিংকটি নির্বাচন করে অন্য ডিভাইসে একবার কপি করুন।'), copied ? 'info' : 'warn');
     render();
   }
 
   function handleSyncOff() {
     if (!sync) return;
-    if (!window.confirm('Turn off automatic sync on this device? Progress stays here; other devices keep syncing.')) return;
+    if (!window.confirm(T('Turn off automatic sync on this device? Progress stays here; other devices keep syncing.', 'এই ডিভাইসে স্বয়ংক্রিয় সিঙ্ক বন্ধ করবেন? অগ্রগতি এখানেই থাকবে; অন্য ডিভাইস সিঙ্ক করতে থাকবে।'))) return;
     sync.disconnect();
-    setNotice('Automatic sync is off on this device. Local progress is unchanged.', 'info');
+    setNotice(T('Automatic sync is off on this device. Local progress is unchanged.', 'এই ডিভাইসে স্বয়ংক্রিয় সিঙ্ক বন্ধ হয়েছে। স্থানীয় অগ্রগতি অপরিবর্তিত।'), 'info');
     render();
   }
 
@@ -983,9 +1086,12 @@
       if (button.dataset.id !== id) continue;
       button.classList.toggle('is-active', active);
       button.setAttribute('aria-pressed', String(active));
-      const label = (button.getAttribute('aria-label') || '').replace(/^Remove bookmark from /, '').replace(/^Bookmark /, '');
-      button.setAttribute('aria-label', `${active ? 'Remove bookmark from' : 'Bookmark'} ${label}`);
-      button.textContent = active ? '★ Bookmarked' : '☆ Bookmark';
+      const label = button.dataset.label || (isBnUi() ? 'আইটেম' : 'item');
+      const prefix = active
+        ? T('Remove bookmark from', 'বুকমার্ক সরান:')
+        : T('Bookmark', 'বুকমার্ক করুন:');
+      button.setAttribute('aria-label', `${prefix} ${label}`);
+      button.textContent = active ? T('★ Bookmarked', '★ বুকমার্ক করা') : T('☆ Bookmark', '☆ বুকমার্ক');
     }
   }
 
@@ -995,7 +1101,7 @@
     try {
       state = Core.toggleBookmark(state, kind, id, new Date().toISOString());
     } catch (error) {
-      setNotice(error && error.message ? error.message : 'That bookmark could not be saved.', 'warn');
+      setNotice(error && error.message ? error.message : T('That bookmark could not be saved.', 'বুকমার্কটি সংরক্ষণ করা যায়নি।'), 'warn');
       render();
       return;
     }
@@ -1017,7 +1123,7 @@
     try {
       next = Core.setNote(state, targetKey, text, new Date().toISOString());
     } catch (error) {
-      setNotice(error && error.message ? error.message : 'That note could not be saved.', 'warn');
+      setNotice(error && error.message ? error.message : T('That note could not be saved.', 'নোটটি সংরক্ষণ করা যায়নি।'), 'warn');
       render();
       return;
     }
@@ -1025,7 +1131,7 @@
     persist();
     const empty = remove || !text.trim();
     if (renderedRouteName === 'recall') {
-      setNotice(empty ? 'Note removed.' : 'Note saved.', 'info');
+      setNotice(empty ? T('Note removed.', 'নোট মুছে ফেলা হয়েছে।') : T('Note saved.', 'নোট সংরক্ষিত হয়েছে।'), 'info');
       render();
       return;
     }
@@ -1037,7 +1143,7 @@
       status.setAttribute('role', 'status');
       editor.appendChild(status);
     }
-    status.textContent = empty ? 'Note removed.' : 'Note saved.';
+    status.textContent = empty ? T('Note removed.', 'নোট মুছে ফেলা হয়েছে।') : T('Note saved.', 'নোট সংরক্ষিত হয়েছে।');
   }
 
   function handleRecallStart(target) {
@@ -1046,12 +1152,12 @@
     todayKey = Core.dayKey(new Date());
     const session = Recall.buildSession(content, state, todayKey, deckId);
     if (!session) {
-      setNotice('That recall deck is not available.', 'warn');
+      setNotice(T('That recall deck is not available.', 'এই রিকল ডেকটি পাওয়া যাচ্ছে না।'), 'warn');
       render();
       return;
     }
     if (session.itemIds.length === 0) {
-      setNotice('Nothing is due in this deck right now. Try a subject deck or come back later.', 'info');
+      setNotice(T('Nothing is due in this deck right now. Try a subject deck or come back later.', 'এই ডেকে এই মুহূর্তে কিছু বাকি নেই। একটি বিষয় ডেক দেখুন বা পরে ফিরে আসুন।'), 'info');
       render();
       return;
     }
@@ -1075,7 +1181,7 @@
     try {
       state = Recall.recordRecall(state, itemId, grade, new Date().toISOString());
     } catch (error) {
-      setNotice(error && error.message ? error.message : 'That grade could not be saved.', 'warn');
+      setNotice(error && error.message ? error.message : T('That grade could not be saved.', 'মূল্যায়নটি সংরক্ষণ করা যায়নি।'), 'warn');
       render();
       return;
     }
@@ -1131,13 +1237,17 @@
       updateOptionState(container);
       return;
     }
+    if (action === 'language-toggle') {
+      toggleDisplayLanguage();
+      return;
+    }
     if (action === 'toggle-more') {
       const more = document.getElementById('more-cards');
       if (!more) return;
       const showing = more.hidden;
       more.hidden = !showing;
       target.setAttribute('aria-expanded', String(showing));
-      target.textContent = showing ? 'Show less' : 'I have more in me';
+      target.textContent = showing ? T('Show less', 'কম দেখান') : T('I have more in me', 'আরও করতে পারব');
       return;
     }
     if (action === 'dismiss-notice') {
@@ -1166,11 +1276,11 @@
     }
     if (action === 'exam-discard') {
       if (!activeExam) return;
-      if (!window.confirm('Discard the exam in progress? Nothing will be recorded.')) return;
+      if (!window.confirm(T('Discard the exam in progress? Nothing will be recorded.', 'চলমান পরীক্ষা বাতিল করবেন? কিছুই সংরক্ষিত হবে না।'))) return;
       stopExamTimer();
       activeExam = null;
       if (activeStore) activeStore.clear();
-      setNotice('Exam discarded. Nothing was recorded.', 'info');
+      setNotice(T('Exam discarded. Nothing was recorded.', 'পরীক্ষা বাতিল হয়েছে। কিছুই সংরক্ষিত হয়নি।'), 'info');
       render();
       return;
     }

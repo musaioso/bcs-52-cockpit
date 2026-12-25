@@ -131,8 +131,30 @@ function makeCard(subjectId, rank, overrides = {}) {
   return { ...card, ...overrides };
 }
 
+function makeBilingual() {
+  const glossary = SUBJECT_IDS.map((subjectId) => ({
+    id: `term-${subjectId}`,
+    subjectId,
+    en: `${SUBJECT_TITLES[subjectId]} term`,
+    bn: `${SUBJECT_TITLE_BN[subjectId]} পরিভাষা`,
+    noteEn: `Fixture glossary note for ${SUBJECT_TITLES[subjectId]}.`,
+    noteBn: `${SUBJECT_TITLE_BN[subjectId]} বিষয়ের ফিক্সচার শব্দকোষ নোট।`
+  }));
+  const subjects = {};
+  for (const subjectId of SUBJECT_IDS) {
+    subjects[subjectId] = {
+      keyEn: `${SUBJECT_TITLES[subjectId]} key note`,
+      keyBn: `${SUBJECT_TITLE_BN[subjectId]} মূল নোট`,
+      noteEn: `Fixture bilingual key note for ${SUBJECT_TITLES[subjectId]}.`,
+      noteBn: `${SUBJECT_TITLE_BN[subjectId]} বিষয়ের দ্বিভাষিক মূল নোট।`
+    };
+  }
+  return { reviewed: '2026-12-26', glossary, subjects };
+}
+
 function makeRaw() {
   const meta = makeMeta();
+  const bilingual = makeBilingual();
   const subjects = [];
   const patterns = [];
   const sourceLines = [];
@@ -199,7 +221,7 @@ function makeRaw() {
     }
   });
 
-  return { meta, subjects, patterns, sourceLines, questions };
+  return { meta, subjects, patterns, sourceLines, questions, bilingual };
 }
 
 function dataFiles() {
@@ -213,7 +235,7 @@ function loadRealRaw() {
   const dataDir = path.join(ROOT, 'data');
   delete globalThis.BCS_RAW;
   const files = dataFiles();
-  for (const extra of ['exam-bank.js', 'subject-guides.js']) {
+  for (const extra of ['exam-bank.js', 'subject-guides.js', 'bilingual.js']) {
     if (fs.existsSync(path.join(dataDir, extra))) files.push(extra);
   }
   for (const rel of files) {

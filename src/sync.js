@@ -276,7 +276,8 @@
         examDate: settings.examDate,
         normalCapacity: settings.normalCapacity,
         bufferDays: settings.bufferDays,
-        profileTags: Array.isArray(settings.profileTags) ? settings.profileTags.slice() : []
+        profileTags: Array.isArray(settings.profileTags) ? settings.profileTags.slice() : [],
+        displayLanguage: settings.displayLanguage === 'bn-first' ? 'bn-first' : 'en'
       },
       progress: progressEntries,
       history: canonicalHistory(source.history),

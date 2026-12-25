@@ -4734,3 +4734,141 @@ dialog.sheet::backdrop {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Bilingual layer (Plan 8) ---------- */
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lang-toggle {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  min-height: 40px;
+}
+
+.glossary-view,
+.glossary-terms,
+.glossary-term,
+.glossary-subject-note,
+.subject-bilingual {
+  min-width: 0;
+}
+
+.glossary-search {
+  margin-bottom: 14px;
+}
+
+.glossary-grid,
+.glossary-subject-grid,
+.bilingual-note-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.glossary-term,
+.glossary-subject-note {
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+
+.glossary-term-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.glossary-term-head h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.glossary-sep {
+  color: var(--muted);
+}
+
+.glossary-note {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.glossary-subject-note h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.glossary-subject-note p {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+}
+
+.subject-bilingual {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+
+.bilingual-note {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+
+.bilingual-note strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.bilingual-note p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+
+.subject-term-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.subject-term-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.subject-term-note {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 760px) {
+  .glossary-grid,
+  .glossary-subject-grid,
+  .bilingual-note-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header-tools {
+    margin-left: auto;
+  }
+}

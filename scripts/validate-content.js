@@ -21,7 +21,7 @@ function loadRealRaw() {
   const root = path.resolve(__dirname, '..');
   const dataDir = path.join(root, 'data');
   delete globalThis.BCS_RAW;
-  const files = ['meta.js', ...SUBJECT_IDS.map((id) => `subjects/${id}.js`), 'exam-bank.js', 'subject-guides.js'];
+  const files = ['meta.js', ...SUBJECT_IDS.map((id) => `subjects/${id}.js`), 'exam-bank.js', 'subject-guides.js', 'bilingual.js'];
   for (const rel of files) {
     const file = path.join(dataDir, rel);
     if (!fs.existsSync(file)) throw new Error(`Missing data file: data/${rel}`);
@@ -60,7 +60,9 @@ function main() {
       `readyNonStrengthP0P1=${s.readyNonStrengthP0P1}`,
       `examQuestions=${s.questionsTotal}`,
       `compiledQuestions=${s.questionsCompiled}`,
-      `authoredQuestions=${s.questionsAuthored}`
+      `authoredQuestions=${s.questionsAuthored}`,
+      `bilingualTerms=${s.bilingualTerms}`,
+      `bilingualSubjects=${s.bilingualSubjects}`
     ].join(' ')
   );
 
@@ -81,7 +83,9 @@ function main() {
   if (flags.has('--complete')) {
     const gates = [
       [s.cardsInWriting === 0, `cardsInWriting must be 0 (got ${s.cardsInWriting})`],
-      [s.patternsReady === s.patternsPlanned, `patternsReady must equal patternsPlanned (${s.patternsReady}/${s.patternsPlanned})`]
+      [s.patternsReady === s.patternsPlanned, `patternsReady must equal patternsPlanned (${s.patternsReady}/${s.patternsPlanned})`],
+      [s.bilingualSubjects === 10, `bilingualSubjects must be 10 (got ${s.bilingualSubjects})`],
+      [s.bilingualTerms >= 10, `bilingualTerms must be at least 10 (got ${s.bilingualTerms})`]
     ];
     for (const [pass, message] of gates) {
       if (!pass) {
